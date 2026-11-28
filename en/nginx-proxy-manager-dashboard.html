@@ -71,6 +71,29 @@
       <li>Deck does not install NPM for you.</li>
     </ul>
     <p>If you already run NPM, this gives you state, certificates and containers in one place. More about the module is in the <a href="features.html#integrationen">feature overview</a>, about Proxmox and Docker on <a href="proxmox-docker-dashboard.html">Proxmox and Docker in one dashboard</a>. Deck is beta, and the interface is German only for now.</p>
+    <h2>Step by step: keeping an eye on certificates</h2>
+    <ol>
+      <li>Connect NPM to Deck as described above.</li>
+      <li>Open the module’s page. It lists the proxy hosts and when their certificates expire.</li>
+      <li>Turn on “Vor ablaufenden Zertifikaten warnen” (warn before certificates expire). Deck then tells you once a day when a certificate expires within the next 14 days or has already expired.</li>
+      <li>You renew or reissue certificates in NPM itself.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <ul>
+      <li><strong>Why does the address check show no container?</strong> The check needs the Docker module and readable containers on the server. If the module is off or the containers cannot be read, the page says so.</li>
+      <li><strong>Can I create hosts in Deck?</strong> No. Deck turns existing hosts on or off. You create and change them in NPM.</li>
+      <li><strong>Which account should I use?</strong> One of its own just for Deck, without two-factor sign-in.</li>
+      <li><strong>What if NPM is just starting?</strong> If it answers 502, 503 or 504, Deck shows that it is still starting.</li>
+    </ul>
+
+    <h2>Typical stumbling blocks when connecting</h2>
+    <ul>
+      <li><strong>Wrong address:</strong> Enter the address of the admin interface, usually with port 81. A page copied from the browser such as <code>/nginx/proxy</code> is cut off by Deck.</li>
+      <li><strong>Sign-in fails:</strong> Deck cannot use an account with two-factor sign-in. Create one of its own without it.</li>
+      <li><strong>Certificate error:</strong> If NPM has a self-signed certificate, allow it only in your own network.</li>
+      <li><strong>The check sees no containers:</strong> Then the Docker module is not running or Deck cannot read the containers on the server.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

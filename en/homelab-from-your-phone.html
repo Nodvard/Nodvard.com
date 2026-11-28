@@ -67,6 +67,28 @@
     <h2>The Nodvard Link app</h2>
     <p>Besides the browser, a phone app called Nodvard Link is planned, first for Android as a test version. Deck prepares it: files, logs and recovery codes have used one shared path since 0.15. Nothing changes in the browser because of that. You get access to the test version through our <a href="https://discord.gg/gTTs7qMabt">Discord</a>. Until then, you use Deck in the browser or as an installed web app.</p>
     <p>More about Deck is in the <a href="features.html">feature overview</a> and the <a href="faq.html">FAQ</a>. Deck is beta, and the interface is German only for now.</p>
+    <h2>Step by step: using Deck on the go</h2>
+    <ol>
+      <li>Make Deck reachable for yourself without putting it on the open internet. The simplest way is a VPN or Tailscale on your phone and on the machine running Deck.</li>
+      <li>Turn on two-factor for every account. The code comes from an authenticator app.</li>
+      <li>Set up a notification channel, for example ntfy. There you install the app on your phone, create a topic of your own that is hard to guess and enter it in Deck.</li>
+      <li>Open Deck in the phone browser and install it as an app through the browser menu.</li>
+      <li>In the settings, decide which messages should go to your phone, for example failed backups, and whether you want the morning briefing.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <ul>
+      <li><strong>Can I do everything on a phone?</strong> The interface is usable on a phone. Actions with consequences need the same approval as on a computer.</li>
+      <li><strong>Do I need the Nodvard Link app for this?</strong> No. It is planned as an addition. Everything here works in the browser.</li>
+      <li><strong>Is it a good idea to put Deck on the internet with a port forward?</strong> The documentation advises against it. Choose a way where only you get in.</li>
+    </ul>
+
+    <h2>If something does not work</h2>
+    <ul>
+      <li><strong>The sign-in page warns about an unencrypted connection.</strong> Since 0.15 it shows this when the password and code could be read along. Use a VPN or a reverse proxy with HTTPS instead.</li>
+      <li><strong>Messages do not reach your phone.</strong> Check that the topic is spelled the same in the ntfy app and in Deck, and that the channel is turned on in Deck.</li>
+      <li><strong>The page loads on the phone, but actions wait.</strong> That is the approval. An admin approves it under “Aktionen”, also on a phone.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

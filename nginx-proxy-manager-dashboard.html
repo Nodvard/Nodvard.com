@@ -72,6 +72,29 @@
       <li>Deck installiert den NPM nicht für dich.</li>
     </ul>
     <p>Wer den NPM schon betreibt, bekommt so Zustand, Zertifikate und Container an einem Ort. Mehr zum Modul steht in der <a href="funktionen.html#integrationen">Funktionsübersicht</a>, zu Proxmox und Docker auf <a href="proxmox-docker-dashboard.html">Proxmox und Docker in einem Dashboard</a>. Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch.</p>
+    <h2>Schritt für Schritt: Zertifikate im Blick behalten</h2>
+    <ol>
+      <li>Verbinde den NPM wie oben mit Deck.</li>
+      <li>Öffne die Seite des Moduls. Dort stehen die Proxy-Hosts und, wann ihre Zertifikate ablaufen.</li>
+      <li>Schalte „Vor ablaufenden Zertifikaten warnen“ ein. Dann meldet sich Deck einmal am Tag, wenn ein Zertifikat in den nächsten 14 Tagen abläuft oder schon abgelaufen ist.</li>
+      <li>Verlängern oder neu ausstellen tust du im NPM selbst.</li>
+    </ol>
+
+    <h2>Häufige Fragen</h2>
+    <ul>
+      <li><strong>Warum zeigt der Adress-Check keinen Container?</strong> Der Check braucht das Modul Docker und lesbare Container auf dem Server. Ist das Modul aus oder lassen sich die Container nicht lesen, sagt die Seite das.</li>
+      <li><strong>Kann ich Hosts in Deck anlegen?</strong> Nein. Deck schaltet vorhandene Hosts ein oder aus. Anlegen und ändern tust du im NPM.</li>
+      <li><strong>Welches Konto nehme ich?</strong> Ein eigenes Konto nur für Deck, ohne Zwei-Faktor-Anmeldung.</li>
+      <li><strong>Und wenn der NPM gerade startet?</strong> Antwortet er mit 502, 503 oder 504, zeigt Deck an, dass er noch startet.</li>
+    </ul>
+
+    <h2>Typische Stolpersteine bei der Anbindung</h2>
+    <ul>
+      <li><strong>Falsche Adresse:</strong> Trag die Adresse der Verwaltung ein, meist mit Port 81. Eine aus dem Browser kopierte Seite wie <code>/nginx/proxy</code> schneidet Deck ab.</li>
+      <li><strong>Anmeldung scheitert:</strong> Ein Konto mit Zwei-Faktor-Anmeldung kann Deck nicht nutzen. Lege ein eigenes Konto ohne an.</li>
+      <li><strong>Zertifikatsfehler:</strong> Hat der NPM ein selbst signiertes Zertifikat, erlaubst du es nur im eigenen Netz.</li>
+      <li><strong>Der Check sieht keine Container:</strong> Dann läuft das Modul Docker nicht oder Deck kann die Container auf dem Server nicht lesen.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

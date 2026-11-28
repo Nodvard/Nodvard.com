@@ -72,6 +72,23 @@
       <li>Die Außenprüfung zeigt neu offene Ports und bald ablaufende HTTPS-Zertifikate, vom Rechner mit Deck aus und nicht aus dem Internet.</li>
     </ul>
     <p>Deck ist Beta, Scans und Warnungen helfen beim Prüfen, ersetzen aber keine eigene Pflege der Server. Mehr zum Virenschutz steht unter <a href="linux-virenschutz.html">Virenschutz für Linux-Server</a>, alle Funktionen in der <a href="funktionen.html#shield">Funktionsübersicht</a>. Die Oberfläche gibt es bisher nur auf Deutsch.</p>
+    <h2>Schritt für Schritt: einen Server aufnehmen</h2>
+    <ol>
+      <li>Trag den Server in Deck ein. Das geht per SSH, auch nur mit Benutzer und Passwort. Eine Schlüssel-Anmeldung brauchst du erst für die SSH-Härtung.</li>
+      <li>Richte den Server mit dem Befehl aus Deck ein. Er legt die kleinen Hilfsskripte und die sudo-Regel an, mit denen Shield arbeitet. Bei Servern, die du schon vor 0.14 eingerichtet hast, führst du ihn für Fail2ban einmal erneut aus.</li>
+      <li>Öffne Nodvard Shield. Fehlen ClamAV, Lynis oder Fail2ban, bietet Shield an, sie zu installieren. Du gibst das frei.</li>
+      <li>Stell Fail2ban für diesen Server ein: Sperrdauer, Fundzeit, Versuche, Ausnahmen für deine eigenen Adressen und die Schutzregeln. Deck prüft die Einstellung vor dem Aktivieren.</li>
+      <li>Starte einen ersten Scan und leg bei Bedarf einen Zeitplan fest. Funde bleiben offen, bis du sie in die Quarantäne verschiebst oder schließt.</li>
+      <li>Schau nach einer Woche in den Wochenbericht. Er zeigt je Server, was sich getan hat.</li>
+    </ol>
+
+    <h2>Häufige Fragen</h2>
+    <ul>
+      <li><strong>Muss auf jedem Server ein Agent laufen?</strong> Nein. Shield arbeitet per SSH und mit kleinen Hilfsskripten.</li>
+      <li><strong>Wie viel Arbeitsspeicher braucht der Virenscanner?</strong> Die echte Echtzeit-Prüfung braucht auf dem Server rund 1 GB RAM. Ohne sie prüft Shield neue Dateien in typischen Ordnern standardmäßig alle 10 Minuten.</li>
+      <li><strong>Sperrt Fail2ban mich selbst aus?</strong> Deck prüft die Einstellung vor dem Aktivieren und warnt, wenn du dich aussperren würdest. Trag trotzdem deine eigenen Adressen als Ausnahme ein.</li>
+      <li><strong>Was, wenn ein Ordner viele Fehlalarme liefert?</strong> Ab 10 offenen Funden im selben Ordner bietet der Reiter Quarantäne an, den Ordner von Scans auszunehmen und die Funde zu schließen. Die Ausnahme gilt für alle Server, und du bestätigst sie gesondert.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

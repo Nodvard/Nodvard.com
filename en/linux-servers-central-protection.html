@@ -71,6 +71,23 @@
       <li>The external check shows newly open ports and HTTPS certificates that expire soon, from the machine running Deck and not from the internet.</li>
     </ul>
     <p>Deck is beta, scans and warnings help you check things but do not replace looking after the servers yourself. More about antivirus is on <a href="linux-antivirus.html">Antivirus for Linux servers</a>, all features in the <a href="features.html#shield">feature overview</a>. The interface is German only for now.</p>
+    <h2>Step by step: adding a server</h2>
+    <ol>
+      <li>Add the server in Deck. This works over SSH, even with just a username and password. You only need a key login for SSH hardening.</li>
+      <li>Set the server up with the command from Deck. It adds the small helper scripts and the sudo rule Shield works with. For servers you set up before 0.14, run it once more for Fail2ban.</li>
+      <li>Open Nodvard Shield. If ClamAV, Lynis or Fail2ban are missing, Shield offers to install them. You approve that.</li>
+      <li>Set up Fail2ban for this server: ban time, find time, attempts, exceptions for your own addresses and the protection rules. Deck checks the setting before activating it.</li>
+      <li>Start a first scan and set a schedule if you like. Findings stay open until you move them to quarantine or close them.</li>
+      <li>After a week, look at the weekly report. It shows per server what has happened.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <ul>
+      <li><strong>Does an agent have to run on every server?</strong> No. Shield works over SSH and with small helper scripts.</li>
+      <li><strong>How much memory does the virus scanner need?</strong> Real-time scanning needs about 1 GB of RAM on the server. Without it, Shield checks new files in typical folders every 10 minutes by default.</li>
+      <li><strong>Will Fail2ban lock me out?</strong> Deck checks the setting before activating it and warns if you would lock yourself out. Still add your own addresses as an exception.</li>
+      <li><strong>What if a folder produces many false alarms?</strong> From 10 open findings in the same folder, the quarantine tab offers to exclude the folder from scans and close the findings. The exclusion applies to all servers, and you confirm it separately.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

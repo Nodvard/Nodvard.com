@@ -72,6 +72,23 @@
       <li>Not on servers in “Nur bedienen” (operate only) mode. Deck neither looks for updates nor applies images there.</li>
     </ul>
     <p>The way back is no replacement for a backup. How to back up Deck itself and your Proxmox guests is described in <a href="backup-nas-nfs.html">Backups to a NAS or NFS</a> and <a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a>. The container management is also available on its own as <a href="dock.html">Nodvard Dock</a>. All features are listed in the <a href="features.html#docker">feature overview</a>. Deck is beta, and the interface is German only for now.</p>
+    <h2>Step by step: an update with Deck</h2>
+    <ol>
+      <li>Open the Docker page and choose “Image-Updates prüfen” (check image updates). Deck asks the image sources. The “Image-Update” column shows for each container whether a newer image exists.</li>
+      <li>Pick the container you want to update and choose the update. Beforehand Deck shows an overview: the new image is pulled and the container is recreated.</li>
+      <li>With “Vorschlagen” (propose) the update becomes an action. An admin approves it under “Aktionen” (actions).</li>
+      <li>After the approval, Deck pulls the image and recreates the container. Under “Protokoll und Rückweg” (log and way back) you see what happened.</li>
+      <li>If something went wrong, Deck offers “Zurück zur alten Version” (back to the old version) there. After a failed start this happens by itself if the setting is on.</li>
+      <li>The “Ereignisse” (events) tab, new in 0.15, then shows what Docker did: started, ended with an error, unhealthy. It only reads.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <ul>
+      <li><strong>Does Deck apply updates by itself?</strong> No. If you like, Deck looks for new images once a day and sends a message. You approve the applying.</li>
+      <li><strong>What if the container is only “unhealthy”?</strong> Then Deck does not go back automatically, because the application may be converting its data. You decide yourself and go back with “Zurück zur alten Version” if needed.</li>
+      <li><strong>How do I handle databases?</strong> Back up the data first. For the update itself, Deck asks for an approval at high risk for data stores, and there is no automatic way back there.</li>
+      <li><strong>Does this apply to Nodvard Dock?</strong> Yes, the container management is the same. Dock is the Docker-only edition.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

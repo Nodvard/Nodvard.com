@@ -68,6 +68,28 @@
     <h2>Die App Nodvard Link</h2>
     <p>Neben dem Browser ist eine Handy-App namens Nodvard Link geplant, zuerst für Android als Testversion. Deck bereitet sie vor: Dateien, Protokolle und Wiederherstellungs-Codes laufen seit 0.15 über einen gemeinsamen Weg. Im Browser ändert sich dadurch nichts. Zugang zur Testversion gibt es über unseren <a href="https://discord.gg/gTTs7qMabt">Discord</a>. Bis dahin nutzt du Deck im Browser oder als installierte Web-App.</p>
     <p>Mehr zu Deck steht in der <a href="funktionen.html">Funktionsübersicht</a> und in der <a href="faq.html">FAQ</a>. Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch.</p>
+    <h2>Schritt für Schritt: Deck unterwegs nutzen</h2>
+    <ol>
+      <li>Mach Deck für dich erreichbar, ohne es ins offene Internet zu stellen. Der einfachste Weg ist ein VPN oder Tailscale auf dem Handy und auf dem Rechner mit Deck.</li>
+      <li>Schalte für jedes Konto Zwei-Faktor ein. Der Code kommt aus einer Authenticator-App.</li>
+      <li>Richte einen Meldungskanal ein, zum Beispiel ntfy. Dort installierst du die App auf dem Handy, legst ein eigenes, schwer zu erratendes Thema an und trägst es in Deck ein.</li>
+      <li>Öffne Deck im Handy-Browser und installiere es über das Browser-Menü als App.</li>
+      <li>Leg in den Einstellungen fest, welche Meldungen aufs Handy sollen, etwa fehlgeschlagene Backups, und ob du das Morgen-Briefing willst.</li>
+    </ol>
+
+    <h2>Häufige Fragen</h2>
+    <ul>
+      <li><strong>Kann ich am Handy alles tun?</strong> Die Oberfläche ist am Handy benutzbar. Aktionen mit Folgen brauchen dieselbe Freigabe wie am Rechner.</li>
+      <li><strong>Brauche ich dafür die App Nodvard Link?</strong> Nein. Sie ist als Ergänzung geplant. Alles hier geht im Browser.</li>
+      <li><strong>Ist es sinnvoll, Deck per Port-Freigabe ins Internet zu stellen?</strong> Davon rät die Dokumentation ab. Nimm einen Weg, bei dem nur du hineinkommst.</li>
+    </ul>
+
+    <h2>Wenn etwas nicht klappt</h2>
+    <ul>
+      <li><strong>Die Anmeldeseite warnt vor einer unverschlüsselten Verbindung.</strong> Seit 0.15 zeigt sie das an, wenn Passwort und Code mitgelesen werden könnten. Nimm dann den Weg über VPN oder einen Reverse-Proxy mit HTTPS.</li>
+      <li><strong>Meldungen kommen nicht aufs Handy.</strong> Prüfe, ob das Thema in der ntfy-App und in Deck gleich geschrieben ist, und ob der Kanal in Deck eingeschaltet ist.</li>
+      <li><strong>Die Seite lädt am Handy, aber Aktionen warten.</strong> Das ist die Freigabe. Ein Admin gibt sie unter „Aktionen“ frei, auch am Handy.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

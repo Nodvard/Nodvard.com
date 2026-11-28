@@ -73,6 +73,23 @@
       <li>Nicht auf Servern im Modus „Nur bedienen“. Dort sucht Deck weder nach Updates noch spielt es Images ein.</li>
     </ul>
     <p>Der Rückweg ersetzt keine Sicherung. Wie du Deck selbst und die Proxmox-Gäste sicherst, steht unter <a href="sicherung-nas-nfs.html">Sicherungen auf ein NAS oder NFS</a> und <a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a>. Die Container-Verwaltung gibt es auch einzeln als <a href="dock.html">Nodvard Dock</a>. Alle Funktionen stehen in der <a href="funktionen.html#docker">Funktionsübersicht</a>. Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch.</p>
+    <h2>Schritt für Schritt: ein Update mit Deck</h2>
+    <ol>
+      <li>Öffne die Docker-Seite und wähle „Image-Updates prüfen“. Deck fragt die Image-Quellen. In der Spalte „Image-Update“ steht je Container, ob es ein neueres Image gibt.</li>
+      <li>Such den Container aus, den du aktualisieren willst, und wähle das Update. Vorher zeigt Deck eine Übersicht: Das neue Image wird geladen und der Container neu erstellt.</li>
+      <li>Mit „Vorschlagen“ wird das Update zu einer Aktion. Ein Admin gibt sie unter „Aktionen“ frei.</li>
+      <li>Nach der Freigabe lädt Deck das Image und erstellt den Container neu. Unter „Protokoll und Rückweg“ siehst du, was gelaufen ist.</li>
+      <li>Ging etwas schief, bietet Deck dort „Zurück zur alten Version“ an. Bei einem Fehlstart passiert das von selbst, sofern die Einstellung an ist.</li>
+      <li>Der Reiter „Ereignisse“ (neu in 0.15) zeigt danach, was Docker getan hat: gestartet, mit Fehler beendet, ungesund. Er liest nur.</li>
+    </ol>
+
+    <h2>Häufige Fragen</h2>
+    <ul>
+      <li><strong>Spielt Deck Updates von selbst ein?</strong> Nein. Deck sucht auf Wunsch einmal am Tag nach neuen Images und schickt eine Nachricht. Das Einspielen gibst du frei.</li>
+      <li><strong>Und wenn der Container nur „ungesund“ ist?</strong> Dann geht Deck nicht automatisch zurück, weil die Anwendung gerade ihre Daten umstellen kann. Du entscheidest selbst und gehst bei Bedarf mit „Zurück zur alten Version“ zurück.</li>
+      <li><strong>Wie gehe ich mit Datenbanken um?</strong> Sichere vorher die Daten. Für den Update-Vorgang selbst verlangt Deck bei Datenspeichern eine Freigabe mit hohem Risiko, und einen automatischen Rückweg gibt es dort nicht.</li>
+      <li><strong>Gilt das auch für Nodvard Dock?</strong> Ja, die Container-Verwaltung ist dieselbe. Dock ist die Fassung nur für Docker.</li>
+    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">
