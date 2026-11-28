@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=0144c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab-Dashboard","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.14.4","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.14.4","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab-Dashboard","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.15.0","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nodvard.com/#organization","name":"Nodvard","url":"https://nodvard.com/","logo":"https://nodvard.com/assets/apple-touch-icon.png","sameAs":["https://github.com/nodvard","https://discord.gg/gTTs7qMabt","https://x.com/Nodvard","https://www.youtube.com/@Nodvard"]},{"@type":"WebSite","@id":"https://nodvard.com/#website","url":"https://nodvard.com/","name":"Nodvard Deck","inLanguage":"de","publisher":{"@id":"https://nodvard.com/#organization"}}]}</script>
 </head>
 <body>
@@ -44,7 +44,7 @@
 <main id="inhalt">
 <section class="hero">
   <div class="wrap">
-    <a class="news" href="funktionen.html"><span class="news-tag">Seit 0.14</span><span>SSH-Härtung per Knopf, Fail2ban je Server, Wochenbericht und Images aufräumen</span></a>
+    <a class="news" href="funktionen.html"><span class="news-tag">Neu in 0.15</span><span>Bots-Seite mit Konsole, Docker-Ereignisse und Installation im Proxmox-Container</span></a>
     <h1>Ein Cockpit fürs ganze Homelab.</h1>
     <p class="hero-sub">Homelab-Dashboard für Proxmox und Docker</p>
     <p class="lead">Server, Docker, Proxmox, Updates und Sicherungen an einem Ort. Nodvard Deck installierst du selbst, und privat zahlst du nichts.</p>
@@ -86,7 +86,7 @@
 <section class="section" aria-labelledby="kann">
   <div class="wrap">
     <h2 id="kann">Was Nodvard Deck kann</h2>
-    <p class="intro">Du siehst den Zustand deiner Server, Container und Backups an einem Ort. Bevor Deck etwas ändert, fragt es dich. Ausnahmen sind eine Automatik, die du selbst einschaltest, und die Quarantäne von Shield, die ab Werk an ist und sich abschalten lässt. Lies, <a href="warum-nodvard-deck.html">warum es Nodvard Deck gibt</a>. Wie die Übersicht aussieht, steht unter <a href="homelab-dashboard.html">Homelab-Dashboard</a>.</p>
+    <p class="intro">Du siehst den Zustand deiner Server, Container und Backups an einem Ort. Bevor Deck etwas ändert, fragt es dich. Ausnahmen sind eine Automatik, die du selbst einschaltest, und bei Installationen, die Shield schon vor 0.15 benutzt haben, die Quarantäne von Shield, die sich abschalten lässt. Lies, <a href="warum-nodvard-deck.html">warum es Nodvard Deck gibt</a>. Wie die Übersicht aussieht, steht unter <a href="homelab-dashboard.html">Homelab-Dashboard</a>.</p>
 
     <div class="rack">
     <div class="show slot">
@@ -110,7 +110,7 @@
       <figure><picture><img src="assets/img/shield-1040.webp" srcset="assets/img/shield-1040.webp 1040w, assets/img/shield.webp 2080w" sizes="(min-width: 901px) 380px, 100vw" width="2080" height="1472" loading="lazy" decoding="async" alt="Die Übersicht von Nodvard Shield: Schutzwert, geschützte Server, offene Bedrohungen, Quarantäne und was Aufmerksamkeit braucht."></picture></figure>
       <div class="show-text">
         <h3>Nodvard Shield</h3>
-        <p>Shield schaut regelmäßig auf deine Linux-Server. Es sucht mit ClamAV nach Schadsoftware, prüft mit Lynis die Einstellungen und meldet SSH-Logins, die nicht nach dir aussehen. Fail2ban stellst du je Server ein und siehst, welche Adressen es gesperrt hat. Ein Wochenbericht zeigt den Verlauf. Funde landen ab Werk gleich in der Quarantäne, wo du sie jederzeit wieder rausholen kannst. Wenn du das nicht willst, schaltest du es ab.</p>
+        <p>Shield schaut regelmäßig auf deine Linux-Server. Es sucht mit ClamAV nach Schadsoftware, prüft mit Lynis die Einstellungen und meldet SSH-Logins, die nicht nach dir aussehen. Fail2ban stellst du je Server ein und siehst, welche Adressen es gesperrt hat. Ein Wochenbericht zeigt den Verlauf. Ab Werk bleibt ein Fund offen, du bekommst eine Meldung und entscheidest selbst. Auf Wunsch sperrt Shield Funde sofort in die Quarantäne, wo du sie wieder rausholen kannst.</p>
         <a href="funktionen.html#shield">Mehr zu Shield</a>
         <a href="linux-virenschutz.html">Virenschutz für Linux</a>
       </div>
@@ -199,6 +199,10 @@ volumes:
       <li><a href="linux-virenschutz.html">Virenschutz für Linux-Server mit ClamAV</a></li>
       <li><a href="homelab-dashboard.html">Homelab-Dashboard: mehr als eine Seite mit Kacheln</a></li>
       <li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a>, <a href="lizenz.html">die Lizenz</a> und die <a href="community.html">Community</a></li>
+          <li><a href="docker-updates-mit-rueckweg.html">Docker-Updates einspielen, mit automatischem Rückweg</a></li>
+      <li><a href="linux-server-schutz-zentral.html">Fail2ban und Virenschutz für mehrere Linux-Server zentral</a></li>
+      <li><a href="homelab-vom-handy.html">Homelab vom Handy aus steuern und überwachen</a></li>
+      <li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager im Dashboard</a></li>
     </ul>
   </div>
 </section>
@@ -206,7 +210,7 @@ volumes:
   <div class="wrap">
     <h2 id="leute">Fragen, Ideen, Fehler</h2>
     <p class="intro">Wenn du eine Frage hast, komm auf Discord. Fehler und Ideen kannst du als Issue auf GitHub anlegen. Ich nutze Deck selbst, bei mir läuft es rund um die Uhr im Homelab. Mehr zum Mitmachen steht auf der <a href="community.html">Community-Seite</a>.</p>
-    <p class="intro">Zu jeder Version gibt es auf <a href="https://github.com/nodvard/deck/releases">GitHub</a> ein Änderungsprotokoll, zum Beispiel <a href="https://github.com/nodvard/deck/releases/tag/v0.14.4">das zu Version 0.14.4</a>. Eine Sicherheitslücke meldest du bitte vertraulich über die <a href="https://github.com/nodvard/deck/blob/main/SECURITY.md">Sicherheits-Richtlinie</a>.</p>
+    <p class="intro">Zu jeder Version gibt es auf <a href="https://github.com/nodvard/deck/releases">GitHub</a> ein Änderungsprotokoll, zum Beispiel <a href="https://github.com/nodvard/deck/releases/tag/v0.15.0">das zu Version 0.15.0</a>. Eine Sicherheitslücke meldest du bitte vertraulich über die <a href="https://github.com/nodvard/deck/blob/main/SECURITY.md">Sicherheits-Richtlinie</a>.</p>
     <div class="btns">
       <a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Discord</a>
       <a class="btn btn-alt" href="https://github.com/nodvard/deck">GitHub</a>
@@ -218,7 +222,7 @@ volumes:
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="faq.html">Häufige Fragen</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="faq.html">Häufige Fragen</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
   </div>
 </footer>
 <script src="assets/copy.js" defer></script>

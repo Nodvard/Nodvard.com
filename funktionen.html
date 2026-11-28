@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=0144c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab-Dashboard","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.14.4","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.14.4","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab-Dashboard","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.15.0","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Funktionen","item":"https://nodvard.com/funktionen.html"}]}</script>
 </head>
 <body>
@@ -89,6 +89,9 @@
         <li>Container nach Zustand, Name, CPU oder RAM sortieren</li>
         <li><strong>Neu in 0.14:</strong> Der Reiter Images zeigt die Gesamtgröße aller Images und entfernt nach Rückfrage und Freigabe ungenutzte Images ohne Namen. Danach steht da, wie viele weg sind und wie viel Platz frei wurde.</li>
         <li>Volumes und Netze aufräumen</li>
+        <li><strong>Neu in 0.15:</strong> Der Reiter Ereignisse zeigt, was Docker auf einem Server zuletzt getan hat, etwa gestartet, mit Fehler beendet, wegen vollem Speicher abgebrochen, ungesund, Image geholt oder Netz verbunden. Du filterst nach Zeitraum, Art, Name und „nur Probleme“. Der Reiter liest nur</li>
+        <li><strong>Neu in 0.15:</strong> In den Details eines Containers änderst du die Neustart-Regel (nie, immer, außer manuell gestoppt, bei Fehler). Das läuft über die Freigabe. Bei Containern aus einem Stack nimmt Compose beim nächsten Anwenden wieder die Regel aus der Datei
+        </li>
         <li><strong>Neu in 0.14:</strong> Beim Stoppen eines Stacks wählst du, ob die Container bleiben oder entfernt werden. Die Volumes bleiben.</li>
       </ul>
       <p>Du willst nur Container verwalten? Den Docker-Teil gibt es einzeln als <a href="dock.html">Nodvard Dock (mit Umzug von Portainer)</a>.</p>
@@ -102,14 +105,15 @@
   <section class="feature" id="shield" aria-labelledby="h-shield">
     <div class="body">
       <h2 id="h-shield">Nodvard Shield</h2>
-      <p>Shield schaut regelmäßig auf deine Linux-Server und sagt dir, was es findet. Schadsoftware schiebt es ab Werk von selbst in die Quarantäne. Das lässt sich abschalten, dann entscheidest du jedes Mal selbst.</p>
+      <p>Shield schaut regelmäßig auf deine Linux-Server und sagt dir, was es findet. Ab Werk bleibt ein Fund offen: Du bekommst eine Meldung und verschiebst ihn selbst in die Quarantäne. Auf Wunsch sperrt Shield Funde sofort weg, das lässt sich rückgängig machen. Wo Shield schon vor 0.15 geprüft hat, bleibt die bisherige Einstellung.</p>
       <ul class="points">
         <li>Virenscan mit ClamAV als Schnellscan, Tiefenscan oder nach Zeitplan, mit Quarantäne. Neue Dateien in typischen Ordnern wie <code>/tmp</code> oder <code>/home</code> prüft Shield standardmäßig alle 10 Minuten. Echte Echtzeit-Prüfung (<code>clamonacc</code>) braucht auf dem Server rund 1 GB RAM.</li>
         <li><strong>Neu in 0.14.3:</strong> Sitzen ab 10 offene Funde im selben Ordner, bietet der Reiter Quarantäne an, den Ordner von Scans auszunehmen und die Funde darin zu schließen. Die Ausnahme gilt für alle Server und du bestätigst sie gesondert. Systemordner lassen sich so nicht ausnehmen.</li>
         <li>Härtungs-Check mit Lynis</li>
         <li><strong>Neu in 0.14:</strong> SSH-Härtung per Knopf. Ein Server wird auf reine Schlüssel-Anmeldung umgestellt, die Anmeldung mit Passwort ist danach aus. Bleibt die Bestätigung aus, nimmt der Server die Änderung nach 60 Sekunden selbst zurück, und Deck warnt, wenn es sich selbst aussperren würde. Dafür muss Deck sich mit einem SSH-Schlüssel anmelden. Die Aktion läuft über die Freigabe mit hoher Risikostufe und steht im Protokoll</li>
         <li><strong>Neu in 0.14:</strong> CVE-Abgleich je Server. Die installierten Pakete werden lokal mit öffentlichen Sicherheitsmeldungen von Debian, Ubuntu und Red Hat abgeglichen, Fedora über Bodhi. Du siehst Schwere und behobene Version, ein Link führt zur Update-Zentrale. Der Abgleich spielt keine Updates ein, und ein fehlgeschlagener oder nicht unterstützter Abgleich heißt nicht, dass nichts offen ist. Paketnamen und Versionen gehen nicht an die Datenquellen</li>
-        <li><strong>Neu in 0.14:</strong> Außenprüfung vom Rechner mit Deck aus, nicht aus dem Internet. Deck prüft kurz häufige Ports und bekannte Dienste, warnt vor neu offenen Ports und vor bald ablaufenden oder selbst signierten HTTPS-Zertifikaten und schwachen TLS-Protokollen. Sie liest nur, läuft nach Zeitplan und lässt sich abschalten. UDP und die übrigen TCP-Ports prüft sie nicht</li>
+        <li><strong>Neu in 0.14:</strong> Außenprüfung vom Rechner mit Deck aus, nicht aus dem Internet. Deck prüft kurz häufige Ports und bekannte Dienste, warnt vor neu offenen Ports und vor bald ablaufenden oder selbst signierten HTTPS-Zertifikaten und schwachen TLS-Protokollen. Sie liest nur, läuft nach Zeitplan und lässt sich abschalten. UDP prüft sie nicht, und alle 65.535 TCP-Ports nur, wenn du das unter Erweitert einschaltest. Ab Werk ist das aus, weil es viele zusätzliche Verbindungen und mögliche Meldungen von Firewall oder Einbruchschutz auslöst</li>
+        <li><strong>Neu in 0.15:</strong> Vor dem Update eines Proxmox-Gasts mit eigenem SSH-Zugang legt Shield einen Snapshot an. Geht etwas schief, setzt du den Gast mit einem Klick und eigener Freigabe darauf zurück oder verwirfst den Snapshot</li>
         <li>Update-Zentrale mit den offenen Sicherheitsupdates je Server</li>
         <li>Einbruchschutz: ungewöhnliche SSH-Logins und offene Ports. Die von Fail2ban gesperrten Adressen je Server ansehen, entsperren oder eine Adresse von Hand sperren. <strong>Neu in 0.14:</strong> Fail2ban je Server einstellen, mit Sperrdauer, Fundzeit, Versuchen, Ausnahmen und ausgewählten Schutzregeln. Vor dem Aktivieren prüft Deck die Einstellung. Bestehende Server richtest du dafür einmal neu ein.</li>
         <li>Datei-Wächter für wichtige Systemdateien</li>
@@ -183,7 +187,7 @@
         <li><strong>Skripte</strong> für einen oder viele Server, auch nach Zeitplan</li>
         <li><strong>Dokumente:</strong> Ablage mit Texterkennung und Volltextsuche</li>
         <li><strong>Inventar</strong> mit Erinnerung vor dem Ende einer Garantie</li>
-        <li><strong>Gameserver</strong> (Beta)</li>
+        <li><strong>Gameserver</strong> (Beta). <strong>Neu in 0.15:</strong> Die Seite Bots legt eigene Bots, etwa für Discord, aus einer Vorlage auf einem Linux-Server mit Docker an. Du markierst den Server dafür mit „bots“. Bots lassen sich starten, stoppen, neu starten, reparieren und löschen. Die Seite zeigt Zustand und Auslastung, jeder Bot hat eine Konsole mit Live-Log und einer Shell im Container, und seine Dateien erscheinen im Dateimanager</li>
       </ul>
     </div>
   </section>
@@ -245,10 +249,14 @@
       <li><a href="proxmox-docker-dashboard.html">Proxmox und Docker in einem Dashboard</a></li>
       <li><a href="docker-auf-proxmox.html">Docker auf Proxmox verwalten: VM oder LXC</a></li>
       <li><a href="pihole-synology-docker.html">Pi-hole auf Synology im Docker-Container im Blick behalten</a></li>
-      <li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li>
+      <li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li>
       <li><a href="linux-virenschutz.html">Virenschutz für Linux-Server mit ClamAV</a></li>
       <li><a href="homelab-dashboard.html">Homelab-Dashboard: mehr als eine Seite mit Kacheln</a></li>
       <li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a>, <a href="lizenz.html">die Lizenz</a> und die <a href="community.html">Community</a></li>
+          <li><a href="docker-updates-mit-rueckweg.html">Docker-Updates einspielen, mit automatischem Rückweg</a></li>
+      <li><a href="linux-server-schutz-zentral.html">Fail2ban und Virenschutz für mehrere Linux-Server zentral</a></li>
+      <li><a href="homelab-vom-handy.html">Homelab vom Handy aus steuern und überwachen</a></li>
+      <li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager im Dashboard</a></li>
     </ul>
   </div>
 </section>

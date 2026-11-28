@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docker-Updates einspielen mit automatischem Rückweg | Nodvard Deck</title>
+<meta name="description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei einem Fehlstart automatisch zur alten Version zurückgeht.">
+<link rel="canonical" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docker-updates-with-rollback.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Docker-Updates einspielen mit automatischem Rückweg | Nodvard Deck">
+<meta property="og:description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei einem Fehlstart automatisch zur alten Version zurückgeht.">
+<meta property="og:url" content="https://nodvard.com/docker-updates-mit-rueckweg.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Docker-Updates einspielen mit automatischem Rückweg | Nodvard Deck">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docker-Updates einspielen mit automatischem Rückweg | Nodvard Deck">
+<meta name="twitter:description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei einem Fehlstart automatisch zur alten Version zurückgeht.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=0144c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Docker-Updates mit Rückweg","item":"https://nodvard.com/docker-updates-mit-rueckweg.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="en/docker-updates-with-rollback.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Docker-Updates einspielen, mit automatischem Rückweg</h1>
+    <p class="lead">Ein neues Image kann einen laufenden Dienst lahmlegen. Hier steht, was du vor einem Update prüfst und was Nodvard Deck dabei übernimmt: nach neuen Versionen suchen, das Update freigeben lassen und bei einem Fehlstart zur alten Version zurückgehen.</p>
+  </header>
+  <div class="prose">
+    <h2>Vor dem Update</h2>
+    <ul>
+      <li>Lies die Änderungshinweise des Projekts. Brechende Änderungen stehen dort meist ganz oben.</li>
+      <li>Sichere die Compose-Datei und die Volumes. Bei Datenbanken ist ein Export der Daten die zusätzliche Absicherung.</li>
+      <li>Nimm für Dienste, bei denen es darauf ankommt, eine feste Version statt <code>latest</code>. So weißt du, was sich ändert.</li>
+      <li>Aktualisiere einen Dienst nach dem anderen und sieh danach ins Protokoll.</li>
+    </ul>
+
+    <h2>So läuft es mit Nodvard Deck</h2>
+    <ul>
+      <li><strong>Suchen:</strong> Auf Wunsch fragt Deck einmal am Tag bei den Registries, ob es für laufende Container neuere Images gibt, und schickt bei Neuigkeiten genau eine Nachricht. Dabei wird nichts heruntergeladen oder neu gestartet. Die Einstellung ist ab Werk aus.</li>
+      <li><strong>Einspielen:</strong> Das Update ist eine Aktion. Du siehst, was passieren soll, und gibst es frei.</li>
+      <li><strong>Rückweg:</strong> Das alte Image bleibt als Rückweg erhalten. Stürzt ein Container nach dem Update beim Start ab oder lässt er sich nicht neu erstellen, stellt Deck sofort die alte Version wieder her. Die Einstellung „Bei Fehlstart automatisch zurück“ ist ab Werk an.</li>
+      <li><strong>Ganze Stacks:</strong> Ein Stack aktualisierst du als Ganzes und gehst mit „Zurück zur vorigen Version“ wieder zurück. Auf Wunsch sichert Deck vorher die Volumes.</li>
+      <li><strong>Datenspeicher:</strong> Das Update eines einzelnen Containers mit einem Datenspeicher wie Redis verlangt wie ein Stack-Update eine Freigabe mit hohem Risiko.</li>
+    </ul>
+
+    <h2>Wo der automatische Rückweg nicht greift</h2>
+    <ul>
+      <li>Nicht bei Datenbanken und anderen Datenspeichern wie Redis oder MinIO. Die neue Version kann ihre Dateien schon umgestellt haben, dann hilft nur die Sicherung.</li>
+      <li>Nicht bei einem Container, der nur „ungesund“ meldet. Die Anwendung stellt vielleicht gerade ihre Daten um.</li>
+      <li>Nicht auf Servern im Modus „Nur bedienen“. Dort sucht Deck weder nach Updates noch spielt es Images ein.</li>
+    </ul>
+    <p>Der Rückweg ersetzt keine Sicherung. Wie du Deck selbst und die Proxmox-Gäste sicherst, steht unter <a href="sicherung-nas-nfs.html">Sicherungen auf ein NAS oder NFS</a> und <a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a>. Die Container-Verwaltung gibt es auch einzeln als <a href="dock.html">Nodvard Dock</a>. Alle Funktionen stehen in der <a href="funktionen.html#docker">Funktionsübersicht</a>. Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch.</p>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Probier es mit Beispieldaten aus</h2>
+    <p class="intro">Installiert ist Deck in drei Befehlen, und die Beispieldaten zeigen dir alles, bevor deine eigenen Server dazukommen. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
+      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Danach öffnest du <code>http://&lt;dein-server&gt;:8080</code> im Browser. Den Einrichtungscode zeigt <code>docker compose logs nodvard-deck</code>.</p>
+    <div class="btns"><a class="btn btn-main" href="loslegen.html">Alle Wege zur Installation</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Fragen auf Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="faq.html">Häufige Fragen</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="assets/copy.js" defer></script>
+</body>
+</html>
