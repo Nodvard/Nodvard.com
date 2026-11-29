@@ -14,6 +14,8 @@ BASE = "https://nodvard.com/"
 KATEGORIEN = {
     "netzwerk": ("Netzwerk", "Networking"), "sicherheit": ("Sicherheit", "Security"), "ueberwachung": ("Überwachung", "Monitoring"),
     "medien": ("Medien", "Media"), "smart-home": ("Smart Home", "Smart home"), "entwicklung": ("Entwicklung", "Development"),
+    "dateien": ("Dateien", "Files"), "dokumente": ("Dokumente", "Documents"), "dashboards": ("Dashboards", "Dashboards"),
+    "container": ("Container", "Containers"), "datenbanken": ("Datenbanken", "Databases"),
     "nodvard": ("Nodvard", "Nodvard"),
 }
 MONATE_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -21,6 +23,8 @@ TYPEN = {"lxc": ("LXC", "LXC"), "vm": ("VM", "VM"), "docker": ("Docker", "Docker
          "proxmox-werkzeug": ("Proxmox-Werkzeug", "Proxmox tool")}
 HERKUNFT = {"nodvard": ("Geprüft von Nodvard", "Verified by Nodvard"), "community": ("Community", "Community")}
 ABSCHNITTE = {"": ("Katalog", "Catalog"), "generator.html": ("Generator", "Generator"), "docs/": ("Doku", "Docs")}
+IPV4_OCTET = r"(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])"
+IPV4 = rf"{IPV4_OCTET}(?:\.{IPV4_OCTET}){{3}}"
 FELDER = (
     ("NS_CTID", "[1-9][0-9]{2,8}", "numeric", ("CT-ID", "CT ID"),
      ("Freie ID mit 3 bis 9 Ziffern, ab 100.", "Unused ID with 3 to 9 digits, starting at 100.")),
@@ -38,6 +42,17 @@ FELDER = (
      ("Aktiver Speicher für Container-Dateisysteme (rootdir), etwa local-lvm.", "Active storage for container file systems (rootdir), such as local-lvm.")),
     ("NS_TEMPLATE_STORAGE", r"[a-zA-Z0-9_.\-]+", "text", ("Vorlagenspeicher", "Template storage"),
      ("Aktiver Speicher für Container-Vorlagen (vztmpl), etwa local.", "Active storage for container templates (vztmpl), such as local.")),
+)
+NETZWERKFELDER = (
+    ("NS_IP", IPV4 + r"/(?:[1-9]|[12][0-9]|3[01])", "text", ("Feste IPv4-Adresse", "Static IPv4 address"),
+     ("Optional. IPv4-Adresse mit Präfix /1 bis /31, etwa 192.0.2.10/24.",
+      "Optional. IPv4 address with a prefix from /1 to /31, such as 192.0.2.10/24.")),
+    ("NS_GATEWAY", IPV4, "text", ("IPv4-Gateway", "IPv4 gateway"),
+     ("Bei fester IP erforderlich. Andere Hostadresse im selben Subnetz.",
+      "Required with a static IP. A different host address in the same subnet.")),
+    ("NS_DNS", IPV4, "text", ("IPv4-Nameserver", "IPv4 name server"),
+     ("Optional bei fester IP. Eine IPv4-Adresse. Leer übernimmt die Vorgabe des Proxmox-Knotens.",
+      "Optional with a static IP. One IPv4 address. Leave blank to use the Proxmox node's default.")),
 )
 
 
@@ -111,9 +126,9 @@ def vervollstaendigen(e):
         e["befehl"] = [f"curl -fsSL -o {sid}.sh {e['ansehen']}", f"less {sid}.sh", f"bash {sid}.sh"]
         e["trockenlauf"] = "NS_DRY_RUN=1"
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
-                                 "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP"]
+                                 "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration"]
         e["anforderungen_en"] = ["Proxmox VE, as root in the shell of the node", "Internet access of the node",
-                                 "Active storage for Debian 13 templates and for containers", "Network bridge with IPv4 DHCP"]
+                                 "Active storage for Debian 13 templates and for containers", "Network bridge with IPv4 DHCP or static IPv4 configuration"]
     else:
         so = SONDER[sid]
         e["ansehen"] = sk
@@ -180,7 +195,8 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, skript=None, 
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>", s, count=1, flags=re.S)
     if skript:
         s = re.sub(r'(<script src="([^"]*)assets/copy\.js" defer></script>)',
-                   lambda m: m[1] + f'\n<script src="{m[2]}assets/{skript}" defer></script>', s, count=1)
+                   lambda m: m[1] + f'\n<script src="{m[2]}assets/{skript}?v=2" defer></script>', s, count=1)
+        s = re.sub(r'assets/site\.css(?:\?[^"]*)?"', 'assets/site.css?v=0150e"', s, count=1)
     if abschnitt == "docs/":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
 
@@ -306,7 +322,7 @@ def uebersicht(eintraege, en):
       <legend>{'Categories' if en else 'Kategorien'}</legend>
       <div class="script-chips">{''.join(chips)}</div>
     </fieldset>
-    <p id="skripte-zahl" data-text="{{n}} {'results' if en else 'Treffer'}" data-singular="{{n}} {'result' if en else 'Treffer'}" role="status"></p>
+    <p id="skripte-zahl" data-text="{{n}} {'scripts' if en else 'Skripte'}" data-singular="{{n}} {'script' if en else 'Skript'}" role="status"></p>
   </div>
   <ul class="script-grid" data-skripte>
 {cards}
@@ -378,6 +394,7 @@ def detail(e, en):
       <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
       <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
       <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
+      <li>It uses DHCP by default. For a static address, set <code>NS_IP</code> and <code>NS_GATEWAY</code> together. Set <code>NS_DNS</code> if you need a specific name server.</li>
       <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
       <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with the official image in a fixed version and starts it.</li>
       <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
@@ -388,6 +405,7 @@ def detail(e, en):
       <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
       <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
       <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
+      <li>Standardmäßig nutzt es DHCP. Für eine feste Adresse setze <code>NS_IP</code> und <code>NS_GATEWAY</code> gemeinsam. Mit <code>NS_DNS</code> kannst du einen bestimmten Nameserver wählen.</li>
       <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
       <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
       <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
@@ -483,6 +501,15 @@ def outcome(e, en):
     return f"{heading}<p>{result}</p>"
 
 
+def eingabefelder(felder, en, pflicht=False):
+    required = " required" if pflicht else ""
+    return "\n".join(f"""      <div>
+        <label for="{name}">{labels[en]}</label>
+        <input id="{name}" name="{name}" inputmode="{tastatur}" pattern="{esc(muster)}" aria-describedby="{name}-help"{required}>
+        <small id="{name}-help">{hilfe[en]}</small>
+      </div>""" for name, muster, tastatur, labels, hilfe in felder)
+
+
 def generator(eintraege, en):
     optionen = []
     for e in sorted(eintraege, key=lambda e: e["name"].casefold()):
@@ -492,17 +519,18 @@ def generator(eintraege, en):
         v = e["vorgaben"]
         optionen.append(f'<option value="{esc(e["id"])}" data-url="{quelle}" data-cores="{v["cores"]}" '
                         f'data-memory="{v["memory"]}" data-disk="{v["disk"]}">{esc(e["name"])}</option>')
-    felder = []
-    for name, muster, tastatur, labels, hilfe in FELDER:
-        felder.append(f"""      <div>
-        <label for="{name}">{labels[en]}</label>
-        <input id="{name}" name="{name}" inputmode="{tastatur}" pattern="{esc(muster)}" aria-describedby="{name}-help" required>
-        <small id="{name}-help">{hilfe[en]}</small>
-      </div>""")
     intro = ("Set the values for an LXC installer. Then copy the command into the Proxmox node's shell."
              if en else "Setze die Werte für einen LXC-Installer. Kopiere danach den Befehl in die Shell des Proxmox-Knotens.")
-    pruefung = ("The installer checks on the node whether the CT ID is available and the storage supports the required content. The network bridge needs IPv4 DHCP."
-                if en else "Der Installer prüft am Knoten, ob die CT-ID frei ist und die gewählten Speicher die nötigen Inhalte unterstützen. Die Netzwerkbrücke braucht IPv4-DHCP.")
+    pruefung = ("The installer checks on the node whether the CT ID is available and the storage supports the required content."
+                if en else "Der Installer prüft am Knoten, ob die CT-ID frei ist und die gewählten Speicher die nötigen Inhalte unterstützen.")
+    dhcp = ("Leave all three fields empty to use IPv4 DHCP."
+            if en else "Lass alle drei Felder leer, um IPv4-DHCP zu verwenden.")
+    ip_fehlt = ("Enter a static IPv4 address to use a gateway or name server."
+                if en else "Gib eine feste IPv4-Adresse an, um Gateway oder Nameserver zu setzen.")
+    gateway_falsch = ("Enter a different IPv4 address in the same subnet."
+                      if en else "Gib eine andere IPv4-Adresse im selben Subnetz ein.")
+    host_falsch = ("Enter a host address. The network and broadcast addresses are reserved for prefixes below /31."
+                   if en else "Gib eine Hostadresse ein. Bei Präfixen unter /31 sind Netz- und Broadcastadresse reserviert.")
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-guide">
   {bereichsnav(en, "generator.html")}
@@ -520,7 +548,13 @@ def generator(eintraege, en):
     </div>
     <fieldset aria-describedby="generator-checks">
       <legend>{'Container settings' if en else 'Container-Einstellungen'}</legend>
-{chr(10).join(felder)}
+{eingabefelder(FELDER, en, pflicht=True)}
+    </fieldset>
+    <fieldset aria-describedby="generator-dhcp" data-network data-ip-missing="{esc(ip_fehlt)}"
+      data-gateway-subnet="{esc(gateway_falsch)}" data-host-address="{esc(host_falsch)}">
+      <legend>{'IPv4 network' if en else 'IPv4-Netzwerk'}</legend>
+      <p class="note-small" id="generator-dhcp">{dhcp}</p>
+{eingabefelder(NETZWERKFELDER, en)}
     </fieldset>
     <p class="note-small" id="generator-checks">{pruefung}</p>
     <button type="submit" class="btn btn-main">{'Generate command' if en else 'Befehl erzeugen'}</button>
@@ -557,7 +591,7 @@ def sitemap_eintrag(sm, url):
 def main():
     katalog = json.loads(rd("scripts/katalog.json"))
     skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
-    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet")]
+    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet") is not None]
     sm = rd("sitemap.xml")
     for en in (False, True):
         pre = "en/" if en else ""

@@ -70,13 +70,13 @@
     <ul>
       <li>Proxmox VE und eine Root-Shell auf dem Knoten. Die Bibliothek prüft <code>/etc/pve/.version</code> und benötigt <code>pct</code>, <code>pvesm</code>, <code>pveam</code>, <code>pvesh</code>, <code>dpkg</code> und <code>curl</code>.</li>
       <li>Internetzugang und DNS auf dem Knoten für Bibliothek, Vorlagen und den Debian-Paketserver. Der Container braucht für die Installation Zugang zu den Paketquellen und zur Registry des App-Images.</li>
-      <li>Aktive Speicher für Container-Vorlagen (<code>vztmpl</code>) und Container-Dateisysteme (<code>rootdir</code>), eine freie CT-ID und eine Netzwerkbrücke mit IPv4-DHCP.</li>
+      <li>Aktive Speicher für Container-Vorlagen (<code>vztmpl</code>) und Container-Dateisysteme (<code>rootdir</code>), eine freie CT-ID und eine Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration.</li>
     </ul>
 
     <h2 id="ablauf">So arbeiten die Skripte</h2>
     <p>Dieser Ablauf gilt für die App-Installer unter <code>scripts/ct/</code>. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
     <ol>
-      <li>Der <a href="../ct/pihole.sh">App-Installer</a> lädt die <a href="../lib/lxc.sh">LXC-Bibliothek</a> über HTTPS, vergleicht ihre SHA-256-Prüfsumme mit dem hinterlegten Wert und lädt sie erst nach dem Abgleich.</li>
+      <li>Der App-Installer aus dem <a href="../">Katalog</a> lädt die LXC-Bibliothek über HTTPS, vergleicht ihre SHA-256-Prüfsumme mit dem hinterlegten Wert und lädt sie erst nach dem Abgleich.</li>
       <li><code>ns_check_host</code> prüft den Knoten und die Erreichbarkeit des Debian-Paketservers. <code>ns_configure</code> fragt bei interaktiver Nutzung fehlende Werte ab und prüft Eingaben und Speicher.</li>
       <li><code>ns_template</code> wählt die neueste gelistete Debian-13-Standardvorlage für die Architektur aus <code>dpkg --print-architecture</code>. <code>ns_install</code> aktualisiert den Vorlagenkatalog und lädt die Vorlage bei Bedarf herunter.</li>
       <li><code>ns_install</code> legt einen unprivilegierten LXC mit <code>nesting</code>, <code>keyctl</code> und Autostart an und wartet nach dem Start auf eine IPv4-Adresse für <code>eth0</code>.</li>
@@ -97,6 +97,9 @@
           <tr><th scope="row"><code>NS_BRIDGE</code></th><td>1 bis 15 Zeichen, beginnt mit einem Buchstaben. Danach sind auch Ziffern, Punkt, Unterstrich und Bindestrich erlaubt.</td><td><code>vmbr0</code></td></tr>
           <tr><th scope="row"><code>NS_STORAGE</code></th><td>Aktiver Speicher mit <code>rootdir</code>. Erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich.</td><td>Erster passender Speicher</td></tr>
           <tr><th scope="row"><code>NS_TEMPLATE_STORAGE</code></th><td>Aktiver Speicher mit <code>vztmpl</code>. Es gelten die gleichen Zeichen wie bei <code>NS_STORAGE</code>.</td><td>Erster passender Speicher</td></tr>
+          <tr><th scope="row"><code>NS_IP</code></th><td>Feste IPv4-Adresse mit CIDR-Präfix von <code>/1</code> bis <code>/31</code>.</td><td>Leer für DHCP</td></tr>
+          <tr><th scope="row"><code>NS_GATEWAY</code></th><td>Bei fester IP erforderlich. Andere IPv4-Hostadresse im selben Subnetz.</td><td>Leer</td></tr>
+          <tr><th scope="row"><code>NS_DNS</code></th><td>Optional bei fester IP. Einzelner IPv4-Nameserver.</td><td>Vorgabe des Proxmox-Knotens</td></tr>
           <tr><th scope="row"><code>NS_DRY_RUN</code></th><td><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</td><td><code>0</code></td></tr>
           <tr><th scope="row"><code>NS_REMOVE_ON_ERROR</code></th><td><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</td><td>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</td></tr>
         </tbody>
@@ -136,7 +139,7 @@ docker compose ps</code></pre>
 
     <h2 id="faq">FAQ</h2>
     <h3>Kann ich eine feste IP verwenden?</h3>
-    <p>Der Installer richtet IPv4-DHCP ein. Für eine wiederkehrende Adresse kannst du am DHCP-Server eine Reservierung für die MAC-Adresse des Containers anlegen.</p>
+    <p>Ja. Setze <code>NS_IP</code> und <code>NS_GATEWAY</code> passend zur gewählten Netzwerkbrücke. Für Präfixe unter <code>/31</code> sind Netz- und Broadcastadresse reserviert. <code>NS_DNS</code> ist optional. Sind die drei Variablen leer, nutzt der Installer DHCP.</p>
     <h3>Kann derselbe Speicher Vorlage und Container aufnehmen?</h3>
     <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>

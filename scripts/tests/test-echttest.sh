@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+mkdir -p "$scratch/bin" "$scratch/zustand"
+export NS_TEST_PYTHON=${NS_TEST_PYTHON:-$(command -v python3)}
+export NS_TEST_STATE="$scratch/zustand"
+export PATH="$scratch/bin:$PATH"
+export PYTHONDONTWRITEBYTECODE=1
+
+for command in pct pvesh curl timeout sleep flock; do
+  cp "$root/tests/echttest-attrappe.sh" "$scratch/bin/$command"
+  chmod +x "$scratch/bin/$command"
+done
+cat > "$scratch/bin/python3" <<'SH'
+#!/usr/bin/env bash
+exec "$NS_TEST_PYTHON" "$@"
+SH
+chmod +x "$scratch/bin/python3"
+# Der Runner prüft weiterhin UID, Proxmox-Kennung, Katalog und die echten SHA-256-Werte.
+mkdir "$scratch/scripts"
+cp -r "$root/ct" "$root/lib" "$root/katalog.json" "$root/werkzeug" "$scratch/scripts/"
+touch "$scratch/pve-version"
+sed -e 's/(( EUID != 0 ))/(( 0 != 0 ))/' \
+  -e 's|/etc/pve/\.version|$NS_TEST_STATE/../pve-version|' \
+  -e 's|/run/lock/nodvard-echttest-198.lock|$NS_TEST_STATE/lock|' \
+  "$root/werkzeug/echttest.sh" > "$scratch/scripts/werkzeug/echttest.sh"
+
+anwendung="$scratch/scripts/werkzeug/echttest.sh"
+faelle=0
+pruefen() {
+  local fall=$1 erwartet=$2 rc=0 ergebnis
+  shift 2
+  rm -f -- "$NS_TEST_STATE/ct" "$NS_TEST_STATE/reboot"
+  : > "$NS_TEST_STATE/commands"
+  if [[ $fall == belegt ]]; then
+    printf 'hostname: anderer-dienst\n' > "$NS_TEST_STATE/ct"
+  fi
+  ergebnis=$(NS_TEST_CASE="$fall" NS_IP=10.0.0.2/24 NS_GATEWAY=10.0.0.1 NS_DNS=10.0.0.1 \
+    bash "$anwendung" "$scratch/ergebnisse" "$@") || rc=$?
+  [[ $rc == "$erwartet" ]]
+  python3 -B - "$ergebnis" "$fall" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+case = sys.argv[2]
+assert data["schema"] == 1 and data["ctid"] == 198
+apps = data["apps"]
+if case == "ok":
+    assert [e["id"] for e in apps] == ["pihole", "mosquitto"]
+    assert [(e["http"], e["http_nach_neustart"]) for e in apps] == [(302, 401), (200, 200)]
+    assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
+else:
+    assert len(apps) == 1 and not apps[0]["bestanden"]
+    expected = dict(belegt="ct_id_nicht_verfuegbar", fremd="aufraeumen",
+                    install="installation", http="http", http2="http_nach_neustart",
+                    reboot="neustart", cleanup="aufraeumen")
+    assert apps[0]["status"] == expected[case]
+    assert apps[0]["aufgeraeumt"] == (case not in {"belegt", "fremd", "cleanup"})
+    if case == "install":
+        assert apps[0]["install_rc"] == 124
+PY
+  case "$fall" in
+    belegt|fremd)
+      [[ $(cat "$NS_TEST_STATE/ct") == 'hostname: anderer-dienst' ]]
+      ! grep -Eq '^pct (stop|destroy|reboot) ' "$NS_TEST_STATE/commands"
+      ;;
+    cleanup) [[ -e "$NS_TEST_STATE/ct" ]] ;;
+    *) [[ ! -e "$NS_TEST_STATE/ct" ]] ;;
+  esac
+  faelle=$((faelle + 1))
+}
+
+pruefen ok 0 pihole mosquitto
+for test in belegt fremd install http http2 reboot cleanup; do
+  pruefen "$test" 1 pihole
+done
+: > "$NS_TEST_STATE/commands"
+if bash "$anwendung" "$scratch/ergebnisse" ausgedacht; then
+  exit 1
+fi
+! grep -Eq '^(pct|pvesh|curl) ' "$NS_TEST_STATE/commands"
+faelle=$((faelle + 1))
+printf '%s Echttest-Attrappenfaelle bestanden.\n' "$faelle"

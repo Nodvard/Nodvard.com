@@ -79,9 +79,45 @@ function initGenerator() {
   const select = document.getElementById("generator-skript");
   const detail = form.querySelector("[data-generator-detail]");
   const fields = Array.from(form.querySelectorAll("input[name]"));
+  const network = form.querySelector("[data-network]");
+  const ip = form.elements.namedItem("NS_IP");
+  const gateway = form.elements.namedItem("NS_GATEWAY");
+  const dns = form.elements.namedItem("NS_DNS");
   const output = document.querySelector("[data-generator-output]");
   const code = document.getElementById("generator-command");
   let previous = {};
+
+  function ipv4Number(address) {
+    return address.split(".").reduce((value, octet) => value * 256 + Number(octet), 0);
+  }
+
+  function validateNetwork() {
+    ip.setCustomValidity("");
+    gateway.setCustomValidity("");
+    gateway.required = ip.value !== "";
+    if (!ip.value) {
+      if (gateway.value || dns.value) ip.setCustomValidity(network.dataset.ipMissing);
+      return;
+    }
+    if (!ip.validity.valid || !gateway.validity.valid) return;
+
+    const [address, prefix] = ip.value.split("/");
+    const host = ipv4Number(address);
+    const router = ipv4Number(gateway.value);
+    const subnetSize = 2 ** (32 - Number(prefix));
+    if (host === router || Math.floor(host / subnetSize) !== Math.floor(router / subnetSize)) {
+      gateway.setCustomValidity(network.dataset.gatewaySubnet);
+      return;
+    }
+    if (subnetSize > 2) {
+      for (const [field, value] of [[ip, host], [gateway, router]]) {
+        const offset = value % subnetSize;
+        if (offset === 0 || offset === subnetSize - 1) {
+          field.setCustomValidity(network.dataset.hostAddress);
+        }
+      }
+    }
+  }
 
   function updateDefaults() {
     const option = select.selectedOptions[0];
@@ -112,8 +148,11 @@ function initGenerator() {
   form.addEventListener("invalid", (event) => {
     event.target.setAttribute("aria-invalid", "true");
   }, true);
-  form.addEventListener("input", (event) => {
-    if (event.target.validity.valid) event.target.removeAttribute("aria-invalid");
+  form.addEventListener("input", () => {
+    validateNetwork();
+    for (const field of fields) {
+      if (field.validity.valid) field.removeAttribute("aria-invalid");
+    }
     output.hidden = true;
     code.textContent = "";
   });
@@ -123,8 +162,9 @@ function initGenerator() {
     if (!form.reportValidity()) return;
     const option = select.selectedOptions[0];
     const filename = option.value + ".sh";
-    // Die Pflichtfelder erlauben nur die in lxc.sh zugelassenen Zeichen.
-    const assignments = fields.map((field) => field.name + "='" + field.value + "'");
+    // Die Eingabemuster erlauben nur die in lxc.sh zugelassenen Zeichen.
+    const assignments = fields.filter((field) => field.value !== "")
+      .map((field) => field.name + "='" + field.value + "'");
     code.textContent = [
       "curl -fsSL -o " + filename + " " + option.dataset.url + " &&",
       "less " + filename + " &&",
@@ -134,6 +174,7 @@ function initGenerator() {
     output.querySelector("h2").focus();
   });
   updateDefaults();
+  validateNetwork();
   form.hidden = false;
 }
 

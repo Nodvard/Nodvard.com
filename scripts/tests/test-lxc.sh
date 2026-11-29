@@ -5,7 +5,7 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 mkdir "$scratch/bin"
-for command in curl pct pvesm pveam pvesh dpkg; do
+for command in curl pct pvesm pveam pvesh dpkg sleep; do
   cp -- "$root/tests/proxmox-attrappe.sh" "$scratch/bin/$command"
   chmod +x "$scratch/bin/$command"
 done
@@ -53,7 +53,7 @@ run_app() {
   shift
   : > "$NS_TEST_LOG"
   env NS_TEST_LIB="$scratch/lxc.sh" NS_DRY_RUN=1 NS_REMOVE_ON_ERROR=0 \
-    NS_CTID=123 NS_HOSTNAME='test-app.lan' NS_TEMPLATE_STORAGE=local NS_STORAGE=local-lvm \
+    NS_IP= NS_GATEWAY= NS_DNS= NS_LXC_LIB= NS_CTID=123 NS_HOSTNAME='test-app.lan' NS_TEMPLATE_STORAGE=local NS_STORAGE=local-lvm \
     NS_CORES=2 NS_MEMORY=2048 NS_DISK=16 NS_BRIDGE=vmbr0 "$@" \
     bash "$script" </dev/null >"$out" 2>"$err"
 }
@@ -159,5 +159,64 @@ expect_error "$fixture" 'bleibt zur Fehlersuche erhalten' NS_DRY_RUN=0 NS_TEST_I
 assert_lacks "$NS_TEST_LOG" 'pct destroy'
 expect_error "$fixture" 'konnte nicht angelegt werden' NS_DRY_RUN=0 NS_REMOVE_ON_ERROR=1 NS_TEST_CREATE_FAILS=1
 assert_lacks "$NS_TEST_LOG" 'pct destroy'
+
+run_app "$fixture" NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=198.51.100.53 ||
+  fail 'Statische IPv4 mit DNS'
+assert_has "$out" 'ip=192.0.2.10/24\,gw=192.0.2.1'
+assert_has "$out" '--nameserver 198.51.100.53'
+assert_lacks "$out" 'ip=dhcp'
+cases=$((cases + 1))
+
+run_app "$fixture" NS_IP=192.0.2.10/31 NS_GATEWAY=192.0.2.11 || fail 'Punkt-zu-Punkt-Subnetz'
+assert_lacks "$out" '--nameserver'
+cases=$((cases + 1))
+
+run_app "$fixture" NS_DRY_RUN=0 NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 ||
+  fail 'Installation mit fester IPv4 und passender Gastadresse'
+assert_has "$out" 'http://192.0.2.10:80/admin/'
+cases=$((cases + 1))
+
+expect_error "$fixture" 'keine IPv4-Adresse (192.0.2.11/24)' NS_DRY_RUN=0 \
+  NS_IP=192.0.2.11/24 NS_GATEWAY=192.0.2.1
+assert_lacks "$NS_TEST_LOG" 'pct destroy'
+
+expect_error "$fixture" 'setzen NS_IP voraus' NS_GATEWAY=192.0.2.1
+expect_error "$fixture" 'setzen NS_IP voraus' NS_DNS=192.0.2.53
+for ip in 192.0.2.10 192.0.2.10/0 192.0.2.10/32 192.0.2.10/99 \
+    192.000.2.10/24 192.0.256.10/24 224.0.2.10/24 127.0.0.2/24 \
+    '192.0.2.10/24,firewall=0' $'192.0.2.10/24\n' 2001:db8::1/64; do
+  expect_error "$fixture" 'NS_IP muss eine IPv4-Adresse' NS_IP="$ip" NS_GATEWAY=192.0.2.1
+  assert_lacks "$NS_TEST_LOG" 'pct create'
+done
+expect_error "$fixture" 'NS_GATEWAY muss eine gültige IPv4-Adresse' NS_IP=192.0.2.10/24
+expect_error "$fixture" 'NS_GATEWAY muss eine gültige IPv4-Adresse' \
+  NS_IP=192.0.2.10/24 NS_GATEWAY='192.0.2.1,type=veth'
+for gateway in 192.0.2.10 192.0.3.1; do
+  expect_error "$fixture" 'andere Adresse im selben Subnetz' NS_IP=192.0.2.10/24 NS_GATEWAY="$gateway"
+done
+for address in 192.0.2.0 192.0.2.255; do
+  expect_error "$fixture" 'Hostadressen im Subnetz' NS_IP="$address/24" NS_GATEWAY=192.0.2.1
+  expect_error "$fixture" 'Hostadressen im Subnetz' NS_IP=192.0.2.10/24 NS_GATEWAY="$address"
+done
+expect_error "$fixture" 'NS_DNS muss eine gültige IPv4-Adresse' \
+  NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS='192.0.2.53 192.0.2.54'
+assert_lacks "$NS_TEST_LOG" 'pct create'
+
+run_app "$root/ct/pihole.sh" NS_LXC_LIB="$root/lib/lxc.sh" NS_DRY_RUN=2 &&
+  fail 'Testlauf mit echtem Hash und lokaler Bibliothek muss bei NS_DRY_RUN abbrechen'
+assert_has "$err" 'NS_DRY_RUN muss 0 oder 1 sein'
+[[ ! -s $NS_TEST_LOG ]] || fail 'Lokale Bibliothek hat Netzwerkzugriff ausgelöst'
+expect_error "$root/ct/pihole.sh" 'SHA-256-Prüfsumme' NS_LXC_LIB="$scratch/falsch.sh"
+[[ ! -s $NS_TEST_LOG && ! -e "$scratch/fremder-code" ]] || fail 'Falsche lokale Bibliothek'
+cases=$((cases + 1))
+
+for app in homepage paperless-ngx nextcloud grafana prometheus mosquitto node-red; do
+  run_app "$scratch/$app.sh" NS_DRY_RUN=0 || fail "Simulierte Installation für $app"
+  [[ -s "$scratch/setup" ]] || fail "Fehlender Einrichtungsschritt für $app"
+  bash -n "$scratch/setup" || fail "Bash-Syntax der Einrichtung für $app"
+  assert_has "$scratch/address" '192.0.2.10'
+  assert_has "$scratch/hostname" 'test-app.lan'
+  cases=$((cases + 1))
+done
 
 printf '%s Testfälle bestanden.\n' "$cases"

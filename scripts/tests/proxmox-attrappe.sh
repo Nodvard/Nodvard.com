@@ -2,7 +2,7 @@
 set -euo pipefail
 
 command=${0##*/}
-printf '%s %s\n' "$command" "$1" >> "$NS_TEST_LOG"
+printf '%s %s\n' "$command" "${1:-}" >> "$NS_TEST_LOG"
 case "$command" in
   curl)
     case "${!#}" in
@@ -16,6 +16,7 @@ case "$command" in
       *) exit 90 ;;
     esac
     ;;
+  sleep) ;;
   pvesm)
     printf 'Name Type Status Total Used Available\n'
     case "${!#}" in
@@ -67,6 +68,9 @@ case "$command" in
             printf '%s\n' "$6" > "$NS_TEST_TMP/install"
             printf '%s\n' "$8" > "$NS_TEST_TMP/app"
             printf '%s\n' "$9" > "$NS_TEST_TMP/compose.yml"
+            printf '%s\n' "${10}" > "$NS_TEST_TMP/setup"
+            printf '%s\n' "${11}" > "$NS_TEST_TMP/address"
+            printf '%s\n' "${12}" > "$NS_TEST_TMP/hostname"
             [[ ${NS_TEST_INSTALL_FAILS:-0} == 0 ]]
             ;;
           *) exit 90 ;;

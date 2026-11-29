@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../../assets/site.css?v=0150e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/en/scripts/generator.html"}]}</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   <form class="script-form" data-generator hidden autocomplete="off">
     <div>
       <label for="generator-skript">Script</label>
-      <select id="generator-skript" name="skript" required><option value="adguard-home" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/adguard-home.sh" data-cores="1" data-memory="512" data-disk="8">AdGuard Home</option><option value="forgejo" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/forgejo.sh" data-cores="2" data-memory="2048" data-disk="20">Forgejo</option><option value="home-assistant" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/home-assistant.sh" data-cores="2" data-memory="3072" data-disk="24">Home Assistant</option><option value="jellyfin" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/jellyfin.sh" data-cores="2" data-memory="4096" data-disk="32">Jellyfin</option><option value="nginx-proxy-manager" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/nginx-proxy-manager.sh" data-cores="1" data-memory="1024" data-disk="10">Nginx Proxy Manager</option><option value="pihole" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/pihole.sh" data-cores="1" data-memory="1024" data-disk="8">Pi-hole</option><option value="uptime-kuma" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/uptime-kuma.sh" data-cores="1" data-memory="1024" data-disk="10">Uptime Kuma</option><option value="vaultwarden" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/vaultwarden.sh" data-cores="1" data-memory="1024" data-disk="8">Vaultwarden</option></select>
+      <select id="generator-skript" name="skript" required><option value="adguard-home" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/adguard-home.sh" data-cores="1" data-memory="512" data-disk="8">AdGuard Home</option><option value="forgejo" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/forgejo.sh" data-cores="2" data-memory="2048" data-disk="20">Forgejo</option><option value="home-assistant" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/home-assistant.sh" data-cores="2" data-memory="3072" data-disk="24">Home Assistant</option><option value="jellyfin" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/jellyfin.sh" data-cores="2" data-memory="4096" data-disk="32">Jellyfin</option><option value="nginx-proxy-manager" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/nginx-proxy-manager.sh" data-cores="1" data-memory="1024" data-disk="10">Nginx Proxy Manager</option><option value="pihole" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/pihole.sh" data-cores="1" data-memory="1024" data-disk="8">Pi-hole</option><option value="uptime-kuma" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/uptime-kuma.sh" data-cores="1" data-memory="1024" data-disk="10">Uptime Kuma</option><option value="vaultwarden" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/vaultwarden.sh" data-cores="1" data-memory="1024" data-disk="8">Vaultwarden</option></select>
       <small><a data-generator-detail href="./">Script details and checksum</a></small>
     </div>
     <fieldset aria-describedby="generator-checks">
@@ -102,7 +102,27 @@
         <small id="NS_TEMPLATE_STORAGE-help">Active storage for container templates (vztmpl), such as local.</small>
       </div>
     </fieldset>
-    <p class="note-small" id="generator-checks">The installer checks on the node whether the CT ID is available and the storage supports the required content. The network bridge needs IPv4 DHCP.</p>
+    <fieldset aria-describedby="generator-dhcp" data-network data-ip-missing="Enter a static IPv4 address to use a gateway or name server."
+      data-gateway-subnet="Enter a different IPv4 address in the same subnet." data-host-address="Enter a host address. The network and broadcast addresses are reserved for prefixes below /31.">
+      <legend>IPv4 network</legend>
+      <p class="note-small" id="generator-dhcp">Leave all three fields empty to use IPv4 DHCP.</p>
+      <div>
+        <label for="NS_IP">Static IPv4 address</label>
+        <input id="NS_IP" name="NS_IP" inputmode="text" pattern="(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}/(?:[1-9]|[12][0-9]|3[01])" aria-describedby="NS_IP-help">
+        <small id="NS_IP-help">Optional. IPv4 address with a prefix from /1 to /31, such as 192.0.2.10/24.</small>
+      </div>
+      <div>
+        <label for="NS_GATEWAY">IPv4 gateway</label>
+        <input id="NS_GATEWAY" name="NS_GATEWAY" inputmode="text" pattern="(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_GATEWAY-help">
+        <small id="NS_GATEWAY-help">Required with a static IP. A different host address in the same subnet.</small>
+      </div>
+      <div>
+        <label for="NS_DNS">IPv4 name server</label>
+        <input id="NS_DNS" name="NS_DNS" inputmode="text" pattern="(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_DNS-help">
+        <small id="NS_DNS-help">Optional with a static IP. One IPv4 address. Leave blank to use the Proxmox node's default.</small>
+      </div>
+    </fieldset>
+    <p class="note-small" id="generator-checks">The installer checks on the node whether the CT ID is available and the storage supports the required content.</p>
     <button type="submit" class="btn btn-main">Generate command</button>
   </form>
   <div class="script-output" data-generator-output hidden>
@@ -123,6 +143,6 @@
 </footer>
 
 <script src="../../assets/copy.js" defer></script>
-<script src="../../assets/scripts.js" defer></script>
+<script src="../../assets/scripts.js?v=2" defer></script>
 </body>
 </html>

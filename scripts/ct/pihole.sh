@@ -27,12 +27,14 @@ COMPOSE
 
 lib=$(mktemp /tmp/nodvard-lxc.XXXXXXXX)
 trap 'rm -f -- "$lib"' EXIT
-curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 \
-  -o "$lib" https://nodvard.com/scripts/lib/lxc.sh || {
+if [[ -n ${NS_LXC_LIB:-} ]]; then
+  cp -- "$NS_LXC_LIB" "$lib" || exit 1
+elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 \
+  -o "$lib" https://nodvard.com/scripts/lib/lxc.sh; then
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
-}
-if ! printf '%s  %s\n' '40cef5dead94384f93dcd0d54ec0436814b839b0b30d96a114172d93834870eb' "$lib" | sha256sum --check --status; then
+fi
+if ! printf '%s  %s\n' '5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi

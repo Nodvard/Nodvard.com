@@ -59,16 +59,16 @@
   <div class="prose docs">
     <h2>Vor dem Start</h2>
     <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
-    <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP</li></ul>
+    <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul>
     <p><a href="generator.html?skript=home-assistant">Befehl anpassen</a></p>
     <div class="script-actions">
 
       <div class="cmd">
       <div class="cmd-head"><span>Herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Herunterladen" data-done="Kopiert" hidden data-copy="cmd-home-assistant-download">Kopieren</button></div>
-      <pre><code id="cmd-home-assistant-download">curl -fsSL -o home-assistant.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/home-assistant.sh</code></pre>
+      <pre><code id="cmd-home-assistant-download">curl -fsSL -o home-assistant.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/home-assistant.sh</code></pre>
     </div>
       <h3>Datei prüfen</h3>
-      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/home-assistant.sh">Skript ansehen</a></p>
+      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/home-assistant.sh">Skript ansehen</a></p>
       <div class="cmd">
       <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-home-assistant-review">Kopieren</button></div>
       <pre><code id="cmd-home-assistant-review">less home-assistant.sh</code></pre>
@@ -79,7 +79,7 @@
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-home-assistant-sha">Kopieren</button></div>
-      <pre><code id="cmd-home-assistant-sha">39cc888a02256a6523f0c386e8e45f75ac07dc050ec00d54add5d6a049323346</code></pre>
+      <pre><code id="cmd-home-assistant-sha">4022de68392fa806f896057e5695c304dda25ad6752ce74e2e32a7d7a86261b5</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-home-assistant-dry">Kopieren</button></div>
@@ -91,7 +91,7 @@
     </div>
     </div>
     <h2>Auf einen Blick</h2>
-    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8123 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>2 Kerne, 3 GiB RAM, 24 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/home-assistant/home-assistant:2026.11.3</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/ed47e77732c523e1780c66177af3533e7c125fab"><code>ed47e77732c5</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8123 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>2 Kerne, 3 GiB RAM, 24 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/home-assistant/home-assistant:2026.11.3</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
     <p><a href="https://www.home-assistant.io/installation/linux/">Dokumentation</a></p>
 
     <h2>So arbeitet das Skript</h2>
@@ -99,6 +99,7 @@
       <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
       <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
       <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
+      <li>Standardmäßig nutzt es DHCP. Für eine feste Adresse setze <code>NS_IP</code> und <code>NS_GATEWAY</code> gemeinsam. Mit <code>NS_DNS</code> kannst du einen bestimmten Nameserver wählen.</li>
       <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
       <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/home-assistant/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
       <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>

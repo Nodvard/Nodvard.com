@@ -68,13 +68,13 @@
     <ul>
       <li>Proxmox VE and a root shell on the node. The library checks <code>/etc/pve/.version</code> and requires <code>pct</code>, <code>pvesm</code>, <code>pveam</code>, <code>pvesh</code>, <code>dpkg</code> and <code>curl</code>.</li>
       <li>Internet access and DNS on the node for the library, templates and Debian package server. During installation, the container needs access to the package sources and to the app's image registry.</li>
-      <li>Active storage for container templates (<code>vztmpl</code>) and container file systems (<code>rootdir</code>), an unused CT ID and a network bridge with IPv4 DHCP.</li>
+      <li>Active storage for container templates (<code>vztmpl</code>) and container file systems (<code>rootdir</code>), an unused CT ID and a network bridge with IPv4 DHCP or static IPv4 configuration.</li>
     </ul>
 
     <h2 id="how-it-works">How the scripts work</h2>
     <p>These steps apply to the app installers in <code>scripts/ct/</code>. The <a href="../deck-lxc.html">Deck LXC installer</a> and the <a href="../deck-compose.html">Deck</a> and <a href="../dock-compose.html">Dock</a> Compose files have their own instructions.</p>
     <ol>
-      <li>The <a href="../../../scripts/ct/pihole.sh">app installer</a> downloads the <a href="../../../scripts/lib/lxc.sh">LXC library</a> over HTTPS, compares its SHA-256 checksum with the expected value and loads the library after verification.</li>
+      <li>The app installer from the <a href="../">catalog</a> downloads the LXC library over HTTPS, compares its SHA-256 checksum with the expected value and loads the library after verification.</li>
       <li><code>ns_check_host</code> checks the node and access to the Debian package server. <code>ns_configure</code> prompts for missing values in a terminal and checks the settings and storage.</li>
       <li><code>ns_template</code> selects the newest listed Debian 13 standard template matching the architecture from <code>dpkg --print-architecture</code>. <code>ns_install</code> updates the template catalog and downloads the template if needed.</li>
       <li><code>ns_install</code> creates an unprivileged LXC with <code>nesting</code>, <code>keyctl</code> and autostart. After starting it, the installer waits for an IPv4 address on <code>eth0</code>.</li>
@@ -95,6 +95,9 @@
           <tr><th scope="row"><code>NS_BRIDGE</code></th><td>1 to 15 characters, starting with a letter. Digits, dots, underscores and hyphens are also accepted.</td><td><code>vmbr0</code></td></tr>
           <tr><th scope="row"><code>NS_STORAGE</code></th><td>Active storage with <code>rootdir</code>. Use letters, digits, dots, underscores or hyphens.</td><td>First matching storage</td></tr>
           <tr><th scope="row"><code>NS_TEMPLATE_STORAGE</code></th><td>Active storage with <code>vztmpl</code>. Uses the same characters as <code>NS_STORAGE</code>.</td><td>First matching storage</td></tr>
+          <tr><th scope="row"><code>NS_IP</code></th><td>Static IPv4 address with a CIDR prefix from <code>/1</code> to <code>/31</code>.</td><td>Blank for DHCP</td></tr>
+          <tr><th scope="row"><code>NS_GATEWAY</code></th><td>Required with a static IP. A different IPv4 host address in the same subnet.</td><td>Blank</td></tr>
+          <tr><th scope="row"><code>NS_DNS</code></th><td>Optional with a static IP. One IPv4 name server.</td><td>Proxmox node default</td></tr>
           <tr><th scope="row"><code>NS_DRY_RUN</code></th><td><code>1</code> previews the planned changes. <code>0</code> applies them.</td><td><code>0</code></td></tr>
           <tr><th scope="row"><code>NS_REMOVE_ON_ERROR</code></th><td><code>1</code> attempts to remove the container created in this run if it fails. <code>0</code> keeps it.</td><td>Prompts in a terminal. Keeps the container without a terminal.</td></tr>
         </tbody>
@@ -134,7 +137,7 @@ docker compose ps</code></pre>
 
     <h2 id="faq">FAQ</h2>
     <h3>Can I use a fixed IP address?</h3>
-    <p>The installer configures IPv4 DHCP. For a consistent address, set up a reservation on your DHCP server using the container's MAC address.</p>
+    <p>Yes. Set <code>NS_IP</code> and <code>NS_GATEWAY</code> to match the selected network bridge. Network and broadcast addresses are reserved for prefixes below <code>/31</code>. <code>NS_DNS</code> is optional. The installer uses DHCP when all three variables are blank.</p>
     <h3>Can the template and container share the same storage?</h3>
     <p>Yes, if Proxmox lists the active storage for both <code>vztmpl</code> and <code>rootdir</code>.</p>
     <h3>Where are the checksum and contribution instructions?</h3>

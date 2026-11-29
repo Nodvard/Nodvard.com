@@ -510,6 +510,7 @@ h1, h2, h3 { font-weight: 850; letter-spacing: -0.03em; }
   margin: 0; padding: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius);
 }
 .script-form legend { padding-inline: 6px; font-weight: 650; color: var(--text); }
+.script-form fieldset > p { grid-column: 1 / -1; margin: 0; }
 .script-form small { display: block; margin-top: 4px; color: var(--muted); }
 .script-form input[aria-invalid="true"] { border-color: #ffaeac; }
 .script-form .btn { justify-self: start; font: inherit; cursor: pointer; }
