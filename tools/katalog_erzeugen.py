@@ -1352,6 +1352,20 @@ def sitemap_eintrag(sm, url):
     return sm.replace("</urlset>", f"  <url>\n    {loc}\n    <lastmod>{date.today().isoformat()}</lastmod>\n  </url>\n</urlset>")
 
 
+def startseiten_aktualisieren(anzahl):
+    for pfad in ("index.html", "en/index.html"):
+        vorher = rd(pfad)
+        nachher, gefunden = re.subn(
+            r'(<span data-tested-installers>)\d+(</span>)',
+            lambda m: f"{m[1]}{anzahl}{m[2]}",
+            vorher,
+        )
+        if gefunden != 1:
+            raise ValueError(f"{pfad}: Zahl der geprüften Installer fehlt oder ist mehrfach vorhanden")
+        if nachher != vorher:
+            wr(pfad, nachher)
+
+
 def main(refresh=False, app_data_file=None):
     if refresh:
         logos_ok = logos_holen(R)
@@ -1435,6 +1449,7 @@ def main(refresh=False, app_data_file=None):
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
     wr("sitemap.xml", sm)
+    startseiten_aktualisieren(sum(bool(e.get("getestet")) for e in eintraege))
     anzahl = len(eintraege)
     print(f"{anzahl} {'Skript' if anzahl == 1 else 'Skripte'}, Seiten erzeugt")
     return logos_ok and apps_ok

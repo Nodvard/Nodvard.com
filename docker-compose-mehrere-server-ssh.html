@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=0150d">
+<link rel="stylesheet" href="assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Docker Compose auf mehreren Servern","item":"https://nodvard.com/docker-compose-mehrere-server-ssh.html"}]}</script>
 </head>
 <body>
@@ -69,7 +69,7 @@
 
     <h2>Schritt für Schritt</h2>
     <ol>
-      <li><strong>Installiere Dock</strong> auf einem Rechner mit Docker und Docker Compose. Die drei Befehle stehen auf der Seite <a href="dock.html#installieren">Nodvard Dock</a>.</li>
+      <li><strong>Installiere Dock</strong> auf einem Rechner mit Docker und Docker Compose. Die Startbefehle stehen auf der Seite <a href="dock.html#installieren">Nodvard Dock</a>.</li>
       <li><strong>Trag den ersten Docker-Server ein.</strong> Du brauchst die Adresse des Servers und einen Benutzer für SSH. Benutzer und Passwort reichen für den Anfang, später richtest du einen Schlüssel ein.</li>
       <li><strong>Prüfe die Verbindung</strong> und vergleiche den Fingerabdruck des Server-Schlüssels, bevor du ihn bestätigst.</li>
       <li><strong>Öffne den Reiter Stacks.</strong> Dort legst du Stacks an oder holst vorhandene herein. Stacks, die Portainer angelegt hat, übernimmst du per Knopf (<a href="portainer-zu-dock-umziehen.html">Anleitung</a>).</li>
@@ -90,10 +90,10 @@
 <section class="section cta" aria-labelledby="cta">
   <div class="wrap">
     <h2 id="cta">Probier es mit Beispieldaten aus</h2>
-    <p class="intro">Installiert ist Deck in drei Befehlen, und die Beispieldaten zeigen dir alles, bevor deine eigenen Server dazukommen. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
+    <p class="intro">Nach der Einrichtung im Browser kannst du Deck mit Beispieldaten erkunden. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
     <div class="cmd">
       <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
-      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
 docker compose up -d</code></pre>
     </div>

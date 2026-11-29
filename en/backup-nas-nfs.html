@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Back up to a NAS or NFS share","item":"https://nodvard.com/en/backup-nas-nfs.html"}]}</script>
 </head>
 <body>
@@ -70,7 +70,7 @@
     <li><strong>Give the folder to the container.</strong> Under <code>volumes:</code>, <code>compose.yml</code> already contains a prepared line. Remove the <code>#</code> in front of it and put in your path:
       <div class="cmd">
         <div class="cmd-head"><span>compose.yml, under volumes:</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-vol">Copy</button></div>
-        <pre><code id="cmd-vol">      - /srv/backup/deck:/backups</code></pre>
+        <pre tabindex="0"><code id="cmd-vol">      - /srv/backup/deck:/backups</code></pre>
       </div>
       <p>Then run <code>docker compose up -d</code> in the same folder. In Portainer, edit the stack and click “Update the stack”.</p>
     </li>
@@ -80,7 +80,7 @@
     <li><strong>Test it</strong> before you save in the interface. In the folder with your <code>compose.yml</code>:
       <div class="cmd">
         <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-test">Copy</button></div>
-        <pre><code id="cmd-test">docker compose exec -u 1000 nodvard-deck sh -c 'touch /backups/.test &amp;&amp; rm /backups/.test &amp;&amp; echo ok'</code></pre>
+        <pre tabindex="0"><code id="cmd-test">docker compose exec -u 1000 nodvard-deck sh -c 'touch /backups/.test &amp;&amp; rm /backups/.test &amp;&amp; echo ok'</code></pre>
       </div>
     </li>
     <li><strong>Choose it in the interface.</strong> If you get <code>ok</code>, enter <code>/backups</code> or a subfolder as the folder under Einstellungen, System, Sicherung (Settings, System, Backup).</li>

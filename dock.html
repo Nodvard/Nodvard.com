@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=0150d">
+<link rel="stylesheet" href="assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker-Verwaltung","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.15.0","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.15.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
 </head>
 <body>
@@ -47,31 +47,51 @@
 </header>
 <main id="inhalt">
 <div class="wrap">
-  <header class="page-head">
-    <p class="kicker"><span class="beta">Beta</span> Nodvard Dock</p>
-    <h1>Die Alternative zu Portainer für dein Homelab</h1>
-    <p class="lead">Nodvard Dock verwaltet Container und Compose-Stacks auf deinen Servern. Einfache Stacks aus Portainer holst du per Knopf rüber, und die Volumes mit deinen Daten bleiben, wo sie sind. Du hostest Dock selbst, privat kostet es nichts.</p>
-    <div class="btns"><a class="btn btn-main" href="#installieren">Dock installieren</a><a class="btn btn-alt" href="https://github.com/nodvard/dock">Auf GitHub ansehen</a></div>
-    <p class="trust">Quelltext einsehbar, privat kostenlos (PolyForm Noncommercial 1.0.0). Kein Agent, nur SSH. Compose-Dateien liegen im Ordner auf dem Server.</p>
+  <header class="page-head dock-head">
+    <div>
+      <h1>Von Portainer zu Nodvard Dock wechseln</h1>
+      <p class="lead">Übernimm einfache Compose-Stacks samt Variablen. Dock startet sie unter demselben Namen neu und nutzt die vorhandenen Volumes.</p>
+      <div class="btns"><a class="btn btn-main" href="#installieren">Dock installieren</a><a class="btn btn-alt" href="#umzug">Umzug ansehen</a></div>
+      <p class="trust">Quelltext einsehbar, privat kostenlos (PolyForm Noncommercial 1.0.0).</p>
+    </div>
+    <figure class="migration-shot">
+      <img src="assets/img/0150-portainer-uebernehmen.jpg" width="492" height="160" alt="Beispielstack mit dem Knopf „Von Portainer übernehmen“.">
+      <figcaption>Die Aktion steht direkt in der Zeile des Portainer-Stacks.</figcaption>
+    </figure>
   </header>
 
-  <figure class="wide">
-    <picture><source media="(max-width: 600px)" srcset="assets/img/0150-stacks-handy.jpg" width="524" height="581"><img src="assets/img/0150-stacks.jpg" width="1184" height="430" fetchpriority="high" alt="Docker-Modul aus 0.15.0 im Dock-Modus mit Beispieldaten. Der Reiter Stacks zeigt ein Compose-Projekt und einen Stack mit der Aktion „Von Portainer übernehmen“."></picture>
-    <figcaption>Compose-Projekte und Portainer-Übernahme im Reiter Stacks, mit Beispieldaten.</figcaption>
-  </figure>
+  <section class="dock-decision" aria-labelledby="dock-oder-deck">
+    <h2 id="dock-oder-deck">Dock oder Deck?</h2>
+    <div class="product-choice">
+      <div><strong>Nodvard Dock</strong><p>Docker-Container und Compose-Stacks auf deinen Servern verwalten.</p></div>
+      <div><a href="./">Nodvard Deck</a><p>Docker zusammen mit Serverstatus, Proxmox, Backups und Shield verwalten.</p></div>
+    </div>
+    <dl class="dock-differences">
+      <div><dt>Weitere Server</dt><dd>Dock verbindet Docker-Hosts per SSH ohne Agent.</dd></div>
+      <div><dt>Compose-Dateien</dt><dd>Dock nutzt einen Ordner auf dem Server, standardmäßig <code>/opt/stacks</code>.</dd></div>
+      <div><dt>Portainer-Umzug</dt><dd>Einfache Stacks lassen sich einzeln übernehmen. Ihre Volumes bleiben am bisherigen Ort.</dd></div>
+    </dl>
+    <p class="more"><a href="#vergleich">Dock, Portainer CE und Dockge vergleichen</a></p>
+  </section>
 
-  <div class="split umzug">
+  <aside class="version-note prose" aria-labelledby="warum-jetzt">
+    <h2 id="warum-jetzt">Portainer 3 ohne Community Edition</h2>
+    <p>Portainer führt die Community Edition als 2.45 LTS weiter und nennt August 2027 als Ende der Fehlerkorrekturen. Docker und Podman bleiben in Portainer 3 verfügbar. <a href="https://portainer.io/blog/portainer-3-is-kubernetes-first-not-kubernetes-only">Portainer-Ankündigung</a></p>
+    <p class="note-small">Geprüft am <time datetime="2026-11-29">29. November 2026</time>.</p>
+  </aside>
+
+  <div class="prose migration-copy">
     <div class="show-text">
       <h2 id="umzug">Stacks aus Portainer per Knopf umziehen</h2>
       <p>Im Reiter Stacks hat jeder Stack, den Portainer angelegt hat, den Knopf „Von Portainer übernehmen“. Dock holt sich Compose-Datei und Variablen aus dem Speicher von Portainer, legt sie in einen eigenen Ordner und startet den Stack dort unter demselben Namen neu. Die Volumes mit deinen Daten bleiben.</p>
       <p>Der Umzug klappt für Stacks, die Portainer als eine Compose-Datei führt. Solange Portainer noch parallel läuft, lass den Stack dort unberührt stehen. Schritte, Grenzen und Fragen stehen in der Anleitung <a href="portainer-zu-dock-umziehen.html">Stacks von Portainer zu Dock umziehen</a>.</p>
       <p><a href="#was-dock-kann">Funktionen</a> · <a href="#installieren">Dock installieren</a></p>
     </div>
-    <figure class="clip-box"><video controls muted playsinline preload="none" poster="assets/clips/dock-umzug.webp" width="540" height="960" aria-label="Clip ohne Ton: Ein Stack zieht von Portainer zu Nodvard Dock um, die Volumes bleiben."><source src="assets/clips/dock-umzug.mp4" type="video/mp4"></video><figcaption>Der Umzug als Clip, 33 Sekunden, ohne Ton.</figcaption></figure>
   </div>
-
-
-
+  <details class="compose migration-clip">
+    <summary>Umzug im Video ansehen</summary>
+    <figure class="clip-box"><video controls muted playsinline preload="none" poster="assets/clips/dock-umzug.webp" width="540" height="960" aria-label="Clip ohne Ton: Ein Stack zieht von Portainer zu Nodvard Dock um, die Volumes bleiben."><source src="assets/clips/dock-umzug.mp4" type="video/mp4"></video><figcaption>Der Umzug als Clip, 33 Sekunden, ohne Ton.</figcaption></figure>
+  </details>
 
   <div class="prose">
     <h2 id="was-dock-kann">Was Dock kann</h2>
@@ -87,13 +107,11 @@
     <p>Dock redet per SSH mit deinen Docker-Servern. Einen Agent musst du dort nicht installieren. Du willst dem Zugang keine vollen Docker-Rechte geben? Dann nimm den Modus „Nur bedienen“. Damit darf Dock per sudo nur ein festes Hilfsskript aufrufen, und das prüft jeden Aufruf selbst. <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#f-root-rechte-ohne-passwort-und-gruppe-docker">Was das Hilfsskript darf</a>.</p>
 
     
-    <h2 id="warum-jetzt">Portainer 3.0 ohne Community Edition</h2>
-    <p>Portainer hat im September 2026 angekündigt, dass Portainer 3.0 ohne Community Edition erscheint. CE bleibt auf 2.x und bekommt dort weiter Patches und Updates, die Änderungen aus 3.x bekommt sie nicht. Am 6. November hat Portainer ergänzt, dass Portainer 3 Kubernetes-first, aber nicht Kubernetes-only ist und keine Docker- oder Podman-Funktionen entfernt werden (<a href="https://www.portainer.io/blog/portainer-3-0-is-coming">Portainer-Blog</a>). Wenn du deshalb nach etwas Neuem suchst, kannst du deine Stacks zu Nodvard Dock mitnehmen.</p>
 
     <h2 id="vergleich">Dock, Portainer CE und Dockge im Vergleich</h2>
     <p>Alle drei verwalten Container mit Compose. Unterschiedlich ist vor allem, wie weitere Server dazukommen und wo die Compose-Dateien liegen.</p>
     <div class="table-wrap"><table class="vergleich">
-      <thead><tr><th scope="col"></th><th scope="col">Nodvard Dock</th><th scope="col">Portainer CE 2.x</th><th scope="col">Dockge</th></tr></thead>
+      <thead><tr><th scope="col">Merkmal</th><th scope="col">Nodvard Dock</th><th scope="col">Portainer CE 2.x</th><th scope="col">Dockge</th></tr></thead>
       <tbody><tr><th scope="row">Weitere Server</th><td data-label="Nodvard Dock">per SSH, ohne Agent</td><td data-label="Portainer CE">in der Regel Portainer Agent oder Edge Agent</td><td data-label="Dockge">in der Regel ein Dockge-Agent</td></tr><tr><th scope="row">Compose-Dateien</th><td data-label="Nodvard Dock">im Ordner auf dem Server (Vorgabe <code>/opt/stacks</code>)</td><td data-label="Portainer CE">im Datenspeicher von Portainer</td><td data-label="Dockge">im Ordner auf dem Server (Vorgabe <code>/opt/stacks</code>)</td></tr><tr><th scope="row">Swarm und Kubernetes</th><td data-label="Nodvard Dock">nein</td><td data-label="Portainer CE">ja</td><td data-label="Dockge">nein</td></tr><tr><th scope="row">Umzug von Portainer</th><td data-label="Nodvard Dock">Knopf je Stack (für einfache Compose-Dateien)</td><td data-label="Portainer CE">entfällt</td><td data-label="Dockge">Datei von Hand in den Ordner legen</td></tr><tr><th scope="row">Lizenz</th><td data-label="Nodvard Dock">PolyForm Noncommercial (Quelltext einsehbar, kostenlos für den privaten Gebrauch)</td><td data-label="Portainer CE">zlib</td><td data-label="Dockge">MIT</td></tr></tbody>
     </table></div>
     <p class="note-small">Stand 29. November 2026. Die Spalte vergleicht Portainer CE 2.x. Portainers Hinweise zu Version 3 stehen oben. <a href="https://docs.portainer.io/">Portainer</a> · <a href="https://github.com/louislam/dockge">Dockge</a></p>
@@ -107,14 +125,14 @@
     <p class="intro">Du brauchst einen Rechner mit Docker und Docker Compose, etwa einen Raspberry Pi 4 oder 5 mit 64-Bit-System oder einen x86-64-Rechner.</p>
     <div class="cmd">
       <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-dock">Kopieren</button></div>
-      <pre><code id="cmd-dock">mkdir ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock
+      <pre tabindex="0"><code id="cmd-dock">mkdir ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml
 docker compose up -d</code></pre>
     </div>
     <details class="compose">
       <summary>Was steht in der compose.yml?</summary>
       <p>Ein Container, ein Port, ein Volume für die Daten. Kein Docker-Socket, keine besonderen Rechte; mit deinen Servern verbindet sich Dock später per SSH. Die vollständige Datei liegt <a href="https://github.com/nodvard/dock/blob/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">auf GitHub</a>.</p>
-      <pre><code>name: nodvard-dock
+      <pre tabindex="0"><code>name: nodvard-dock
 services:
   nodvard-dock:
     image: ghcr.io/nodvard/dock:latest
@@ -135,8 +153,6 @@ volumes:
   </section>
 
   <div class="prose">
-    <h2 id="dock-oder-deck">Dock oder Deck?</h2>
-    <p>Nodvard Dock ist nur die Container-Verwaltung, als eigenes, kleines Image. <a href="./">Nodvard Deck</a> hat denselben Docker-Teil und obendrauf <a href="funktionen.html">Proxmox, Backups, Shield, Apps und Meldungen</a>. Der Code ist derselbe, es ist nur unterschiedlich viel drin. Mehr in den <a href="faq.html">häufigen Fragen</a>.</p>
     <p class="note-small">Portainer ist eine Marke ihres Inhabers. Nodvard steht in keiner Verbindung dazu.</p>
   </div>
 </div>
