@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Assistant | Nodvard Scripts</title>
+<meta name="description" content="Home Assistant Container connects smart home devices and runs automations. Command, requirements, ports and checksum.">
+<link rel="canonical" href="https://nodvard.com/en/scripts/home-assistant.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/home-assistant.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/home-assistant.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/home-assistant.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Home Assistant | Nodvard Scripts">
+<meta property="og:description" content="Home Assistant Container connects smart home devices and runs automations. Command, requirements, ports and checksum.">
+<meta property="og:url" content="https://nodvard.com/en/scripts/home-assistant.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Home Assistant | Nodvard Scripts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Assistant | Nodvard Scripts">
+<meta name="twitter:description" content="Home Assistant Container connects smart home devices and runs automations. Command, requirements, ports and checksum.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=0150c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Home Assistant","item":"https://nodvard.com/en/scripts/home-assistant.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../../scripts/home-assistant.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <p class="script-kat">Smart home</p>
+    <h1>Home Assistant</h1>
+    <p class="lead">Home Assistant Container connects smart home devices and runs automations.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose docs">
+    <h2>Command</h2>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-home-assistant">Copy</button></div>
+      <pre><code id="cmd-home-assistant">curl -fsSL -o home-assistant.sh https://nodvard.com/scripts/ct/home-assistant.sh
+less home-assistant.sh
+bash home-assistant.sh</code></pre>
+    </div>
+    <p>With <code>NS_DRY_RUN=1</code> in front of the last command the script only prints the planned commands.</p>
+    <p><a href="https://nodvard.com/scripts/ct/home-assistant.sh">View script</a></p>
+    <h2>Requirements</h2>
+    <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP</li></ul>
+    <h2>At a glance</h2>
+    <div class="tablewrap"><table><tr><th scope="row">Category</th><td>Smart home</td></tr><tr><th scope="row">Ports</th><td>Web 8123 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 3 GiB RAM, 24 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/home-assistant/home-assistant</code> 2026.11.3 (<a href="https://www.home-assistant.io/installation/linux/">official documentation</a>)</td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>39cc888a02256a6523f0c386e8e45f75ac07dc050ec00d54add5d6a049323346</code></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></table></div>
+    <h2>How the script works</h2>
+    <ul>
+      <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
+      <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
+      <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
+      <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
+      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/home-assistant/compose.yml</code> with the official image in a fixed version and starts it.</li>
+      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
+    </ul>
+    <p><a href="./">Back to all scripts</a></p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../docs/">Guides</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../../assets/copy.js" defer></script>
+</body>
+</html>

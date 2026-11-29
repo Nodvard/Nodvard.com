@@ -50,29 +50,85 @@
   <div class="script-tools" data-werkzeuge hidden>
     <label class="sr" for="skripte-suche">Search scripts</label>
     <input type="search" id="skripte-suche" placeholder="Search scripts, ports or images" autocomplete="off">
-    <div class="script-chips" role="group" aria-label="Categories"><button type="button" data-filter="alle" aria-pressed="true">All</button><button type="button" data-filter="nodvard" aria-pressed="false">Nodvard</button></div>
+    <div class="script-chips" role="group" aria-label="Categories"><button type="button" data-filter="alle" aria-pressed="true">All</button><button type="button" data-filter="netzwerk" aria-pressed="false">Networking</button><button type="button" data-filter="sicherheit" aria-pressed="false">Security</button><button type="button" data-filter="ueberwachung" aria-pressed="false">Monitoring</button><button type="button" data-filter="medien" aria-pressed="false">Media</button><button type="button" data-filter="smart-home" aria-pressed="false">Smart home</button><button type="button" data-filter="entwicklung" aria-pressed="false">Development</button><button type="button" data-filter="nodvard" aria-pressed="false">Nodvard</button></div>
     <p id="skripte-zahl" data-text="{n} scripts" aria-live="polite"></p>
   </div>
   <div class="script-grid" data-skripte>
-    <article class="script-card" data-kat="nodvard" data-suche="nodvard deck im proxmox-container creates an unprivileged debian 13 container on the proxmox node and installs docker and nodvard deck in it. nodvard ghcr.io/nodvard/deck 8080">
-      <p class="script-kat">Nodvard</p>
-      <h2><a href="deck-lxc.html">Nodvard Deck im Proxmox-Container</a></h2>
-      <p>Creates an unprivileged Debian 13 container on the Proxmox node and installs Docker and Nodvard Deck in it.</p>
-      <p class="script-meta">Port 8080 · 2 cores, 2 GiB RAM, 16 GiB disk</p>
+    <article class="script-card" data-kat="netzwerk" data-suche="pi-hole pi-hole filters ads and trackers over dns for devices on the local network. networking pihole/pihole dns 53 (tcp, udp), web 80 (tcp)">
+      <p class="script-kat">Networking</p>
+      <h2><a href="pihole.html">Pi-hole</a></h2>
+      <p>Pi-hole filters ads and trackers over DNS for devices on the local network.</p>
+      <p class="script-meta">Port DNS 53 (TCP, UDP), Web 80 (TCP) · 1 cores, 1 GiB RAM, 8 GiB disk</p>
       <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
     </article>
-    <article class="script-card" data-kat="nodvard" data-suche="nodvard deck mit docker compose the official way: download one compose file and start it, the ready-made image comes from github. nodvard ghcr.io/nodvard/deck 8080">
-      <p class="script-kat">Nodvard</p>
-      <h2><a href="deck-compose.html">Nodvard Deck mit Docker Compose</a></h2>
-      <p>The official way: download one Compose file and start it, the ready-made image comes from GitHub.</p>
-      <p class="script-meta">Port 8080</p>
+    <article class="script-card" data-kat="netzwerk" data-suche="adguard home adguard home filters dns queries and manages rules for devices on the local network. networking adguard/adguardhome dns 53 (tcp, udp), web 3000 (tcp)">
+      <p class="script-kat">Networking</p>
+      <h2><a href="adguard-home.html">AdGuard Home</a></h2>
+      <p>AdGuard Home filters DNS queries and manages rules for devices on the local network.</p>
+      <p class="script-meta">Port DNS 53 (TCP, UDP), Web 3000 (TCP) · 1 cores, 0.5 GiB RAM, 8 GiB disk</p>
       <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
     </article>
-    <article class="script-card" data-kat="nodvard" data-suche="nodvard dock allein just the container management as a small image of its own: containers and compose stacks over ssh and without an agent. nodvard ghcr.io/nodvard/dock 8080">
+    <article class="script-card" data-kat="ueberwachung" data-suche="uptime kuma uptime kuma monitors service availability and sends outage notifications. monitoring louislam/uptime-kuma web 3001 (tcp)">
+      <p class="script-kat">Monitoring</p>
+      <h2><a href="uptime-kuma.html">Uptime Kuma</a></h2>
+      <p>Uptime Kuma monitors service availability and sends outage notifications.</p>
+      <p class="script-meta">Port Web 3001 (TCP) · 1 cores, 1 GiB RAM, 10 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="sicherheit" data-suche="vaultwarden vaultwarden stores and syncs password vaults for bitwarden clients. security vaultwarden/server web 80 (tcp)">
+      <p class="script-kat">Security</p>
+      <h2><a href="vaultwarden.html">Vaultwarden</a></h2>
+      <p>Vaultwarden stores and syncs password vaults for Bitwarden clients.</p>
+      <p class="script-meta">Port Web 80 (TCP) · 1 cores, 1 GiB RAM, 8 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="netzwerk" data-suche="nginx proxy manager nginx proxy manager manages reverse proxy rules and tls certificates through a web interface. networking jc21/nginx-proxy-manager http 80 (tcp), admin 81 (tcp), https 443 (tcp)">
+      <p class="script-kat">Networking</p>
+      <h2><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></h2>
+      <p>Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.</p>
+      <p class="script-meta">Port HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP) · 1 cores, 1 GiB RAM, 10 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="medien" data-suche="jellyfin jellyfin organizes and streams your movies, shows, and music. media ghcr.io/jellyfin/jellyfin web 8096 (tcp)">
+      <p class="script-kat">Media</p>
+      <h2><a href="jellyfin.html">Jellyfin</a></h2>
+      <p>Jellyfin organizes and streams your movies, shows, and music.</p>
+      <p class="script-meta">Port Web 8096 (TCP) · 2 cores, 4 GiB RAM, 32 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="smart-home" data-suche="home assistant home assistant container connects smart home devices and runs automations. smart home ghcr.io/home-assistant/home-assistant web 8123 (tcp)">
+      <p class="script-kat">Smart home</p>
+      <h2><a href="home-assistant.html">Home Assistant</a></h2>
+      <p>Home Assistant Container connects smart home devices and runs automations.</p>
+      <p class="script-meta">Port Web 8123 (TCP) · 2 cores, 3 GiB RAM, 24 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="entwicklung" data-suche="forgejo forgejo hosts git repositories, issues, and code reviews on your own server. development codeberg.org/forgejo/forgejo web 3000 (tcp), ssh 2222 (tcp)">
+      <p class="script-kat">Development</p>
+      <h2><a href="forgejo.html">Forgejo</a></h2>
+      <p>Forgejo hosts Git repositories, issues, and code reviews on your own server.</p>
+      <p class="script-meta">Port Web 3000 (TCP), SSH 2222 (TCP) · 2 cores, 2 GiB RAM, 20 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="nodvard" data-suche="deck im proxmox-container installs nodvard deck with docker compose in an unprivileged debian lxc on proxmox. nodvard ghcr.io/nodvard/deck web 8080 (tcp)">
       <p class="script-kat">Nodvard</p>
-      <h2><a href="dock.html">Nodvard Dock allein</a></h2>
-      <p>Just the container management as a small image of its own: containers and Compose stacks over SSH and without an agent.</p>
-      <p class="script-meta">Port 8080</p>
+      <h2><a href="deck-lxc.html">Deck im Proxmox-Container</a></h2>
+      <p>Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.</p>
+      <p class="script-meta">Port Web 8080 (TCP) · 2 cores, 2 GiB RAM, 16 GiB disk</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="nodvard" data-suche="deck mit docker compose runs the published nodvard deck image on a machine with docker compose. nodvard ghcr.io/nodvard/deck web 8080 (tcp)">
+      <p class="script-kat">Nodvard</p>
+      <h2><a href="deck-compose.html">Deck mit Docker Compose</a></h2>
+      <p>Runs the published Nodvard Deck image on a machine with Docker Compose.</p>
+      <p class="script-meta">Port Web 8080 (TCP)</p>
+      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
+    </article>
+    <article class="script-card" data-kat="nodvard" data-suche="dock allein runs nodvard dock with docker compose for managing containers across multiple servers. nodvard ghcr.io/nodvard/dock web 8080 (tcp)">
+      <p class="script-kat">Nodvard</p>
+      <h2><a href="dock-compose.html">Dock allein</a></h2>
+      <p>Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.</p>
+      <p class="script-meta">Port Web 8080 (TCP)</p>
       <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
     </article>
   </div>
@@ -80,6 +136,8 @@
   <div class="prose">
     <h2>Look at a script before you run it</h2>
     <p>Download every script first and read it, then run it. You run it as root on a Proxmox node, so try it first on a node where a mistake does no harm. The pages show a SHA-256 checksum for each file so that you can compare. Nodvard Deck and Dock are beta. The license of Deck and Dock is PolyForm Noncommercial 1.0.0: the source code is viewable, and it is free for personal use.</p>
+    <h2>Contribute</h2>
+    <p>You can suggest scripts as a pull request in the <a href="https://github.com/Nodvard/Nodvard.com">repository of this website</a>. Before a script is listed, Nodvard tries it on a real Proxmox node. The rules are in <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/CONTRIBUTING.md">CONTRIBUTING</a>, the scripts are under the <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT license</a>. Deck itself stays under PolyForm Noncommercial.</p>
     <h2>More scripts</h2>
     <p>More scripts will follow here. This list only shows scripts that have been tried on a real machine, so it grows slowly. Questions and ideas are welcome on <a href="https://discord.gg/gTTs7qMabt">Discord</a>.</p>
   </div>

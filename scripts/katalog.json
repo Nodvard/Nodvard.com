@@ -16,7 +16,7 @@
     "skript": "/scripts/ct/pihole.sh",
     "sha256": "8accd9da22b39426d4e4c2964a243669fdd36120413c57ce3a6c6c1f3eed0fd2",
     "quelle": "https://docs.pi-hole.net/docker/",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "adguard-home",
@@ -35,7 +35,7 @@
     "skript": "/scripts/ct/adguard-home.sh",
     "sha256": "496309dbc574aec2931e07006081b598f4484bb552be1813ef63765e4e26acec",
     "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "uptime-kuma",
@@ -52,7 +52,7 @@
     "skript": "/scripts/ct/uptime-kuma.sh",
     "sha256": "c03dea9cbb880f683987b028da8e09b33ce703252fd7a0de13bb25250cc67535",
     "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "vaultwarden",
@@ -69,7 +69,7 @@
     "skript": "/scripts/ct/vaultwarden.sh",
     "sha256": "a10ae925ac699ce7fe0c89ca75c5e499d46e290fa097741349b445343441207a",
     "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "nginx-proxy-manager",
@@ -88,7 +88,7 @@
     "skript": "/scripts/ct/nginx-proxy-manager.sh",
     "sha256": "453d3e5010ded98fdd45d6b43f3c686e0c72d74964e6b9242bc1acd6d41b778b",
     "quelle": "https://nginxproxymanager.com/setup/",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "jellyfin",
@@ -105,7 +105,7 @@
     "skript": "/scripts/ct/jellyfin.sh",
     "sha256": "b1121042bdc5dbe666330e7b72e2c370082b6a25f6823f2613312053a6bc4c11",
     "quelle": "https://jellyfin.org/docs/general/installation/container/",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "home-assistant",
@@ -122,7 +122,7 @@
     "skript": "/scripts/ct/home-assistant.sh",
     "sha256": "39cc888a02256a6523f0c386e8e45f75ac07dc050ec00d54add5d6a049323346",
     "quelle": "https://www.home-assistant.io/installation/linux/",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "forgejo",
@@ -140,7 +140,7 @@
     "skript": "/scripts/ct/forgejo.sh",
     "sha256": "af2b8a019f41c00cbd9a7987009827b595c331354fcecee8b3b4cb8560dca944",
     "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
-    "getestet": null
+    "getestet": "2026-11-29"
   },
   {
     "id": "deck-lxc",

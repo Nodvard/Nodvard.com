@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nodvard Deck mit Docker Compose | Nodvard Scripts</title>
-<meta name="description" content="Der offizielle Weg: eine Compose-Datei laden und starten, das fertige Image kommt von GitHub. Befehl, Anforderungen, Ports und Prüfsumme.">
+<title>Deck mit Docker Compose | Nodvard Scripts</title>
+<meta name="description" content="Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose. Befehl, Anforderungen, Ports und Prüfsumme.">
 <link rel="canonical" href="https://nodvard.com/scripts/deck-compose.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/deck-compose.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/deck-compose.html">
@@ -14,16 +14,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Nodvard Deck mit Docker Compose | Nodvard Scripts">
-<meta property="og:description" content="Der offizielle Weg: eine Compose-Datei laden und starten, das fertige Image kommt von GitHub. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta property="og:title" content="Deck mit Docker Compose | Nodvard Scripts">
+<meta property="og:description" content="Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose. Befehl, Anforderungen, Ports und Prüfsumme.">
 <meta property="og:url" content="https://nodvard.com/scripts/deck-compose.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vorschaubild: Nodvard Deck mit Docker Compose | Nodvard Scripts">
+<meta property="og:image:alt" content="Vorschaubild: Deck mit Docker Compose | Nodvard Scripts">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nodvard Deck mit Docker Compose | Nodvard Scripts">
-<meta name="twitter:description" content="Der offizielle Weg: eine Compose-Datei laden und starten, das fertige Image kommt von GitHub. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta name="twitter:title" content="Deck mit Docker Compose | Nodvard Scripts">
+<meta name="twitter:description" content="Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose. Befehl, Anforderungen, Ports und Prüfsumme.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=0150c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard Deck mit Docker Compose","item":"https://nodvard.com/scripts/deck-compose.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Deck mit Docker Compose","item":"https://nodvard.com/scripts/deck-compose.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -46,23 +46,23 @@
 <div class="wrap">
   <header class="page-head">
     <p class="script-kat">Nodvard</p>
-    <h1>Nodvard Deck mit Docker Compose</h1>
-    <p class="lead">Der offizielle Weg: eine Compose-Datei laden und starten, das fertige Image kommt von GitHub.</p>
+    <h1>Deck mit Docker Compose</h1>
+    <p class="lead">Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose.</p>
   </header>
   <div class="prose docs">
     <h2>Befehl</h2>
     <div class="cmd">
       <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-deck-compose">Kopieren</button></div>
       <pre><code id="cmd-deck-compose">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml
 docker compose up -d</code></pre>
     </div>
     
-    <p><a href="https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml">Skript ansehen</a></p>
+    <p><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">Skript ansehen</a></p>
     <h2>Anforderungen</h2>
     <ul><li>Docker mit Docker Compose</li><li>Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)</li><li>Port 8080 frei</li></ul>
     <h2>Auf einen Blick</h2>
-    <div class="tablewrap"><table><tr><th scope="row">Kategorie</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>8080</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/deck</code> latest (<a href="https://nodvard.com/loslegen.html">offizielle Dokumentation</a>)</td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></table></div>
+    <div class="tablewrap"><table><tr><th scope="row">Kategorie</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>Web 8080 (TCP)</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/deck</code> latest (<a href="https://nodvard.com/loslegen.html">offizielle Dokumentation</a>)</td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></table></div>
     <p><a href="./">Zurück zu allen Skripten</a></p>
   </div>
 </div>

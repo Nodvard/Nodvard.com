@@ -341,10 +341,6 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
-    <loc>https://nodvard.com/scripts/dock.html</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
     <loc>https://nodvard.com/en/scripts/deck-lxc.html</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
@@ -353,7 +349,75 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
-    <loc>https://nodvard.com/en/scripts/dock.html</loc>
+    <loc>https://nodvard.com/scripts/pihole.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/adguard-home.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/uptime-kuma.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/vaultwarden.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/nginx-proxy-manager.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/jellyfin.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/home-assistant.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/forgejo.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/scripts/dock-compose.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/pihole.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/adguard-home.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/uptime-kuma.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/vaultwarden.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/nginx-proxy-manager.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/jellyfin.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/home-assistant.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/forgejo.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/scripts/dock-compose.html</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

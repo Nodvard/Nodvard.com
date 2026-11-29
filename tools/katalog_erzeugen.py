@@ -37,17 +37,64 @@ def datum(iso, en):
     return f"{d.day} {MONATE_EN[d.month - 1]} {d.year}" if en else f"{d.day}.{d.month}.{d.year}"
 
 
+# Befehle und Anforderungen der Nodvard-Einträge, die nicht über scripts/ct/ laufen
+SONDER = {
+    "deck-lxc": dict(
+        befehl=["curl -fsSL -o install-deck-lxc.sh {skript}", "less install-deck-lxc.sh", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
+        anforderungen_de=["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens", "Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt"],
+        anforderungen_en=["Proxmox VE, as root in the shell of the node", "Internet access of the node", "Architecture: that of the node, the Debian template is chosen to match"]),
+    "deck-compose": dict(
+        befehl=["mkdir ~/nodvard-deck && cd ~/nodvard-deck", "curl -fsSL -o compose.yml {skript}", "docker compose up -d"],
+        anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)", "Port 8080 frei"],
+        anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64 (Raspberry Pi 4 or 5 with a 64-bit system)", "Port 8080 free"]),
+    "dock-compose": dict(
+        befehl=["mkdir ~/nodvard-dock && cd ~/nodvard-dock", "curl -fsSL -o compose.yml {skript}", "docker compose up -d"],
+        anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64", "Port 8080 frei"],
+        anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64", "Port 8080 free"]),
+}
+
+
 def vervollstaendigen(e):
-    """Ergänzt Vorgaben für Skripte, die unter scripts/ct/ liegen."""
+    """Ergänzt Befehl, Anforderungen und Trockenlauf je nach Art des Eintrags."""
     sid = e["id"]
-    if "befehl" not in e:
-        e["befehl"] = [f"curl -fsSL -o {sid}.sh https://nodvard.com/scripts/ct/{sid}.sh", f"less {sid}.sh", f"bash {sid}.sh"]
-        e.setdefault("ansehen", f"https://nodvard.com/scripts/ct/{sid}.sh")
-        e.setdefault("trockenlauf", "NS_DRY_RUN=1")
+    sk = e.get("skript", "")
+    if sk.startswith("/scripts/ct/"):
         e["ct"] = True
-        e.setdefault("anforderungen_de", ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens"])
-        e.setdefault("anforderungen_en", ["Proxmox VE, as root in the shell of the node", "Internet access of the node"])
+        e["befehl"] = [f"curl -fsSL -o {sid}.sh https://nodvard.com{sk}", f"less {sid}.sh", f"bash {sid}.sh"]
+        e["ansehen"] = "https://nodvard.com" + sk
+        e["trockenlauf"] = "NS_DRY_RUN=1"
+        e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
+                                 "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP"]
+        e["anforderungen_en"] = ["Proxmox VE, as root in the shell of the node", "Internet access of the node",
+                                 "Active storage for Debian 13 templates and for containers", "Network bridge with IPv4 DHCP"]
+    else:
+        so = SONDER[sid]
+        e["ansehen"] = sk
+        e["befehl"] = [z.replace("{skript}", sk) for z in so["befehl"]]
+        e["anforderungen_de"], e["anforderungen_en"] = so["anforderungen_de"], so["anforderungen_en"]
+        if "trockenlauf" in so:
+            e["trockenlauf"] = so["trockenlauf"]
     return e
+
+
+def ports_text(e):
+    """Ports als "DNS 53 (TCP, UDP), Web 80 (TCP)" oder bei einfachen Zahlen "8080"."""
+    gruppen = {}
+    for p in e.get("ports", []):
+        if isinstance(p, int):
+            gruppen.setdefault("", []).append((p, ""))
+        else:
+            gruppen.setdefault(p.get("dienst", ""), []).append((p["port"], p.get("protokoll", "").upper()))
+    teile = []
+    for dienst, liste in gruppen.items():
+        nummern = {}
+        for nr, proto in liste:
+            nummern.setdefault(nr, []).append(proto)
+        for nr, protos in nummern.items():
+            protos = [x for x in protos if x]
+            text = f"{nr} ({', '.join(protos)})" if protos else str(nr)
+            teile.append(f"{dienst} {text}".strip())
+    return ", ".join(teile)
 
 
 def vorgaben_text(e, en):
@@ -102,10 +149,10 @@ def karte(e, en):
     name = e["name"]
     beschr = e["beschreibung_en" if en else "beschreibung_de"]
     kat = KATEGORIEN[e["kategorie"]][1 if en else 0]
-    ports = ", ".join(str(p) for p in e.get("ports", []))
+    ports = ports_text(e)
     meta = []
     if ports:
-        meta.append(("Port " if not en else "Port ") + ports)
+        meta.append("Port " + ports)
     vt = vorgaben_text(e, en)
     if vt:
         meta.append(vt)
@@ -146,6 +193,8 @@ def uebersicht(eintraege, en):
   <div class="prose">
     <h2>Look at a script before you run it</h2>
     <p>Download every script first and read it, then run it. You run it as root on a Proxmox node, so try it first on a node where a mistake does no harm. The pages show a SHA-256 checksum for each file so that you can compare. Nodvard Deck and Dock are beta. The license of Deck and Dock is PolyForm Noncommercial 1.0.0: the source code is viewable, and it is free for personal use.</p>
+    <h2>Contribute</h2>
+    <p>You can suggest scripts as a pull request in the <a href="https://github.com/Nodvard/Nodvard.com">repository of this website</a>. Before a script is listed, Nodvard tries it on a real Proxmox node. The rules are in <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/CONTRIBUTING.md">CONTRIBUTING</a>, the scripts are under the <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT license</a>. Deck itself stays under PolyForm Noncommercial.</p>
     <h2>More scripts</h2>
     <p>More scripts will follow here. This list only shows scripts that have been tried on a real machine, so it grows slowly. Questions and ideas are welcome on <a href="https://discord.gg/gTTs7qMabt">Discord</a>.</p>
   </div>
@@ -170,6 +219,8 @@ def uebersicht(eintraege, en):
   <div class="prose">
     <h2>Sieh dir ein Skript an, bevor du es ausführst</h2>
     <p>Lade jedes Skript zuerst herunter und lies es, dann führst du es aus. Du führst es als root auf einem Proxmox-Knoten aus, probier es also zuerst auf einem Knoten aus, auf dem ein Fehler keinen Schaden anrichtet. Die Seiten zeigen zu jeder Datei eine SHA-256-Prüfsumme zum Vergleichen. Nodvard Deck und Dock sind Beta. Die Lizenz von Deck und Dock ist PolyForm Noncommercial 1.0.0: Der Quelltext ist einsehbar, für den privaten Gebrauch kostet es nichts.</p>
+    <h2>Mitmachen</h2>
+    <p>Skripte schlägst du als Pull Request im <a href="https://github.com/Nodvard/Nodvard.com">Repository dieser Webseite</a> vor. Bevor ein Skript in der Liste steht, probiert Nodvard es auf einem echten Proxmox-Knoten aus. Die Regeln stehen in <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/CONTRIBUTING.md">CONTRIBUTING</a>, die Skripte stehen unter der <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT-Lizenz</a>. Deck selbst bleibt unter PolyForm Noncommercial.</p>
     <h2>Weitere Skripte</h2>
     <p>Weitere Skripte folgen hier. Die Liste zeigt nur Skripte, die auf einem echten Rechner ausprobiert wurden, deshalb wächst sie langsam. Fragen und Ideen sind auf <a href="https://discord.gg/gTTs7qMabt">Discord</a> willkommen.</p>
   </div>
@@ -188,12 +239,12 @@ def detail(e, en):
     reqs = "".join(f"<li>{esc(r)}</li>" for r in e["anforderungen_" + L])
     rows = [(("Category" if en else "Kategorie"), esc(kat))]
     if e.get("ports"):
-        rows.append(("Ports", esc(", ".join(str(p) for p in e["ports"]))))
+        rows.append(("Ports", esc(ports_text(e))))
     vt = vorgaben_text(e, en)
     if vt:
         rows.append((("Defaults" if en else "Vorgaben"), esc(vt)))
     if e.get("image"):
-        ver = f" {esc(e['version'])}" if e.get("version") else ""
+        ver = f" {esc(e['version'])}" if e.get("version") else ((" (veröffentlichte Version, wird beim Installieren ermittelt)" if not en else " (published version, determined during installation)") if e["id"] == "deck-lxc" else "")
         link = f' (<a href="{esc(e["quelle"])}">{"official documentation" if en else "offizielle Dokumentation"}</a>)' if e.get("quelle") else ""
         rows.append(("Image", f"<code>{esc(e['image'])}</code>{ver}{link}"))
     rows.append((("SHA-256 of the file" if en else "SHA-256 der Datei"), f"<code>{esc(e['sha256'])}</code>"))
@@ -207,19 +258,23 @@ def detail(e, en):
     if e.get("ct"):
         ablauf = ("""    <h2>How the script works</h2>
     <ul>
-      <li>It loads a shared library from nodvard.com and checks its SHA-256 checksum, which is written into the script.</li>
-      <li>It creates an unprivileged Debian 13 container.</li>
-      <li>It installs the app with Docker Compose and the official image in a fixed version. The data lives in <code>/opt/%s/</code>.</li>
-      <li>At the end it shows the address, the port and the first step.</li>
-      <li>You can set every value (container ID, storage, cores, memory, disk, network) with a variable and run without questions.</li>
+      <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
+      <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
+      <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
+      <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
+      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with the official image in a fixed version and starts it.</li>
+      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
 """ if en else """    <h2>So arbeitet das Skript</h2>
     <ul>
-      <li>Es lädt eine gemeinsame Bibliothek von nodvard.com und prüft deren SHA-256-Prüfsumme, die im Skript steht.</li>
-      <li>Es legt einen unprivilegierten Debian-13-Container an.</li>
-      <li>Es installiert die App mit Docker Compose und dem offiziellen Image in fester Version. Die Daten liegen in <code>/opt/%s/</code>.</li>
-      <li>Am Ende zeigt es Adresse, Port und den ersten Schritt.</li>
-      <li>Jeden Wert (Container-ID, Speicher, Kerne, Arbeitsspeicher, Platte, Netz) kannst du per Variable setzen und ohne Rückfragen laufen lassen.</li>
+      <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
+      <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
+      <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
+      <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
+      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
+      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
 """) % sid
     zurueck = ('<p><a href="./">Back to all scripts</a></p>' if en else '<p><a href="./">Zurück zu allen Skripten</a></p>')
@@ -251,7 +306,8 @@ def detail(e, en):
 
 def main():
     katalog = json.loads(rd("scripts/katalog.json"))
-    eintraege = [vervollstaendigen(e) for e in katalog["skripte"] if e.get("getestet")]
+    skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
+    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet")]
     sm = rd("sitemap.xml")
     heute = date.today().isoformat()
     for en in (False, True):
@@ -264,6 +320,11 @@ def main():
                 if en else "Installationsskripte für Nodvard Deck, Dock und Homelab-Apps mit Befehl zum Kopieren, Anforderungen, Ports und Datum des letzten Echttests.")
         seite_rahmen(pre + "scripts/index.html", url, alt, title, desc, [("Nodvard Deck", BASE + ("en/" if en else "")), ("Nodvard Scripts", url)],
                      uebersicht(eintraege, en), en, mit_js=True)
+        ids = {e["id"] for e in eintraege}
+        for datei in sorted((R / pre / "scripts").glob("*.html")):
+            if datei.name != "index.html" and datei.stem not in ids:
+                datei.unlink()
+                sm = re.sub(r"\s*<url>\s*<loc>" + re.escape(url + datei.name) + r"</loc>.*?</url>", "", sm, flags=re.S)
         for e in eintraege:
             dtitle = f"{e['name']} | Nodvard Scripts"
             if len(dtitle) > 60:
