@@ -6,13 +6,13 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from katalog_daten import WURZEL, atomar_schreiben, installer, lesen, sha256
+from katalog_daten import WURZEL, atomar_schreiben, installer, lesen, sha256, skripte
 
 
 def plan_erstellen(wurzel, lauf, ids):
     katalog = lesen(wurzel / "scripts/katalog.json")
     lokal = {}
-    for eintrag in katalog:
+    for eintrag in skripte(katalog):
         if installer(eintrag):
             app = eintrag["id"]
             if app in lokal:

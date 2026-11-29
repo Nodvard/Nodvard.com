@@ -1,12 +1,13 @@
 """Erzeugt Katalog, Detailseiten, Generator, Doku und Sitemap auf Deutsch und Englisch.
 Aufruf im Repository-Ordner: python tools/katalog_erzeugen.py
-Es erscheinen nur Einträge mit gesetztem Feld "getestet"."""
+Es erscheinen getestete und ausdrücklich veröffentlichte Einträge."""
 import html
 import json
 import pathlib
 import posixpath
 import re
 import sys
+import unicodedata
 from datetime import date
 
 R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
@@ -26,7 +27,7 @@ TYPEN = {"lxc": ("LXC", "LXC"), "vm": ("VM", "VM"), "docker": ("Docker", "Docker
 HERKUNFT = {"nodvard": ("Geprüft von Nodvard", "Verified by Nodvard"), "community": ("Community", "Community")}
 ABSCHNITTE = {"": ("Katalog", "Catalog"), "generator.html": ("Generator", "Generator"), "docs/": ("Doku", "Docs")}
 IPV4_OCTET = r"(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])"
-IPV4 = rf"{IPV4_OCTET}(?:\.{IPV4_OCTET}){{3}}"
+IPV4 = rf"(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{{2}}|2[01][0-9]|22[0-3])(?:\.{IPV4_OCTET}){{3}}"
 FELDER = (
     ("NS_CTID", "[1-9][0-9]{2,8}", "numeric", ("CT-ID", "CT ID"),
      ("Freie ID mit 3 bis 9 Ziffern, ab 100.", "Unused ID with 3 to 9 digits, starting at 100.")),
@@ -88,8 +89,9 @@ def abzeichen(e, en):
             f'<span class="script-badge script-badge-{e["herkunft"]}">{herkunft}</span>')
 
 
-def bereichsnav(en, abschnitt):
-    pfad = "../" if abschnitt == "docs/" else "./"
+def bereichsnav(en, abschnitt, pfad="./"):
+    if abschnitt == "docs/":
+        pfad = "../"
     links = []
     for ziel, labels in ABSCHNITTE.items():
         aktuell = ' aria-current="page"' if ziel == abschnitt else ""
@@ -119,7 +121,9 @@ def vervollstaendigen(e):
     sid = e["id"]
     e.setdefault("typ", "docker" if sid.endswith("-compose") else "lxc")
     e.setdefault("herkunft", "nodvard")  # Community-Einträge setzen herkunft ausdrücklich
-    e.setdefault("geaendert", e["getestet"])
+    e.setdefault("geaendert", e.get("getestet"))
+    if not e["geaendert"]:
+        raise ValueError(f"{sid}: Ein veröffentlichter Eintrag braucht ein Änderungsdatum.")
     sk = e.get("skript", "")
     if sk.startswith("/scripts/ct/"):
         e["ct"] = True
@@ -194,16 +198,18 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, skript=None, 
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s)
     de_url, en_url = (alt_url, url) if en else (url, alt_url)
-    s = re.sub(r'<link rel="alternate" hreflang="de" href="[^"]*">', f'<link rel="alternate" hreflang="de" href="{de_url}">', s)
-    s = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">', f'<link rel="alternate" hreflang="en" href="{en_url}">', s)
-    s = re.sub(r'<link rel="alternate" hreflang="x-default" href="[^"]*">', f'<link rel="alternate" hreflang="x-default" href="{de_url}">', s)
+    alternate = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{page}">'
+                          for lang, page in (("de", de_url), ("en", en_url), ("x-default", de_url)))
+    s = re.sub(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n)+', alternate + "\n", s, count=1)
     items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>", s, count=1, flags=re.S)
+    s = re.sub(r'assets/site\.css(?:\?[^"]*)?"', 'assets/site.css?v=ux2"', s, count=1)
     if skript:
         s = re.sub(r'(<script src="([^"]*)assets/copy\.js" defer></script>)',
-                   lambda m: m[1] + f'\n<script src="{m[2]}assets/{skript}?v=2" defer></script>', s, count=1)
-        s = re.sub(r'assets/site\.css(?:\?[^"]*)?"', 'assets/site.css?v=0150e"', s, count=1)
+                   lambda m: m[1] + f'\n<script src="{m[2]}assets/{skript}?v=ux2" defer></script>', s, count=1)
+    if abschnitt == "generator.html":
+        s = s.replace('assets/copy.js"', 'assets/copy.js?v=ux2"')
     if abschnitt == "docs/":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
 
@@ -214,6 +220,9 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, skript=None, 
             return mo.group(0)
         return f'{mo.group(1)}="{"../" * tiefe}{v}"'
     s = re.sub(r'(href|src)="([^"]*)"', up, s)
+    if skript:
+        s = re.sub(r'(\n<script src="[^"]*assets/scripts\.js\?v=ux2" defer></script>)',
+                   r'\n<script src="index-data.js?v=ux2" defer></script>\1', s, count=1)
     alt_pfad = posixpath.relpath(alt_url.removeprefix(BASE), posixpath.dirname(dst))
     if alt_url.endswith("/"):
         alt_pfad += "/"
@@ -241,16 +250,13 @@ def install_type(e, en):
 def target(e, en):
     if e["typ"] == "lxc":
         return "Debian 13 (Proxmox VE)"
+    if e["typ"] in ("vm", "proxmox-werkzeug"):
+        return "Proxmox VE"
     return "Docker host" if en else "Docker-Host"
 
 
 def display_name(e, en):
     return e.get("name_en", e["name"]) if en else e["name"]
-
-
-def product(e):
-    return {"deck-lxc": "Nodvard Deck", "deck-compose": "Nodvard Deck",
-            "dock-compose": "Nodvard Dock"}.get(e["id"], e["name"])
 
 
 def images(e):
@@ -262,49 +268,153 @@ def faktliste(rows):
     return '<dl class="script-facts">' + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
 
 
-def karte(e, en):
-    sid = e["id"]
+PAGE_SIZE = 24
+
+KATEGORIE_INTRO = {
+    "netzwerk": ("DNS, Netzwerkzugang und Verwaltungsoberflächen für dein Homelab.", "DNS, network access, and administration for your homelab."),
+    "sicherheit": ("Werkzeuge für Zugangsdaten und den Zugriff auf deine Dienste.", "Tools for credentials and access to your services."),
+    "ueberwachung": ("Sammle Metriken und prüfe die Erreichbarkeit deiner Dienste.", "Collect metrics and check the availability of your services."),
+    "medien": ("Organisiere und streame Filme, Musik und Hörbücher.", "Organize and stream movies, music, and audiobooks."),
+    "smart-home": ("Verbinde Geräte, Sensoren und Automatisierungen im eigenen Netz.", "Connect devices, sensors, and automations on your own network."),
+    "entwicklung": ("Entwicklungswerkzeuge und Dienste für eigenen Code.", "Development tools and services for your own code."),
+    "dateien": ("Speichere und synchronisiere Dateien auf deinen Geräten.", "Store and sync files across your devices."),
+    "dokumente": ("Digitalisiere, sortiere und archiviere deine Dokumente.", "Digitize, organize, and archive your documents."),
+    "dashboards": ("Sammle Links und den Status deiner Dienste auf einer Startseite.", "Bring service links and status together on a home page."),
+    "container": ("Verwalte Container und Compose-Stacks im eigenen Homelab.", "Manage containers and Compose stacks in your homelab."),
+    "datenbanken": ("Starte Datenbanken für Anwendungen und Messwerte.", "Run databases for applications and time-series data."),
+    "ki": ("Führe Sprachmodelle auf deiner eigenen Hardware aus.", "Run language models on your own hardware."),
+    "downloads": ("Verwalte Downloads über eine Weboberfläche.", "Manage downloads from a web interface."),
+    "backup": ("Lege Sicherungen an und stelle Dateien aus ihnen wieder her.", "Create backups and restore files from them."),
+    "spieleserver": ("Betreibe einen Spieleserver für deine eigene Runde.", "Host a game server for your own group."),
+    "proxy": ("Leite Anfragen an mehrere Dienste und verwalte ihre Einstiegspunkte.", "Route requests to multiple services and manage their entry points."),
+    "nodvard": ("Installiere Nodvard Deck oder Dock auf Proxmox oder mit Docker Compose.", "Install Nodvard Deck or Dock on Proxmox or with Docker Compose."),
+}
+
+
+def suchindex(text):
+    text = text.lower().replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", " ", "".join(
+        char for char in unicodedata.normalize("NFKD", text) if not unicodedata.combining(char)
+    )).strip()
+
+
+def lokales_feld(field, en):
+    lang = "en" if en else "de"
+    localized = {key: value for key, value in field.items() if not key.endswith(("_de", "_en"))}
+    localized.update({key.removesuffix("_" + lang): value for key, value in field.items()
+                      if key.endswith("_" + lang)})
+    return localized
+
+
+def index_eintrag(e, en):
+    sid, kat = e["id"], e["kategorie"]
     name = display_name(e, en)
     beschr = e["beschreibung_en" if en else "beschreibung_de"]
-    kat = KATEGORIEN[e["kategorie"]][1 if en else 0]
     ports = ports_text(e)
-    medium = install_type(e, en)
-    system = target(e, en)
-    vt = vorgaben_text(e, en)
-    suche = " ".join([name, beschr, kat, medium, system, product(e), ports,
-                      *(info["image"] for info in images(e))]).lower()
-    rows = [("Product" if en else "Produkt", esc(product(e))),
-            ("Installation" if en else "Installationsart", esc(medium)),
-            ("Target system" if en else "Zielsystem", esc(system)),
-            ("Ports", esc(ports))]
-    if vt:
-        rows.append(("Resource defaults" if en else "Vorgaben für Ressourcen", esc(vt)))
-    rows.append(("Last real test" if en else "Letzter Echttest",
-                 f'<time datetime="{e["getestet"]}">{datum(e["getestet"], en)}</time>'))
-    rows.append(("Last updated" if en else "Zuletzt geändert", zeit(e["geaendert"], en)))
-    facts = faktliste(rows)
-    return f"""    <li class="script-card" data-kat="{esc(e['kategorie'])}" data-typ="{e['typ']}" data-suche="{esc(suche)}" data-name="{esc(name)}" data-geaendert="{esc(e['geaendert'])}" data-getestet="{esc(e['getestet'])}">
-      <p class="script-kat">{esc(kat)}</p>
-      <h2><a href="{sid}.html">{esc(name)}</a></h2>
-      <p class="script-badges">{abzeichen(e, en)}</p>
-      <p>{esc(beschr)}</p>
-      {facts}
-      <p class="script-links"><a href="{sid}.html" aria-label="{'Open guide' if en else 'Anleitung öffnen'} – {esc(name)}">{'Open guide' if en else 'Anleitung öffnen'}</a></p>
+    typ = install_type(e, en)
+    search = " ".join((sid, name, KATEGORIEN[kat][en], kat, typ, ports,
+                       target(e, en), beschr, *(i["image"] for i in images(e))))
+    test = e.get("getestet")
+    resource = vorgaben_text(e, en)
+    if e["typ"] == "docker":
+        prepare, download, review, start = e["befehl"]
+        dry = "docker compose config"
+    else:
+        download, review, start = e["befehl"]
+        prepare = ""
+        dry = f'{e["trockenlauf"]} {start}' if e.get("trockenlauf") else ""
+    defaults = {}
+    if e.get("ct"):
+        v = e["vorgaben"]
+        defaults = {
+            "NS_HOSTNAME": v.get("hostname", sid), "NS_BRIDGE": v.get("bridge", "vmbr0"),
+            "NS_CORES": str(v["cores"]), "NS_MEMORY": str(v["memory"]), "NS_DISK": str(v["disk"]),
+        }
+        for field in ("ctid", "storage", "template_storage", "ip", "gateway", "dns"):
+            if field in v:
+                defaults["NS_" + field.upper()] = str(v[field])
+    return dict(id=sid, name=name, description=beschr, category=kat, kind=e["typ"], type=typ,
+                target=target(e, en), ports=ports, resource=resource, updated=e["geaendert"],
+                tested=test, testDate=datum(test, en) if test else "",
+                search=suchindex(search), nameSearch=suchindex(name),
+                configurable=bool(e.get("ct")), defaults=defaults,
+                fields=[lokales_feld(field, en)
+                        for field in e.get("generator_felder", [])],
+                source=e["ansehen"],
+                commands=dict(prepare=prepare, download=download, review=review, dry=dry, start=start))
+
+
+def seiten_index(eintraege, en, pre):
+    kategorien = {key: labels[en] for key, labels in KATEGORIEN.items()
+                  if any(e["kategorie"] == key for e in eintraege)}
+    daten = dict(categories=kategorien, entries=[index_eintrag(e, en) for e in eintraege],
+                 pageSize=PAGE_SIZE)
+    wr(pre + "scripts/index-data.js",
+       "// Erzeugt aus scripts/katalog.json von tools/katalog_erzeugen.py.\n"
+       "const nodvardScripts = " + json.dumps(daten, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
+def symbol(kat=None):
+    href = f'/assets/script-icons.svg#{kat}' if kat else ""
+    return f'<svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{href}"></use></svg>'
+
+
+def karte(e, en, prefix="", heading="h3"):
+    """Die gleiche Struktur dient als Vorlage für dynamische Treffer."""
+    e = index_eintrag(e, en) if e else None
+    sid, kat = (e["id"], e["category"]) if e else ("", None)
+    name = e["name"] if e else ""
+    def fact(key, label):
+        value = (e[key] or "—") if e else ""
+        return f'<div><dt>{label}</dt><dd data-card="{key}">{esc(value)}</dd></div>'
+    cta = "Open guide" if en else "Anleitung öffnen"
+    cta_name = f' aria-label="{cta} – {esc(name)}"' if e else ""
+    return f"""<li class="script-card">
+      <div class="script-card-title">
+        {symbol(kat)}
+        <div><p class="script-kat" data-card="category">{esc(KATEGORIEN[kat][en]) if kat else ''}</p>
+        <{heading} data-card="name">{esc(name)}</{heading}></div>
+        <span class="script-badge" data-card="type">{esc(e['type']) if e else ''}</span>
+      </div>
+      <p class="script-description" data-card="description">{esc(e['description']) if e else ''}</p>
+      <dl class="script-facts">
+        {fact("target", "Target" if en else "Zielsystem")}
+        {fact("ports", "Ports")}
+        {fact("resource", "Resources" if en else "Ressourcen")}
+        {fact("testDate", "Last real test" if en else "Letzter Echttest")}
+      </dl>
+      <a class="script-card-link" href="{prefix + sid + '.html' if e else ''}"{cta_name}>{cta}<span aria-hidden="true"> →</span></a>
     </li>"""
 
 
-def uebersicht(eintraege, en):
-    kats = {e["kategorie"] for e in eintraege}
-    chips = [f'<button type="button" data-filter="alle" aria-pressed="true">{"All" if en else "Alle"}</button>']
-    chips.extend(f'<button type="button" data-filter="{k}" aria-pressed="false">{labels[en]}</button>'
-                 for k, labels in KATEGORIEN.items() if k in kats)
-    typen = "".join(f'<option value="{key}">{labels[en]}</option>' for key, labels in TYPEN.items())
-    cards = "\n".join(karte(e, en) for e in sorted(eintraege, key=lambda e: display_name(e, en).casefold()))
-    intro = ("Choose an installer for Proxmox or a Docker Compose setup for Deck or Dock. Each entry shows the command, requirements and date of its real-world test."
-             if en else "Finde einen Installer für Proxmox oder eine Docker-Compose-Vorlage für Deck oder Dock. Zu jedem Eintrag findest du den Befehl, die Anforderungen und das Datum des Echttests.")
-    info = ("""The installers in <code>scripts/ct/</code> are under the <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT license</a>. Deck and Dock use PolyForm Noncommercial 1.0.0 and their source code is available."""
-            if en else """Die Installer unter <code>scripts/ct/</code> stehen unter der <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT-Lizenz</a>. Deck und Dock stehen unter PolyForm Noncommercial 1.0.0, ihr Quelltext ist einsehbar.""")
-    mitmachen = "../community.html#get-involved" if en else "../community.html#mitmachen"
+def highlights(entries, heading, en, dated=False):
+    if not entries:
+        return ""
+    links = []
+    for e in entries:
+        extra = zeit(e["geaendert"], en) if dated else esc(install_type(e, en))
+        links.append(f'<li><a href="{esc(e["id"])}.html">{symbol(e["kategorie"])}'
+                     f'<span><strong>{esc(display_name(e, en))}</strong><small>{extra}</small></span></a></li>')
+    return f'<section class="script-highlight"><h2>{heading}</h2><ul>{"".join(links)}</ul></section>'
+
+
+def uebersicht(eintraege, en, beliebt):
+    geordnet = sorted(eintraege, key=lambda e: (suchindex(display_name(e, en)), e["id"]))
+    neu = sorted(geordnet, key=lambda e: e["geaendert"], reverse=True)[:4]
+    ids = {e["id"]: e for e in eintraege}
+    starter = [ids[sid] for sid in beliebt if sid in ids]
+    typen = "".join(f'<option value="{key}">{install_type({"typ": key}, en)}</option>' for key in TYPEN)
+    cats = []
+    options = []
+    for key, labels in KATEGORIEN.items():
+        count = sum(e["kategorie"] == key for e in eintraege)
+        if count:
+            cats.append(f'<li><a href="kategorie/{key}.html">{symbol(key)} {labels[en]} <span>{count}</span></a></li>')
+            options.append(f'<option value="{key}" data-label="{labels[en]}">{labels[en]} ({count})</option>')
+    cards = "\n".join(karte(e, en) for e in geordnet[:PAGE_SIZE])
+    intro = ("Find Proxmox installers and Docker Compose setups for your homelab. Each guide includes the commands, requirements, and available test details."
+             if en else "Finde Proxmox-Installer und Docker-Compose-Vorlagen für dein Homelab. Zu jeder Anleitung gehören Befehle, Anforderungen und verfügbare Testdaten.")
+    count = len(eintraege)
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-catalog">
   {bereichsnav(en, "")}
@@ -312,46 +422,97 @@ def uebersicht(eintraege, en):
     <h1>Nodvard Scripts</h1>
     <p class="lead">{intro}</p>
   </header>
-  <div class="script-tools" data-werkzeuge hidden>
-    <div class="script-search">
-      <label for="skripte-suche">{'Search scripts' if en else 'Skripte suchen'}</label>
-      <input type="search" id="skripte-suche" placeholder="{'Name, port or image' if en else 'Name, Port oder Image'}" autocomplete="off">
+  <section class="script-library" aria-labelledby="catalog-heading">
+    <div class="script-library-heading">
+      <h2 id="catalog-heading">{'Browse scripts' if en else 'Skripte entdecken'}</h2>
+      <a class="btn" href="generator.html">{'Open command generator' if en else 'Befehlsgenerator öffnen'}</a>
     </div>
-    <div class="script-filters">
-      <div>
-        <label for="skripte-typ">{'Type' if en else 'Typ'}</label>
-        <select id="skripte-typ"><option value="alle">{'All types' if en else 'Alle Typen'}</option>{typen}</select>
+    <div class="script-tools" data-werkzeuge hidden>
+      <div class="script-search">
+        <label for="skripte-suche">{'Search scripts' if en else 'Skripte suchen'}</label>
+        <input type="search" id="skripte-suche" placeholder="{'Name, port or image, e.g. 8080' if en else 'Name, Port oder Image, z. B. 8080'}" autocomplete="off">
       </div>
-      <div>
-        <label for="skripte-sortierung">{'Sort by' if en else 'Sortieren nach'}</label>
-        <select id="skripte-sortierung">
-          <option value="name">{'Name (A to Z)' if en else 'Name (A bis Z)'}</option>
-          <option value="geaendert">{'Last updated' if en else 'Zuletzt geändert'}</option>
-          <option value="getestet">{'Last tested' if en else 'Zuletzt getestet'}</option>
-        </select>
+      <div class="script-filters">
+        <div><label for="skripte-kategorie">{'Category' if en else 'Kategorie'}</label>
+          <select id="skripte-kategorie"><option value="" data-label="{'All categories' if en else 'Alle Kategorien'}">{'All categories' if en else 'Alle Kategorien'} ({count})</option>{''.join(options)}</select></div>
+        <div><label for="skripte-typ">{'Type' if en else 'Typ'}</label>
+          <select id="skripte-typ"><option value="">{'All types' if en else 'Alle Typen'}</option>{typen}</select></div>
+        <div><label for="skripte-sortierung">{'Sort by' if en else 'Sortieren nach'}</label>
+          <select id="skripte-sortierung">
+            <option value="">{'Name (A to Z)' if en else 'Name (A bis Z)'}</option>
+            <option value="updated">{'Last updated' if en else 'Zuletzt geändert'}</option>
+            <option value="tested">{'Last tested' if en else 'Zuletzt getestet'}</option>
+          </select></div>
+        <label class="script-check"><input type="checkbox" id="skripte-test"> {'Real-world tests only' if en else 'Nur echt getestet'}</label>
       </div>
     </div>
-    <fieldset class="script-categories">
-      <legend>{'Categories' if en else 'Kategorien'}</legend>
-      <div class="script-chips">{''.join(chips)}</div>
-    </fieldset>
-    <p id="skripte-zahl" data-text="{{n}} {'scripts' if en else 'Skripte'}" data-singular="{{n}} {'script' if en else 'Skript'}" role="status"></p>
+    <details class="script-category-links">
+      <summary>{'Browse category pages' if en else 'Kategorieseiten anzeigen'}</summary>
+      <ul>{''.join(cats)}</ul>
+    </details>
+    <div class="script-catalog-status">
+      <p id="skripte-zahl" data-text="{{n}} {'matches' if en else 'Treffer'}" data-partial="{{n}} {'matches · {shown} shown' if en else 'Treffer · {shown} angezeigt'}" role="status">{count} {'scripts' if en else 'Skripte'}</p>
+      <a href="#results-heading" data-catalog-jump hidden>{'Jump to results' if en else 'Zu den Treffern'}</a>
+    </div>
+  </section>
+  <div class="script-highlights">
+    {highlights(starter, "Popular starting points" if en else "Beliebte Einstiege", en)}
+    {highlights(neu, "Recently added" if en else "Neu hinzugekommen", en, dated=True)}
   </div>
-  <ul class="script-grid" data-skripte>
+  <section class="script-results" aria-labelledby="results-heading">
+    <div class="script-results-heading">
+      <h2 id="results-heading">{'Script catalog' if en else 'Skriptkatalog'}</h2>
+      <div class="script-view" role="group" aria-label="{'View' if en else 'Ansicht'}" hidden>
+        <button type="button" data-view="cards" aria-pressed="true">{'Cards' if en else 'Karten'}</button>
+        <button type="button" data-view="list" aria-pressed="false">{'Compact list' if en else 'Kompakte Liste'}</button>
+      </div>
+    </div>
+    <ul class="script-grid" data-skripte aria-labelledby="results-heading">
 {cards}
-  </ul>
-  <p id="skripte-leer" hidden>{'No matches.' if en else 'Keine Treffer.'} <button type="button" data-reset>{'Reset filters' if en else 'Filter zurücksetzen'}</button></p>
+    </ul>
+    <template id="script-card-template">{karte(None, en)}</template>
+    <div class="script-empty" hidden>
+      <p>{'No matches. Try a shorter search or remove a filter.' if en else 'Keine Treffer. Kürze den Suchbegriff oder entferne einen Filter.'}</p>
+      <button type="button" class="btn" data-reset>{'Reset filters' if en else 'Filter zurücksetzen'}</button>
+    </div>
+    <button type="button" class="btn" data-more hidden>{'Load more' if en else 'Weitere laden'}</button>
+    <noscript><p>{'Use the category pages above to browse every entry.' if en else 'Über die Kategorieseiten oben erreichst du alle Skripte.'}</p></noscript>
+  </section>
   <div class="script-catalog-foot">
     <p>{'Read the downloaded file and compare its checksum before continuing. Each guide explains where to run the commands and what they change.' if en else 'Lies die heruntergeladene Datei und vergleiche ihre Prüfsumme. Jede Anleitung erklärt, wo du die Befehle ausführst und was sie ändern.'}</p>
-    <p>{info}</p>
-    <p>{'More installers are listed after a real-world test.' if en else 'Weitere Installer kommen nach ihrem Echttest hinzu.'}</p>
-    <a href="{mitmachen}">{'Contribute a script' if en else 'Skript einreichen'}</a>
+    <p><a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">{'LXC installer license (MIT)' if en else 'Lizenz der LXC-Installer (MIT)'}</a></p>
+    <a href="{'../community.html#get-involved' if en else '../community.html#mitmachen'}">{'Suggest a script' if en else 'Skript vorschlagen'}</a>
   </div>
 </div>
 </main>"""
 
 
-def detail(e, en):
+def brotkrumen(en, items):
+    links = "".join(f'<li><a href="{esc(url)}">{esc(name)}</a></li>' for name, url in items[:-1])
+    return (f'<nav class="script-crumbs" aria-label="{"Breadcrumb" if en else "Brotkrumen"}"><ol>'
+            f'{links}<li aria-current="page">{esc(items[-1][0])}</li></ol></nav>')
+
+
+def kategorieseite(entries, key, en):
+    name = KATEGORIEN[key][en]
+    cards = "\n".join(karte(e, en, "../", "h2") for e in
+                      sorted(entries, key=lambda e: display_name(e, en).casefold()))
+    return f"""<main id="{'content' if en else 'inhalt'}">
+<div class="wrap script-catalog">
+  {bereichsnav(en, None, "../")}
+  {brotkrumen(en, [("Nodvard Scripts", "../"), (name, "")])}
+  <header class="page-head">
+    <div class="script-category-title">{symbol(key)}<h1>{esc(name)}</h1></div>
+    <p class="lead">{esc(KATEGORIE_INTRO[key][en])}</p>
+    <a href="../?kategorie={esc(key)}">{'Filter this category in the catalog' if en else 'Diese Kategorie im Katalog filtern'}</a>
+  </header>
+  <ul class="script-grid" aria-label="{esc(name)}">{cards}</ul>
+</div>
+</main>"""
+
+
+
+def detail(e, en, related):
     sid = e["id"]
     name = display_name(e, en)
     L = "en" if en else "de"
@@ -399,7 +560,7 @@ def detail(e, en):
                               else " (veröffentlichte Version, wird beim Installieren ermittelt)")
         rows.append(("Images" if len(image_refs) > 1 else "Image", "<br>".join(image_refs)))
     rows.append(("Download commit" if en else "Download-Commit", f'<a href="{esc(e["stand"])}"><code>{stand[:12]}</code></a>'))
-    rows.append(("Last real test" if en else "Letzter Echttest", f'<time datetime="{e["getestet"]}">{datum(e["getestet"], en)}</time>'))
+    rows.append(("Last real test" if en else "Letzter Echttest", zeit(e["getestet"], en) if e.get("getestet") else "—"))
     for key, labels in (("test_version", ("Getestete Produktversion", "Tested product version")),
                         ("test_proxmox", ("Getestetes Proxmox VE", "Tested Proxmox VE")),
                         ("test_arch", ("Getestete Architektur", "Tested architecture"))):
@@ -432,7 +593,12 @@ def detail(e, en):
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
 """) % sid
-    back = f'<p><a href="./">{"All scripts" if en else "Alle Skripte"}</a></p>'
+    kat = e["kategorie"]
+    crumbs = brotkrumen(en, [("Nodvard Scripts", "./"), (KATEGORIEN[kat][en], f"kategorie/{kat}.html"), (name, "")])
+    related_links = ""
+    if related:
+        related_links = highlights(related, "Similar scripts" if en else "Ähnliche Skripte", en).replace("script-highlight", "script-highlight script-related")
+    back = f'<p class="script-back"><a href="./">← {"Back to catalog" if en else "Zurück zum Katalog"}</a></p>'
     note = '    <p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>\n' if en and not e.get("ct") else ""
     result = outcome(e, en)
     file_label = ("View script" if is_lxc else "View Compose file") if en else ("Skript ansehen" if is_lxc else "Compose-Datei ansehen")
@@ -448,25 +614,25 @@ def detail(e, en):
     if hinweise:
         items = "".join(f"<li>{esc(hinweis)}</li>" for hinweis in hinweise)
         hinweise_html = f"<h2>{'Known notes' if en else 'Bekannte Hinweise'}</h2><ul>{items}</ul>"
-    generator_link = ""
-    if e.get("ct"):
-        label = "Customize the command" if en else "Befehl anpassen"
-        generator_link = f'<p><a href="generator.html?skript={esc(sid)}">{label}</a></p>'
+    label = "Customize in the generator" if en else "Im Generator anpassen"
+    if not e.get("ct"):
+        label = "Open commands in the generator" if en else "Befehle im Generator öffnen"
+    generator_link = f'<a class="btn btn-main" href="generator.html?skript={esc(sid)}">{label}</a>'
     source_link = f'<p><a href="{esc(source)}">{"Documentation" if en else "Dokumentation"}</a></p>' if source else ""
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-detail">
   {bereichsnav(en, None)}
+  {crumbs}
   <header class="page-head">
     {back}
     <h1>{esc(name)}</h1>
     <p class="lead">{esc(beschr)}</p>
-    <p class="script-badges">{abzeichen(e, en)}</p>
+    <div class="script-detail-tools"><p class="script-badges">{symbol(kat)} {abzeichen(e, en)}</p>{generator_link}</div>
 {note}  </header>
   <div class="prose docs">
     <h2>{'Before you start' if en else 'Vor dem Start'}</h2>
     <p><strong>{where}</strong> {changes}</p>
     <ul>{reqs}</ul>
-    {generator_link}
     <div class="script-actions">
       {preparation}
       {command(sid, "download", "Download" if en else "Herunterladen", download, en)}
@@ -480,11 +646,12 @@ def detail(e, en):
     </div>
     <h2>{'At a glance' if en else 'Auf einen Blick'}</h2>
     {facts}
+    {result}
     {source_link}
     {hinweise_html}
-{ablauf}    {result}
+{ablauf}
     <p><a href="{'docs/#how-it-works' if en else 'docs/#ablauf'}">{'Read the LXC installer docs' if en else 'Doku zu den LXC-Installern lesen'}</a></p>
-    {back}
+    {related_links}
   </div>
 </div>
 </main>"""
@@ -495,7 +662,7 @@ def command(sid, key, heading, value, en):
     copy, done = ("Copy", "Copied") if en else ("Kopieren", "Kopiert")
     return f"""<div class="cmd">
       <div class="cmd-head"><span>{heading}</span><span class="sr" role="status"></span><button type="button" aria-label="{copy} – {heading}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
-      <pre><code id="{cid}">{esc(value)}</code></pre>
+      <pre><code id="{cid}"{" data-live-command" if sid == "generator" else ""}>{esc(value)}</code></pre>
     </div>"""
 
 
@@ -516,79 +683,183 @@ def outcome(e, en):
         result = (f'Open <code>http://{host}:8080</code> and get the setup code with <code>docker compose logs nodvard-dock</code>. <a href="{link}">Dock setup</a>' if en
                   else f'Öffne <code>http://{host}:8080</code> und hole den Einrichtungscode mit <code>docker compose logs nodvard-dock</code>. <a href="{link}">Dock einrichten</a>')
     else:
-        result = ("Use the address and first step printed by the installer. For more details, follow the application documentation linked above."
-                  if en else "Nutze die Adresse und den ersten Schritt, die der Installer ausgibt. Weitere Schritte stehen in der oben verlinkten App-Dokumentation.")
+        info = e.get("echttest") or {}
+        if info:
+            port = info["port"]
+            proto = info.get("protokoll", "http")
+            if info.get("ziel") == "loopback":
+                host = "127.0.0.1"
+            else:
+                host = "&lt;container-ip&gt;"
+            prefix = f"{proto}://" if proto in ("http", "https") else ""
+            address = f"<code>{prefix}{host}:{port}{esc(info.get('pfad', ''))}</code>"
+            if sid == "vaultwarden":
+                address = f"<code>{host}:{port}</code>"
+            result = (f"Service address {address}." if en else f"Dienstadresse {address}.")
+            first = e.get("erster_schritt_" + ("en" if en else "de"))
+            result += " " + esc(first) if first else ""
+        else:
+            result = ("Use the address and first step printed by the installer." if en
+                      else "Nutze die Adresse und den ersten Schritt, die der Installer ausgibt.")
     return f"{heading}<p>{result}</p>"
 
 
-def eingabefelder(felder, en, pflicht=False):
-    required = " required" if pflicht else ""
-    return "\n".join(f"""      <div>
+def eingabefelder(felder, en, optional=()):
+    teile = []
+    for name, muster, tastatur, labels, hilfe in felder:
+        default_help = ""
+        if name in optional:
+            default_help = (" Leave blank to choose on the node." if en
+                            else " Leer lassen, um am Knoten auszuwählen.")
+        teile.append(f"""      <div class="script-field">
         <label for="{name}">{labels[en]}</label>
-        <input id="{name}" name="{name}" inputmode="{tastatur}" pattern="{esc(muster)}" aria-describedby="{name}-help"{required}>
-        <small id="{name}-help">{hilfe[en]}</small>
-      </div>""" for name, muster, tastatur, labels, hilfe in felder)
+        <input id="{name}" name="{name}" inputmode="{tastatur}" data-pattern="{esc(muster)}" aria-describedby="{name}-help {name}-error">
+        <small id="{name}-help">{hilfe[en]}{default_help}</small>
+        <small class="script-error" id="{name}-error" aria-live="polite"></small>
+      </div>""")
+    return "\n".join(teile)
 
 
 def generator(eintraege, en):
-    optionen = []
-    for e in sorted(eintraege, key=lambda e: e["name"].casefold()):
-        if not e.get("ct"):
-            continue
-        quelle = esc(e["ansehen"])
-        v = e["vorgaben"]
-        optionen.append(f'<option value="{esc(e["id"])}" data-url="{quelle}" data-cores="{v["cores"]}" '
-                        f'data-memory="{v["memory"]}" data-disk="{v["disk"]}">{esc(e["name"])}</option>')
-    intro = ("Set the values for an LXC installer. Then copy the command into the Proxmox node's shell."
-             if en else "Setze die Werte für einen LXC-Installer. Kopiere danach den Befehl in die Shell des Proxmox-Knotens.")
-    pruefung = ("The installer checks on the node whether the CT ID is available and the storage supports the required content."
-                if en else "Der Installer prüft am Knoten, ob die CT-ID frei ist und die gewählten Speicher die nötigen Inhalte unterstützen.")
-    dhcp = ("Leave all three fields empty to use IPv4 DHCP."
-            if en else "Lass alle drei Felder leer, um IPv4-DHCP zu verwenden.")
-    ip_fehlt = ("Enter a static IPv4 address to use a gateway or name server."
-                if en else "Gib eine feste IPv4-Adresse an, um Gateway oder Nameserver zu setzen.")
-    gateway_falsch = ("Enter a different IPv4 address in the same subnet."
-                      if en else "Gib eine andere IPv4-Adresse im selben Subnetz ein.")
-    host_falsch = ("Enter a host address. The network and broadcast addresses are reserved for prefixes below /31."
-                   if en else "Gib eine Hostadresse ein. Bei Präfixen unter /31 sind Netz- und Broadcastadresse reserviert.")
+    groups = []
+    for kat, labels in KATEGORIEN.items():
+        links = "".join(f'<li><a href="{esc(e["id"])}.html">{esc(display_name(e, en))}</a></li>'
+                        for e in eintraege if e["kategorie"] == kat)
+        if links:
+            groups.append(f'<details><summary>{labels[en]}</summary><ul>{links}</ul></details>')
+    intro = ("Choose a script and prepare the commands for your installation."
+             if en else "Wähle ein Skript und bereite die Befehle für deine Installation vor.")
+    pruefung = ("The installer checks the CT ID and available storage on the node. It prompts for these values if you leave them blank."
+                if en else "Der Installer prüft die CT-ID und den verfügbaren Speicher am Knoten. Leere Werte fragt er dort ab.")
+    network_msg = {
+        "required": ("Gib einen Wert ein.", "Enter a value."),
+        "subnet": ("Gib eine andere IPv4-Adresse im selben Subnetz ein.", "Enter a different IPv4 address in the same subnet."),
+        "host": ("Gib eine Hostadresse ein. Netz- und Broadcastadressen sind bei Präfixen unter /31 reserviert.",
+                 "Enter a host address. Network and broadcast addresses are reserved for prefixes below /31."),
+    }
+    messages = " ".join(f'data-{key}="{label[en]}"' for key, label in network_msg.items())
+    steps = []
+    step_labels = {
+        "prepare": ("Ordner vorbereiten", "Prepare the folder"),
+        "download": ("Herunterladen", "Download"),
+        "review": ("Ansehen", "Review"),
+        "dry": ("Probelauf", "Dry run"),
+        "start": ("Starten", "Start"),
+    }
+    for key, label in step_labels.items():
+        source = (f'<p><a data-generator-source href="./">{"View source file" if en else "Quelldatei ansehen"}</a></p>'
+                  if key == "review" else "")
+        dry_label = ' data-dry-label="' + ("Start (dry run)" if en else "Starten (Trockenlauf)") + '"' if key == "start" else ""
+        steps.append(f'<li data-step="{key}"{dry_label}>{command("generator", key, label[en], "", en)}{source}</li>')
+    optional = ("NS_CTID", "NS_STORAGE", "NS_TEMPLATE_STORAGE")
     return f"""<main id="{'content' if en else 'inhalt'}">
-<div class="wrap script-guide">
+<div class="wrap script-guide script-generator">
   {bereichsnav(en, "generator.html")}
   <header class="page-head">
-    <h1>{'LXC command generator' if en else 'LXC-Befehlsgenerator'}</h1>
+    <h1>{'Command generator' if en else 'Befehlsgenerator'}</h1>
     <p class="lead">{intro}</p>
   </header>
-  <noscript><p>{'The generator requires JavaScript. See the catalog for standard commands and the docs for configuration variables.'
-                  if en else 'Der Generator braucht JavaScript. Standardbefehle findest du im Katalog und die Variablen in der Doku.'}</p></noscript>
-  <form class="script-form" data-generator hidden autocomplete="off">
-    <div>
-      <label for="generator-skript">{'Script' if en else 'Skript'}</label>
-      <select id="generator-skript" name="skript" required>{''.join(optionen)}</select>
-      <small><a data-generator-detail href="./">{'Script details and checksum' if en else 'Skriptdetails und Prüfsumme'}</a></small>
+  <noscript>
+    <p>{'Choose a category and script for the standard commands and instructions.' if en else 'Wähle eine Kategorie und ein Skript für die Standardbefehle und die Anleitung.'}</p>
+    <div class="script-fallback">{''.join(groups)}</div>
+  </noscript>
+  <div class="script-picker" data-picker hidden>
+    <div class="script-combobox">
+      <label for="generator-search">{'Search scripts' if en else 'Skript suchen'}</label>
+      <input id="generator-search" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="generator-suggestions" aria-expanded="false" aria-describedby="generator-matches"
+             placeholder="{'Name, category, port or image' if en else 'Name, Kategorie, Port oder Image'}" autocomplete="off" spellcheck="false">
+      <div class="script-suggestions" id="generator-suggestions" role="listbox" aria-label="{'Script suggestions' if en else 'Skriptvorschläge'}" hidden></div>
+      <p class="sr" id="generator-matches" role="status" data-matches="{{n}} {'suggestions' if en else 'Vorschläge'}"
+         data-no-matches="{'No matching scripts.' if en else 'Keine passenden Skripte.'}"></p>
     </div>
-    <fieldset aria-describedby="generator-checks">
-      <legend>{'Container settings' if en else 'Container-Einstellungen'}</legend>
-{eingabefelder(FELDER, en, pflicht=True)}
-    </fieldset>
-    <fieldset aria-describedby="generator-dhcp" data-network data-ip-missing="{esc(ip_fehlt)}"
-      data-gateway-subnet="{esc(gateway_falsch)}" data-host-address="{esc(host_falsch)}">
-      <legend>{'IPv4 network' if en else 'IPv4-Netzwerk'}</legend>
-      <p class="note-small" id="generator-dhcp">{dhcp}</p>
+    <details class="script-picker-category">
+      <summary>{'Choose by category' if en else 'Nach Kategorie wählen'}</summary>
+      <div>
+        <label for="generator-category">{'Category' if en else 'Kategorie'}</label>
+        <select id="generator-category"><option value="">{'Choose a category' if en else 'Kategorie wählen'}</option></select>
+        <label for="generator-option">{'Script' if en else 'Skript'}</label>
+        <select id="generator-option" disabled><option value="">{'Choose a script' if en else 'Skript wählen'}</option></select>
+      </div>
+    </details>
+  </div>
+  <div class="script-generator-layout" data-generator-layout hidden>
+    <section class="script-selection" aria-label="{'Selected script' if en else 'Gewähltes Skript'}">
+      <div class="script-card-title">{symbol()}<div>
+        <p class="script-kat" data-selected="category"></p><h2 data-selected="name"></h2>
+      </div><span class="script-badge" data-selected="type"></span></div>
+      <p data-selected="description"></p>
+      <dl class="script-facts">
+        <div><dt>{'Resource defaults' if en else 'Ressourcenvorgaben'}</dt><dd data-selected="resource"></dd></div>
+        <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
+        <div><dt>{'Last real test' if en else 'Letzter Echttest'}</dt><dd data-selected="testDate"></dd></div>
+      </dl>
+      <p data-standard hidden>{'This entry uses the standard commands from its guide.' if en else 'Dieser Eintrag verwendet die Standardbefehle aus der Anleitung.'}</p>
+      <a data-generator-detail href="./">{'Guide and checksum' if en else 'Anleitung und Prüfsumme'}</a>
+    </section>
+    <form class="script-form" data-generator {messages} autocomplete="off" novalidate>
+      <div class="script-form-head">
+        <h2>{'Installation settings' if en else 'Installationseinstellungen'}</h2>
+        <div class="script-setting-tools">
+          <a href="#generator-befehle">{'Jump to commands' if en else 'Zu den Befehlen'}</a>
+          <button type="button" class="btn" data-generator-reset>{'Reset to defaults' if en else 'Auf Vorgaben zurücksetzen'}</button>
+        </div>
+      </div>
+      <fieldset>
+        <legend>{'Basics' if en else 'Grundlagen'}</legend>
+{eingabefelder(FELDER[:2], en, optional)}
+      </fieldset>
+      <fieldset>
+        <legend>{'Resources' if en else 'Ressourcen'}</legend>
+{eingabefelder(FELDER[2:5], en)}
+      </fieldset>
+      <fieldset data-network>
+        <legend>{'Network' if en else 'Netzwerk'}</legend>
+        <div class="script-field">
+          <label for="generator-ip-mode">{'IPv4 configuration' if en else 'IPv4-Konfiguration'}</label>
+          <select id="generator-ip-mode"><option value="dhcp">DHCP</option><option value="static">{'Static IP' if en else 'Feste IP'}</option></select>
+        </div>
+{eingabefelder(FELDER[5:6], en)}
+        <div class="script-network-fields" data-static hidden>
 {eingabefelder(NETZWERKFELDER, en)}
-    </fieldset>
-    <p class="note-small" id="generator-checks">{pruefung}</p>
-    <button type="submit" class="btn btn-main">{'Generate command' if en else 'Befehl erzeugen'}</button>
-  </form>
-  <div class="script-output" data-generator-output hidden>
-    <h2 tabindex="-1">{'Installation command' if en else 'Installationsbefehl'}</h2>
-    <div class="cmd">
-      <div class="cmd-head"><span>Proxmox VE</span><span class="sr" role="status"></span><button type="button" data-copy="generator-command" data-done="{'Copied' if en else 'Kopiert'}" hidden>{'Copy' if en else 'Kopieren'}</button></div>
-      <pre tabindex="0"><code id="generator-command"></code></pre>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{'Storage' if en else 'Speicher'}</legend>
+{eingabefelder(FELDER[6:], en, optional)}
+      </fieldset>
+      <fieldset>
+        <legend>{'Advanced' if en else 'Erweitert'}</legend>
+        <div class="script-field">
+          <label class="script-check" for="NS_DRY_RUN"><input type="checkbox" id="NS_DRY_RUN" name="NS_DRY_RUN" value="1">
+            {'Use dry run for the start command' if en else 'Startbefehl als Trockenlauf ausgeben'}</label>
+        </div>
+        <div class="script-field">
+          <label for="NS_REMOVE_ON_ERROR">{'Cleanup on failure' if en else 'Aufräumen bei Fehler'}</label>
+          <select id="NS_REMOVE_ON_ERROR" name="NS_REMOVE_ON_ERROR">
+            <option value="">{'Ask in the terminal' if en else 'Im Terminal nachfragen'}</option>
+            <option value="0">{'Keep the container' if en else 'Container behalten'}</option>
+            <option value="1">{'Remove the new container' if en else 'Neuen Container entfernen'}</option>
+          </select>
+        </div>
+        <div class="script-app-fields" data-app-fields></div>
+      </fieldset>
+      <p class="note-small">{pruefung}</p>
+    </form>
+    <div class="script-output" id="generator-befehle" tabindex="-1">
+      <h2>{'Installation commands' if en else 'Installationsbefehle'}</h2>
+      <p data-proxmox><strong>{'Run on the Proxmox node as root.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</strong></p>
+      <p data-docker hidden><strong>{'Run on the Docker host in a shell with Docker Compose access.' if en else 'Auf dem Docker-Host in einer Shell mit Docker-Compose-Zugriff ausführen.'}</strong></p>
+      <p data-invalid-command role="status" hidden>{'Correct the highlighted fields to see the dry run and start commands.' if en else 'Korrigiere die markierten Felder, um Probelauf und Startbefehl zu sehen.'}</p>
+      <ol class="script-command-list">{''.join(steps)}</ol>
+      <p class="script-share"><a data-share href="./">{'Link to these settings' if en else 'Link zu diesen Einstellungen'}</a>
+      <span>{'The address contains these settings. Share it only if the values can be public.' if en else 'Die Adresse enthält diese Einstellungen. Teile sie nur, wenn die Werte öffentlich sein dürfen.'}</span></p>
     </div>
   </div>
-  <p><a href="{'docs/#dry-run' if en else 'docs/#trockenlauf'}">{'Variables and dry run in the docs' if en else 'Variablen und Trockenlauf in der Doku'}</a></p>
+  <p class="script-generator-docs"><a href="{'docs/#dry-run' if en else 'docs/#trockenlauf'}">{'Variables and dry run in the docs' if en else 'Variablen und Trockenlauf in der Doku'}</a></p>
 </div>
 </main>"""
+
 
 
 def doku(en):
@@ -611,7 +882,9 @@ def sitemap_eintrag(sm, url):
 def main():
     katalog = json.loads(rd("scripts/katalog.json"))
     skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
-    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet") is not None]
+    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
+    beliebt = katalog.get("beliebte_einstiege", []) if isinstance(katalog, dict) else []
+    kategorien = {kat: [e for e in eintraege if e["kategorie"] == kat] for kat in KATEGORIEN}
     sm = rd("sitemap.xml")
     for en in (False, True):
         pre = "en/" if en else ""
@@ -623,12 +896,25 @@ def main():
                 if en else "Installationsskripte für Nodvard Deck, Dock und Homelab-Apps mit Befehl zum Kopieren, Anforderungen, Ports und Datum des letzten Echttests.")
         crumbs = [("Nodvard Deck", BASE + pre), ("Nodvard Scripts", url)]
         seite_rahmen(pre + "scripts/index.html", url, alt, title, desc, crumbs,
-                     uebersicht(eintraege, en), en, skript="scripts.js", abschnitt="")
+                     uebersicht(eintraege, en, beliebt), en, skript="scripts.js", abschnitt="")
+        seiten_index(eintraege, en, pre)
+        for kat, entries in kategorien.items():
+            ziel = f"kategorie/{kat}.html"
+            if not entries:
+                datei = R / pre / "scripts" / ziel
+                if datei.is_file():
+                    datei.unlink()
+                    sm = re.sub(r"\s*<url>\s*<loc>" + re.escape(url + ziel) + r"</loc>.*?</url>", "", sm, flags=re.S)
+                continue
+            name = KATEGORIEN[kat][en]
+            seite_rahmen(pre + "scripts/" + ziel, url + ziel, alt + ziel, f"{name} | Nodvard Scripts",
+                         KATEGORIE_INTRO[kat][en], crumbs + [(name, url + ziel)], kategorieseite(entries, kat, en), en)
+            sm = sitemap_eintrag(sm, url + ziel)
         for ziel, datei, inhalt, js, titel, beschreibung in (
             ("generator.html", "generator.html", generator(eintraege, en), "scripts.js",
-             ("LXC-Befehlsgenerator", "LXC command generator"),
-             ("Erzeuge einen Installationsbefehl mit deinen Werten für Proxmox VE.",
-              "Build an LXC installation command with your settings for Proxmox VE.")),
+             ("Befehlsgenerator", "Command generator"),
+             ("Bereite die Installationsbefehle für dein Homelab vor.",
+              "Prepare installation commands for your homelab.")),
             ("docs/", "docs/index.html", doku(en), None,
              ("Doku zu Nodvard Scripts", "Nodvard Scripts documentation"),
              ("Voraussetzungen, Variablen, Trockenlauf, Updates und Fehlersuche für die LXC-Installer.",
@@ -650,12 +936,17 @@ def main():
             ddesc = (e["beschreibung_" + ("en" if en else "de")] + (" Command, requirements, ports and checksum." if en else " Befehl, Anforderungen, Ports und Prüfsumme."))[:155]
             durl = f"{url}{e['id']}.html"
             dalt = f"{alt}{e['id']}.html"
+            kat = e["kategorie"]
+            related = sorted((other for other in kategorien[kat] if other is not e),
+                             key=lambda other: display_name(other, en).casefold())[:4]
             seite_rahmen(f"{pre}scripts/{e['id']}.html", durl, dalt, dtitle, ddesc,
-                         crumbs + [(name, durl)], detail(e, en), en)
+                         crumbs + [(KATEGORIEN[kat][en], f"{url}kategorie/{kat}.html"), (name, durl)],
+                         detail(e, en, related), en)
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
     wr("sitemap.xml", sm)
     print(f"{len(eintraege)} Skripte, Seiten erzeugt")
 
 
-main()
+if __name__ == "__main__":
+    main()

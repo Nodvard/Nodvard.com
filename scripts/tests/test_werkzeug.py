@@ -15,12 +15,12 @@ sys.path.insert(0, str(SCRIPTS / "werkzeug"))
 import echttest_daten
 import katalog_testdatum
 import versionen_pruefen as versionen
-from katalog_daten import atomar_schreiben, installer, katalog_text, lesen, sha256
+from katalog_daten import atomar_schreiben, installer, katalog_text, lesen, sha256, skripte
 
 
 class KatalogTests(unittest.TestCase):
     def test_katalog_und_alle_installer(self):
-        katalog = lesen(SCRIPTS / "katalog.json")
+        katalog = skripte(lesen(SCRIPTS / "katalog.json"))
         ids = [e["id"] for e in katalog]
         self.assertEqual(len(ids), len(set(ids)))
         lokal = {e["id"] for e in katalog if installer(e)}
@@ -118,7 +118,7 @@ class WerkzeugeTests(unittest.TestCase):
         shutil.copytree(SCRIPTS / "lib", self.scripts / "lib")
         self.katalog_pfad = self.scripts / "katalog.json"
         # Echte Testdaten zurücksetzen, damit die Tests nicht vom Katalogstand abhängen.
-        eintraege = [e | {"getestet": None} for e in lesen(SCRIPTS / "katalog.json")]
+        eintraege = [e | {"getestet": None} for e in skripte(lesen(SCRIPTS / "katalog.json"))]
         atomar_schreiben(self.katalog_pfad, katalog_text(eintraege))
         self.katalog = {e["id"]: e for e in lesen(self.katalog_pfad)}
 
@@ -135,7 +135,8 @@ class WerkzeugeTests(unittest.TestCase):
 
     def test_patch_ist_anwendbar_und_aktualisiert_beide_images(self):
         self.katalog["paperless-ngx"]["getestet"] = "2026-11-29"
-        self.katalog_pfad.write_text(katalog_text(list(self.katalog.values())), encoding="utf-8", newline="\n")
+        catalog = {"beliebte_einstiege": ["pihole"], "skripte": list(self.katalog.values())}
+        self.katalog_pfad.write_text(katalog_text(catalog), encoding="utf-8", newline="\n")
         before = self.katalog_pfad.read_bytes()
         bericht, diff, fehler = versionen.pruefen(self.wurzel, self.fake_tags)
         self.assertFalse(fehler, bericht)
@@ -144,7 +145,9 @@ class WerkzeugeTests(unittest.TestCase):
         self.assertEqual(self.katalog_pfad.read_bytes(), before)
         subprocess.run(["git", "-c", "core.autocrlf=false", "apply", "--check", "-"], input=diff.encode(), cwd=self.wurzel, check=True)
         subprocess.run(["git", "-c", "core.autocrlf=false", "apply", "-"], input=diff.encode(), cwd=self.wurzel, check=True)
-        neu = {e["id"]: e for e in lesen(self.katalog_pfad)}
+        patched_catalog = lesen(self.katalog_pfad)
+        self.assertEqual(patched_catalog["beliebte_einstiege"], ["pihole"])
+        neu = {e["id"]: e for e in skripte(patched_catalog)}
         eintrag = neu["paperless-ngx"]
         self.assertEqual(eintrag["version"], "3.6.0")
         self.assertEqual(eintrag["nebenimages"][0]["version"], "18.8")

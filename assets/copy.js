@@ -50,7 +50,7 @@ document.querySelectorAll(".cmd pre code").forEach(function (code) {
     code.classList.add("cmd-formatted");
   }
   formatLines();
-  if (code.id === "generator-command") {
+  if (code.hasAttribute("data-live-command")) {
     new MutationObserver(formatLines).observe(code, { childList: true });
   }
 });

@@ -15,6 +15,11 @@ def lesen(pfad):
     return json.loads(pfad.read_text(encoding="utf-8"))
 
 
+def skripte(katalog):
+    """Unterstützt auch Katalogdateien im bisherigen Listenformat."""
+    return katalog["skripte"] if isinstance(katalog, dict) else katalog
+
+
 def sha256(daten):
     return hashlib.sha256(daten).hexdigest()
 

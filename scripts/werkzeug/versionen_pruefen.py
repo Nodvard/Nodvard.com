@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from katalog_daten import WURZEL, atomar_schreiben, installer, katalog_text, sha256
+from katalog_daten import WURZEL, atomar_schreiben, installer, katalog_text, sha256, skripte
 
 REGISTRY = {
     "docker.io": ("registry-1.docker.io", "auth.docker.io"),
@@ -145,7 +145,7 @@ def pruefen(wurzel, tags_abfragen=registry_tags):
     neu = copy.deepcopy(katalog)
     bericht, patch, cache = [], [], {}
     fehler = False
-    for eintrag in neu:
+    for eintrag in skripte(neu):
         app = eintrag["id"]
         pfad = installer(eintrag)
         aenderungen = []

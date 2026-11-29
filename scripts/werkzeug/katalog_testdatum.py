@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from echttest_daten import http_ok
-from katalog_daten import WURZEL, atomar_schreiben, installer, katalog_text, lesen, sha256
+from katalog_daten import WURZEL, atomar_schreiben, installer, katalog_text, lesen, sha256, skripte
 
 
 def aktualisieren(wurzel, ergebnis):
@@ -14,7 +14,7 @@ def aktualisieren(wurzel, ergebnis):
         raise ValueError("Unbekanntes Echttest-Format")
     pfad = wurzel / "scripts/katalog.json"
     katalog = lesen(pfad)
-    lokal = {e["id"]: e for e in katalog if installer(e)}
+    lokal = {e["id"]: e for e in skripte(katalog) if installer(e)}
     lib_hash = sha256((wurzel / "scripts/lib/lxc.sh").read_bytes())
     aktualisiert, uebersprungen = [], []
     for test in ergebnis["apps"]:

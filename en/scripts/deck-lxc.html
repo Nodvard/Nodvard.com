@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Deck in a Proxmox container","item":"https://nodvard.com/en/scripts/deck-lxc.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=ux2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard","item":"https://nodvard.com/en/scripts/kategorie/nodvard.html"},{"@type":"ListItem","position":4,"name":"Deck in a Proxmox container","item":"https://nodvard.com/en/scripts/deck-lxc.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -48,18 +48,18 @@
 <main id="content">
 <div class="wrap script-detail">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
+  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/nodvard.html">Nodvard</a></li><li aria-current="page">Deck in a Proxmox container</li></ol></nav>
   <header class="page-head">
-    <p><a href="./">All scripts</a></p>
+    <p class="script-back"><a href="./">← Back to catalog</a></p>
     <h1>Deck in a Proxmox container</h1>
     <p class="lead">Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.</p>
-    <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+    <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg> <span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=deck-lxc">Open commands in the generator</a></div>
     <p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>
   </header>
   <div class="prose docs">
     <h2>Before you start</h2>
     <p><strong>Run as root in the shell of the Proxmox node.</strong> Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
     <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Architecture: that of the node, the Debian template is chosen to match</li></ul>
-
     <div class="script-actions">
 
       <div class="cmd">
@@ -91,11 +91,12 @@
     </div>
     <h2>At a glance</h2>
     <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Defaults</dt><dd>2 cores, 2 GiB RAM, 16 GiB disk</dd></div><div><dt>Image</dt><dd><code>ghcr.io/nodvard/deck</code> (published version, determined during installation)</dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/nodvard/deck/commit/a478f7546490d42a0ae8ad608190209d19605637"><code>a478f7546490</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Tested product version</dt><dd>Deck 0.15.0</dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+    <h2>After installation</h2><p>Open <code>http://&lt;container-ip&gt;:8080</code>. Get the setup code with <code>pct exec &lt;CTID&gt; -- sh -c 'cd /opt/nodvard-deck &amp;&amp; docker compose logs nodvard-deck'</code>, then <a href="../get-started.html#in-your-browser">follow the setup wizard</a>.</p>
     <p><a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Documentation</a></p>
 
-    <h2>After installation</h2><p>Open <code>http://&lt;container-ip&gt;:8080</code>. Get the setup code with <code>pct exec &lt;CTID&gt; -- sh -c 'cd /opt/nodvard-deck &amp;&amp; docker compose logs nodvard-deck'</code>, then <a href="../get-started.html#in-your-browser">follow the setup wizard</a>.</p>
+
     <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
-    <p><a href="./">All scripts</a></p>
+    <section class="script-highlight script-related"><h2>Similar scripts</h2><ul><li><a href="deck-compose.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg><span><strong>Deck with Docker Compose</strong><small>Docker Compose</small></span></a></li><li><a href="dock-compose.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg><span><strong>Dock with Docker Compose</strong><small>Docker Compose</small></span></a></li></ul></section>
   </div>
 </div>
 </main>

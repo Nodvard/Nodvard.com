@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="netzwerk" viewBox="0 0 24 24"><path d="M12 7v4m-7 6v-6h14v6"/><rect x="9" y="2.5" width="6" height="4.5" rx="1"/><rect x="2" y="17" width="6" height="4.5" rx="1"/><rect x="16" y="17" width="6" height="4.5" rx="1"/></symbol>
+  <symbol id="sicherheit" viewBox="0 0 24 24"><path d="M12 2.5 4 6v5c0 4.5 3 8 8 10.5 5-2.5 8-6 8-10.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="ueberwachung" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M5.5 12h3l2-4 3 8 2-4h3"/></symbol>
+  <symbol id="medien" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="smart-home" viewBox="0 0 24 24"><path d="m2.5 11 9.5-8 9.5 8M5 9.5V21h14V9.5m-7 1.5-2 5h4l-2 3"/></symbol>
+  <symbol id="entwicklung" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></symbol>
+  <symbol id="dateien" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="dokumente" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21H6zm8 0V7h4M9 11h6m-6 4h6"/></symbol>
+  <symbol id="dashboards" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18m-9 0v12"/></symbol>
+  <symbol id="container" viewBox="0 0 24 24"><path d="m12 2.5 8 4.5v10l-8 4.5L4 17V7zm-8 4.5 8 4.5 8-4.5m-8 4.5v10m-4-17 8 4.5"/></symbol>
+  <symbol id="datenbanken" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13a8 3 0 0 0 16 0v-13M4 12a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="ki" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 6V3m6 3V3M9 21v-3m6 3v-3M3 9h3m-3 6h3m12-6h3m-3 6h3m-11-5h4v4h-4z"/></symbol>
+  <symbol id="downloads" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4m-12 5v4h16v-4"/></symbol>
+  <symbol id="backup" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7m-3-6h5M2 6v5m10-4v5l3 2"/></symbol>
+  <symbol id="spieleserver" viewBox="0 0 24 24"><path d="M7 7h10c3 0 4 3 4.5 7.5.3 3.5-2.5 4-4.5 2L15.5 15h-7L7 16.5c-2 2-4.8 1.5-4.5-2C3 10 4 7 7 7zM5.5 11.5h5M8 9v5m7.5-3h.1m2.4 2h.1"/></symbol>
+  <symbol id="proxy" viewBox="0 0 24 24"><path d="M3 12h6m6 0h6m-4-7h4m-4 14h4M9 12l5-7h3m-8 7 5 7h3"/></symbol>
+  <symbol id="nodvard" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="6" rx="1.5"/><rect x="3" y="13.5" width="18" height="6" rx="1.5"/><path d="M6.5 7.5h2m-2 9h2m6-9h3m-3 9h3"/></symbol>
+</svg>

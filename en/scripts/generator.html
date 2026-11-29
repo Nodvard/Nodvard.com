@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LXC command generator | Nodvard Scripts</title>
-<meta name="description" content="Build an LXC installation command with your settings for Proxmox VE.">
+<title>Command generator | Nodvard Scripts</title>
+<meta name="description" content="Prepare installation commands for your homelab.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/generator.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/generator.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/generator.html">
@@ -12,23 +12,23 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="LXC command generator | Nodvard Scripts">
-<meta property="og:description" content="Build an LXC installation command with your settings for Proxmox VE.">
+<meta property="og:title" content="Command generator | Nodvard Scripts">
+<meta property="og:description" content="Prepare installation commands for your homelab.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/generator.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: LXC command generator | Nodvard Scripts">
+<meta property="og:image:alt" content="Preview image: Command generator | Nodvard Scripts">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LXC command generator | Nodvard Scripts">
-<meta name="twitter:description" content="Build an LXC installation command with your settings for Proxmox VE.">
+<meta name="twitter:title" content="Command generator | Nodvard Scripts">
+<meta name="twitter:description" content="Prepare installation commands for your homelab.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150e">
+<link rel="stylesheet" href="../../assets/site.css?v=ux2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/en/scripts/generator.html"}]}</script>
 </head>
 <body>
@@ -46,93 +46,186 @@
   </div>
 </header>
 <main id="content">
-<div class="wrap script-guide">
+<div class="wrap script-guide script-generator">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html" aria-current="page">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
   <header class="page-head">
-    <h1>LXC command generator</h1>
-    <p class="lead">Set the values for an LXC installer. Then copy the command into the Proxmox node's shell.</p>
+    <h1>Command generator</h1>
+    <p class="lead">Choose a script and prepare the commands for your installation.</p>
   </header>
-  <noscript><p>The generator requires JavaScript. See the catalog for standard commands and the docs for configuration variables.</p></noscript>
-  <form class="script-form" data-generator hidden autocomplete="off">
-    <div>
-      <label for="generator-skript">Script</label>
-      <select id="generator-skript" name="skript" required><option value="adguard-home" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/adguard-home.sh" data-cores="1" data-memory="512" data-disk="8">AdGuard Home</option><option value="audiobookshelf" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/audiobookshelf.sh" data-cores="2" data-memory="2048" data-disk="24">Audiobookshelf</option><option value="dockge" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/dockge.sh" data-cores="1" data-memory="1024" data-disk="12">Dockge</option><option value="mosquitto" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/mosquitto.sh" data-cores="1" data-memory="512" data-disk="8">Eclipse Mosquitto</option><option value="forgejo" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/forgejo.sh" data-cores="2" data-memory="2048" data-disk="20">Forgejo</option><option value="grafana" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/grafana.sh" data-cores="1" data-memory="1024" data-disk="12">Grafana</option><option value="home-assistant" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/home-assistant.sh" data-cores="2" data-memory="3072" data-disk="24">Home Assistant</option><option value="homepage" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/homepage.sh" data-cores="1" data-memory="512" data-disk="8">Homepage</option><option value="influxdb" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/influxdb.sh" data-cores="2" data-memory="2048" data-disk="24">InfluxDB</option><option value="jellyfin" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/jellyfin.sh" data-cores="2" data-memory="4096" data-disk="32">Jellyfin</option><option value="kopia" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/kopia.sh" data-cores="2" data-memory="2048" data-disk="32">Kopia Repository Server</option><option value="mariadb" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/mariadb.sh" data-cores="2" data-memory="2048" data-disk="16">MariaDB</option><option value="minecraft" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/minecraft.sh" data-cores="4" data-memory="6144" data-disk="24">Minecraft Java Edition</option><option value="navidrome" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/navidrome.sh" data-cores="1" data-memory="1024" data-disk="16">Navidrome</option><option value="nextcloud" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/nextcloud.sh" data-cores="2" data-memory="3072" data-disk="32">Nextcloud</option><option value="nginx-proxy-manager" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/nginx-proxy-manager.sh" data-cores="1" data-memory="1024" data-disk="10">Nginx Proxy Manager</option><option value="node-red" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/node-red.sh" data-cores="1" data-memory="1024" data-disk="12">Node-RED</option><option value="ollama" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/ollama.sh" data-cores="4" data-memory="8192" data-disk="40">Ollama + Open WebUI</option><option value="paperless-ngx" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/paperless-ngx.sh" data-cores="2" data-memory="3072" data-disk="24">Paperless-ngx</option><option value="pihole" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/pihole.sh" data-cores="1" data-memory="1024" data-disk="8">Pi-hole</option><option value="postgres" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/postgres.sh" data-cores="2" data-memory="2048" data-disk="16">PostgreSQL</option><option value="prometheus" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/prometheus.sh" data-cores="2" data-memory="2048" data-disk="24">Prometheus</option><option value="qbittorrent" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/qbittorrent.sh" data-cores="1" data-memory="1024" data-disk="32">qBittorrent</option><option value="syncthing" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/syncthing.sh" data-cores="1" data-memory="1024" data-disk="16">Syncthing</option><option value="traefik" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/traefik.sh" data-cores="1" data-memory="1024" data-disk="8">Traefik</option><option value="uptime-kuma" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/uptime-kuma.sh" data-cores="1" data-memory="1024" data-disk="10">Uptime Kuma</option><option value="vaultwarden" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/vaultwarden.sh" data-cores="1" data-memory="1024" data-disk="8">Vaultwarden</option><option value="zigbee2mqtt" data-url="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/zigbee2mqtt.sh" data-cores="1" data-memory="1024" data-disk="10">Zigbee2MQTT</option></select>
-      <small><a data-generator-detail href="./">Script details and checksum</a></small>
+  <noscript>
+    <p>Choose a category and script for the standard commands and instructions.</p>
+    <div class="script-fallback"><details><summary>Networking</summary><ul><li><a href="pihole.html">Pi-hole</a></li><li><a href="adguard-home.html">AdGuard Home</a></li><li><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></li></ul></details><details><summary>Security</summary><ul><li><a href="vaultwarden.html">Vaultwarden</a></li></ul></details><details><summary>Monitoring</summary><ul><li><a href="uptime-kuma.html">Uptime Kuma</a></li><li><a href="prometheus.html">Prometheus</a></li></ul></details><details><summary>Media</summary><ul><li><a href="jellyfin.html">Jellyfin</a></li><li><a href="audiobookshelf.html">Audiobookshelf</a></li><li><a href="navidrome.html">Navidrome</a></li></ul></details><details><summary>Smart home</summary><ul><li><a href="home-assistant.html">Home Assistant</a></li><li><a href="mosquitto.html">Eclipse Mosquitto</a></li><li><a href="node-red.html">Node-RED</a></li><li><a href="zigbee2mqtt.html">Zigbee2MQTT</a></li></ul></details><details><summary>Development</summary><ul><li><a href="forgejo.html">Forgejo</a></li></ul></details><details><summary>Files</summary><ul><li><a href="nextcloud.html">Nextcloud</a></li><li><a href="syncthing.html">Syncthing</a></li></ul></details><details><summary>Documents</summary><ul><li><a href="paperless-ngx.html">Paperless-ngx</a></li></ul></details><details><summary>Dashboards</summary><ul><li><a href="homepage.html">Homepage</a></li><li><a href="grafana.html">Grafana</a></li></ul></details><details><summary>Containers</summary><ul><li><a href="dockge.html">Dockge</a></li></ul></details><details><summary>Databases</summary><ul><li><a href="influxdb.html">InfluxDB</a></li><li><a href="postgres.html">PostgreSQL</a></li><li><a href="mariadb.html">MariaDB</a></li></ul></details><details><summary>AI</summary><ul><li><a href="ollama.html">Ollama + Open WebUI</a></li></ul></details><details><summary>Downloads</summary><ul><li><a href="qbittorrent.html">qBittorrent</a></li></ul></details><details><summary>Backup</summary><ul><li><a href="kopia.html">Kopia Repository Server</a></li></ul></details><details><summary>Game servers</summary><ul><li><a href="minecraft.html">Minecraft Java Edition</a></li></ul></details><details><summary>Proxy</summary><ul><li><a href="traefik.html">Traefik</a></li></ul></details><details><summary>Nodvard</summary><ul><li><a href="deck-lxc.html">Deck in a Proxmox container</a></li><li><a href="deck-compose.html">Deck with Docker Compose</a></li><li><a href="dock-compose.html">Dock with Docker Compose</a></li></ul></details></div>
+  </noscript>
+  <div class="script-picker" data-picker hidden>
+    <div class="script-combobox">
+      <label for="generator-search">Search scripts</label>
+      <input id="generator-search" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="generator-suggestions" aria-expanded="false" aria-describedby="generator-matches"
+             placeholder="Name, category, port or image" autocomplete="off" spellcheck="false">
+      <div class="script-suggestions" id="generator-suggestions" role="listbox" aria-label="Script suggestions" hidden></div>
+      <p class="sr" id="generator-matches" role="status" data-matches="{n} suggestions"
+         data-no-matches="No matching scripts."></p>
     </div>
-    <fieldset aria-describedby="generator-checks">
-      <legend>Container settings</legend>
+    <details class="script-picker-category">
+      <summary>Choose by category</summary>
       <div>
+        <label for="generator-category">Category</label>
+        <select id="generator-category"><option value="">Choose a category</option></select>
+        <label for="generator-option">Script</label>
+        <select id="generator-option" disabled><option value="">Choose a script</option></select>
+      </div>
+    </details>
+  </div>
+  <div class="script-generator-layout" data-generator-layout hidden>
+    <section class="script-selection" aria-label="Selected script">
+      <div class="script-card-title"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href=""></use></svg><div>
+        <p class="script-kat" data-selected="category"></p><h2 data-selected="name"></h2>
+      </div><span class="script-badge" data-selected="type"></span></div>
+      <p data-selected="description"></p>
+      <dl class="script-facts">
+        <div><dt>Resource defaults</dt><dd data-selected="resource"></dd></div>
+        <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
+        <div><dt>Last real test</dt><dd data-selected="testDate"></dd></div>
+      </dl>
+      <p data-standard hidden>This entry uses the standard commands from its guide.</p>
+      <a data-generator-detail href="./">Guide and checksum</a>
+    </section>
+    <form class="script-form" data-generator data-required="Enter a value." data-subnet="Enter a different IPv4 address in the same subnet." data-host="Enter a host address. Network and broadcast addresses are reserved for prefixes below /31." autocomplete="off" novalidate>
+      <div class="script-form-head">
+        <h2>Installation settings</h2>
+        <div class="script-setting-tools">
+          <a href="#generator-befehle">Jump to commands</a>
+          <button type="button" class="btn" data-generator-reset>Reset to defaults</button>
+        </div>
+      </div>
+      <fieldset>
+        <legend>Basics</legend>
+      <div class="script-field">
         <label for="NS_CTID">CT ID</label>
-        <input id="NS_CTID" name="NS_CTID" inputmode="numeric" pattern="[1-9][0-9]{2,8}" aria-describedby="NS_CTID-help" required>
-        <small id="NS_CTID-help">Unused ID with 3 to 9 digits, starting at 100.</small>
+        <input id="NS_CTID" name="NS_CTID" inputmode="numeric" data-pattern="[1-9][0-9]{2,8}" aria-describedby="NS_CTID-help NS_CTID-error">
+        <small id="NS_CTID-help">Unused ID with 3 to 9 digits, starting at 100. Leave blank to choose on the node.</small>
+        <small class="script-error" id="NS_CTID-error" aria-live="polite"></small>
       </div>
-      <div>
+      <div class="script-field">
         <label for="NS_HOSTNAME">Hostname</label>
-        <input id="NS_HOSTNAME" name="NS_HOSTNAME" inputmode="text" pattern="(?=.{1,253}$)[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*" aria-describedby="NS_HOSTNAME-help" required>
+        <input id="NS_HOSTNAME" name="NS_HOSTNAME" inputmode="text" data-pattern="(?=.{1,253}$)[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*" aria-describedby="NS_HOSTNAME-help NS_HOSTNAME-error">
         <small id="NS_HOSTNAME-help">Up to 253 characters, with up to 63 per label. Letters, digits and interior hyphens.</small>
+        <small class="script-error" id="NS_HOSTNAME-error" aria-live="polite"></small>
       </div>
-      <div>
+      </fieldset>
+      <fieldset>
+        <legend>Resources</legend>
+      <div class="script-field">
         <label for="NS_CORES">CPU cores</label>
-        <input id="NS_CORES" name="NS_CORES" inputmode="numeric" pattern="[1-9][0-9]*" aria-describedby="NS_CORES-help" required>
+        <input id="NS_CORES" name="NS_CORES" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_CORES-help NS_CORES-error">
         <small id="NS_CORES-help">Positive whole number.</small>
+        <small class="script-error" id="NS_CORES-error" aria-live="polite"></small>
       </div>
-      <div>
+      <div class="script-field">
         <label for="NS_MEMORY">RAM (MiB)</label>
-        <input id="NS_MEMORY" name="NS_MEMORY" inputmode="numeric" pattern="[1-9][0-9]*" aria-describedby="NS_MEMORY-help" required>
+        <input id="NS_MEMORY" name="NS_MEMORY" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_MEMORY-help NS_MEMORY-error">
         <small id="NS_MEMORY-help">Positive whole number.</small>
+        <small class="script-error" id="NS_MEMORY-error" aria-live="polite"></small>
       </div>
-      <div>
+      <div class="script-field">
         <label for="NS_DISK">Disk (GiB)</label>
-        <input id="NS_DISK" name="NS_DISK" inputmode="numeric" pattern="[1-9][0-9]*" aria-describedby="NS_DISK-help" required>
+        <input id="NS_DISK" name="NS_DISK" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_DISK-help NS_DISK-error">
         <small id="NS_DISK-help">Positive whole number.</small>
+        <small class="script-error" id="NS_DISK-error" aria-live="polite"></small>
       </div>
-      <div>
+      </fieldset>
+      <fieldset data-network>
+        <legend>Network</legend>
+        <div class="script-field">
+          <label for="generator-ip-mode">IPv4 configuration</label>
+          <select id="generator-ip-mode"><option value="dhcp">DHCP</option><option value="static">Static IP</option></select>
+        </div>
+      <div class="script-field">
         <label for="NS_BRIDGE">Network bridge</label>
-        <input id="NS_BRIDGE" name="NS_BRIDGE" inputmode="text" pattern="[a-zA-Z][a-zA-Z0-9_.\-]{0,14}" aria-describedby="NS_BRIDGE-help" required>
+        <input id="NS_BRIDGE" name="NS_BRIDGE" inputmode="text" data-pattern="[a-zA-Z][a-zA-Z0-9_.\-]{0,14}" aria-describedby="NS_BRIDGE-help NS_BRIDGE-error">
         <small id="NS_BRIDGE-help">1 to 15 characters, starting with a letter. Digits, dots, underscores and hyphens are also accepted.</small>
+        <small class="script-error" id="NS_BRIDGE-error" aria-live="polite"></small>
       </div>
-      <div>
-        <label for="NS_STORAGE">Container storage</label>
-        <input id="NS_STORAGE" name="NS_STORAGE" inputmode="text" pattern="[a-zA-Z0-9_.\-]+" aria-describedby="NS_STORAGE-help" required>
-        <small id="NS_STORAGE-help">Active storage for container file systems (rootdir), such as local-lvm.</small>
-      </div>
-      <div>
-        <label for="NS_TEMPLATE_STORAGE">Template storage</label>
-        <input id="NS_TEMPLATE_STORAGE" name="NS_TEMPLATE_STORAGE" inputmode="text" pattern="[a-zA-Z0-9_.\-]+" aria-describedby="NS_TEMPLATE_STORAGE-help" required>
-        <small id="NS_TEMPLATE_STORAGE-help">Active storage for container templates (vztmpl), such as local.</small>
-      </div>
-    </fieldset>
-    <fieldset aria-describedby="generator-dhcp" data-network data-ip-missing="Enter a static IPv4 address to use a gateway or name server."
-      data-gateway-subnet="Enter a different IPv4 address in the same subnet." data-host-address="Enter a host address. The network and broadcast addresses are reserved for prefixes below /31.">
-      <legend>IPv4 network</legend>
-      <p class="note-small" id="generator-dhcp">Leave all three fields empty to use IPv4 DHCP.</p>
-      <div>
+        <div class="script-network-fields" data-static hidden>
+      <div class="script-field">
         <label for="NS_IP">Static IPv4 address</label>
-        <input id="NS_IP" name="NS_IP" inputmode="text" pattern="(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}/(?:[1-9]|[12][0-9]|3[01])" aria-describedby="NS_IP-help">
+        <input id="NS_IP" name="NS_IP" inputmode="text" data-pattern="(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}/(?:[1-9]|[12][0-9]|3[01])" aria-describedby="NS_IP-help NS_IP-error">
         <small id="NS_IP-help">Optional. IPv4 address with a prefix from /1 to /31, such as 192.0.2.10/24.</small>
+        <small class="script-error" id="NS_IP-error" aria-live="polite"></small>
       </div>
-      <div>
+      <div class="script-field">
         <label for="NS_GATEWAY">IPv4 gateway</label>
-        <input id="NS_GATEWAY" name="NS_GATEWAY" inputmode="text" pattern="(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_GATEWAY-help">
+        <input id="NS_GATEWAY" name="NS_GATEWAY" inputmode="text" data-pattern="(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_GATEWAY-help NS_GATEWAY-error">
         <small id="NS_GATEWAY-help">Required with a static IP. A different host address in the same subnet.</small>
+        <small class="script-error" id="NS_GATEWAY-error" aria-live="polite"></small>
       </div>
-      <div>
+      <div class="script-field">
         <label for="NS_DNS">IPv4 name server</label>
-        <input id="NS_DNS" name="NS_DNS" inputmode="text" pattern="(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_DNS-help">
+        <input id="NS_DNS" name="NS_DNS" inputmode="text" data-pattern="(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_DNS-help NS_DNS-error">
         <small id="NS_DNS-help">Optional with a static IP. One IPv4 address. Leave blank to use the Proxmox node's default.</small>
+        <small class="script-error" id="NS_DNS-error" aria-live="polite"></small>
       </div>
-    </fieldset>
-    <p class="note-small" id="generator-checks">The installer checks on the node whether the CT ID is available and the storage supports the required content.</p>
-    <button type="submit" class="btn btn-main">Generate command</button>
-  </form>
-  <div class="script-output" data-generator-output hidden>
-    <h2 tabindex="-1">Installation command</h2>
-    <div class="cmd">
-      <div class="cmd-head"><span>Proxmox VE</span><span class="sr" role="status"></span><button type="button" data-copy="generator-command" data-done="Copied" hidden>Copy</button></div>
-      <pre tabindex="0"><code id="generator-command"></code></pre>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Storage</legend>
+      <div class="script-field">
+        <label for="NS_STORAGE">Container storage</label>
+        <input id="NS_STORAGE" name="NS_STORAGE" inputmode="text" data-pattern="[a-zA-Z0-9_.\-]+" aria-describedby="NS_STORAGE-help NS_STORAGE-error">
+        <small id="NS_STORAGE-help">Active storage for container file systems (rootdir), such as local-lvm. Leave blank to choose on the node.</small>
+        <small class="script-error" id="NS_STORAGE-error" aria-live="polite"></small>
+      </div>
+      <div class="script-field">
+        <label for="NS_TEMPLATE_STORAGE">Template storage</label>
+        <input id="NS_TEMPLATE_STORAGE" name="NS_TEMPLATE_STORAGE" inputmode="text" data-pattern="[a-zA-Z0-9_.\-]+" aria-describedby="NS_TEMPLATE_STORAGE-help NS_TEMPLATE_STORAGE-error">
+        <small id="NS_TEMPLATE_STORAGE-help">Active storage for container templates (vztmpl), such as local. Leave blank to choose on the node.</small>
+        <small class="script-error" id="NS_TEMPLATE_STORAGE-error" aria-live="polite"></small>
+      </div>
+      </fieldset>
+      <fieldset>
+        <legend>Advanced</legend>
+        <div class="script-field">
+          <label class="script-check" for="NS_DRY_RUN"><input type="checkbox" id="NS_DRY_RUN" name="NS_DRY_RUN" value="1">
+            Use dry run for the start command</label>
+        </div>
+        <div class="script-field">
+          <label for="NS_REMOVE_ON_ERROR">Cleanup on failure</label>
+          <select id="NS_REMOVE_ON_ERROR" name="NS_REMOVE_ON_ERROR">
+            <option value="">Ask in the terminal</option>
+            <option value="0">Keep the container</option>
+            <option value="1">Remove the new container</option>
+          </select>
+        </div>
+        <div class="script-app-fields" data-app-fields></div>
+      </fieldset>
+      <p class="note-small">The installer checks the CT ID and available storage on the node. It prompts for these values if you leave them blank.</p>
+    </form>
+    <div class="script-output" id="generator-befehle" tabindex="-1">
+      <h2>Installation commands</h2>
+      <p data-proxmox><strong>Run on the Proxmox node as root.</strong></p>
+      <p data-docker hidden><strong>Run on the Docker host in a shell with Docker Compose access.</strong></p>
+      <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
+      <ol class="script-command-list"><li data-step="prepare"><div class="cmd">
+      <div class="cmd-head"><span>Prepare the folder</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Prepare the folder" data-done="Copied" hidden data-copy="cmd-generator-prepare">Copy</button></div>
+      <pre><code id="cmd-generator-prepare" data-live-command></code></pre>
+    </div></li><li data-step="download"><div class="cmd">
+      <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-generator-download">Copy</button></div>
+      <pre><code id="cmd-generator-download" data-live-command></code></pre>
+    </div></li><li data-step="review"><div class="cmd">
+      <div class="cmd-head"><span>Review</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Review" data-done="Copied" hidden data-copy="cmd-generator-review">Copy</button></div>
+      <pre><code id="cmd-generator-review" data-live-command></code></pre>
+    </div><p><a data-generator-source href="./">View source file</a></p></li><li data-step="dry"><div class="cmd">
+      <div class="cmd-head"><span>Dry run</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
+      <pre><code id="cmd-generator-dry" data-live-command></code></pre>
+    </div></li><li data-step="start" data-dry-label="Start (dry run)"><div class="cmd">
+      <div class="cmd-head"><span>Start</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
+      <pre><code id="cmd-generator-start" data-live-command></code></pre>
+    </div></li></ol>
+      <p class="script-share"><a data-share href="./">Link to these settings</a>
+      <span>The address contains these settings. Share it only if the values can be public.</span></p>
     </div>
   </div>
-  <p><a href="docs/#dry-run">Variables and dry run in the docs</a></p>
+  <p class="script-generator-docs"><a href="docs/#dry-run">Variables and dry run in the docs</a></p>
 </div>
 </main>
 <footer class="foot">
@@ -142,7 +235,8 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js" defer></script>
-<script src="../../assets/scripts.js?v=2" defer></script>
+<script src="../../assets/copy.js?v=ux2" defer></script>
+<script src="index-data.js?v=ux2" defer></script>
+<script src="../../assets/scripts.js?v=ux2" defer></script>
 </body>
 </html>

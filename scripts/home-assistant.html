@@ -9,8 +9,6 @@
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/home-assistant.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/home-assistant.html">
 <link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/home-assistant.html">
-<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/home-assistant.html">
-<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/home-assistant.html">
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
@@ -30,8 +28,8 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Home Assistant","item":"https://nodvard.com/scripts/home-assistant.html"}]}</script>
+<link rel="stylesheet" href="../assets/site.css?v=ux2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Smart Home","item":"https://nodvard.com/scripts/kategorie/smart-home.html"},{"@type":"ListItem","position":4,"name":"Home Assistant","item":"https://nodvard.com/scripts/home-assistant.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -50,17 +48,17 @@
 <main id="inhalt">
 <div class="wrap script-detail">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li></ul></nav>
+  <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/smart-home.html">Smart Home</a></li><li aria-current="page">Home Assistant</li></ol></nav>
   <header class="page-head">
-    <p><a href="./">Alle Skripte</a></p>
+    <p class="script-back"><a href="./">← Zurück zum Katalog</a></p>
     <h1>Home Assistant</h1>
     <p class="lead">Home Assistant Container bindet Smart-Home-Geräte ein und führt Automatisierungen aus.</p>
-    <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Geprüft von Nodvard</span></p>
+    <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg> <span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Geprüft von Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=home-assistant">Im Generator anpassen</a></div>
   </header>
   <div class="prose docs">
     <h2>Vor dem Start</h2>
     <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
     <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul>
-    <p><a href="generator.html?skript=home-assistant">Befehl anpassen</a></p>
     <div class="script-actions">
 
       <div class="cmd">
@@ -92,6 +90,7 @@
     </div>
     <h2>Auf einen Blick</h2>
     <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8123 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>2 Kerne, 3 GiB RAM, 24 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/home-assistant/home-assistant:2026.11.3</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <h2>Nach der Installation</h2><p>Dienstadresse <code>http://&lt;container-ip&gt;:8123/</code>. Lege im Browser das Besitzerkonto an und richte deine erste Integration ein.</p>
     <p><a href="https://www.home-assistant.io/installation/linux/">Dokumentation</a></p>
 
     <h2>So arbeitet das Skript</h2>
@@ -105,9 +104,9 @@
       <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
-    <h2>Nach der Installation</h2><p>Nutze die Adresse und den ersten Schritt, die der Installer ausgibt. Weitere Schritte stehen in der oben verlinkten App-Dokumentation.</p>
+
     <p><a href="docs/#ablauf">Doku zu den LXC-Installern lesen</a></p>
-    <p><a href="./">Alle Skripte</a></p>
+    <section class="script-highlight script-related"><h2>Ähnliche Skripte</h2><ul><li><a href="mosquitto.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg><span><strong>Eclipse Mosquitto</strong><small>Proxmox-LXC</small></span></a></li><li><a href="node-red.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg><span><strong>Node-RED</strong><small>Proxmox-LXC</small></span></a></li><li><a href="zigbee2mqtt.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg><span><strong>Zigbee2MQTT</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
   </div>
 </div>
 </main>

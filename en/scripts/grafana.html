@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Grafana","item":"https://nodvard.com/en/scripts/grafana.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=ux2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Dashboards","item":"https://nodvard.com/en/scripts/kategorie/dashboards.html"},{"@type":"ListItem","position":4,"name":"Grafana","item":"https://nodvard.com/en/scripts/grafana.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -48,17 +48,17 @@
 <main id="content">
 <div class="wrap script-detail">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
+  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/dashboards.html">Dashboards</a></li><li aria-current="page">Grafana</li></ol></nav>
   <header class="page-head">
-    <p><a href="./">All scripts</a></p>
+    <p class="script-back"><a href="./">← Back to catalog</a></p>
     <h1>Grafana</h1>
     <p class="lead">Visualizes metrics and events in dashboards.</p>
-    <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+    <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg> <span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=grafana">Customize in the generator</a></div>
   </header>
   <div class="prose docs">
     <h2>Before you start</h2>
     <p><strong>Run as root in the shell of the Proxmox node.</strong> Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
     <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul>
-    <p><a href="generator.html?skript=grafana">Customize the command</a></p>
     <div class="script-actions">
 
       <div class="cmd">
@@ -90,6 +90,7 @@
     </div>
     <h2>At a glance</h2>
     <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div><div><dt>Defaults</dt><dd>1 core, 1 GiB RAM, 12 GiB disk</dd></div><div><dt>Image</dt><dd><code>grafana/grafana:13.3.2</code></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+    <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:3000/api/health</code>. Sign in as admin using GF_ADMIN_PASSWORD from /opt/grafana/.env, then add Prometheus or another data source.</p>
     <p><a href="https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/">Documentation</a></p>
 
     <h2>How the script works</h2>
@@ -103,9 +104,9 @@
       <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
-    <h2>After installation</h2><p>Use the address and first step printed by the installer. For more details, follow the application documentation linked above.</p>
+
     <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
-    <p><a href="./">All scripts</a></p>
+    <section class="script-highlight script-related"><h2>Similar scripts</h2><ul><li><a href="homepage.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg><span><strong>Homepage</strong><small>Proxmox LXC</small></span></a></li></ul></section>
   </div>
 </div>
 </main>
