@@ -95,3 +95,20 @@ test("search tolerates casing, diacritics, hyphens, partial words and ports", ()
   }
   assert.equal(matches("pihole", "jellyfin"), false);
 });
+
+test("generator verification uses the catalog SHA-256 and local filename in both languages", () => {
+  const catalog = JSON.parse(read("scripts/katalog.json"));
+  const checksums = new Map(catalog.skripte.map(entry => [entry.id, entry.sha256]));
+  const english = runInNewContext(read("en/scripts/index-data.js") + "\nnodvardScripts;");
+  for (const { entries } of [data, english]) {
+    for (const entry of entries) {
+      const checksum = checksums.get(entry.id);
+      const filename = entry.commands.review.split(" ").at(-1);
+      assert.match(checksum, /^[a-f0-9]{64}$/, entry.id);
+      assert.equal(entry.commands.checksum, checksum, entry.id);
+      assert.equal(entry.commands.verify,
+        "printf '%s\\n' '" + checksum + "  " + filename + "' | sha256sum --check --strict",
+        entry.id);
+    }
+  }
+});

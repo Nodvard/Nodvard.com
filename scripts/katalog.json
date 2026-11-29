@@ -14,6 +14,8 @@
       "kategorie": "netzwerk",
       "beschreibung_de": "Pi-hole filtert Werbung und Tracker über DNS für Geräte im lokalen Netzwerk.",
       "beschreibung_en": "Pi-hole filters ads and trackers over DNS for devices on the local network.",
+      "aliasse_de": ["Werbeblocker", "DNS-Filter", "Pi Hole"],
+      "aliasse_en": ["Ad blocker", "DNS filtering", "Pi Hole"],
       "ports": [
         { "port": 53, "protokoll": "tcp", "dienst": "DNS" },
         { "port": 53, "protokoll": "udp", "dienst": "DNS" },
@@ -47,6 +49,8 @@
       "kategorie": "netzwerk",
       "beschreibung_de": "AdGuard Home filtert DNS-Anfragen und verwaltet Regeln für Geräte im lokalen Netzwerk.",
       "beschreibung_en": "AdGuard Home filters DNS queries and manages rules for devices on the local network.",
+      "aliasse_de": ["Werbeblocker", "DNS-Filter", "Kindersicherung"],
+      "aliasse_en": ["Ad blocker", "DNS filtering", "Parental controls"],
       "ports": [
         { "port": 53, "protokoll": "tcp", "dienst": "DNS" },
         { "port": 53, "protokoll": "udp", "dienst": "DNS" },
@@ -74,6 +78,8 @@
       "kategorie": "ueberwachung",
       "beschreibung_de": "Uptime Kuma überwacht die Erreichbarkeit von Diensten und meldet Ausfälle.",
       "beschreibung_en": "Uptime Kuma monitors service availability and sends outage notifications.",
+      "aliasse_de": ["Verfügbarkeitsmonitor", "Statusseite", "Ausfallalarm"],
+      "aliasse_en": ["Uptime monitor", "Status page", "Downtime alerts"],
       "ports": [
         { "port": 3001, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -99,6 +105,8 @@
       "kategorie": "sicherheit",
       "beschreibung_de": "Vaultwarden speichert und synchronisiert Passworttresore für Bitwarden-Clients.",
       "beschreibung_en": "Vaultwarden stores and syncs password vaults for Bitwarden clients.",
+      "aliasse_de": ["Passwortmanager", "Passworttresor", "Bitwarden-Server"],
+      "aliasse_en": ["Password manager", "Password vault", "Bitwarden server"],
       "ports": [
         { "port": 80, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -124,6 +132,8 @@
       "kategorie": "netzwerk",
       "beschreibung_de": "Nginx Proxy Manager verwaltet Reverse-Proxy-Regeln und TLS-Zertifikate über eine Weboberfläche.",
       "beschreibung_en": "Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.",
+      "aliasse_de": ["Reverse Proxy", "HTTPS-Zertifikate", "NPM"],
+      "aliasse_en": ["Reverse proxy", "TLS certificates", "NPM"],
       "ports": [
         { "port": 80, "protokoll": "tcp", "dienst": "HTTP" },
         { "port": 81, "protokoll": "tcp", "dienst": "Admin" },
@@ -151,6 +161,8 @@
       "kategorie": "medien",
       "beschreibung_de": "Jellyfin organisiert und streamt eigene Filme, Serien und Musik.",
       "beschreibung_en": "Jellyfin organizes and streams your movies, shows, and music.",
+      "aliasse_de": ["Medienserver", "Filme", "Streaming"],
+      "aliasse_en": ["Media server", "Movies", "Streaming"],
       "ports": [
         { "port": 8096, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -176,6 +188,8 @@
       "kategorie": "smart-home",
       "beschreibung_de": "Home Assistant Container bindet Smart-Home-Geräte ein und führt Automatisierungen aus.",
       "beschreibung_en": "Home Assistant Container connects smart home devices and runs automations.",
+      "aliasse_de": ["Hausautomation", "Smart-Home-Zentrale", "Hass"],
+      "aliasse_en": ["Home automation", "Smart home hub", "Hass"],
       "ports": [
         { "port": 8123, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -201,6 +215,8 @@
       "kategorie": "entwicklung",
       "beschreibung_de": "Forgejo verwaltet Git-Repositories, Tickets und Code-Reviews auf einem eigenen Server.",
       "beschreibung_en": "Forgejo hosts Git repositories, issues, and code reviews on your own server.",
+      "aliasse_de": ["Git-Server", "Git-Hosting", "Codeverwaltung"],
+      "aliasse_en": ["Git server", "Git hosting", "Source control"],
       "ports": [
         { "port": 3000, "protokoll": "tcp", "dienst": "Web" },
         { "port": 2222, "protokoll": "tcp", "dienst": "SSH" }
@@ -229,6 +245,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Ein Dashboard für Links und Statusinformationen aus dem Homelab.",
       "beschreibung_en": "A dashboard for homelab links and service status.",
+      "aliasse_de": ["Homelab-Startseite", "Dashboard", "Linkübersicht"],
+      "aliasse_en": ["Homelab start page", "Dashboard", "Service bookmarks"],
       "ports": [
         { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -254,6 +272,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Verwaltet Docker-Compose-Projekte auf dem Docker-Dienst dieses Containers.",
       "beschreibung_en": "Manages Docker Compose projects on this container’s Docker daemon.",
+      "aliasse_de": ["Compose-Editor", "Stack-Verwaltung", "Docker-Oberfläche"],
+      "aliasse_en": ["Compose editor", "Stack management", "Docker UI"],
       "ports": [
         { "port": 5001, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -279,6 +299,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Importiert, durchsucht und archiviert Dokumente mit Texterkennung.",
       "beschreibung_en": "Imports, searches, and archives documents with OCR.",
+      "aliasse_de": ["Dokumentenarchiv", "OCR", "Papierlos"],
+      "aliasse_en": ["Document archive", "OCR", "Paperless"],
       "ports": [
         { "port": 8000, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -316,6 +338,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Synchronisiert und teilt Dateien mit einer eigenen Cloud und MariaDB.",
       "beschreibung_en": "Syncs and shares files with a self-hosted cloud backed by MariaDB.",
+      "aliasse_de": ["Dateicloud", "Dateifreigabe", "Kalender"],
+      "aliasse_en": ["File cloud", "File sharing", "Calendar"],
       "ports": [
         { "port": 80, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -348,6 +372,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Synchronisiert Ordner direkt zwischen freigegebenen Geräten.",
       "beschreibung_en": "Syncs folders directly between approved devices.",
+      "aliasse_de": ["Dateisynchronisierung", "Ordnerabgleich", "Peer-to-Peer"],
+      "aliasse_en": ["File sync", "Folder synchronization", "Peer to peer"],
       "ports": [
         { "port": 8384, "protokoll": "tcp", "dienst": "Web" },
         { "port": 22000, "protokoll": "tcp", "dienst": "Sync" },
@@ -376,6 +402,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Visualisiert Messwerte und Ereignisse in Dashboards.",
       "beschreibung_en": "Visualizes metrics and events in dashboards.",
+      "aliasse_de": ["Metrik-Dashboard", "Visualisierung", "Diagramme"],
+      "aliasse_en": ["Metrics dashboard", "Visualization", "Charts"],
       "ports": [
         { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -401,6 +429,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Erfasst und speichert Metriken von Diensten und Exportern.",
       "beschreibung_en": "Collects and stores metrics from services and exporters.",
+      "aliasse_de": ["Metriken sammeln", "Zeitreihen", "Monitoring"],
+      "aliasse_en": ["Metrics collection", "Time series", "Monitoring"],
       "ports": [
         { "port": 9090, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -426,6 +456,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Speichert und analysiert Zeitreihen mit InfluxDB 2.",
       "beschreibung_en": "Stores and analyzes time series with InfluxDB 2.",
+      "aliasse_de": ["Zeitreihendatenbank", "Sensordaten", "Metrikspeicher"],
+      "aliasse_en": ["Time series database", "Sensor data", "Metrics storage"],
       "ports": [
         { "port": 8086, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -452,6 +484,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Stellt einen MQTT-Broker mit Anmeldung für Geräte und Automationen bereit.",
       "beschreibung_en": "Provides an authenticated MQTT broker for devices and automations.",
+      "aliasse_de": ["MQTT-Broker", "IoT-Nachrichten", "Eclipse Mosquitto"],
+      "aliasse_en": ["MQTT broker", "IoT messaging", "Eclipse Mosquitto"],
       "ports": [
         { "port": 1883, "protokoll": "tcp", "dienst": "MQTT" },
         { "port": 9883, "protokoll": "tcp", "dienst": "HTTP (nur LXC-Loopback)" }
@@ -478,6 +512,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Verbindet Dienste und Geräte in einem visuellen Flow-Editor.",
       "beschreibung_en": "Connects services and devices in a visual flow editor.",
+      "aliasse_de": ["Automatisierung", "Ablaufeditor", "IoT-Flows"],
+      "aliasse_en": ["Automation", "Flow editor", "IoT flows"],
       "ports": [
         { "port": 1880, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -503,6 +539,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Bindet Zigbee-Geräte über einen Ethernet-Koordinator und MQTT ein.",
       "beschreibung_en": "Connects Zigbee devices through an Ethernet coordinator and MQTT.",
+      "aliasse_de": ["Zigbee-Bridge", "Zigbee-Koordinator", "Z2M"],
+      "aliasse_en": ["Zigbee bridge", "Zigbee coordinator", "Z2M"],
       "ports": [
         { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -528,6 +566,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Organisiert und streamt Hörbücher und Podcasts.",
       "beschreibung_en": "Organizes and streams audiobooks and podcasts.",
+      "aliasse_de": ["Hörbuchserver", "Hörbücher", "Podcasts"],
+      "aliasse_en": ["Audiobook server", "Audiobooks", "Podcasts"],
       "ports": [
         { "port": 13378, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -553,6 +593,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Streamt die eigene Musiksammlung an Browser und Subsonic-Clients.",
       "beschreibung_en": "Streams your music library to browsers and Subsonic clients.",
+      "aliasse_de": ["Musikserver", "Musikstreaming", "Subsonic"],
+      "aliasse_en": ["Music server", "Music streaming", "Subsonic"],
       "ports": [
         { "port": 4533, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -576,6 +618,8 @@
       "kategorie": "nodvard",
       "beschreibung_de": "Installiert Nodvard Deck mit Docker Compose in einem unprivilegierten Debian-LXC auf Proxmox.",
       "beschreibung_en": "Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.",
+      "aliasse_de": ["Nodvard Deck", "Proxmox-Übersicht", "Serververwaltung"],
+      "aliasse_en": ["Nodvard Deck", "Proxmox dashboard", "Server management"],
       "ports": [
         { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -598,6 +642,8 @@
       "kategorie": "nodvard",
       "beschreibung_de": "Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose.",
       "beschreibung_en": "Runs the published Nodvard Deck image on a machine with Docker Compose.",
+      "aliasse_de": ["Nodvard Deck", "Serverübersicht", "Homelab-Verwaltung"],
+      "aliasse_en": ["Nodvard Deck", "Server dashboard", "Homelab management"],
       "ports": [
         { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -619,6 +665,8 @@
       "kategorie": "nodvard",
       "beschreibung_de": "Startet Nodvard Dock mit Docker Compose für die Container-Verwaltung auf mehreren Servern.",
       "beschreibung_en": "Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.",
+      "aliasse_de": ["Nodvard Dock", "Docker-Übersicht", "Stack-Verwaltung"],
+      "aliasse_en": ["Nodvard Dock", "Docker dashboard", "Stack management"],
       "ports": [
         { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -642,6 +690,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Lokaler Chat mit Ollama und Open WebUI. Modelle laufen auf der CPU. GPU-Betrieb erfordert eine separate Konfiguration.",
       "beschreibung_en": "Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration.",
+      "aliasse_de": ["Lokale Sprachmodelle", "LLM-Server", "Modellverwaltung"],
+      "aliasse_en": ["Local language models", "LLM server", "Model management"],
       "ports": [
         { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
       ],
@@ -673,6 +723,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "BitTorrent-Client mit Weboberfläche. Stell ihren Port mit NS_QBITTORRENT_WEBUI_PORT ein. Standard ist 8080.",
       "beschreibung_en": "BitTorrent client with a web interface. Set its port with NS_QBITTORRENT_WEBUI_PORT. The default is 8080.",
+      "aliasse_de": ["Torrent-Client", "BitTorrent", "Download-Manager"],
+      "aliasse_en": ["Torrent client", "BitTorrent", "Download manager"],
       "ports": [
         { "port": 8080, "protokoll": "tcp", "dienst": "Web" },
         { "port": 6881, "protokoll": "tcp", "dienst": "BitTorrent" },
@@ -717,6 +769,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Verschlüsselte, deduplizierte Backups mit HTTPS-Weboberfläche und einem lokalen Repository.",
       "beschreibung_en": "Encrypted, deduplicated backups with an HTTPS web interface and a local repository.",
+      "aliasse_de": ["Datensicherung", "Datei-Backup", "Snapshots"],
+      "aliasse_en": ["Data backup", "File backup", "Snapshots"],
       "ports": [
         { "port": 51515, "protokoll": "tcp", "dienst": "HTTPS" }
       ],
@@ -742,6 +796,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Relationale PostgreSQL-Datenbank mit persistentem Speicher und einem generierten Startpasswort.",
       "beschreibung_en": "Relational PostgreSQL database with persistent storage and a generated initial password.",
+      "aliasse_de": ["PostgreSQL", "SQL-Datenbank", "Relationale Datenbank"],
+      "aliasse_en": ["PostgreSQL", "SQL database", "Relational database"],
       "ports": [
         { "port": 5432, "protokoll": "tcp", "dienst": "PostgreSQL" }
       ],
@@ -768,6 +824,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Relationale MariaDB-Datenbank mit persistentem Speicher und separaten Startpasswörtern für Datenbank und Administration.",
       "beschreibung_en": "Relational MariaDB database with persistent storage and separate initial passwords for the database and administration.",
+      "aliasse_de": ["MySQL", "SQL-Datenbank", "Relationale Datenbank"],
+      "aliasse_en": ["MySQL", "SQL database", "Relational database"],
       "ports": [
         { "port": 3306, "protokoll": "tcp", "dienst": "MariaDB" }
       ],
@@ -794,6 +852,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Vanilla-Server für Minecraft Java Edition mit persistenter Spielwelt. Die Installation erfordert die ausdrückliche Zustimmung zur Minecraft-EULA.",
       "beschreibung_en": "Vanilla Minecraft Java Edition server with a persistent world. Installation requires explicit acceptance of the Minecraft EULA.",
+      "aliasse_de": ["Minecraft Java", "Spieleserver", "Mehrspieler"],
+      "aliasse_en": ["Minecraft Java", "Game server", "Multiplayer"],
       "ports": [
         { "port": 25565, "protokoll": "tcp", "dienst": "Minecraft" }
       ],
@@ -833,6 +893,8 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC.",
       "beschreibung_en": "Reverse proxy with file-based configuration and a dashboard bound to the LXC loopback address.",
+      "aliasse_de": ["Reverse Proxy", "Docker-Routing", "HTTPS-Zertifikate"],
+      "aliasse_en": ["Reverse proxy", "Docker routing", "TLS certificates"],
       "ports": [
         { "port": 80, "protokoll": "tcp", "dienst": "HTTP" },
         { "port": 443, "protokoll": "tcp", "dienst": "HTTPS" },

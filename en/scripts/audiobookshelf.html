@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ux2">
+<link rel="stylesheet" href="../../assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Media","item":"https://nodvard.com/en/scripts/kategorie/medien.html"},{"@type":"ListItem","position":4,"name":"Audiobookshelf","item":"https://nodvard.com/en/scripts/audiobookshelf.html"}]}</script>
 </head>
 <body>
@@ -50,8 +50,9 @@
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li><li><a href="./einreichen.html">Contribute</a></li></ul></nav>
   <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/medien.html">Media</a></li><li aria-current="page">Audiobookshelf</li></ol></nav>
   <header class="page-head">
-    <p class="script-back"><a href="./">← Back to catalog</a></p>
+    <p class="script-back"><a href="./" data-catalog-back>← Back to catalog</a></p>
     <h1>Audiobookshelf</h1>
+    <div class="script-test-summary"><dl class="script-facts"><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd>Proxmox VE</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 24 GiB disk</dd></div><div><dt>Image</dt><dd><code>ghcr.io/advplyr/audiobookshelf:2.38.0</code></dd></div></dl></div>
     <p class="lead">Organizes and streams audiobooks and podcasts.</p>
     <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#medien"></use></svg> <span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=audiobookshelf">Customize in the generator</a></div>
   </header>
@@ -63,33 +64,33 @@
 
       <div class="cmd">
       <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-audiobookshelf-download">Copy</button></div>
-      <pre><code id="cmd-audiobookshelf-download">curl -fsSL -o audiobookshelf.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/audiobookshelf.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-audiobookshelf-download">curl -fsSL -o audiobookshelf.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/audiobookshelf.sh</code></pre>
     </div>
       <h3>Check the file</h3>
       <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/audiobookshelf.sh">View script</a></p>
       <div class="cmd">
       <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-audiobookshelf-review">Copy</button></div>
-      <pre><code id="cmd-audiobookshelf-review">less audiobookshelf.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-audiobookshelf-review">less audiobookshelf.sh</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-audiobookshelf-verify">Copy</button></div>
-      <pre><code id="cmd-audiobookshelf-verify">sha256sum audiobookshelf.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-audiobookshelf-verify">sha256sum audiobookshelf.sh</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-audiobookshelf-sha">Copy</button></div>
-      <pre><code id="cmd-audiobookshelf-sha">67b17c70380c985c537279f745acacae478f382a7166626f6749d301531e946f</code></pre>
+      <pre tabindex="0"><code id="cmd-audiobookshelf-sha">67b17c70380c985c537279f745acacae478f382a7166626f6749d301531e946f</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-audiobookshelf-dry">Copy</button></div>
-      <pre><code id="cmd-audiobookshelf-dry">NS_DRY_RUN=1 bash audiobookshelf.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-audiobookshelf-dry">NS_DRY_RUN=1 bash audiobookshelf.sh</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-audiobookshelf-start">Copy</button></div>
-      <pre><code id="cmd-audiobookshelf-start">bash audiobookshelf.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-audiobookshelf-start">bash audiobookshelf.sh</code></pre>
     </div>
     </div>
     <h2>At a glance</h2>
-    <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 13378 (TCP)</dd></div><div><dt>Defaults</dt><dd>2 cores, 2 GiB RAM, 24 GiB disk</dd></div><div><dt>Image</dt><dd><code>ghcr.io/advplyr/audiobookshelf:2.38.0</code></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+    <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 13378 (TCP)</dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
     <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:13378/</code>. Create an admin account and a library for /audiobooks. The files live in /opt/audiobookshelf/audiobooks inside the container.</p>
     <p><a href="https://www.audiobookshelf.org/docs/">Documentation</a></p>
 
@@ -118,5 +119,6 @@
 </footer>
 
 <script src="../../assets/copy.js" defer></script>
+<script src="../../assets/scripts.js?v=ux3" defer></script>
 </body>
 </html>

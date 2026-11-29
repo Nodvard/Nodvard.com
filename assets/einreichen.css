@@ -33,3 +33,7 @@
 }
 .submission-result h2 { margin-top: 0; scroll-margin-top: 6rem; }
 .submission-result :is(textarea, ol) { margin: 8px 0 14px; }
+.submission-matches { margin-top: 8px; padding: 8px 12px; background: var(--side); border-radius: var(--radius-sm); }
+.submission-matches p { color: var(--soft); font-weight: 600; }
+.submission-matches ul { list-style: none; margin: 0; padding: 0; }
+.submission-matches a { display: flex; align-items: center; min-height: 44px; }

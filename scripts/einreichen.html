@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skript wünschen oder einreichen | Nodvard Scripts</title>
-<meta name="description" content="Schlage eine App vor oder reiche ein getestetes Proxmox-Skript über Discord oder GitHub ein.">
+<meta name="description" content="Schlage eine App vor oder reiche ein getestetes LXC-Skript über Discord oder GitHub ein.">
 <link rel="canonical" href="https://nodvard.com/scripts/einreichen.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/einreichen.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/einreichen.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
 <meta property="og:title" content="Skript wünschen oder einreichen | Nodvard Scripts">
-<meta property="og:description" content="Schlage eine App vor oder reiche ein getestetes Proxmox-Skript über Discord oder GitHub ein.">
+<meta property="og:description" content="Schlage eine App vor oder reiche ein getestetes LXC-Skript über Discord oder GitHub ein.">
 <meta property="og:url" content="https://nodvard.com/scripts/einreichen.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,16 +21,16 @@
 <meta property="og:image:alt" content="Vorschaubild: Skript wünschen oder einreichen | Nodvard Scripts">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skript wünschen oder einreichen | Nodvard Scripts">
-<meta name="twitter:description" content="Schlage eine App vor oder reiche ein getestetes Proxmox-Skript über Discord oder GitHub ein.">
+<meta name="twitter:description" content="Schlage eine App vor oder reiche ein getestetes LXC-Skript über Discord oder GitHub ein.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ux2">
+<link rel="stylesheet" href="../assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Mitmachen","item":"https://nodvard.com/scripts/einreichen.html"}]}</script>
-<link rel="stylesheet" href="../../assets/einreichen.css">
+<link rel="stylesheet" href="/assets/einreichen.css?v=ux3">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -51,7 +51,9 @@
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li><li><a href="./einreichen.html" aria-current="page">Mitmachen</a></li></ul></nav>
   <header class="page-head">
     <h1>Skript wünschen oder einreichen</h1>
-    <p class="lead">Schlage eine App für den Katalog vor oder reiche dein getestetes Skript ein. Wir prüfen jede Einreichung und testen sie auf einem echten Proxmox-Knoten, bevor sie in den Katalog kommt.</p>
+    <p class="lead">Schlage eine App vor oder reiche ein getestetes LXC-Skript ein.</p>
+    <p>Echttests für den Katalog laufen für LXC auf einem echten Proxmox-Knoten und für Docker Compose auf einem echten Docker-Host.</p>
+    <p><a href="https://github.com/Nodvard/Nodvard.com/issues?q=is%3Aissue+is%3Aopen+label%3Askript-wunsch">Offene Skriptwünsche ansehen</a></p>
   </header>
   <noscript><p>Das Formular braucht JavaScript. Du kannst auch eine GitHub-Vorlage direkt öffnen.
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-wunsch.yml">Skript wünschen</a> ·
@@ -61,12 +63,16 @@
       <button id="tab-wunsch" type="button" role="tab" aria-controls="panel-wunsch" aria-selected="true">Skript wünschen</button>
       <button id="tab-einreichung" type="button" role="tab" aria-controls="panel-einreichung" aria-selected="false" tabindex="-1">Skript einreichen</button>
     </div>
-    <p class="submission-note">Alle Felder sind Pflichtfelder. Diese Seite prüft deine Eingaben im Browser und speichert sie nicht. Erst wenn du GitHub öffnest oder den Block in Discord absendest, erhält der jeweilige Dienst deine Angaben. GitHub-Issues sind öffentlich. Lass Passwörter und Tokens weg.</p>
+    <p class="submission-note">Alle Felder sind Pflichtfelder. Deine Angaben erreichen GitHub beim Öffnen des Formulars und Discord beim Absenden des Blocks. GitHub-Issues sind öffentlich. Lass Passwörter und Tokens weg.</p>
     <div id="panel-wunsch" role="tabpanel" aria-labelledby="tab-wunsch">
       <form class="script-form" data-kind="wunsch" autocomplete="off">
 
         <div class="submission-grid">
-          <div><label for="wunsch-app">App-Name</label><input id="wunsch-app" name="app" required maxlength="80"></div>
+          <div><label for="wunsch-app">App-Name</label><input id="wunsch-app" name="app" required maxlength="80"><div class="submission-matches" data-submission-matches hidden>
+            <p role="status" data-one="1 Vorschlag aus dem Katalog"
+               data-many="{n} Vorschläge aus dem Katalog"></p>
+            <ul></ul>
+          </div></div>
           <div><label for="wunsch-kategorie">Kategorie</label>
           <select id="wunsch-kategorie" name="kategorie" required>
             <option value="">Bitte wählen</option><option value="netzwerk">Netzwerk</option><option value="sicherheit">Sicherheit</option><option value="ueberwachung">Überwachung</option><option value="medien">Medien</option><option value="smart-home">Smart Home</option><option value="entwicklung">Entwicklung</option><option value="dateien">Dateien</option><option value="dokumente">Dokumente</option><option value="dashboards">Dashboards</option><option value="container">Container</option><option value="datenbanken">Datenbanken</option><option value="ki">KI</option><option value="downloads">Downloads</option><option value="backup">Backup</option><option value="spieleserver">Spieleserver</option><option value="proxy">Proxy</option><option value="nodvard">Nodvard</option><option value="sonstiges">Sonstiges</option>
@@ -76,7 +82,7 @@
         <div><label for="wunsch-zweck">Wozu möchtest du die App nutzen?</label><textarea id="wunsch-zweck" name="zweck" required rows="4" maxlength="500"></textarea></div>
 
         <div class="submission-actions">
-          <button class="btn btn-main" type="submit" value="discord">Über Discord senden</button>
+          <button class="btn btn-main" type="submit" value="discord">Für Discord vorbereiten</button>
           <button class="btn btn-alt" type="submit" value="github">Als GitHub-Issue öffnen</button>
         </div>
       </form>
@@ -85,7 +91,11 @@
       <form class="script-form" data-kind="einreichung" autocomplete="off">
 
         <div class="submission-grid">
-          <div><label for="einreichung-app">App-Name</label><input id="einreichung-app" name="app" required maxlength="80"></div>
+          <div><label for="einreichung-app">App-Name</label><input id="einreichung-app" name="app" required maxlength="80"><div class="submission-matches" data-submission-matches hidden>
+            <p role="status" data-one="1 Vorschlag aus dem Katalog"
+               data-many="{n} Vorschläge aus dem Katalog"></p>
+            <ul></ul>
+          </div></div>
           <div><label for="einreichung-kategorie">Kategorie</label>
           <select id="einreichung-kategorie" name="kategorie" required>
             <option value="">Bitte wählen</option><option value="netzwerk">Netzwerk</option><option value="sicherheit">Sicherheit</option><option value="ueberwachung">Überwachung</option><option value="medien">Medien</option><option value="smart-home">Smart Home</option><option value="entwicklung">Entwicklung</option><option value="dateien">Dateien</option><option value="dokumente">Dokumente</option><option value="dashboards">Dashboards</option><option value="container">Container</option><option value="datenbanken">Datenbanken</option><option value="ki">KI</option><option value="downloads">Downloads</option><option value="backup">Backup</option><option value="spieleserver">Spieleserver</option><option value="proxy">Proxy</option><option value="nodvard">Nodvard</option><option value="sonstiges">Sonstiges</option>
@@ -105,20 +115,21 @@
         <fieldset class="submission-confirmations">
           <legend>Lizenz und Echttest</legend>
           <label><input type="checkbox" name="mit" required> <span>Ich habe den eingereichten Text selbst geschrieben und stelle ihn unter die MIT-Lizenz.</span></label>
-          <label><input type="checkbox" name="getestet" required> <span>Ich habe das Skript auf Proxmox VE selbst getestet.</span></label>
+          <label><input type="checkbox" name="getestet" required> <span>Ich habe das LXC-Skript selbst auf einem Proxmox-VE-Knoten getestet.</span></label>
           <div><label for="einreichung-proxmox">Getestete Proxmox-VE-Version</label><input id="einreichung-proxmox" name="proxmox" required maxlength="16" placeholder="9.1.1"></div>
         </fieldset>
 
         <div class="submission-actions">
-          <button class="btn btn-main" type="submit" value="discord">Über Discord senden</button>
+          <button class="btn btn-main" type="submit" value="discord">Für Discord vorbereiten</button>
           <button class="btn btn-alt" type="submit" value="github">Als GitHub-Issue öffnen</button>
         </div>
       </form>
     </div>
     <section class="submission-result" id="discord-result" aria-labelledby="discord-heading" hidden>
-      <h2 id="discord-heading" tabindex="-1">Über Discord senden</h2>
+      <h2 id="discord-heading" tabindex="-1">Für Discord vorbereiten</h2>
       <p data-discord-limit hidden>Der Block passt nicht in das Discord-Formular (maximal 4.000 Zeichen). Kürze deine Eingaben oder nutze GitHub.</p>
       <div data-discord-instructions>
+        <p>Dein Block ist bereit. Sende ihn selbst im Discord-Formular ab.</p>
         <ol>
           <li><a href="https://discord.gg/gTTs7qMabt" target="_blank" rel="noopener noreferrer">Discord-Einladung öffnen</a>.</li>
           <li>Gib auf dem Server <code>/skript</code> ein und wähle <strong data-discord-choice></strong>.</li>
@@ -154,6 +165,8 @@
 </footer>
 
 <script src="../assets/copy.js" defer></script>
-<script src="../assets/einreichen.js?v=ux2" defer></script>
+<script src="index-data.js?v=ux3" defer></script>
+<script src="../assets/scripts.js?v=ux3" defer></script>
+<script src="../assets/einreichen.js?v=ux3" defer></script>
 </body>
 </html>

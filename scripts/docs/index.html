@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ux2">
+<link rel="stylesheet" href="../../assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 </head>
 <body>
@@ -83,26 +83,32 @@
 
     <h2 id="variablen">Variablen</h2>
     <p>Setze die Variablen vor <code>bash</code>. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
-    <div class="tablewrap" tabindex="0" role="region" aria-labelledby="variablen">
-      <table>
+    <div class="tablewrap script-variables" tabindex="0" role="region" aria-labelledby="variablen">
+      <table role="table">
         <thead><tr><th scope="col">Variable</th><th scope="col">Wert</th><th scope="col">Vorgabe</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>NS_CTID</code></th><td>Freie ID mit 3 bis 9 Ziffern, ab 100.</td><td>Nächste freie ID laut Proxmox</td></tr>
-          <tr><th scope="row"><code>NS_HOSTNAME</code></th><td>Bis 253 Zeichen, je Namensabschnitt bis 63. Buchstaben, Ziffern und innere Bindestriche, durch Punkte getrennt.</td><td>App-ID</td></tr>
-          <tr><th scope="row"><code>NS_CORES</code></th><td>Positive ganze Zahl.</td><td>Je App</td></tr>
-          <tr><th scope="row"><code>NS_MEMORY</code></th><td>Positive ganze Zahl in MiB.</td><td>Je App</td></tr>
-          <tr><th scope="row"><code>NS_DISK</code></th><td>Positive ganze Zahl in GiB.</td><td>Je App</td></tr>
-          <tr><th scope="row"><code>NS_BRIDGE</code></th><td>1 bis 15 Zeichen, beginnt mit einem Buchstaben. Danach sind auch Ziffern, Punkt, Unterstrich und Bindestrich erlaubt.</td><td><code>vmbr0</code></td></tr>
-          <tr><th scope="row"><code>NS_STORAGE</code></th><td>Aktiver Speicher mit <code>rootdir</code>. Erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich.</td><td>Erster passender Speicher</td></tr>
-          <tr><th scope="row"><code>NS_TEMPLATE_STORAGE</code></th><td>Aktiver Speicher mit <code>vztmpl</code>. Es gelten die gleichen Zeichen wie bei <code>NS_STORAGE</code>.</td><td>Erster passender Speicher</td></tr>
-          <tr><th scope="row"><code>NS_IP</code></th><td>Feste IPv4-Adresse mit CIDR-Präfix von <code>/1</code> bis <code>/31</code>.</td><td>Leer für DHCP</td></tr>
-          <tr><th scope="row"><code>NS_GATEWAY</code></th><td>Bei fester IP erforderlich. Andere IPv4-Hostadresse im selben Subnetz.</td><td>Leer</td></tr>
-          <tr><th scope="row"><code>NS_DNS</code></th><td>Optional bei fester IP. Einzelner IPv4-Nameserver.</td><td>Vorgabe des Proxmox-Knotens</td></tr>
-          <tr><th scope="row"><code>NS_DRY_RUN</code></th><td><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</td><td><code>0</code></td></tr>
-          <tr><th scope="row"><code>NS_REMOVE_ON_ERROR</code></th><td><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</td><td>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</td></tr>
+          <tr id="NS_CTID" role="row"><th scope="row" role="rowheader"><code>NS_CTID</code></th><td role="cell">Freie ID mit 3 bis 9 Ziffern, ab 100.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Nächste freie ID laut Proxmox</td></tr>
+          <tr id="NS_HOSTNAME" role="row"><th scope="row" role="rowheader"><code>NS_HOSTNAME</code></th><td role="cell">Bis 253 Zeichen, je Namensabschnitt bis 63. Buchstaben, Ziffern und innere Bindestriche, durch Punkte getrennt.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>App-ID</td></tr>
+          <tr id="NS_CORES" role="row"><th scope="row" role="rowheader"><code>NS_CORES</code></th><td role="cell">Positive ganze Zahl.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Je App</td></tr>
+          <tr id="NS_MEMORY" role="row"><th scope="row" role="rowheader"><code>NS_MEMORY</code></th><td role="cell">Positive ganze Zahl in MiB.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Je App</td></tr>
+          <tr id="NS_DISK" role="row"><th scope="row" role="rowheader"><code>NS_DISK</code></th><td role="cell">Positive ganze Zahl in GiB.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Je App</td></tr>
+          <tr id="NS_BRIDGE" role="row"><th scope="row" role="rowheader"><code>NS_BRIDGE</code></th><td role="cell">1 bis 15 Zeichen, beginnt mit einem Buchstaben. Danach sind auch Ziffern, Punkt, Unterstrich und Bindestrich erlaubt.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span><code>vmbr0</code></td></tr>
+          <tr id="NS_STORAGE" role="row"><th scope="row" role="rowheader"><code>NS_STORAGE</code></th><td role="cell">Aktiver Speicher mit <code>rootdir</code>. Erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Erster passender Speicher</td></tr>
+          <tr id="NS_TEMPLATE_STORAGE" role="row"><th scope="row" role="rowheader"><code>NS_TEMPLATE_STORAGE</code></th><td role="cell">Aktiver Speicher mit <code>vztmpl</code>. Es gelten die gleichen Zeichen wie bei <code>NS_STORAGE</code>.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Erster passender Speicher</td></tr>
+          <tr id="NS_IP" role="row"><th scope="row" role="rowheader"><code>NS_IP</code></th><td role="cell">Feste IPv4-Adresse mit CIDR-Präfix von <code>/1</code> bis <code>/31</code>.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Leer für DHCP</td></tr>
+          <tr id="NS_GATEWAY" role="row"><th scope="row" role="rowheader"><code>NS_GATEWAY</code></th><td role="cell">Bei fester IP erforderlich. Andere IPv4-Hostadresse im selben Subnetz.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Leer</td></tr>
+          <tr id="NS_DNS" role="row"><th scope="row" role="rowheader"><code>NS_DNS</code></th><td role="cell">Optional bei fester IP. Einzelner IPv4-Nameserver.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Vorgabe des Proxmox-Knotens</td></tr>
+          <tr id="NS_DRY_RUN" role="row"><th scope="row" role="rowheader"><code>NS_DRY_RUN</code></th><td role="cell"><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span><code>0</code></td></tr>
+          <tr id="NS_REMOVE_ON_ERROR" role="row"><th scope="row" role="rowheader"><code>NS_REMOVE_ON_ERROR</code></th><td role="cell"><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h3>Einstellungen einzelner Apps</h3>
+    <dl>
+      <div id="NS_QBITTORRENT_WEBUI_PORT"><dt>qBittorrent-Webport</dt><dd>Die Vorgabe ist 8080. Wähle einen Port von 1 bis 65535 und halte 6881 für BitTorrent frei.</dd></div>
+      <div id="NS_MINECRAFT_EULA"><dt>Minecraft-EULA</dt><dd>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</dd></div>
+    </dl>
 
     <h2 id="trockenlauf">Trockenlauf</h2>
     <p>Lade den Installer aus dem <a href="../">Katalog</a> herunter und lies ihn. Setze <code>NS_DRY_RUN=1</code> vor dem Aufruf mit <code>bash</code>. Der Installer lädt und prüft die Bibliothek, führt die Prüfungen am Knoten aus und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>

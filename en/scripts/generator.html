@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ux2">
+<link rel="stylesheet" href="../../assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/en/scripts/generator.html"}]}</script>
 </head>
 <body>
@@ -63,7 +63,8 @@
              aria-controls="generator-suggestions" aria-expanded="false" aria-describedby="generator-matches"
              placeholder="Name, category, port or image" autocomplete="off" spellcheck="false">
       <div class="script-suggestions" id="generator-suggestions" role="listbox" aria-label="Script suggestions" hidden></div>
-      <p class="sr" id="generator-matches" role="status" data-matches="{n} suggestions"
+      <p class="sr" id="generator-matches" role="status" data-one="1 suggestion"
+         data-many="{n} suggestions"
          data-no-matches="No matching scripts."></p>
     </div>
     <details class="script-picker-category">
@@ -76,7 +77,7 @@
       </div>
     </details>
   </div>
-  <div class="script-generator-layout" data-generator-layout hidden>
+  <div class="script-generator-layout" data-generator-layout data-doc-label="Field documentation" hidden>
     <section class="script-selection" aria-label="Selected script">
       <div class="script-card-title"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href=""></use></svg><div>
         <p class="script-kat" data-selected="category"></p><h2 data-selected="name"></h2>
@@ -90,7 +91,7 @@
       <p data-standard hidden>This entry uses the standard commands from its guide.</p>
       <a data-generator-detail href="./">Guide and checksum</a>
     </section>
-    <form class="script-form" data-generator data-required="Enter a value." data-subnet="Enter a different IPv4 address in the same subnet." data-host="Enter a host address. Network and broadcast addresses are reserved for prefixes below /31." autocomplete="off" novalidate>
+    <form class="script-form" id="generator-einstellungen" tabindex="-1" data-generator data-required="Enter a value." data-subnet="Enter a different IPv4 address in the same subnet." data-host="Enter a host address. Network and broadcast addresses are reserved for prefixes below /31." autocomplete="off" novalidate>
       <div class="script-form-head">
         <h2>Installation settings</h2>
         <div class="script-setting-tools">
@@ -104,12 +105,14 @@
         <label for="NS_CTID">CT ID</label>
         <input id="NS_CTID" name="NS_CTID" inputmode="numeric" data-pattern="[1-9][0-9]{2,8}" aria-describedby="NS_CTID-help NS_CTID-error">
         <small id="NS_CTID-help">Unused ID with 3 to 9 digits, starting at 100. Leave blank to choose on the node.</small>
+        <small><a href="docs/#NS_CTID">Field documentation</a></small>
         <small class="script-error" id="NS_CTID-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
         <label for="NS_HOSTNAME">Hostname</label>
         <input id="NS_HOSTNAME" name="NS_HOSTNAME" inputmode="text" data-pattern="(?=.{1,253}$)[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*" aria-describedby="NS_HOSTNAME-help NS_HOSTNAME-error">
         <small id="NS_HOSTNAME-help">Up to 253 characters, with up to 63 per label. Letters, digits and interior hyphens.</small>
+        <small><a href="docs/#NS_HOSTNAME">Field documentation</a></small>
         <small class="script-error" id="NS_HOSTNAME-error" aria-live="polite"></small>
       </div>
       </fieldset>
@@ -119,18 +122,21 @@
         <label for="NS_CORES">CPU cores</label>
         <input id="NS_CORES" name="NS_CORES" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_CORES-help NS_CORES-error">
         <small id="NS_CORES-help">Positive whole number.</small>
+        <small><a href="docs/#NS_CORES">Field documentation</a></small>
         <small class="script-error" id="NS_CORES-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
         <label for="NS_MEMORY">RAM (MiB)</label>
         <input id="NS_MEMORY" name="NS_MEMORY" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_MEMORY-help NS_MEMORY-error">
         <small id="NS_MEMORY-help">Positive whole number.</small>
+        <small><a href="docs/#NS_MEMORY">Field documentation</a></small>
         <small class="script-error" id="NS_MEMORY-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
         <label for="NS_DISK">Disk (GiB)</label>
         <input id="NS_DISK" name="NS_DISK" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_DISK-help NS_DISK-error">
         <small id="NS_DISK-help">Positive whole number.</small>
+        <small><a href="docs/#NS_DISK">Field documentation</a></small>
         <small class="script-error" id="NS_DISK-error" aria-live="polite"></small>
       </div>
       </fieldset>
@@ -139,11 +145,13 @@
         <div class="script-field">
           <label for="generator-ip-mode">IPv4 configuration</label>
           <select id="generator-ip-mode"><option value="dhcp">DHCP</option><option value="static">Static IP</option></select>
+          <small><a href="docs/#NS_IP">Field documentation</a></small>
         </div>
       <div class="script-field">
         <label for="NS_BRIDGE">Network bridge</label>
         <input id="NS_BRIDGE" name="NS_BRIDGE" inputmode="text" data-pattern="[a-zA-Z][a-zA-Z0-9_.\-]{0,14}" aria-describedby="NS_BRIDGE-help NS_BRIDGE-error">
         <small id="NS_BRIDGE-help">1 to 15 characters, starting with a letter. Digits, dots, underscores and hyphens are also accepted.</small>
+        <small><a href="docs/#NS_BRIDGE">Field documentation</a></small>
         <small class="script-error" id="NS_BRIDGE-error" aria-live="polite"></small>
       </div>
         <div class="script-network-fields" data-static hidden>
@@ -151,18 +159,21 @@
         <label for="NS_IP">Static IPv4 address</label>
         <input id="NS_IP" name="NS_IP" inputmode="text" data-pattern="(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}/(?:[1-9]|[12][0-9]|3[01])" aria-describedby="NS_IP-help NS_IP-error">
         <small id="NS_IP-help">Optional. IPv4 address with a prefix from /1 to /31, such as 192.0.2.10/24.</small>
+        <small><a href="docs/#NS_IP">Field documentation</a></small>
         <small class="script-error" id="NS_IP-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
         <label for="NS_GATEWAY">IPv4 gateway</label>
         <input id="NS_GATEWAY" name="NS_GATEWAY" inputmode="text" data-pattern="(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_GATEWAY-help NS_GATEWAY-error">
         <small id="NS_GATEWAY-help">Required with a static IP. A different host address in the same subnet.</small>
+        <small><a href="docs/#NS_GATEWAY">Field documentation</a></small>
         <small class="script-error" id="NS_GATEWAY-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
         <label for="NS_DNS">IPv4 name server</label>
         <input id="NS_DNS" name="NS_DNS" inputmode="text" data-pattern="(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[01][0-9]|22[0-3])(?:\.(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])){3}" aria-describedby="NS_DNS-help NS_DNS-error">
         <small id="NS_DNS-help">Optional with a static IP. One IPv4 address. Leave blank to use the Proxmox node's default.</small>
+        <small><a href="docs/#NS_DNS">Field documentation</a></small>
         <small class="script-error" id="NS_DNS-error" aria-live="polite"></small>
       </div>
         </div>
@@ -173,12 +184,14 @@
         <label for="NS_STORAGE">Container storage</label>
         <input id="NS_STORAGE" name="NS_STORAGE" inputmode="text" data-pattern="[a-zA-Z0-9_.\-]+" aria-describedby="NS_STORAGE-help NS_STORAGE-error">
         <small id="NS_STORAGE-help">Active storage for container file systems (rootdir), such as local-lvm. Leave blank to choose on the node.</small>
+        <small><a href="docs/#NS_STORAGE">Field documentation</a></small>
         <small class="script-error" id="NS_STORAGE-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
         <label for="NS_TEMPLATE_STORAGE">Template storage</label>
         <input id="NS_TEMPLATE_STORAGE" name="NS_TEMPLATE_STORAGE" inputmode="text" data-pattern="[a-zA-Z0-9_.\-]+" aria-describedby="NS_TEMPLATE_STORAGE-help NS_TEMPLATE_STORAGE-error">
         <small id="NS_TEMPLATE_STORAGE-help">Active storage for container templates (vztmpl), such as local. Leave blank to choose on the node.</small>
+        <small><a href="docs/#NS_TEMPLATE_STORAGE">Field documentation</a></small>
         <small class="script-error" id="NS_TEMPLATE_STORAGE-error" aria-live="polite"></small>
       </div>
       </fieldset>
@@ -187,6 +200,7 @@
         <div class="script-field">
           <label class="script-check" for="NS_DRY_RUN"><input type="checkbox" id="NS_DRY_RUN" name="NS_DRY_RUN" value="1">
             Use dry run for the start command</label>
+          <small><a href="docs/#NS_DRY_RUN">Field documentation</a></small>
         </div>
         <div class="script-field">
           <label for="NS_REMOVE_ON_ERROR">Cleanup on failure</label>
@@ -195,6 +209,7 @@
             <option value="0">Keep the container</option>
             <option value="1">Remove the new container</option>
           </select>
+          <small><a href="docs/#NS_REMOVE_ON_ERROR">Field documentation</a></small>
         </div>
         <div class="script-app-fields" data-app-fields></div>
       </fieldset>
@@ -205,24 +220,25 @@
       <p data-proxmox><strong>Run on the Proxmox node as root.</strong></p>
       <p data-docker hidden><strong>Run on the Docker host in a shell with Docker Compose access.</strong></p>
       <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
-      <ol class="script-command-list"><li data-step="prepare"><div class="cmd">
-      <div class="cmd-head"><span>Prepare the folder</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Prepare the folder" data-done="Copied" hidden data-copy="cmd-generator-prepare">Copy</button></div>
-      <pre><code id="cmd-generator-prepare" data-live-command></code></pre>
-    </div></li><li data-step="download"><div class="cmd">
-      <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-generator-download">Copy</button></div>
-      <pre><code id="cmd-generator-download" data-live-command></code></pre>
-    </div></li><li data-step="review"><div class="cmd">
-      <div class="cmd-head"><span>Review</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Review" data-done="Copied" hidden data-copy="cmd-generator-review">Copy</button></div>
-      <pre><code id="cmd-generator-review" data-live-command></code></pre>
-    </div><p><a data-generator-source href="./">View source file</a></p></li><li data-step="dry"><div class="cmd">
-      <div class="cmd-head"><span>Dry run</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
-      <pre><code id="cmd-generator-dry" data-live-command></code></pre>
-    </div></li><li data-step="start" data-dry-label="Start (dry run)"><div class="cmd">
-      <div class="cmd-head"><span>Start</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
-      <pre><code id="cmd-generator-start" data-live-command></code></pre>
+      <ol class="script-command-list"><li data-step="download"><div class="cmd">
+      <div class="cmd-head"><span>1 Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – 1 Download" data-done="Copied" hidden data-copy="cmd-generator-download">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-download" data-live-command></code></pre>
+    </div></li><li data-step="verify"><div class="cmd">
+      <div class="cmd-head"><span>2 Verify</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – 2 Verify" data-done="Copied" hidden data-copy="cmd-generator-verify">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-verify" data-live-command></code></pre>
+    </div><p class="script-expected-checksum">SHA-256 <code data-expected-checksum></code></p><p><a data-generator-source href="./">View source file</a></p></li><li data-step="dry"><div class="cmd">
+      <div class="cmd-head"><span>3 Dry run</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – 3 Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-dry" data-live-command></code></pre>
+    </div></li><li data-step="start" data-dry-label="4 Start (dry run)"><div class="cmd">
+      <div class="cmd-head"><span>4 Start</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – 4 Start" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
     </div></li></ol>
       <p class="script-share"><a data-share href="./">Link to these settings</a>
       <span>The address contains these settings. Share it only if the values can be public.</span></p>
+    </div>
+    <div class="script-mobile-switch" role="group" aria-label="Generator sections">
+      <button type="button" data-panel="settings" aria-controls="generator-einstellungen" aria-pressed="true">Settings</button>
+      <button type="button" data-panel="commands" aria-controls="generator-befehle" aria-pressed="false">Commands</button>
     </div>
   </div>
   <p class="script-generator-docs"><a href="docs/#dry-run">Variables and dry run in the docs</a></p>
@@ -235,8 +251,8 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=ux2" defer></script>
-<script src="index-data.js?v=ux2" defer></script>
-<script src="../../assets/scripts.js?v=ux2" defer></script>
+<script src="../../assets/copy.js" defer></script>
+<script src="index-data.js?v=ux3" defer></script>
+<script src="../../assets/scripts.js?v=ux3" defer></script>
 </body>
 </html>

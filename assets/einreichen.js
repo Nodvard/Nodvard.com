@@ -160,7 +160,38 @@
     if (!result.copy) link.click();
   }
 
+  function suggestApps(form) {
+    const input = form.elements.app;
+    const box = form.querySelector('[data-submission-matches]');
+    const status = box.querySelector('[role="status"]');
+    const list = box.querySelector('ul');
+    const compare = compareEntries(document.documentElement.lang);
+    function update() {
+      const term = normalizeSearch(input.value);
+      const matches = searchMatcher(term);
+      const rank = entryRanker(term);
+      const suggestions = term.length < 2 ? [] : nodvardScripts.entries
+        .filter(entry => matches(entry.nameSearch) || entry.aliasSearch.some(matches))
+        .sort((a, b) => rank(b) - rank(a) || compare(a, b)).slice(0, 5);
+      const items = suggestions.map(entry => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = entry.id + '.html';
+        link.textContent = entry.name;
+        item.append(link);
+        return item;
+      });
+      box.hidden = !items.length;
+      list.replaceChildren(...items);
+      if (items.length === 1) status.textContent = status.dataset.one;
+      else status.textContent = items.length ? status.dataset.many.replace('{n}', items.length) : '';
+    }
+    input.addEventListener('input', update);
+    update();
+  }
+
   for (const form of ui.querySelectorAll('form')) {
+    if (typeof nodvardScripts !== 'undefined' && typeof entryRanker === 'function') suggestApps(form);
     form.addEventListener('input', event => {
       event.target.setCustomValidity('');
       hideResults();

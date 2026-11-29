@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ux2">
+<link rel="stylesheet" href="../assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard","item":"https://nodvard.com/scripts/kategorie/nodvard.html"},{"@type":"ListItem","position":4,"name":"Dock allein","item":"https://nodvard.com/scripts/dock-compose.html"}]}</script>
 </head>
 <body>
@@ -50,8 +50,9 @@
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li><li><a href="./einreichen.html">Mitmachen</a></li></ul></nav>
   <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/nodvard.html">Nodvard</a></li><li aria-current="page">Dock allein</li></ol></nav>
   <header class="page-head">
-    <p class="script-back"><a href="./">← Zurück zum Katalog</a></p>
+    <p class="script-back"><a href="./" data-catalog-back>← Zurück zum Katalog</a></p>
     <h1>Dock allein</h1>
+    <div class="script-test-summary"><dl class="script-facts"><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Testumgebung</dt><dd>Docker-Host</dd></div><div><dt>Ressourcenvorgaben</dt><dd>—</dd></div><div><dt>Image</dt><dd><code>ghcr.io/nodvard/dock:latest</code></dd></div></dl></div>
     <p class="lead">Startet Nodvard Dock mit Docker Compose für die Container-Verwaltung auf mehreren Servern.</p>
     <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg> <span class="script-badge">Docker</span> <span class="script-badge script-badge-nodvard">Geprüft von Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=dock-compose">Befehle im Generator öffnen</a></div>
   </header>
@@ -62,37 +63,37 @@
     <div class="script-actions">
       <div class="cmd">
       <div class="cmd-head"><span>Ordner anlegen und öffnen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Ordner anlegen und öffnen" data-done="Kopiert" hidden data-copy="cmd-dock-compose-prepare">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-prepare">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-prepare">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Herunterladen" data-done="Kopiert" hidden data-copy="cmd-dock-compose-download">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-download">curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-download">curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml</code></pre>
     </div>
       <h3>Datei prüfen</h3>
       <p><a href="https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">Compose-Datei ansehen</a></p>
       <div class="cmd">
       <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-dock-compose-review">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-review">less compose.yml</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-review">less compose.yml</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-dock-compose-verify">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-verify">sha256sum compose.yml</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-verify">sha256sum compose.yml</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-dock-compose-sha">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-sha">befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-sha">befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Compose-Konfiguration anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Compose-Konfiguration anzeigen" data-done="Kopiert" hidden data-copy="cmd-dock-compose-preview">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-preview">docker compose config</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-preview">docker compose config</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-dock-compose-start">Kopieren</button></div>
-      <pre><code id="cmd-dock-compose-start">docker compose up -d</code></pre>
+      <pre tabindex="0"><code id="cmd-dock-compose-start">docker compose up -d</code></pre>
     </div>
     </div>
     <h2>Auf einen Blick</h2>
-    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Docker Compose</dd></div><div><dt>Zielsystem</dt><dd>Docker-Host</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Image</dt><dd><code>ghcr.io/nodvard/dock:latest</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/nodvard/dock/commit/e1e8339ae8a8112ace67122b65e0347198210b56"><code>e1e8339ae8a8</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Docker Compose</dd></div><div><dt>Zielsystem</dt><dd>Docker-Host</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/nodvard/dock/commit/e1e8339ae8a8112ace67122b65e0347198210b56"><code>e1e8339ae8a8</code></a></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
     <h2>Nach der Installation</h2><p>Öffne <code>http://&lt;dein-server&gt;:8080</code> und hole den Einrichtungscode mit <code>docker compose logs nodvard-dock</code>. <a href="../dock.html#installieren">Dock einrichten</a></p>
     <p><a href="../dock.html">Dokumentation</a></p>
 
@@ -110,5 +111,6 @@
 </footer>
 
 <script src="../assets/copy.js" defer></script>
+<script src="../assets/scripts.js?v=ux3" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=0150d">
+<link rel="stylesheet" href="assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Loslegen","item":"https://nodvard.com/loslegen.html"}]}</script>
 </head>
 <body>
@@ -64,12 +64,12 @@
     <li><h3 id="compose-start">Starten</h3>
       <div class="cmd">
       <div class="cmd-head"><span>Linux, macOS, WSL oder Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-install">Kopieren</button></div>
-      <pre><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
+      <pre tabindex="0"><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml &amp;&amp; docker compose up -d</code></pre>
     </div>
       <div id="powershell"><div class="cmd">
       <div class="cmd-head"><span>PowerShell</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-powershell">Kopieren</button></div>
-      <pre><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
+      <pre tabindex="0"><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
 Set-Location "$HOME/nodvard-deck"
 curl.exe -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml
 if ($LASTEXITCODE -eq 0) { docker compose up -d }</code></pre>

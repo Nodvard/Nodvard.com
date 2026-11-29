@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ux2">
+<link rel="stylesheet" href="../assets/site.css?v=ux3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Smart Home","item":"https://nodvard.com/scripts/kategorie/smart-home.html"},{"@type":"ListItem","position":4,"name":"Zigbee2MQTT","item":"https://nodvard.com/scripts/zigbee2mqtt.html"}]}</script>
 </head>
 <body>
@@ -50,8 +50,9 @@
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li><li><a href="./einreichen.html">Mitmachen</a></li></ul></nav>
   <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/smart-home.html">Smart Home</a></li><li aria-current="page">Zigbee2MQTT</li></ol></nav>
   <header class="page-head">
-    <p class="script-back"><a href="./">← Zurück zum Katalog</a></p>
+    <p class="script-back"><a href="./" data-catalog-back>← Zurück zum Katalog</a></p>
     <h1>Zigbee2MQTT</h1>
+    <div class="script-test-summary"><dl class="script-facts"><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Testumgebung</dt><dd>Proxmox VE</dd></div><div><dt>Ressourcenvorgaben</dt><dd>1 Kern, 1 GiB RAM, 10 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/koenkk/zigbee2mqtt:2.14.3</code></dd></div></dl></div>
     <p class="lead">Bindet Zigbee-Geräte über einen Ethernet-Koordinator und MQTT ein.</p>
     <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg> <span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Geprüft von Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=zigbee2mqtt">Im Generator anpassen</a></div>
   </header>
@@ -63,33 +64,33 @@
 
       <div class="cmd">
       <div class="cmd-head"><span>Herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Herunterladen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-download">Kopieren</button></div>
-      <pre><code id="cmd-zigbee2mqtt-download">curl -fsSL -o zigbee2mqtt.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/zigbee2mqtt.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-download">curl -fsSL -o zigbee2mqtt.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/zigbee2mqtt.sh</code></pre>
     </div>
       <h3>Datei prüfen</h3>
       <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/zigbee2mqtt.sh">Skript ansehen</a></p>
       <div class="cmd">
       <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-review">Kopieren</button></div>
-      <pre><code id="cmd-zigbee2mqtt-review">less zigbee2mqtt.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-review">less zigbee2mqtt.sh</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-verify">Kopieren</button></div>
-      <pre><code id="cmd-zigbee2mqtt-verify">sha256sum zigbee2mqtt.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-verify">sha256sum zigbee2mqtt.sh</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-sha">Kopieren</button></div>
-      <pre><code id="cmd-zigbee2mqtt-sha">8b5a520585d796798c302510e4f593fa4567dd2c17f02b069af0903a533cc543</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-sha">8b5a520585d796798c302510e4f593fa4567dd2c17f02b069af0903a533cc543</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-dry">Kopieren</button></div>
-      <pre><code id="cmd-zigbee2mqtt-dry">NS_DRY_RUN=1 bash zigbee2mqtt.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-dry">NS_DRY_RUN=1 bash zigbee2mqtt.sh</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-start">Kopieren</button></div>
-      <pre><code id="cmd-zigbee2mqtt-start">bash zigbee2mqtt.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-start">bash zigbee2mqtt.sh</code></pre>
     </div>
     </div>
     <h2>Auf einen Blick</h2>
-    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>1 Kern, 1 GiB RAM, 10 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/koenkk/zigbee2mqtt:2.14.3</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
     <h2>Nach der Installation</h2><p>Dienstadresse <code>http://&lt;container-ip&gt;:8080/</code>. Wähle im Assistenten den Adaptertyp und den Ethernet-Koordinator mit tcp://IP:PORT. Trage den MQTT-Broker und seine Zugangsdaten ein.</p>
     <p><a href="https://www.zigbee2mqtt.io/guide/installation/02_docker.html">Dokumentation</a></p>
 
@@ -118,5 +119,6 @@
 </footer>
 
 <script src="../assets/copy.js" defer></script>
+<script src="../assets/scripts.js?v=ux3" defer></script>
 </body>
 </html>
