@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150c">
+<link rel="stylesheet" href="../../assets/site.css?v=0150d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Forgejo","item":"https://nodvard.com/en/scripts/forgejo.html"}]}</script>
 </head>
 <body>
@@ -36,43 +36,36 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
     <a class="lang" href="../../scripts/forgejo.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
   </div>
 </header>
 <main id="content">
-<div class="wrap">
+<div class="wrap script-detail">
+  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
   <header class="page-head">
     <p class="script-kat">Development</p>
     <h1>Forgejo</h1>
     <p class="lead">Forgejo hosts Git repositories, issues, and code reviews on your own server.</p>
-    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+    <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
   </header>
   <div class="prose docs">
-    <h2>Command</h2>
-    <div class="cmd">
-      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-forgejo">Copy</button></div>
-      <pre><code id="cmd-forgejo">curl -fsSL -o forgejo.sh https://nodvard.com/scripts/ct/forgejo.sh
-less forgejo.sh
-bash forgejo.sh</code></pre>
-    </div>
-    <p>With <code>NS_DRY_RUN=1</code> in front of the last command the script only prints the planned commands.</p>
-    <p><a href="https://nodvard.com/scripts/ct/forgejo.sh">View script</a></p>
     <h2>Requirements</h2>
     <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP</li></ul>
-    <h2>At a glance</h2>
-    <div class="tablewrap"><table><tr><th scope="row">Category</th><td>Development</td></tr><tr><th scope="row">Ports</th><td>Web 3000 (TCP), SSH 2222 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 2 GiB RAM, 20 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>codeberg.org/forgejo/forgejo</code> 17.0.2 (<a href="https://forgejo.org/docs/latest/admin/installation/docker/">official documentation</a>)</td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>af2b8a019f41c00cbd9a7987009827b595c331354fcecee8b3b4cb8560dca944</code></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></table></div>
-    <h2>How the script works</h2>
-    <ul>
-      <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
-      <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
-      <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
-      <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
-      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/forgejo/compose.yml</code> with the official image in a fixed version and starts it.</li>
-      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
-      <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
-    </ul>
-    <p><a href="./">Back to all scripts</a></p>
+    <h2>Command</h2>
+    <p>Read the downloaded file and compare its SHA-256 checksum before you continue.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-forgejo">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-forgejo">curl -fsSL -o forgejo.sh https://nodvard.com/scripts/ct/forgejo.sh &amp;&amp;
+less forgejo.sh &amp;&amp;
+bash forgejo.sh</code></pre>
+    </div>
+    <p>To preview the planned changes, put <code>NS_DRY_RUN=1</code> before the final command.</p>
+    <ul class="script-doc-links"><li><a href="../../scripts/ct/forgejo.sh">View script</a></li><li><a href="generator.html?skript=forgejo">Customize the command</a></li></ul>
+    <h2 id="script-facts">At a glance</h2>
+    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody><tr><th scope="row">Category</th><td>Development</td></tr><tr><th scope="row">Ports</th><td>Web 3000 (TCP), SSH 2222 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 2 GiB RAM, 20 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>codeberg.org/forgejo/forgejo:17.0.2</code></td></tr><tr><th scope="row">Source</th><td><a href="https://forgejo.org/docs/latest/admin/installation/docker/">Project documentation</a></td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>af2b8a019f41c00cbd9a7987009827b595c331354fcecee8b3b4cb8560dca944</code></td></tr><tr><th scope="row">Last updated</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></tbody></table></div>
+
+    <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
   </div>
 </div>
 </main>

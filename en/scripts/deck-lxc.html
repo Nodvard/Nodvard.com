@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deck im Proxmox-Container | Nodvard Scripts</title>
+<title>Deck in a Proxmox container | Nodvard Scripts</title>
 <meta name="description" content="Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox. Command, requirements, ports and checksum.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/deck-lxc.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/deck-lxc.html">
@@ -12,15 +12,15 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Deck im Proxmox-Container | Nodvard Scripts">
+<meta property="og:title" content="Deck in a Proxmox container | Nodvard Scripts">
 <meta property="og:description" content="Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox. Command, requirements, ports and checksum.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/deck-lxc.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Deck im Proxmox-Container | Nodvard Scripts">
+<meta property="og:image:alt" content="Preview image: Deck in a Proxmox container | Nodvard Scripts">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deck im Proxmox-Container | Nodvard Scripts">
+<meta name="twitter:title" content="Deck in a Proxmox container | Nodvard Scripts">
 <meta name="twitter:description" content="Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox. Command, requirements, ports and checksum.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:locale" content="en_US">
@@ -28,41 +28,45 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Deck im Proxmox-Container","item":"https://nodvard.com/en/scripts/deck-lxc.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=0150d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Deck in a Proxmox container","item":"https://nodvard.com/en/scripts/deck-lxc.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
     <a class="lang" href="../../scripts/deck-lxc.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
   </div>
 </header>
 <main id="content">
-<div class="wrap">
+<div class="wrap script-detail">
+  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
   <header class="page-head">
     <p class="script-kat">Nodvard</p>
-    <h1>Deck im Proxmox-Container</h1>
+    <h1>Deck in a Proxmox container</h1>
     <p class="lead">Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.</p>
-    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+    <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+    <p class="lang-note">The Nodvard app interface is currently in German.</p>
   </header>
   <div class="prose docs">
-    <h2>Command</h2>
-    <div class="cmd">
-      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-deck-lxc">Copy</button></div>
-      <pre><code id="cmd-deck-lxc">curl -fsSL -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh
-less install-deck-lxc.sh
-bash install-deck-lxc.sh</code></pre>
-    </div>
-    <p>With <code>DECK_DRY_RUN=1</code> in front of the last command the script only prints the planned commands.</p>
-    <p><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh">View script</a></p>
     <h2>Requirements</h2>
     <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Architecture: that of the node, the Debian template is chosen to match</li></ul>
-    <h2>At a glance</h2>
-    <div class="tablewrap"><table><tr><th scope="row">Category</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>Web 8080 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 2 GiB RAM, 16 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/deck</code> (published version, determined during installation) (<a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">official documentation</a>)</td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>a862075e7023821db358ebef2b43451756512eb08016f0e02a4ec050ac781fd2</code></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></table></div>
-    <p><a href="./">Back to all scripts</a></p>
+    <h2>Command</h2>
+    <p>Read the downloaded file and compare its SHA-256 checksum before you continue.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-deck-lxc">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-deck-lxc">curl -fsSL -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh &amp;&amp;
+less install-deck-lxc.sh &amp;&amp;
+bash install-deck-lxc.sh</code></pre>
+    </div>
+    <p>To preview the planned changes, put <code>DECK_DRY_RUN=1</code> before the final command.</p>
+    <ul class="script-doc-links"><li><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh">View script</a></li><li><a href="generator.html">LXC command generator</a> for installers in the shared library</li></ul>
+    <h2 id="script-facts">At a glance</h2>
+    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody><tr><th scope="row">Category</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>Web 8080 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 2 GiB RAM, 16 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/deck</code> Published version selected during installation.</td></tr><tr><th scope="row">Source</th><td><a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Project documentation</a></td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>a862075e7023821db358ebef2b43451756512eb08016f0e02a4ec050ac781fd2</code></td></tr><tr><th scope="row">Last updated</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></tbody></table></div>
+
+    <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
   </div>
 </div>
 </main>

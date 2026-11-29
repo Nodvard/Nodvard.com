@@ -1,0 +1,92 @@
+  <header class="page-head">
+    <h1>Doku zu Nodvard Scripts</h1>
+    <p class="lead">LXC-Installer vorbereiten, im Trockenlauf prüfen und Apps im Container aktualisieren.</p>
+  </header>
+  <div class="prose docs">
+    <ul class="script-doc-links">
+      <li><a href="#voraussetzungen">Voraussetzungen</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#variablen">Variablen</a></li>
+      <li><a href="#trockenlauf">Trockenlauf</a></li>
+      <li><a href="#aufraeumen">Aufräumen</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <h2 id="voraussetzungen">Voraussetzungen</h2>
+    <ul>
+      <li>Proxmox VE und eine Root-Shell auf dem Knoten. Die Bibliothek prüft <code>/etc/pve/.version</code> und benötigt <code>pct</code>, <code>pvesm</code>, <code>pveam</code>, <code>pvesh</code>, <code>dpkg</code> und <code>curl</code>.</li>
+      <li>Internetzugang und DNS auf dem Knoten für Bibliothek, Vorlagen und den Debian-Paketserver. Der Container braucht für die Installation Zugang zu den Paketquellen und zur Registry des App-Images.</li>
+      <li>Aktive Speicher für Container-Vorlagen (<code>vztmpl</code>) und Container-Dateisysteme (<code>rootdir</code>), eine freie CT-ID und eine Netzwerkbrücke mit IPv4-DHCP.</li>
+    </ul>
+
+    <h2 id="ablauf">So arbeiten die Skripte</h2>
+    <p>Dieser Ablauf gilt für die App-Installer unter <code>scripts/ct/</code>. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
+    <ol>
+      <li>Der <a href="../ct/pihole.sh">App-Installer</a> lädt die <a href="../lib/lxc.sh">LXC-Bibliothek</a> über HTTPS, vergleicht ihre SHA-256-Prüfsumme mit dem hinterlegten Wert und lädt sie erst nach dem Abgleich.</li>
+      <li><code>ns_check_host</code> prüft den Knoten und die Erreichbarkeit des Debian-Paketservers. <code>ns_configure</code> fragt bei interaktiver Nutzung fehlende Werte ab und prüft Eingaben und Speicher.</li>
+      <li><code>ns_template</code> wählt die neueste gelistete Debian-13-Standardvorlage für die Architektur aus <code>dpkg --print-architecture</code>. <code>ns_install</code> aktualisiert den Vorlagenkatalog und lädt die Vorlage bei Bedarf herunter.</li>
+      <li><code>ns_install</code> legt einen unprivilegierten LXC mit <code>nesting</code>, <code>keyctl</code> und Autostart an und wartet nach dem Start auf eine IPv4-Adresse für <code>eth0</code>.</li>
+      <li><code>ns_start_app</code> installiert Docker und Docker Compose aus Debian-Paketen. Es schreibt <code>/opt/&lt;id&gt;/compose.yml</code> mit dem festgelegten Image-Tag und startet den Compose-Dienst. Zum Schluss meldet der Installer Webadresse und erste Schritte.</li>
+    </ol>
+
+    <h2 id="variablen">Variablen</h2>
+    <p>Setze die Variablen vor <code>bash</code>. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-labelledby="variablen">
+      <table>
+        <thead><tr><th scope="col">Variable</th><th scope="col">Wert</th><th scope="col">Vorgabe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>NS_CTID</code></th><td>Freie ID mit 3 bis 9 Ziffern, ab 100.</td><td>Nächste freie ID laut Proxmox</td></tr>
+          <tr><th scope="row"><code>NS_HOSTNAME</code></th><td>Bis 253 Zeichen, je Namensabschnitt bis 63. Buchstaben, Ziffern und innere Bindestriche, durch Punkte getrennt.</td><td>App-ID</td></tr>
+          <tr><th scope="row"><code>NS_CORES</code></th><td>Positive ganze Zahl.</td><td>Je App</td></tr>
+          <tr><th scope="row"><code>NS_MEMORY</code></th><td>Positive ganze Zahl in MiB.</td><td>Je App</td></tr>
+          <tr><th scope="row"><code>NS_DISK</code></th><td>Positive ganze Zahl in GiB.</td><td>Je App</td></tr>
+          <tr><th scope="row"><code>NS_BRIDGE</code></th><td>1 bis 15 Zeichen, beginnt mit einem Buchstaben. Danach sind auch Ziffern, Punkt, Unterstrich und Bindestrich erlaubt.</td><td><code>vmbr0</code></td></tr>
+          <tr><th scope="row"><code>NS_STORAGE</code></th><td>Aktiver Speicher mit <code>rootdir</code>. Erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich.</td><td>Erster passender Speicher</td></tr>
+          <tr><th scope="row"><code>NS_TEMPLATE_STORAGE</code></th><td>Aktiver Speicher mit <code>vztmpl</code>. Es gelten die gleichen Zeichen wie bei <code>NS_STORAGE</code>.</td><td>Erster passender Speicher</td></tr>
+          <tr><th scope="row"><code>NS_DRY_RUN</code></th><td><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</td><td><code>0</code></td></tr>
+          <tr><th scope="row"><code>NS_REMOVE_ON_ERROR</code></th><td><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</td><td>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="trockenlauf">Trockenlauf</h2>
+    <p>Lade den Installer aus dem <a href="../">Katalog</a> herunter und lies ihn. Setze <code>NS_DRY_RUN=1</code> vor dem Aufruf mit <code>bash</code>. Der Installer lädt und prüft die Bibliothek, führt die Prüfungen am Knoten aus und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>
+    <pre tabindex="0"><code>NS_CTID=123 NS_HOSTNAME=pihole NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 \
+NS_BRIDGE=vmbr0 NS_STORAGE=local-lvm NS_TEMPLATE_STORAGE=local \
+NS_DRY_RUN=1 bash pihole.sh</code></pre>
+
+    <h2 id="aufraeumen">Aufräumen bei Fehlern</h2>
+    <p>Wenn das Skript nach dem erfolgreichen Anlegen eines neuen Containers fehlschlägt, fragt es im Terminal, ob dieser entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> versucht es, den Container zu stoppen und mit <code>pct destroy</code> zu löschen. Mit <code>0</code> bleibt er zur Diagnose erhalten. Schau vor einem erneuten Lauf mit <code>pct status 123</code> nach, ob die verwendete CT-ID noch belegt ist.</p>
+
+    <h2 id="updates">Eine App aktualisieren</h2>
+    <p>Prüfe die Update-Hinweise des App-Projekts und sichere die App-Daten. Öffne den Container mit <code>pct enter 123</code> und wechsle nach <code>/opt/&lt;id&gt;</code>, etwa <code>/opt/pihole</code>. Ändere den Tag im Feld <code>image:</code> der <code>compose.yml</code>. Lade das neue Image und starte die Dienste mit der geänderten Konfiguration.</p>
+    <pre tabindex="0"><code>docker compose pull &amp;&amp; docker compose up -d
+docker compose ps</code></pre>
+    <p>Prüfe die Weboberfläche und sieh bei Startproblemen mit <code>docker compose logs</code> nach.</p>
+
+    <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
+    <dl>
+      <dt><strong>Debian-Vorlage für die falsche Architektur</strong></dt>
+      <dd>Die Vorlagenauswahl ist korrigiert und gleicht den Dateinamen mit der Knotenarchitektur ab. Verwende den aktuellen Installer. Vergleiche bei Problemen <code>dpkg --print-architecture</code> mit den Debian-13-Einträgen aus <code>pveam available --section system</code>.</dd>
+      <dt><strong>TMPDIR in der Proxmox-Shell</strong></dt>
+      <dd>Die App-Installer erzeugen ihre temporäre Bibliotheksdatei ausdrücklich unter <code>/tmp</code>. Auch der Paketinstallationsbefehl im Container setzt <code>TMPDIR=/tmp</code>. Prüfe bei einem Fehler beim Anlegen der Datei, ob <code>/tmp</code> beschreibbar ist und Platz hat.</dd>
+      <dt><strong>Kein Internetzugang am Knoten</strong></dt>
+      <dd>Prüfe DNS, Standardroute und HTTPS zum Debian-Paketserver. Die Prüfung der Bibliothek lässt sich mit <code>curl -fsSI --max-time 15 https://deb.debian.org/debian/dists/trixie/Release</code> nachvollziehen.</dd>
+      <dt><strong>Speicher ohne Vorlagen</strong></dt>
+      <dd>Liste geeignete Speicher mit <code>pvesm status --enabled 1 --content vztmpl</code>. Setze <code>NS_TEMPLATE_STORAGE</code> auf einen aktiven Eintrag. Für <code>NS_STORAGE</code> verwende einen aktiven Eintrag mit <code>rootdir</code>.</dd>
+      <dt><strong>CT-ID bereits belegt</strong></dt>
+      <dd>Prüfe <code>pct status &lt;id&gt;</code> und wähle eine freie ID. <code>pvesh get /cluster/nextid</code> zeigt die nächste freie ID zu diesem Zeitpunkt.</dd>
+      <dt><strong>DHCP liefert keine IPv4-Adresse</strong></dt>
+      <dd>Der Installer bricht nach ungefähr 60 Sekunden Wartezeit ab. Prüfe, ob die gewählte Bridge mit dem richtigen Netz verbunden ist und der DHCP-Server Adressen vergibt. Wenn der Container erhalten bleibt, prüfe <code>pct config &lt;id&gt;</code> und <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
+    </dl>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Kann ich eine feste IP verwenden?</h3>
+    <p>Der Installer richtet IPv4-DHCP ein. Für eine wiederkehrende Adresse kannst du am DHCP-Server eine Reservierung für die MAC-Adresse des Containers anlegen.</p>
+    <h3>Kann derselbe Speicher Vorlage und Container aufnehmen?</h3>
+    <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
+    <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
+    <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Wie du ein Skript einreichst, steht unter <a href="../../community.html#mitmachen">Mitmachen</a>.</p>
+  </div>

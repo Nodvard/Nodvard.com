@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150c">
+<link rel="stylesheet" href="../../assets/site.css?v=0150d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"}]}</script>
 </head>
 <body>
@@ -36,110 +36,182 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/" aria-current="page">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
     <a class="lang" href="../../scripts/" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
   </div>
 </header>
 <main id="content">
-<div class="wrap">
+<div class="wrap script-catalog">
+  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./" aria-current="page">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
   <header class="page-head">
     <h1>Nodvard Scripts</h1>
-    <p class="lead">Install scripts for Nodvard Deck, Nodvard Dock and apps for your homelab. Every script on this page has been tried on a real machine, and each page shows the command, the requirements and the date of the last real test.</p>
-    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+    <p class="lead">Choose an installer for Proxmox or a Docker Compose setup for Deck or Dock. Each entry shows the command, requirements and date of its real-world test.</p>
   </header>
   <div class="script-tools" data-werkzeuge hidden>
-    <label class="sr" for="skripte-suche">Search scripts</label>
-    <input type="search" id="skripte-suche" placeholder="Search scripts, ports or images" autocomplete="off">
-    <div class="script-chips" role="group" aria-label="Categories"><button type="button" data-filter="alle" aria-pressed="true">All</button><button type="button" data-filter="netzwerk" aria-pressed="false">Networking</button><button type="button" data-filter="sicherheit" aria-pressed="false">Security</button><button type="button" data-filter="ueberwachung" aria-pressed="false">Monitoring</button><button type="button" data-filter="medien" aria-pressed="false">Media</button><button type="button" data-filter="smart-home" aria-pressed="false">Smart home</button><button type="button" data-filter="entwicklung" aria-pressed="false">Development</button><button type="button" data-filter="nodvard" aria-pressed="false">Nodvard</button></div>
-    <p id="skripte-zahl" data-text="{n} scripts" aria-live="polite"></p>
+    <div class="script-search">
+      <label for="skripte-suche">Search scripts</label>
+      <input type="search" id="skripte-suche" placeholder="Name, port or image" autocomplete="off">
+    </div>
+    <div class="script-filters">
+      <div>
+        <label for="skripte-typ">Type</label>
+        <select id="skripte-typ"><option value="alle">All types</option><option value="lxc">LXC</option><option value="vm">VM</option><option value="docker">Docker</option><option value="proxmox-werkzeug">Proxmox tool</option></select>
+      </div>
+      <div>
+        <label for="skripte-sortierung">Sort by</label>
+        <select id="skripte-sortierung">
+          <option value="name">Name (A to Z)</option>
+          <option value="geaendert">Last updated</option>
+          <option value="getestet">Last tested</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="script-categories">
+      <legend>Categories</legend>
+      <div class="script-chips"><button type="button" data-filter="alle" aria-pressed="true">All</button><button type="button" data-filter="netzwerk" aria-pressed="false">Networking</button><button type="button" data-filter="sicherheit" aria-pressed="false">Security</button><button type="button" data-filter="ueberwachung" aria-pressed="false">Monitoring</button><button type="button" data-filter="medien" aria-pressed="false">Media</button><button type="button" data-filter="smart-home" aria-pressed="false">Smart home</button><button type="button" data-filter="entwicklung" aria-pressed="false">Development</button><button type="button" data-filter="nodvard" aria-pressed="false">Nodvard</button></div>
+    </fieldset>
+    <p id="skripte-zahl" data-text="{n} results" data-singular="{n} result" role="status"></p>
   </div>
-  <div class="script-grid" data-skripte>
-    <article class="script-card" data-kat="netzwerk" data-suche="pi-hole pi-hole filters ads and trackers over dns for devices on the local network. networking pihole/pihole dns 53 (tcp, udp), web 80 (tcp)">
-      <p class="script-kat">Networking</p>
-      <h2><a href="pihole.html">Pi-hole</a></h2>
-      <p>Pi-hole filters ads and trackers over DNS for devices on the local network.</p>
-      <p class="script-meta">Port DNS 53 (TCP, UDP), Web 80 (TCP) · 1 cores, 1 GiB RAM, 8 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="netzwerk" data-suche="adguard home adguard home filters dns queries and manages rules for devices on the local network. networking adguard/adguardhome dns 53 (tcp, udp), web 3000 (tcp)">
+  <ul class="script-grid" data-skripte>
+    <li class="script-card" data-kat="netzwerk" data-typ="lxc" data-name="AdGuard Home"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="adguard-home AdGuard Home AdGuard Home filters DNS queries and manages rules for devices on the local network. Networking LXC adguard/adguardhome DNS 53 (TCP, UDP), Web 3000 (TCP)">
       <p class="script-kat">Networking</p>
       <h2><a href="adguard-home.html">AdGuard Home</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
       <p>AdGuard Home filters DNS queries and manages rules for devices on the local network.</p>
-      <p class="script-meta">Port DNS 53 (TCP, UDP), Web 3000 (TCP) · 1 cores, 0.5 GiB RAM, 8 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="ueberwachung" data-suche="uptime kuma uptime kuma monitors service availability and sends outage notifications. monitoring louislam/uptime-kuma web 3001 (tcp)">
-      <p class="script-kat">Monitoring</p>
-      <h2><a href="uptime-kuma.html">Uptime Kuma</a></h2>
-      <p>Uptime Kuma monitors service availability and sends outage notifications.</p>
-      <p class="script-meta">Port Web 3001 (TCP) · 1 cores, 1 GiB RAM, 10 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="sicherheit" data-suche="vaultwarden vaultwarden stores and syncs password vaults for bitwarden clients. security vaultwarden/server web 80 (tcp)">
-      <p class="script-kat">Security</p>
-      <h2><a href="vaultwarden.html">Vaultwarden</a></h2>
-      <p>Vaultwarden stores and syncs password vaults for Bitwarden clients.</p>
-      <p class="script-meta">Port Web 80 (TCP) · 1 cores, 1 GiB RAM, 8 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="netzwerk" data-suche="nginx proxy manager nginx proxy manager manages reverse proxy rules and tls certificates through a web interface. networking jc21/nginx-proxy-manager http 80 (tcp), admin 81 (tcp), https 443 (tcp)">
-      <p class="script-kat">Networking</p>
-      <h2><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></h2>
-      <p>Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.</p>
-      <p class="script-meta">Port HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP) · 1 cores, 1 GiB RAM, 10 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="medien" data-suche="jellyfin jellyfin organizes and streams your movies, shows, and music. media ghcr.io/jellyfin/jellyfin web 8096 (tcp)">
-      <p class="script-kat">Media</p>
-      <h2><a href="jellyfin.html">Jellyfin</a></h2>
-      <p>Jellyfin organizes and streams your movies, shows, and music.</p>
-      <p class="script-meta">Port Web 8096 (TCP) · 2 cores, 4 GiB RAM, 32 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="smart-home" data-suche="home assistant home assistant container connects smart home devices and runs automations. smart home ghcr.io/home-assistant/home-assistant web 8123 (tcp)">
-      <p class="script-kat">Smart home</p>
-      <h2><a href="home-assistant.html">Home Assistant</a></h2>
-      <p>Home Assistant Container connects smart home devices and runs automations.</p>
-      <p class="script-meta">Port Web 8123 (TCP) · 2 cores, 3 GiB RAM, 24 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="entwicklung" data-suche="forgejo forgejo hosts git repositories, issues, and code reviews on your own server. development codeberg.org/forgejo/forgejo web 3000 (tcp), ssh 2222 (tcp)">
+      <p class="script-meta">DNS 53 (TCP, UDP), Web 3000 (TCP) · 1 core, 0.5 GiB RAM, 8 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="nodvard" data-typ="lxc" data-name="Deck in a Proxmox container"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="deck-lxc Deck in a Proxmox container Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox. Nodvard LXC ghcr.io/nodvard/deck Web 8080 (TCP)">
+      <p class="script-kat">Nodvard</p>
+      <h2><a href="deck-lxc.html">Deck in a Proxmox container</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.</p>
+      <p class="script-meta">Web 8080 (TCP) · 2 cores, 2 GiB RAM, 16 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="nodvard" data-typ="docker" data-name="Deck with Docker Compose"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="deck-compose Deck with Docker Compose Runs the published Nodvard Deck image on a machine with Docker Compose. Nodvard Docker ghcr.io/nodvard/deck Web 8080 (TCP)">
+      <p class="script-kat">Nodvard</p>
+      <h2><a href="deck-compose.html">Deck with Docker Compose</a></h2>
+      <p class="script-badges"><span class="script-badge">Docker</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Runs the published Nodvard Deck image on a machine with Docker Compose.</p>
+      <p class="script-meta">Web 8080 (TCP)</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="nodvard" data-typ="docker" data-name="Dock with Docker Compose"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="dock-compose Dock with Docker Compose Runs Nodvard Dock with Docker Compose for managing containers across multiple servers. Nodvard Docker ghcr.io/nodvard/dock Web 8080 (TCP)">
+      <p class="script-kat">Nodvard</p>
+      <h2><a href="dock-compose.html">Dock with Docker Compose</a></h2>
+      <p class="script-badges"><span class="script-badge">Docker</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.</p>
+      <p class="script-meta">Web 8080 (TCP)</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="entwicklung" data-typ="lxc" data-name="Forgejo"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="forgejo Forgejo Forgejo hosts Git repositories, issues, and code reviews on your own server. Development LXC codeberg.org/forgejo/forgejo Web 3000 (TCP), SSH 2222 (TCP)">
       <p class="script-kat">Development</p>
       <h2><a href="forgejo.html">Forgejo</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
       <p>Forgejo hosts Git repositories, issues, and code reviews on your own server.</p>
-      <p class="script-meta">Port Web 3000 (TCP), SSH 2222 (TCP) · 2 cores, 2 GiB RAM, 20 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="nodvard" data-suche="deck im proxmox-container installs nodvard deck with docker compose in an unprivileged debian lxc on proxmox. nodvard ghcr.io/nodvard/deck web 8080 (tcp)">
-      <p class="script-kat">Nodvard</p>
-      <h2><a href="deck-lxc.html">Deck im Proxmox-Container</a></h2>
-      <p>Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.</p>
-      <p class="script-meta">Port Web 8080 (TCP) · 2 cores, 2 GiB RAM, 16 GiB disk</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="nodvard" data-suche="deck mit docker compose runs the published nodvard deck image on a machine with docker compose. nodvard ghcr.io/nodvard/deck web 8080 (tcp)">
-      <p class="script-kat">Nodvard</p>
-      <h2><a href="deck-compose.html">Deck mit Docker Compose</a></h2>
-      <p>Runs the published Nodvard Deck image on a machine with Docker Compose.</p>
-      <p class="script-meta">Port Web 8080 (TCP)</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-    <article class="script-card" data-kat="nodvard" data-suche="dock allein runs nodvard dock with docker compose for managing containers across multiple servers. nodvard ghcr.io/nodvard/dock web 8080 (tcp)">
-      <p class="script-kat">Nodvard</p>
-      <h2><a href="dock-compose.html">Dock allein</a></h2>
-      <p>Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.</p>
-      <p class="script-meta">Port Web 8080 (TCP)</p>
-      <p class="script-tested">Last real test: <time datetime="2026-11-29">29 November 2026</time></p>
-    </article>
-  </div>
-  <p id="skripte-leer" hidden>No script matches. Try another word or choose “All”.</p>
-  <div class="prose">
-    <h2>Look at a script before you run it</h2>
-    <p>Download every script first and read it, then run it. You run it as root on a Proxmox node, so try it first on a node where a mistake does no harm. The pages show a SHA-256 checksum for each file so that you can compare. Nodvard Deck and Dock are beta. The license of Deck and Dock is PolyForm Noncommercial 1.0.0: the source code is viewable, and it is free for personal use.</p>
-    <h2>Contribute</h2>
-    <p>You can suggest scripts as a pull request in the <a href="https://github.com/Nodvard/Nodvard.com">repository of this website</a>. Before a script is listed, Nodvard tries it on a real Proxmox node. The rules are in <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/CONTRIBUTING.md">CONTRIBUTING</a>, the scripts are under the <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT license</a>. Deck itself stays under PolyForm Noncommercial.</p>
-    <h2>More scripts</h2>
-    <p>More scripts will follow here. This list only shows scripts that have been tried on a real machine, so it grows slowly. Questions and ideas are welcome on <a href="https://discord.gg/gTTs7qMabt">Discord</a>.</p>
+      <p class="script-meta">Web 3000 (TCP), SSH 2222 (TCP) · 2 cores, 2 GiB RAM, 20 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="smart-home" data-typ="lxc" data-name="Home Assistant"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="home-assistant Home Assistant Home Assistant Container connects smart home devices and runs automations. Smart home LXC ghcr.io/home-assistant/home-assistant Web 8123 (TCP)">
+      <p class="script-kat">Smart home</p>
+      <h2><a href="home-assistant.html">Home Assistant</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p>Home Assistant Container connects smart home devices and runs automations.</p>
+      <p class="script-meta">Web 8123 (TCP) · 2 cores, 3 GiB RAM, 24 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="medien" data-typ="lxc" data-name="Jellyfin"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="jellyfin Jellyfin Jellyfin organizes and streams your movies, shows, and music. Media LXC ghcr.io/jellyfin/jellyfin Web 8096 (TCP)">
+      <p class="script-kat">Media</p>
+      <h2><a href="jellyfin.html">Jellyfin</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p>Jellyfin organizes and streams your movies, shows, and music.</p>
+      <p class="script-meta">Web 8096 (TCP) · 2 cores, 4 GiB RAM, 32 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="netzwerk" data-typ="lxc" data-name="Nginx Proxy Manager"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="nginx-proxy-manager Nginx Proxy Manager Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface. Networking LXC jc21/nginx-proxy-manager HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP)">
+      <p class="script-kat">Networking</p>
+      <h2><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p>Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.</p>
+      <p class="script-meta">HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP) · 1 core, 1 GiB RAM, 10 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="netzwerk" data-typ="lxc" data-name="Pi-hole"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="pihole Pi-hole Pi-hole filters ads and trackers over DNS for devices on the local network. Networking LXC pihole/pihole DNS 53 (TCP, UDP), Web 80 (TCP)">
+      <p class="script-kat">Networking</p>
+      <h2><a href="pihole.html">Pi-hole</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p>Pi-hole filters ads and trackers over DNS for devices on the local network.</p>
+      <p class="script-meta">DNS 53 (TCP, UDP), Web 80 (TCP) · 1 core, 1 GiB RAM, 8 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="ueberwachung" data-typ="lxc" data-name="Uptime Kuma"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="uptime-kuma Uptime Kuma Uptime Kuma monitors service availability and sends outage notifications. Monitoring LXC louislam/uptime-kuma Web 3001 (TCP)">
+      <p class="script-kat">Monitoring</p>
+      <h2><a href="uptime-kuma.html">Uptime Kuma</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p>Uptime Kuma monitors service availability and sends outage notifications.</p>
+      <p class="script-meta">Web 3001 (TCP) · 1 core, 1 GiB RAM, 10 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+    <li class="script-card" data-kat="sicherheit" data-typ="lxc" data-name="Vaultwarden"
+        data-geaendert="2026-11-29" data-getestet="2026-11-29" data-suche="vaultwarden Vaultwarden Vaultwarden stores and syncs password vaults for Bitwarden clients. Security LXC vaultwarden/server Web 80 (TCP)">
+      <p class="script-kat">Security</p>
+      <h2><a href="vaultwarden.html">Vaultwarden</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p>Vaultwarden stores and syncs password vaults for Bitwarden clients.</p>
+      <p class="script-meta">Web 80 (TCP) · 1 core, 1 GiB RAM, 8 GiB disk</p>
+      <dl class="script-dates">
+        <div><dt>Updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+        <div><dt>Tested</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div>
+      </dl>
+    </li>
+  </ul>
+  <p id="skripte-leer" hidden>No matches. <button type="button" data-reset>Reset filters</button></p>
+  <div class="script-catalog-foot">
+    <p>Read the downloaded file and compare its checksum before continuing. Each guide explains where to run the commands and what they change.</p>
+    <p>The installers in <code>scripts/ct/</code> are under the <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">MIT license</a>. Deck and Dock use PolyForm Noncommercial 1.0.0 and their source code is available.</p>
+    <p>More installers are listed after a real-world test.</p>
+    <a href="../community.html#get-involved">Contribute a script</a>
   </div>
 </div>
 </main>

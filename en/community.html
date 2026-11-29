@@ -28,14 +28,14 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150c">
+<link rel="stylesheet" href="../assets/site.css?v=0150d">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li><li><a href="community.html" aria-current="page">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="scripts/">Catalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Docs</a></li></ul></details></li><li><a href="community.html" aria-current="page">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
     <a class="lang" href="../community.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="get-started.html">Install</a>
   </div>
 </header>
@@ -49,7 +49,7 @@
 
   <div class="prose">
     <h2 id="discord">Discord</h2>
-    <p>This is where you get an answer the fastest. Feel free to show off your setup there, and news shows up there too.</p>
+    <p>On Discord you can ask questions, share your setup and read announcements.</p>
     <p class="more"><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Join Discord</a></p>
 
     <h2 id="github">GitHub</h2>
@@ -60,6 +60,15 @@
       <li><a href="https://github.com/nodvard/deck/blob/main/CONTRIBUTING.md">Contributing</a>: how feedback and contributions work</li>
       <li><a href="https://github.com/nodvard/deck/blob/main/docs/en/EXTENSION-API.md">Write your own extensions</a> with the documented SDK</li>
     </ul>
+
+    <h2 id="get-involved">Contribute to Nodvard Scripts</h2>
+    <p>Open one pull request per script in the <a href="https://github.com/Nodvard/Nodvard.com">website repository</a>. Put the installer in <code>scripts/ct/</code> and add a catalog entry. The <a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/CONTRIBUTING.md">contribution guide</a> covers the file layout, checksums and license.</p>
+    <ul>
+      <li>Use an official image with a fixed version tag and verify downloaded files.</li>
+      <li>Run <code>bash -n</code>, ShellCheck and <code>scripts/tests/test-lxc.sh</code>.</li>
+      <li>Nodvard tests the installer on a real Proxmox node before listing it. The catalog shows the test date.</li>
+    </ul>
+    <p>Installer contributions are under the MIT license. Bring questions and ideas to <a href="https://discord.gg/gTTs7qMabt">Discord</a>.</p>
 
     <h2 id="security">Found a security issue?</h2>
     <p>Please don’t report it as a public issue. The <a href="https://github.com/nodvard/deck/blob/main/SECURITY.md">security policy</a> explains how to report it privately.</p>

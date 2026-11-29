@@ -2,7 +2,12 @@
   {
     "id": "pihole",
     "name": "Pi-hole",
+    "hinweise_de": ["Das Webpasswort setzt du in /opt/pihole mit docker compose exec pihole pihole setpassword. Die Weboberfläche liegt unter /admin/."],
+    "hinweise_en": ["Set the web password from /opt/pihole with docker compose exec pihole pihole setpassword. The web interface is at /admin/."],
     "kategorie": "netzwerk",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Pi-hole filtert Werbung und Tracker über DNS für Geräte im lokalen Netzwerk.",
     "beschreibung_en": "Pi-hole filters ads and trackers over DNS for devices on the local network.",
     "ports": [
@@ -22,6 +27,9 @@
     "id": "adguard-home",
     "name": "AdGuard Home",
     "kategorie": "netzwerk",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "AdGuard Home filtert DNS-Anfragen und verwaltet Regeln für Geräte im lokalen Netzwerk.",
     "beschreibung_en": "AdGuard Home filters DNS queries and manages rules for devices on the local network.",
     "ports": [
@@ -41,6 +49,9 @@
     "id": "uptime-kuma",
     "name": "Uptime Kuma",
     "kategorie": "ueberwachung",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Uptime Kuma überwacht die Erreichbarkeit von Diensten und meldet Ausfälle.",
     "beschreibung_en": "Uptime Kuma monitors service availability and sends outage notifications.",
     "ports": [
@@ -58,6 +69,9 @@
     "id": "vaultwarden",
     "name": "Vaultwarden",
     "kategorie": "sicherheit",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Vaultwarden speichert und synchronisiert Passworttresore für Bitwarden-Clients.",
     "beschreibung_en": "Vaultwarden stores and syncs password vaults for Bitwarden clients.",
     "ports": [
@@ -75,6 +89,9 @@
     "id": "nginx-proxy-manager",
     "name": "Nginx Proxy Manager",
     "kategorie": "netzwerk",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Nginx Proxy Manager verwaltet Reverse-Proxy-Regeln und TLS-Zertifikate über eine Weboberfläche.",
     "beschreibung_en": "Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.",
     "ports": [
@@ -94,6 +111,9 @@
     "id": "jellyfin",
     "name": "Jellyfin",
     "kategorie": "medien",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Jellyfin organisiert und streamt eigene Filme, Serien und Musik.",
     "beschreibung_en": "Jellyfin organizes and streams your movies, shows, and music.",
     "ports": [
@@ -111,6 +131,9 @@
     "id": "home-assistant",
     "name": "Home Assistant",
     "kategorie": "smart-home",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Home Assistant Container bindet Smart-Home-Geräte ein und führt Automatisierungen aus.",
     "beschreibung_en": "Home Assistant Container connects smart home devices and runs automations.",
     "ports": [
@@ -128,6 +151,9 @@
     "id": "forgejo",
     "name": "Forgejo",
     "kategorie": "entwicklung",
+    "typ": "lxc",
+    "herkunft": "community",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Forgejo verwaltet Git-Repositories, Tickets und Code-Reviews auf einem eigenen Server.",
     "beschreibung_en": "Forgejo hosts Git repositories, issues, and code reviews on your own server.",
     "ports": [
@@ -145,7 +171,11 @@
   {
     "id": "deck-lxc",
     "name": "Deck im Proxmox-Container",
+    "name_en": "Deck in a Proxmox container",
     "kategorie": "nodvard",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Installiert Nodvard Deck mit Docker Compose in einem unprivilegierten Debian-LXC auf Proxmox.",
     "beschreibung_en": "Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.",
     "ports": [
@@ -162,7 +192,11 @@
   {
     "id": "deck-compose",
     "name": "Deck mit Docker Compose",
+    "name_en": "Deck with Docker Compose",
     "kategorie": "nodvard",
+    "typ": "docker",
+    "herkunft": "nodvard",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose.",
     "beschreibung_en": "Runs the published Nodvard Deck image on a machine with Docker Compose.",
     "ports": [
@@ -179,7 +213,11 @@
   {
     "id": "dock-compose",
     "name": "Dock allein",
+    "name_en": "Dock with Docker Compose",
     "kategorie": "nodvard",
+    "typ": "docker",
+    "herkunft": "nodvard",
+    "geaendert": "2026-11-29",
     "beschreibung_de": "Startet Nodvard Dock mit Docker Compose für die Container-Verwaltung auf mehreren Servern.",
     "beschreibung_en": "Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.",
     "ports": [

@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150c">
+<link rel="stylesheet" href="../assets/site.css?v=0150d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Deck mit Docker Compose","item":"https://nodvard.com/scripts/deck-compose.html"}]}</script>
 </head>
 <body>
@@ -38,32 +38,36 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Scripts</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Katalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Doku</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
     <a class="lang" href="../en/scripts/deck-compose.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../loslegen.html">Installieren</a>
   </div>
 </header>
 <main id="inhalt">
-<div class="wrap">
+<div class="wrap script-detail">
+  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li></ul></nav>
   <header class="page-head">
     <p class="script-kat">Nodvard</p>
     <h1>Deck mit Docker Compose</h1>
     <p class="lead">Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose.</p>
+    <p class="script-badges"><span class="script-badge">Docker</span> <span class="script-badge script-badge-nodvard">Geprüft von Nodvard</span></p>
   </header>
   <div class="prose docs">
-    <h2>Befehl</h2>
-    <div class="cmd">
-      <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-deck-compose">Kopieren</button></div>
-      <pre><code id="cmd-deck-compose">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml
-docker compose up -d</code></pre>
-    </div>
-    
-    <p><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">Skript ansehen</a></p>
     <h2>Anforderungen</h2>
     <ul><li>Docker mit Docker Compose</li><li>Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)</li><li>Port 8080 frei</li></ul>
-    <h2>Auf einen Blick</h2>
-    <div class="tablewrap"><table><tr><th scope="row">Kategorie</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>Web 8080 (TCP)</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/deck</code> latest (<a href="https://nodvard.com/loslegen.html">offizielle Dokumentation</a>)</td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></table></div>
-    <p><a href="./">Zurück zu allen Skripten</a></p>
+    <h2>Befehl</h2>
+    <p>Lies die heruntergeladene Datei und vergleiche ihre SHA-256-Prüfsumme, bevor du fortfährst.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-deck-compose">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-deck-compose">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml &amp;&amp;
+docker compose up -d</code></pre>
+    </div>
+
+    <ul class="script-doc-links"><li><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">Compose-Datei ansehen</a></li><li><a href="generator.html">LXC-Befehlsgenerator</a> für Installer mit der gemeinsamen Bibliothek</li></ul>
+    <h2 id="script-facts">Auf einen Blick</h2>
+    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody><tr><th scope="row">Kategorie</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>Web 8080 (TCP)</td></tr><tr><th scope="row">Vorgaben</th><td>Ressourcen des Docker-Hosts</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/deck:latest</code></td></tr><tr><th scope="row">Quelle</th><td><a href="../loslegen.html">Dokumentation des Projekts</a></td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></td></tr><tr><th scope="row">Zuletzt geändert</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></tbody></table></div>
+
+    <p><a href="docs/#ablauf">Doku zu den LXC-Installern lesen</a></p>
   </div>
 </div>
 </main>
