@@ -1,0 +1,196 @@
+[
+  {
+    "id": "pihole",
+    "name": "Pi-hole",
+    "kategorie": "netzwerk",
+    "beschreibung_de": "Pi-hole filtert Werbung und Tracker über DNS für Geräte im lokalen Netzwerk.",
+    "beschreibung_en": "Pi-hole filters ads and trackers over DNS for devices on the local network.",
+    "ports": [
+      { "port": 53, "protokoll": "tcp", "dienst": "DNS" },
+      { "port": 53, "protokoll": "udp", "dienst": "DNS" },
+      { "port": 80, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 8 },
+    "image": "pihole/pihole",
+    "version": "2026.11.0",
+    "skript": "/scripts/ct/pihole.sh",
+    "sha256": "8accd9da22b39426d4e4c2964a243669fdd36120413c57ce3a6c6c1f3eed0fd2",
+    "quelle": "https://docs.pi-hole.net/docker/",
+    "getestet": null
+  },
+  {
+    "id": "adguard-home",
+    "name": "AdGuard Home",
+    "kategorie": "netzwerk",
+    "beschreibung_de": "AdGuard Home filtert DNS-Anfragen und verwaltet Regeln für Geräte im lokalen Netzwerk.",
+    "beschreibung_en": "AdGuard Home filters DNS queries and manages rules for devices on the local network.",
+    "ports": [
+      { "port": 53, "protokoll": "tcp", "dienst": "DNS" },
+      { "port": 53, "protokoll": "udp", "dienst": "DNS" },
+      { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 512, "disk": 8 },
+    "image": "adguard/adguardhome",
+    "version": "v1.0.0",
+    "skript": "/scripts/ct/adguard-home.sh",
+    "sha256": "496309dbc574aec2931e07006081b598f4484bb552be1813ef63765e4e26acec",
+    "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
+    "getestet": null
+  },
+  {
+    "id": "uptime-kuma",
+    "name": "Uptime Kuma",
+    "kategorie": "ueberwachung",
+    "beschreibung_de": "Uptime Kuma überwacht die Erreichbarkeit von Diensten und meldet Ausfälle.",
+    "beschreibung_en": "Uptime Kuma monitors service availability and sends outage notifications.",
+    "ports": [
+      { "port": 3001, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 10 },
+    "image": "louislam/uptime-kuma",
+    "version": "2.5.12",
+    "skript": "/scripts/ct/uptime-kuma.sh",
+    "sha256": "c03dea9cbb880f683987b028da8e09b33ce703252fd7a0de13bb25250cc67535",
+    "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
+    "getestet": null
+  },
+  {
+    "id": "vaultwarden",
+    "name": "Vaultwarden",
+    "kategorie": "sicherheit",
+    "beschreibung_de": "Vaultwarden speichert und synchronisiert Passworttresore für Bitwarden-Clients.",
+    "beschreibung_en": "Vaultwarden stores and syncs password vaults for Bitwarden clients.",
+    "ports": [
+      { "port": 80, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 8 },
+    "image": "vaultwarden/server",
+    "version": "1.37.5",
+    "skript": "/scripts/ct/vaultwarden.sh",
+    "sha256": "a10ae925ac699ce7fe0c89ca75c5e499d46e290fa097741349b445343441207a",
+    "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
+    "getestet": null
+  },
+  {
+    "id": "nginx-proxy-manager",
+    "name": "Nginx Proxy Manager",
+    "kategorie": "netzwerk",
+    "beschreibung_de": "Nginx Proxy Manager verwaltet Reverse-Proxy-Regeln und TLS-Zertifikate über eine Weboberfläche.",
+    "beschreibung_en": "Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.",
+    "ports": [
+      { "port": 80, "protokoll": "tcp", "dienst": "HTTP" },
+      { "port": 81, "protokoll": "tcp", "dienst": "Admin" },
+      { "port": 443, "protokoll": "tcp", "dienst": "HTTPS" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 10 },
+    "image": "jc21/nginx-proxy-manager",
+    "version": "2.17.1",
+    "skript": "/scripts/ct/nginx-proxy-manager.sh",
+    "sha256": "453d3e5010ded98fdd45d6b43f3c686e0c72d74964e6b9242bc1acd6d41b778b",
+    "quelle": "https://nginxproxymanager.com/setup/",
+    "getestet": null
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "kategorie": "medien",
+    "beschreibung_de": "Jellyfin organisiert und streamt eigene Filme, Serien und Musik.",
+    "beschreibung_en": "Jellyfin organizes and streams your movies, shows, and music.",
+    "ports": [
+      { "port": 8096, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 4096, "disk": 32 },
+    "image": "ghcr.io/jellyfin/jellyfin",
+    "version": "12.4",
+    "skript": "/scripts/ct/jellyfin.sh",
+    "sha256": "b1121042bdc5dbe666330e7b72e2c370082b6a25f6823f2613312053a6bc4c11",
+    "quelle": "https://jellyfin.org/docs/general/installation/container/",
+    "getestet": null
+  },
+  {
+    "id": "home-assistant",
+    "name": "Home Assistant",
+    "kategorie": "smart-home",
+    "beschreibung_de": "Home Assistant Container bindet Smart-Home-Geräte ein und führt Automatisierungen aus.",
+    "beschreibung_en": "Home Assistant Container connects smart home devices and runs automations.",
+    "ports": [
+      { "port": 8123, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 3072, "disk": 24 },
+    "image": "ghcr.io/home-assistant/home-assistant",
+    "version": "2026.11.3",
+    "skript": "/scripts/ct/home-assistant.sh",
+    "sha256": "39cc888a02256a6523f0c386e8e45f75ac07dc050ec00d54add5d6a049323346",
+    "quelle": "https://www.home-assistant.io/installation/linux/",
+    "getestet": null
+  },
+  {
+    "id": "forgejo",
+    "name": "Forgejo",
+    "kategorie": "entwicklung",
+    "beschreibung_de": "Forgejo verwaltet Git-Repositories, Tickets und Code-Reviews auf einem eigenen Server.",
+    "beschreibung_en": "Forgejo hosts Git repositories, issues, and code reviews on your own server.",
+    "ports": [
+      { "port": 3000, "protokoll": "tcp", "dienst": "Web" },
+      { "port": 2222, "protokoll": "tcp", "dienst": "SSH" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 20 },
+    "image": "codeberg.org/forgejo/forgejo",
+    "version": "17.0.2",
+    "skript": "/scripts/ct/forgejo.sh",
+    "sha256": "af2b8a019f41c00cbd9a7987009827b595c331354fcecee8b3b4cb8560dca944",
+    "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
+    "getestet": null
+  },
+  {
+    "id": "deck-lxc",
+    "name": "Deck im Proxmox-Container",
+    "kategorie": "nodvard",
+    "beschreibung_de": "Installiert Nodvard Deck mit Docker Compose in einem unprivilegierten Debian-LXC auf Proxmox.",
+    "beschreibung_en": "Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.",
+    "ports": [
+      { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 16 },
+    "image": "ghcr.io/nodvard/deck",
+    "version": null,
+    "skript": "https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh",
+    "sha256": "a862075e7023821db358ebef2b43451756512eb08016f0e02a4ec050ac781fd2",
+    "quelle": "https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md",
+    "getestet": "2026-11-29"
+  },
+  {
+    "id": "deck-compose",
+    "name": "Deck mit Docker Compose",
+    "kategorie": "nodvard",
+    "beschreibung_de": "Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose.",
+    "beschreibung_en": "Runs the published Nodvard Deck image on a machine with Docker Compose.",
+    "ports": [
+      { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": null, "memory": null, "disk": null },
+    "image": "ghcr.io/nodvard/deck",
+    "version": "latest",
+    "skript": "https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml",
+    "sha256": "b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8",
+    "quelle": "https://nodvard.com/loslegen.html",
+    "getestet": "2026-11-29"
+  },
+  {
+    "id": "dock-compose",
+    "name": "Dock allein",
+    "kategorie": "nodvard",
+    "beschreibung_de": "Startet Nodvard Dock mit Docker Compose für die Container-Verwaltung auf mehreren Servern.",
+    "beschreibung_en": "Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.",
+    "ports": [
+      { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": null, "memory": null, "disk": null },
+    "image": "ghcr.io/nodvard/dock",
+    "version": "latest",
+    "skript": "https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml",
+    "sha256": "befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689",
+    "quelle": "https://nodvard.com/dock.html",
+    "getestet": "2026-11-29"
+  }
+]

@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+mkdir "$scratch/bin"
+for command in curl pct pvesm pveam pvesh dpkg; do
+  cp -- "$root/tests/proxmox-attrappe.sh" "$scratch/bin/$command"
+  chmod +x "$scratch/bin/$command"
+done
+
+export PATH="$scratch/bin:$PATH"
+export NS_TEST_TMP="$scratch"
+export NS_TEST_LOG="$scratch/commands"
+export NS_TEST_PVE_VERSION="$scratch/pve-version"
+touch -- "$NS_TEST_PVE_VERSION"
+export NS_TEST_ARCH=amd64
+
+lib_hash=$(sha256sum -- "$root/lib/lxc.sh")
+lib_hash=${lib_hash%% *}
+grep -qF '(( EUID == 0 ))' "$root/lib/lxc.sh"
+grep -qF '/etc/pve/.version' "$root/lib/lxc.sh"
+# Für die Attrappen werden nur die beiden Merkmale des Hosts ersetzt.
+sed -e 's/(( EUID == 0 ))/(( \${NS_TEST_EUID:-0} == 0 ))/' \
+  -e 's|/etc/pve/\.version|$NS_TEST_PVE_VERSION|' \
+  "$root/lib/lxc.sh" > "$scratch/lxc.sh"
+fixture_hash=$(sha256sum -- "$scratch/lxc.sh")
+fixture_hash=${fixture_hash%% *}
+
+out="$scratch/stdout"
+err="$scratch/stderr"
+cases=0
+
+fail() {
+  printf 'Test fehlgeschlagen: %s\n' "$*" >&2
+  cat "$out" "$err" "$NS_TEST_LOG" >&2
+  exit 1
+}
+
+assert_has() {
+  grep -Fq -- "$2" "$1" || fail "Erwartet in ${1##*/}: $2"
+}
+
+assert_lacks() {
+  if grep -Fq -- "$2" "$1"; then
+    fail "Unerwartet in ${1##*/}: $2"
+  fi
+}
+
+run_app() {
+  local script=$1
+  shift
+  : > "$NS_TEST_LOG"
+  env NS_TEST_LIB="$scratch/lxc.sh" NS_DRY_RUN=1 NS_REMOVE_ON_ERROR=0 \
+    NS_CTID=123 NS_HOSTNAME='test-app.lan' NS_TEMPLATE_STORAGE=local NS_STORAGE=local-lvm \
+    NS_CORES=2 NS_MEMORY=2048 NS_DISK=16 NS_BRIDGE=vmbr0 "$@" \
+    bash "$script" </dev/null >"$out" 2>"$err"
+}
+
+expect_error() {
+  local script=$1 message=$2
+  shift 2
+  if run_app "$script" "$@"; then
+    fail "Fehler erwartet: $message"
+  fi
+  assert_has "$err" "$message"
+  cases=$((cases + 1))
+}
+
+for script in "$root"/ct/*.sh; do
+  assert_has "$script" "$lib_hash"
+  # Die unveränderte App prüft die unveränderte Bibliothek.
+  expect_error "$script" 'NS_DRY_RUN muss 0 oder 1 sein' NS_TEST_LIB="$root/lib/lxc.sh" NS_DRY_RUN=2
+  [[ $(cat "$NS_TEST_LOG") == 'curl -q' ]] || fail 'Unerwartete Zugriffe beim Laden der Bibliothek'
+
+  app=${script##*/}
+  app=${app%.sh}
+  fixture="$scratch/$app.sh"
+  sed "s/$lib_hash/$fixture_hash/" "$script" > "$fixture"
+  run_app "$fixture" || fail "Trockenlauf für $app"
+  actual=$(sed -n 's/^Würde ausführen: \([^ ]* [^ ]*\).*$/\1/p' "$out")
+  expected=$'pveam update\npveam download\npct create\npct start\npct exec\npct exec'
+  [[ $actual == "$expected" ]] || fail "Befehlsfolge für $app"
+  assert_has "$out" 'pct create 123 local:vztmpl/debian-13-standard_13.0-10_amd64.tar.zst'
+  assert_has "$out" '--hostname test-app.lan --unprivileged 1'
+  assert_has "$out" '--features nesting=1'
+  assert_has "$out" 'keyctl=1'
+  assert_has "$out" '--cores 2 --memory 2048 --rootfs local-lvm:16'
+  assert_has "$out" 'ip=dhcp'
+  assert_has "$out" '--onboot 1 --start 0'
+  assert_has "$out" 'pct exec 123 -- ip -4 -o addr show dev eth0 scope global'
+  assert_has "$out" 'pct exec 123 -- bash -c'
+  assert_has "$out" "nodvard-install $app"
+  assert_has "$out" 'TMPDIR=/tmp LC_ALL=C.UTF-8'
+  assert_has "$out" 'Trockenlauf beendet'
+  for mutation in 'pveam update' 'pveam download' 'pct create' 'pct start' 'pct exec' 'pct destroy'; do
+    assert_lacks "$NS_TEST_LOG" "$mutation"
+  done
+  cases=$((cases + 1))
+done
+
+fixture="$scratch/pihole.sh"
+cat > "$scratch/falsch.sh" <<'SKRIPT'
+touch -- "$NS_TEST_TMP/fremder-code"
+SKRIPT
+expect_error "$root/ct/pihole.sh" 'SHA-256-Prüfsumme' NS_TEST_LIB="$scratch/falsch.sh"
+[[ $(cat "$NS_TEST_LOG") == 'curl -q' && ! -e "$scratch/fremder-code" ]] ||
+  fail 'Falsche Prüfsumme muss vor dem Laden abbrechen'
+
+expect_error "$fixture" 'als root' NS_TEST_EUID=1000
+expect_error "$fixture" 'Kein Proxmox-VE-Knoten' NS_TEST_PVE_VERSION="$scratch/fehlt"
+expect_error "$fixture" 'erreicht den Debian-Paketserver nicht' NS_TEST_OFFLINE=1
+expect_error "$fixture" 'Setze NS_HOSTNAME' NS_HOSTNAME=
+expect_error "$fixture" 'mindestens 100' NS_CTID=099
+expect_error "$fixture" 'RFC 1123' NS_HOSTNAME='test..lan'
+expect_error "$fixture" 'RFC 1123' NS_HOSTNAME='test.lan.'
+expect_error "$fixture" 'positive ganze Zahlen' NS_MEMORY=0
+expect_error "$fixture" 'Netzwerkbrücke ist ungültig' NS_BRIDGE='vmbr0,firewall=0'
+expect_error "$fixture" "Vorlagenspeicher 'fremd'" NS_TEMPLATE_STORAGE=fremd
+expect_error "$fixture" "Containerspeicher 'offline'" NS_STORAGE=offline
+expect_error "$fixture" 'ist bereits belegt' NS_TEST_OCCUPIED=1
+expect_error "$fixture" 'Keine Debian-13-Standardvorlage' NS_TEST_ARCH=riscv64
+assert_lacks "$NS_TEST_LOG" 'pct create'
+
+# shellcheck source=../lib/lxc.sh
+source "$root/lib/lxc.sh"
+[[ $(ns_next_id) == 237 ]] || fail 'Nächste freie CT-ID als JSON-String'
+[[ $(NS_TEST_NEXT_ID=573 ns_next_id) == 573 ]] || fail 'Nächste freie CT-ID als JSON-Zahl'
+if NS_TEST_NEXT_ID='{"error":123}' ns_next_id; then
+  fail 'Ungültige Antwort von pvesh wurde angenommen'
+fi
+cases=$((cases + 1))
+
+run_app "$fixture" NS_TEST_ARCH=arm64 NS_TEST_CACHED=1 || fail 'ARM64-Trockenlauf'
+assert_has "$out" 'pct create 123 local:vztmpl/debian-13-standard_13.0-10_arm64.tar.zst'
+assert_lacks "$out" 'pveam download'
+cases=$((cases + 1))
+
+run_app "$fixture" NS_DRY_RUN=0 || fail 'Simulierte Installation'
+assert_has "$NS_TEST_LOG" 'pct start'
+bash -n "$scratch/install" || fail 'Bash-Syntax des Installationsbefehls im Container'
+assert_has "$scratch/install" 'docker compose up -d --wait'
+assert_has "$scratch/compose.yml" '    restart: unless-stopped'
+assert_has "$scratch/compose.yml" '"53:53/tcp"'
+assert_has "$scratch/compose.yml" '"53:53/udp"'
+assert_has "$scratch/app" 'pihole'
+assert_has "$out" 'http://192.0.2.10:80/admin/'
+assert_has "$out" 'pct enter 123'
+assert_has "$out" '/opt/pihole'
+assert_lacks "$NS_TEST_LOG" 'pct destroy'
+cases=$((cases + 1))
+
+expect_error "$fixture" 'konnte nicht installiert' NS_DRY_RUN=0 NS_REMOVE_ON_ERROR=1 NS_TEST_INSTALL_FAILS=1
+[[ $(tail -n 2 "$NS_TEST_LOG") == $'pct stop\npct destroy' ]] || fail 'Aufräumen bei Installationsfehler'
+assert_has "$err" 'wurde entfernt'
+
+expect_error "$fixture" 'bleibt zur Fehlersuche erhalten' NS_DRY_RUN=0 NS_TEST_INSTALL_FAILS=1
+assert_lacks "$NS_TEST_LOG" 'pct destroy'
+expect_error "$fixture" 'konnte nicht angelegt werden' NS_DRY_RUN=0 NS_REMOVE_ON_ERROR=1 NS_TEST_CREATE_FAILS=1
+assert_lacks "$NS_TEST_LOG" 'pct destroy'
+
+printf '%s Testfälle bestanden.\n' "$cases"
