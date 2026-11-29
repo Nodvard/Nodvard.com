@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docker Compose on several servers over SSH, no agent</title>
+<meta name="description" content="Manage containers and Compose stacks on several servers in one place, over SSH and without an agent: setup step by step with Nodvard Dock.">
+<link rel="canonical" href="https://nodvard.com/en/docker-compose-multiple-servers-ssh.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docker-compose-mehrere-server-ssh.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docker-compose-multiple-servers-ssh.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docker-compose-mehrere-server-ssh.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Docker Compose on several servers over SSH, no agent">
+<meta property="og:description" content="Manage containers and Compose stacks on several servers in one place, over SSH and without an agent: setup step by step with Nodvard Dock.">
+<meta property="og:url" content="https://nodvard.com/en/docker-compose-multiple-servers-ssh.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Docker Compose on several servers over SSH, no agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docker Compose on several servers over SSH, no agent">
+<meta name="twitter:description" content="Manage containers and Compose stacks on several servers in one place, over SSH and without an agent: setup step by step with Nodvard Dock.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Docker Compose on several servers","item":"https://nodvard.com/en/docker-compose-multiple-servers-ssh.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../docker-compose-mehrere-server-ssh.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Docker Compose on several servers over SSH, no agent</h1>
+    <p class="lead">If you run Docker on two, three or ten servers, you do not want to look after containers and stacks in a terminal on each one. Here is how to do it in one place with Nodvard Dock, without an agent running on the servers.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose">
+    <h2>The problem with several Docker servers</h2>
+    <p>On one server, <code>docker compose</code> in a terminal is enough. With several servers it gets confusing: you do not know where which stack runs, where a container has failed and which Compose file was changed last. Web interfaces solve this in two ways. Some need a service of their own on every additional server, the agent. Others, like Dock, connect to the server over SSH.</p>
+
+    <h2>How Dock works with several servers</h2>
+    <ul>
+      <li><strong>Over SSH, no agent:</strong> Dock talks to your Docker servers over SSH. You do not have to install an agent there.</li>
+      <li><strong>One page for all servers:</strong> The containers of all servers are on one page, with state, start, stop, restart, console, details and logs.</li>
+      <li><strong>Compose files on the server:</strong> Stacks are files in a folder on the respective server, the default is <code>/opt/stacks</code>. Dock does not keep them in a database of its own.</li>
+      <li><strong>Editing with a check:</strong> You edit stacks as text or in a form. Before saving, Docker Compose checks the file on the server, and recent versions stay in the history.</li>
+      <li><strong>Templates:</strong> You create new stacks in a folder on each server, also from templates for Uptime Kuma, Vaultwarden, Nginx Proxy Manager and Gitea.</li>
+      <li><strong>Operate only:</strong> If you do not want to give the access full Docker rights, there is the “Nur bedienen” (operate only) mode. With it, Dock may only call one fixed helper script via sudo, and that script checks every call itself.</li>
+    </ul>
+
+    <h2>Step by step</h2>
+    <ol>
+      <li><strong>Install Dock</strong> on a machine with Docker and Docker Compose. The three commands are on the <a href="dock.html#install">Nodvard Dock</a> page.</li>
+      <li><strong>Add the first Docker server.</strong> You need the address of the server and a user for SSH. A username and password are enough to start, later you set up a key.</li>
+      <li><strong>Check the connection</strong> and compare the fingerprint of the server key before you confirm it.</li>
+      <li><strong>Open the “Stacks” tab.</strong> There you create stacks or bring in existing ones. Stacks that Portainer created are taken over with a button (<a href="move-from-portainer-to-dock.html">guide</a>).</li>
+      <li><strong>Repeat this for every additional server.</strong> Afterwards all containers are in one list, and you filter by server, stack or state.</li>
+      <li><strong>Look at the “Ereignisse” (events) tab</strong> (new in 0.15). For each server it shows what Docker last did, such as started, ended with an error, stopped because memory was full or unhealthy. It only reads.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <ul>
+      <li><strong>Do I need root?</strong> For the full features the access needs Docker rights, which are practically root. With “Nur bedienen” it works without, but then only viewing, logs, start, stop and restart.</li>
+      <li><strong>Where are my Compose files?</strong> As files in a folder on the respective server. You can also use them without Dock with <code>docker compose</code>.</li>
+      <li><strong>How is this different from Portainer or Dockge?</strong> Both usually connect additional servers through an agent of their own. A comparison is on <a href="dock.html#comparison">Dock compared</a>.</li>
+      <li><strong>Is there a version with Proxmox and backups?</strong> Yes, <a href="./">Nodvard Deck</a>. Dock is the Docker-only edition.</li>
+    </ul>
+    <p>Dock is beta, and the interface is German only for now. Updates with a way back are described on <a href="docker-updates-with-rollback.html">Docker updates with an automatic way back</a>.</p>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Try it with sample data</h2>
+    <p class="intro">Deck installs with three commands, and the sample data shows you everything before your own servers come in. Source code viewable, free for personal use.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-start">Copy</button></div>
+      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Then open <code>http://&lt;your-server&gt;:8080</code> in your browser. Run <code>docker compose logs nodvard-deck</code> to get your setup code (look for the line starting with “Einrichtungscode”).</p>
+    <div class="btns"><a class="btn btn-main" href="get-started.html">All ways to install</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Ask on Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="docs/">Guides</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="faq.html">FAQ</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>

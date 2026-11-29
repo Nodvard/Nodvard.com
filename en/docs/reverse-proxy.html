@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run Nodvard Deck behind a reverse proxy</title>
+<meta name="description" content="Run Nodvard Deck behind Nginx Proxy Manager, Traefik or Caddy: set up the proxy, enter the proxy address and check it.">
+<link rel="canonical" href="https://nodvard.com/en/docs/reverse-proxy.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/reverse-proxy.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docs/reverse-proxy.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/reverse-proxy.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Run Nodvard Deck behind a reverse proxy">
+<meta property="og:description" content="Run Nodvard Deck behind Nginx Proxy Manager, Traefik or Caddy: set up the proxy, enter the proxy address and check it.">
+<meta property="og:url" content="https://nodvard.com/en/docs/reverse-proxy.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Run Nodvard Deck behind a reverse proxy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run Nodvard Deck behind a reverse proxy">
+<meta name="twitter:description" content="Run Nodvard Deck behind Nginx Proxy Manager, Traefik or Caddy: set up the proxy, enter the proxy address and check it.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://nodvard.com/en/docs/"},{"@type":"ListItem","position":3,"name":"Nodvard Deck behind a reverse proxy","item":"https://nodvard.com/en/docs/reverse-proxy.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../../docs/reverse-proxy.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Nodvard Deck behind a reverse proxy</h1>
+    <p class="lead">For everyone who opens Deck through Nginx Proxy Manager, Traefik or Caddy with an address of their own and HTTPS: the “trusted proxy” setting, examples and what to watch out for.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose docs">
+<blockquote>
+<p>The Nodvard Deck interface is currently available in German only; an English interface is planned. UI labels are given in English with the German original in quotes.
+</p>
+</blockquote>
+<p>This guide is for you if you do not open Nodvard Deck directly at <code>http://&lt;host&gt;:8080</code>, but through a reverse proxy such
+as <strong>Nginx Proxy Manager</strong>, <strong>Traefik</strong> or <strong>Caddy</strong>, usually with HTTPS and an address of your own like
+<code>https://deck.example.org</code>. Nodvard Deck does not ship a proxy or certificates. Your proxy does that; this guide is only
+about making the two work well together.</p>
+<p><strong>By default Nodvard Deck serves unencrypted HTTP on <code>0.0.0.0:8080</code></strong>, meaning all IPv4 addresses inside
+the container. The <code>"8080:8080"</code> mapping publishes that port on all network addresses of the host. An HTTPS
+proxy does not automatically close this direct HTTP route. Restrict the port mapping to match where your
+proxy runs (<a href="#6-security-what-to-keep-in-mind">section 6</a>).</p>
+<p>Without a proxy you need none of this. Just leave the setting empty.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-what-the-setting-is-for">What the setting is for</a></li>
+<li><a href="#2-set-up-the-proxy">Set up the proxy</a></li>
+<li><a href="#3-find-the-proxys-address">Find the proxy's address</a></li>
+<li><a href="#4-enter-the-address">Enter the address</a></li>
+<li><a href="#5-check-that-everything-works">Check that everything works</a></li>
+<li><a href="#6-security-what-to-keep-in-mind">Security: what to keep in mind</a></li>
+<li><a href="#7-troubleshooting">Troubleshooting</a></li>
+</ol>
+<h2 id="1-what-the-setting-is-for">1. What the setting is for</h2>
+<p>With a proxy in front of Nodvard Deck, every connection comes from the proxy. Nodvard Deck then only sees the proxy's
+address:</p>
+<ul>
+<li>The <strong>lock after too many failed sign-ins</strong> counts all devices as one. If someone mistypes often, everybody else may
+  be locked out for a few minutes too.</li>
+<li>The <strong>audit log</strong> shows the same address, the proxy's, for every sign-in.</li>
+<li>Nodvard Deck does not know that you came in over <strong>HTTPS</strong>. The sign-in cookie then does not get the "send over HTTPS
+  only" flag (<code>Secure</code>).</li>
+</ul>
+<p>That is why a proxy writes into every request who it really comes from (<code>X-Forwarded-For</code>) and whether the browser used
+HTTPS (<code>X-Forwarded-Proto</code>). But anyone can send these headers themselves. Nodvard Deck therefore only believes them
+from addresses you explicitly enter as a <strong>trusted proxy</strong>. From everyone else they are ignored.</p>
+<h2 id="2-set-up-the-proxy">2. Set up the proxy</h2>
+<p>First set up your proxy so that you reach Nodvard Deck at the new address. The target is always the Nodvard Deck
+container on port <strong>8080</strong> (without HTTPS; the proxy handles that).</p>
+<p>The easiest and safest setup is to run the proxy and Nodvard Deck in the <strong>same Docker network</strong>. The proxy then
+reaches Nodvard Deck by its container name, and the proxy's address is unambiguous (see section 3).</p>
+<h3 id="nginx-proxy-manager">Nginx Proxy Manager</h3>
+<ol>
+<li>"Hosts" → "Proxy Hosts" → "Add Proxy Host".</li>
+<li>"Domain Names": your address, e.g. <code>deck.example.org</code>.</li>
+<li>"Scheme": <code>http</code>, "Forward Hostname / IP": <code>nodvard-deck</code> (the container name, if both share a Docker network) or
+   the host's address, "Forward Port": <code>8080</code>.</li>
+<li><strong>Turn on "Websockets Support".</strong> This is required: the terminal, the console and the live view run over it.</li>
+<li>"Block Common Exploits" may stay on. If something unusual fails (e.g. a search with special characters), turn it off
+   to test.</li>
+<li>Tab "SSL": request a certificate (Let's Encrypt), turn on "Force SSL".</li>
+</ol>
+<p>Nginx Proxy Manager sets <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code> by itself; there is nothing to add. If you upload
+large backups through the proxy (Settings → System → Restore, „Einstellungen → System → Wiederherstellen“), a size
+limit in the proxy may apply. The line <code>client_max_body_size 0;</code> in the "Advanced" tab helps.</p>
+<p>Example with both in the same Compose project and a fixed address for the proxy:</p>
+<pre><code class="language-yaml">name: nodvard-deck
+
+services:
+  nodvard-deck:
+    image: ghcr.io/nodvard/deck:latest
+    restart: unless-stopped
+    # No &quot;ports:&quot; needed: the proxy reaches Nodvard Deck in the shared network.
+    environment:
+      NODVARD_DECK_TRUSTED_PROXIES: &quot;172.18.0.5&quot;
+    volumes:
+      - nodvard_deck_data:/app/data
+    networks: [proxy]
+
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    restart: unless-stopped
+    ports:
+      - &quot;80:80&quot;
+      - &quot;443:443&quot;
+      - &quot;81:81&quot;   # Nginx Proxy Manager admin interface
+    volumes:
+      - ./npm/data:/data
+      - ./npm/letsencrypt:/etc/letsencrypt
+    networks:
+      proxy:
+        ipv4_address: 172.18.0.5
+
+networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
+
+volumes:
+  nodvard_deck_data:
+    name: nodvard-deck-data
+</code></pre>
+<h3 id="traefik">Traefik</h3>
+<p>Traefik reads its configuration from labels on the Nodvard Deck container:</p>
+<pre><code class="language-yaml">services:
+  nodvard-deck:
+    image: ghcr.io/nodvard/deck:latest
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.deck.rule=Host(`deck.example.org`)
+      - traefik.http.routers.deck.entrypoints=websecure
+      - traefik.http.routers.deck.tls.certresolver=letsencrypt
+      - traefik.http.services.deck.loadbalancer.server.port=8080
+    networks: [proxy]
+</code></pre>
+<p>Traefik sets <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code> itself and passes WebSockets through without extra
+configuration. Enter the address of the Traefik container in the <code>proxy</code> network.</p>
+<h3 id="caddy">Caddy</h3>
+<p>In the <code>Caddyfile</code>, one line per address is enough:</p>
+<pre><code>deck.example.org {
+    reverse_proxy nodvard-deck:8080
+}
+</code></pre>
+<p>Caddy gets the certificate itself, sets <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code> and passes WebSockets through. Enter
+the address of the Caddy container (or of the host Caddy runs on).</p>
+<h2 id="3-find-the-proxys-address">3. Find the proxy's address</h2>
+<p><strong>The easiest way:</strong> open Nodvard Deck through the proxy's new address and go to <strong>Settings → System → Trusted proxy</strong>
+(„Einstellungen → System → Vertrauenswürdiger Proxy“). At the top it says how your request arrives right now, for
+example:</p>
+<blockquote>
+<p>„Deine Anfrage kommt gerade von 172.18.0.5 (direkt) über http.“ (Your request currently comes from 172.18.0.5
+(directly) over http.)</p>
+</blockquote>
+<p>If the proxy already sends its headers but is not entered yet, the card shows a hint and the button <strong>"Enter this
+address"</strong> („Diese Adresse eintragen“). It copies exactly that one address into the field; then "Save" („Speichern“).</p>
+<p>If you logged in as the owner in the last 7 days through a proxy in your home network that is not entered, the card
+and "Needs attention" („Braucht Aufmerksamkeit“) on the overview name its address. Only you see the hint, because only
+the owner may change the list, and only your logins count. Nodvard Deck never enters the proxy by itself. Check that it
+really is your proxy, then enter it as above. There is no hint when the proxy reaches Nodvard Deck over a public
+address. If that is a single address, such as a proxy using an IPv6 address of your connection, enter it yourself.
+Cloudflare without a tunnel cannot be entered: its requests come from large networks (IPv4 up to /13), and the list
+accepts public networks only up to /24 (IPv6 up to /48), otherwise almost any computer could fake its address. Use
+Cloudflare Tunnel then (the proxy runs in your network, so the hint appears) or a proxy of your own in front. Nor is
+there a hint when the proxy only sends the <code>Forwarded</code> header; Nodvard Deck does not read that one, only
+<code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code>.</p>
+<p>What you see there depends on how the proxy and Nodvard Deck are connected:</p>
+<ul>
+<li><strong>Proxy in the same Docker network</strong> (e.g. the same Compose project): you see the proxy container's address, e.g.
+  <code>172.18.0.5</code>. You can also look it up with
+  <code>docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' &lt;proxy-container-name&gt;</code>.
+  This address can change when the container is recreated. So give the proxy a fixed address (<code>ipv4_address</code>, see the
+  example above) or enter the network (e.g. <code>172.18.0.0/16</code>), but only if nothing but your own containers is attached
+  to that network. The network also contains its gateway (next item), so only enter it if port 8080 is not published
+  to the outside (section 6).</li>
+<li><strong>Proxy in another Docker project on the same host</strong> that reaches Nodvard Deck through the host's port 8080: you
+  usually see the gateway of Nodvard Deck's Docker network, e.g. <code>172.18.0.1</code> (<code>docker network inspect &lt;network&gt;</code> shows
+  it under "Gateway"). Other connections arrive through that address too: anything running on the host itself, and
+  with Docker Desktop (Windows/macOS) or rootless Docker even every connection to port 8080, including those from other
+  devices in your home network. If you enter the gateway, those devices could claim any sender address. Better: also
+  attach the proxy to Nodvard Deck's network (<code>docker network connect &lt;network&gt; &lt;proxy-container&gt;</code>) and enter its
+  address in that network.</li>
+<li><strong>Proxy on another machine</strong> in your home network, e.g. <code>192.168.2.10</code>: you see that address. Enter exactly this one
+  address, not your whole home network.</li>
+</ul>
+<h2 id="4-enter-the-address">4. Enter the address</h2>
+<p>There are two ways:</p>
+<ul>
+<li><strong>In the interface:</strong> Settings → System → Trusted proxy. One address or small network per line, then "Save". The
+  change applies immediately, without a restart. It is recorded in the audit log with the old and new value. You see
+  the card with the permissions for settings and system (role "admin" or the owner). Only the owner can change and
+  save the list; other administrators can only view it (<code>PUT /settings/system.trusted_proxies</code> returns <code>403</code>). This is
+  a guardrail, not a hard boundary: anyone who can run commands on the Deck host can also change the Compose file.</li>
+<li><strong>Through the environment variable</strong> <code>NODVARD_DECK_TRUSTED_PROXIES</code> in your Compose file, several entries separated by
+  commas, e.g. <code>NODVARD_DECK_TRUSTED_PROXIES: "172.18.0.5, fd00:1::5"</code>. When it is set, only it applies. The card then
+  only shows the list; you change it in the Compose file (then <code>docker compose up -d</code>). Invalid entries are skipped and
+  show up as a warning in the container log.</li>
+</ul>
+<p>Allowed are IPv4 and IPv6 addresses and networks written like <code>172.18.0.0/16</code>, at most 20 entries. Nodvard Deck
+refuses networks that are too large: for public IPv4 addresses anything larger than <code>/24</code>, inside the private ranges
+(<code>10.x</code>, <code>172.16.x</code> to <code>172.31.x</code>, <code>192.168.x</code>, <code>100.64.x</code> to <code>100.127.x</code>, <code>127.x</code>, <code>169.254.x</code>) anything larger than
+the range itself (at most <code>/8</code>), for IPv6 anything larger than <code>/48</code>. A Docker network with IPv6 is usually a <code>/64</code>,
+which is fine. So <code>0.0.0.0/0</code> ("trust everyone") is not possible. If you write an address with a netmask such as
+<code>192.168.2.10/24</code>, Nodvard Deck asks whether you mean just that host (<code>192.168.2.10</code>) or the whole network
+(<code>192.168.2.0/24</code>).</p>
+<p>If an entry means a network with more than 16 addresses (IPv4 larger than <code>/28</code>, IPv6 larger than <code>/124</code>), the card
+shows a yellow warning, even for private networks. Saving still works, but the single address of your proxy is the
+safest choice (section 6).</p>
+<h2 id="5-check-that-everything-works">5. Check that everything works</h2>
+<ol>
+<li>Open Nodvard Deck through the proxy (<code>https://deck.example.org</code>) and look at the card. It should now say:<blockquote>
+<p>„Deine Anfrage kommt gerade von 192.168.2.40 über https, weitergeleitet von 172.18.0.5.“ (Your request currently
+comes from 192.168.2.40 over https, forwarded by 172.18.0.5.)</p>
+</blockquote>
+</li>
+</ol>
+<p>The first address is your device's; "https" means Nodvard Deck knows the connection is encrypted.
+2. Sign out and in again, then reload the page. You stay signed in.
+3. Under Settings → Audit log („Einstellungen → Protokoll“), your sign-in shows your device's address, not the proxy's.
+4. Open a server's terminal once. If it does not connect, the proxy is missing WebSocket support.</p>
+<h2 id="6-security-what-to-keep-in-mind">6. Security: what to keep in mind</h2>
+<ul>
+<li><strong>If Nodvard Deck can be reached from the internet</strong>, it slows down password guessing: from 10 failed sign-ins for
+  one user name within 24 hours on, every further attempt from a network waits twice as long as the one before from
+  the same network, at most 5 minutes. You then get the notification "Passwort wird durchprobiert" (password is being
+  guessed).</li>
+<li>After 30 wrong passwords for one username in 5 minutes, further sign-in attempts from foreign networks are
+    temporarily blocked, even with the correct password. From your home network and over a VPN such as Tailscale you
+    still get in; only the limits per address apply there.</li>
+<li>If you share the network with the attacker (for example the same public Wi-Fi), you wait there like the attacker
+    does, even with the right password. Use another network or the VPN then.</li>
+<li>Changing addresses and IPv6 networks does not bypass this additional limit. Still use a long password and enable
+    two-factor authentication; the notification tells you someone is guessing.</li>
+<li><strong>Without an entry under "Trusted proxy"</strong> Nodvard Deck only sees the proxy's address. It is usually local, and then
+  this brake does not apply. The limits per address remain, and they then count for everyone together: anyone sending a
+  few wrong passwords from outside locks everybody out for a few minutes, again and again. So enter your proxy under
+  Settings → System → Trusted proxy. The same happens when Docker does not pass on the real address at all, for example
+  with IPv6 through the userland proxy, with Docker Desktop or with rootless Docker.</li>
+<li><strong>Never enter a whole network that ordinary devices also come from</strong>, such as your home network <code>192.168.2.0/24</code>.
+  Every entered device may tell Nodvard Deck any sender address it likes. That would allow bypassing the lock after
+  failed sign-ins and would put wrong addresses into the audit log. Only enter your proxy, ideally as its single
+  address.</li>
+<li><strong>Nodvard Deck stays reachable directly</strong> over HTTP on port 8080, bypassing the proxy. If you do not want that, do not
+  publish the port:</li>
+</ul>
+<p>The examples use host port 8080. With Compose, <code>docker run</code> and <code>podman run</code>, keep your existing host port:
+  <code>8081:8080</code> becomes <code>127.0.0.1:8081:8080</code> or <code>192.168.1.10:8081:8080</code>. Adjust the browser address or proxy
+  target too: <code>http://127.0.0.1:8081</code> or <code>http://192.168.1.10:8081</code>. The container port on the right stays <code>8080</code>.</p>
+<ul>
+<li>Proxy in the same Docker network: leave out the <code>ports:</code> lines of the <code>nodvard-deck</code> service entirely (see the
+    example above).</li>
+<li>
+<p>Proxy running directly on the same host: replace the existing list under <code>ports:</code> with the following.
+    The proxy then forwards to <code>http://127.0.0.1:8080</code>:</p>
+<p><code>yaml
+services:
+  nodvard-deck:
+    ports:
+      - "127.0.0.1:8080:8080"</code>
+  - Proxy on another machine in the LAN: instead bind the existing
+port mapping to the host's LAN address, using <code>192.168.1.10</code> as an example:</p>
+<p><code>yaml
+services:
+  nodvard-deck:
+    ports:
+      - "192.168.1.10:8080:8080"</code></p>
+<p>Use the actual LAN address, preferably a fixed one. Binding selects the destination address and does
+not restrict senders. Do not forward port 8080 through your router; allow only the proxy's single address
+in the firewall. If you trust a gateway or a whole Docker network, do not use this LAN option.
+Use one of the two options above instead.</p>
+</li>
+</ul>
+<p>Edit the existing Compose file directly, then run <code>docker compose up -d</code>. Keep the other settings.
+  With <code>docker run</code> or <code>podman run</code>, replace <code>-p 8080:8080</code> with <code>-p 127.0.0.1:8080:8080</code> or
+  <code>-p 192.168.1.10:8080:8080</code> and recreate the container
+  (<a href="https://github.com/nodvard/deck/blob/main/docs/en/INSTALLATION.md#restrict-access-to-this-host-or-the-lan">installation</a>).
+- <strong>Entered a gateway or a whole Docker network?</strong> Then do not publish port 8080 to the outside (no <code>ports:</code> lines, or
+  only <code>127.0.0.1:8080:8080</code> as above). Otherwise, depending on your Docker setup, connections from other devices also
+  arrive through the gateway and could fake their address. If you bind the port to <code>127.0.0.1</code>, connections from the
+  host itself also show the gateway's address; that then only affects programs on that host.
+- The proxy should set <code>X-Forwarded-For</code> itself or append its address. Nginx Proxy Manager, Traefik and Caddy do so out
+  of the box. If a device sends a made-up address itself, it ends up to the left of the real one in the chain. Nodvard
+  Deck reads the chain from the right and takes the first address that is not entered itself; whatever is to the
+  left of it is not read. That holds as long as only your proxy is entered. If you enter a whole network, any device in
+  it can claim an address, because Nodvard Deck then keeps reading the chain to the left across all devices of that
+  network.
+- The sign-in cookie gets <code>Secure</code> automatically as soon as the request came over HTTPS. The environment variable
+  <code>NODVARD_DECK_COOKIE_SECURE</code> (<code>true</code>/<code>false</code>) still forces it if you need that.
+- Over HTTPS, Nodvard Deck sends <code>Strict-Transport-Security</code>. The browser remembers it for one year for the host
+  name, whatever the port. If other services run under the same name over plain http (for example Deck at
+  <code>https://name:8443</code> and another service at <code>http://name:8081</code>), the browser can no longer reach them afterwards.
+  The environment variable <code>NODVARD_DECK_HSTS=false</code> turns the header off; it is on by default. Whatever the browser
+  has already remembered stays until it expires or until you clear it there for that site.
+  The switch also applies to the rescue page, which runs instead of the interface after a failed start.
+- The image starts uvicorn with <code>--no-proxy-headers</code>. If you used to set <code>FORWARDED_ALLOW_IPS</code>, it no longer has an
+  effect. Enter your proxy's address under Settings → System → Trusted proxy instead (section 4). If you start the
+  container with your own <code>command:</code>, keep <code>--no-proxy-headers</code> in it, otherwise uvicorn evaluates the headers itself
+  and the card shows confusing results.</p>
+<h2 id="7-troubleshooting">7. Troubleshooting</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The card says "über http" although you come over HTTPS, or the audit log shows the proxy's address for every sign-in</td>
+<td>The proxy's address is not entered (then the sign-in cookie lacks <code>Secure</code>, and the lock after failed sign-ins counts all devices as one), or it sends no <code>X-Forwarded-Proto</code></td>
+<td>Enter the address (section 3), check the proxy</td>
+</tr>
+<tr>
+<td>The card shows "(direkt)" with the proxy's address but no hint</td>
+<td>The proxy sends no <code>X-Forwarded-*</code> headers</td>
+<td>Nginx Proxy Manager, Traefik and Caddy do this by default; add it to custom configurations</td>
+</tr>
+<tr>
+<td>The card shows a gateway like <code>172.18.0.1</code> instead of the proxy</td>
+<td>The proxy reaches Nodvard Deck through the host's port</td>
+<td>Attach the proxy to Nodvard Deck's Docker network (section 3)</td>
+</tr>
+<tr>
+<td>After a proxy update nothing works anymore</td>
+<td>The proxy container got a new address</td>
+<td>Give it a fixed address or enter your own Docker network</td>
+</tr>
+<tr>
+<td>Terminal and live view do not connect</td>
+<td>WebSockets are not passed through</td>
+<td>Turn on "Websockets Support" in Nginx Proxy Manager</td>
+</tr>
+<tr>
+<td>„ist zu groß“ (too large) when saving</td>
+<td>Network too large (limits in section 4)</td>
+<td>Enter only the proxy's address or a smaller network</td>
+</tr>
+</tbody>
+</table></div>
+<p class="note-small">This guide follows the guide in the repository (version 0.15.0). <a href="https://github.com/nodvard/deck/blob/main/docs/en/REVERSE-PROXY.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../docs/">Guides</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../../assets/copy.js" defer></script>
+</body>
+</html>

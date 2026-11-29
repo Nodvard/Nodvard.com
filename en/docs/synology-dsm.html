@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up Synology DSM in Nodvard Deck</title>
+<meta name="description" content="Synology DSM in Nodvard Deck: an account of its own, several devices, notifications and Hyper Backup. The module is beta and only reads.">
+<link rel="canonical" href="https://nodvard.com/en/docs/synology-dsm.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/synology-dsm.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docs/synology-dsm.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/synology-dsm.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Set up Synology DSM in Nodvard Deck">
+<meta property="og:description" content="Synology DSM in Nodvard Deck: an account of its own, several devices, notifications and Hyper Backup. The module is beta and only reads.">
+<meta property="og:url" content="https://nodvard.com/en/docs/synology-dsm.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Set up Synology DSM in Nodvard Deck">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Set up Synology DSM in Nodvard Deck">
+<meta name="twitter:description" content="Synology DSM in Nodvard Deck: an account of its own, several devices, notifications and Hyper Backup. The module is beta and only reads.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://nodvard.com/en/docs/"},{"@type":"ListItem","position":3,"name":"Synology DSM in Nodvard Deck","item":"https://nodvard.com/en/docs/synology-dsm.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../../docs/synology-dsm.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Synology DSM in Nodvard Deck</h1>
+    <p class="lead">The module shows state, storage, disks and Hyper Backup of your Synology. Here is how to set it up, what applies with several devices and what Deck does not change.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose docs">
+<blockquote>
+<p>The Nodvard Deck interface is currently available in German only; an English interface is planned. UI labels are given in English with the German original in quotes.
+</p>
+</blockquote>
+<p>The module is still in <strong>beta</strong>. The "Synology DSM" page shows, for one or several Synology devices, model, DSM
+version, load, temperature, storage pools, volumes, drives (with SMART), the Hyper Backup tasks and whether a DSM update
+is available. Nodvard Deck only reads and changes nothing on the Synology. It asks DSM which version of each interface to
+use, so DSM 7.1 to 7.4 work, also side by side. So far this has been tried against recreated DSM answers; feedback from
+real devices helps.</p>
+<p>It is switched on like any other module (<a href="first-setup.html#4-enable-extensions">first setup, section 4</a>).</p>
+<h2 id="setting-up">Setting up</h2>
+<p><strong>Account:</strong> Create a separate DSM account just for Nodvard Deck (Control Panel → User &amp; Group) and enter it in the
+module's settings; the password goes into the vault. To be honest: DSM only hands out storage, load, updates and
+Hyper Backup to accounts in the <strong>"administrators"</strong> group. An account outside that group works, but the page then
+only shows what it may read and says for each part that rights are missing. Since the account is an administrator,
+give it a long password of its own that you use nowhere else.</p>
+<p><strong>Two-factor does not work:</strong> Nodvard Deck cannot use an account with two-factor sign-in, it does not have the code from
+the app; the page then says „Dieses Konto verlangt Zwei-Faktor“ (this account requires two-factor). So use the separate
+account without two-factor. If DSM enforces two-factor for all administrators, that includes this account; then limit
+the requirement to specific accounts in DSM's security settings.</p>
+<p><strong>Certificate:</strong> DSM often has a self-signed certificate. Then, in your own network, switch on „Selbstsigniertes
+Zertifikat erlauben“ (allow self-signed certificate), or better enter the certificate's fingerprint under "Advanced"
+(only with https://): Nodvard Deck then only talks to exactly that certificate.</p>
+<h2 id="several-devices">Several devices</h2>
+<p><strong>Several devices:</strong> Under Settings → Extensions → Synology DSM, enter each device on its own (up to ten): with a short
+name (e.g. "ds920" or "keller"), address, its own account, its own password in the vault and its own certificate
+settings. The short name appears in notifications and on the tiles so you can tell the devices apart; do not change it
+after setting up, because the password belongs to the name and would have to be entered again. The page shows a picker
+of all devices with their state at the top. If a device cannot be queried, its reason and "Try again" („Erneut
+versuchen“) show up at that device and the others are left alone. On the home page each device has its three tiles
+(state, storage, Hyper Backup), with the short name in the title when there are several; new tiles show up under
+"Manage widgets" („Widgets verwalten“). Notifications are separate too: with several devices their title names the short
+name (with a single device, the model), and a problem or all-clear on one device does not touch the other. If a short
+name appears twice (upper and lower case do not matter), Nodvard Deck queries none of those entries. If the spelling is
+exactly the same, a password stored for that name is deleted when you save (after confirmation), so it never ends up at
+another entry's address, and a new one is only accepted once one of the entries has been renamed and saved. If the names
+differ only in upper and lower case, the password stays with the existing entry but is not used until one of the names
+is changed.</p>
+<p><strong>From one device to several:</strong> If you already set the module up with one device, you enter nothing again. On the first
+start with this version the existing device is adopted as the device „synology“: address, account, certificate
+settings, the password (copied in the vault to „synology-password:synology“), the tiles on the home page and the state
+of the notifications. Problems that were already reported therefore do not come again. The old single fields and the
+old vault entry „synology-password“ stay as they were, so a step back to the older version still finds the device. As
+long as the device „synology“ is in the list, the old entry stays in the vault; it belongs to the module and cannot be
+deleted there on its own. If you later remove the device „synology“ or rename it, Nodvard Deck deletes the old entry
+with it, and there is no way back to the older version after that. From now on you enter a new password at the device
+„synology“. More devices simply get added.</p>
+<h2 id="wrong-password">Wrong password</h2>
+<p><strong>Wrong password:</strong> DSM blocks addresses automatically after several failed attempts. After a rejected sign-in Nodvard
+Deck therefore does not ask again for 30 minutes, unless you press "Test connection" („Verbindung testen“), which lifts
+the pause of all devices, or change that device's address, account or certificate settings. The pause applies only to
+the device whose sign-in was rejected; the other devices are still queried. Saving other settings, or adding or removing
+a device, does not change the pause. If you only replaced the password in the vault, press "Test connection".</p>
+<h2 id="notifications">Notifications</h2>
+<p><strong>Notifications:</strong> Every five minutes Nodvard Deck checks each device and reports when a storage pool or volume is not okay (e.g.
+„Eingeschränkt“, degraded, after a drive failure), a drive warns (SMART, bad sectors, remaining life), the device or a
+drive gets too hot, or Hyper Backup fails or is overdue. The message shows under "Needs attention" („Braucht
+Aufmerksamkeit“) and reaches your phone through the configured channels; once everything is fine again, an all-clear
+follows. Only changes are reported, not every check, and once more when it gets worse (e.g. from „Eingeschränkt“ to
+„Ausgefallen“, crashed). A temperature only after it lasts 10 to 15 minutes (drive limit
+under "Advanced", default 55 °C for hard drives, 65 °C for SSDs, 70 °C for NVMe). Repairing, expanding or scrubbing a
+pool or volume does not count as a problem, nor does a state Nodvard Deck does not know; if it was reported before,
+the all-clear only comes once it is „Normal“ again. While a pool is not „Normal“, its volumes report nothing of their
+own. If a volume crashes, its pool's message names it when the pool has a message of its own (such as „Eingeschränkt“,
+degraded) and becomes urgent; without a pool message (for example during a repair) the volume reports itself. A new DSM update arrives once per version as a quiet hint (level "info", not under
+"Needs attention"). Both can be switched off in the module's settings. If the Synology cannot be reached or the
+sign-in is rejected, the watch reports nothing new; the page and the tile show that.</p>
+<h2 id="hyper-backup">Hyper Backup</h2>
+<p><strong>Hyper Backup:</strong> Each task shows its result, last and next run, in the Synology's local time. Overdue means: a
+scheduled run has been missing for more than six hours, or there has been no successful run for two intervals between
+runs plus six hours (54 hours for a daily backup). This is measured with the Synology's clock; if DSM does not provide
+it, 14 extra hours allow for a different time zone. A backup or integrity check that is running is not overdue; during
+the check the page shows „Integritätsprüfung läuft“ (integrity check running), but a failed last run stays visible. If
+Hyper Backup is not installed, a quiet hint says so and the rest of the page stays. Nodvard Deck reads up to 64 tasks;
+if Hyper Backup has more, the page says so. Hyper Backup gets 25 seconds for the list and the states together, counted
+from the start of the query. If the list does not arrive in time, Hyper Backup shows „Hyper Backup hat nicht
+rechtzeitig geantwortet“ (did not answer in time); if not all states arrive, the remaining tasks show „Stand
+unbekannt“ (state unknown), with neither a message nor an all-clear. In both cases the rest of the page stays. Not yet
+confirmed on real devices (beta): that DSM reports a task that is not backing up with the state <code>status: none</code>. If a
+task keeps showing „Läuft gerade“ (running) although nothing runs, please let us know. Likewise, that the state
+<code>error_detect</code> is the running integrity check comes from a user report, not from a description by Synology; if a task
+shows „Integritätsprüfung läuft“ for days, please let us know as well.</p>
+<p class="note-small">This guide follows the guide in the repository (version 0.15.0). <a href="https://github.com/nodvard/deck/blob/main/docs/en/SYNOLOGY-DSM.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../docs/">Guides</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../../assets/copy.js" defer></script>
+</body>
+</html>

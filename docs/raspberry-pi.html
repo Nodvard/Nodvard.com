@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nodvard Deck auf dem Raspberry Pi installieren</title>
+<meta name="description" content="Nodvard Deck auf einem Raspberry Pi 4 oder 5 mit 64-Bit-System installieren: Voraussetzungen, drei Befehle und Hinweise zur SD-Karte.">
+<link rel="canonical" href="https://nodvard.com/docs/raspberry-pi.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/raspberry-pi.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docs/raspberry-pi.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/raspberry-pi.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/raspberry-pi.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/raspberry-pi.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Nodvard Deck auf dem Raspberry Pi installieren">
+<meta property="og:description" content="Nodvard Deck auf einem Raspberry Pi 4 oder 5 mit 64-Bit-System installieren: Voraussetzungen, drei Befehle und Hinweise zur SD-Karte.">
+<meta property="og:url" content="https://nodvard.com/docs/raspberry-pi.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Nodvard Deck auf dem Raspberry Pi installieren">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nodvard Deck auf dem Raspberry Pi installieren">
+<meta name="twitter:description" content="Nodvard Deck auf einem Raspberry Pi 4 oder 5 mit 64-Bit-System installieren: Voraussetzungen, drei Befehle und Hinweise zur SD-Karte.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://nodvard.com/docs/"},{"@type":"ListItem","position":3,"name":"Nodvard Deck auf dem Raspberry Pi","item":"https://nodvard.com/docs/raspberry-pi.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../en/docs/raspberry-pi.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Nodvard Deck auf dem Raspberry Pi</h1>
+    <p class="lead">Ein Raspberry Pi 4 oder 5 reicht für Deck. Hier stehen die Voraussetzungen und die Befehle, dazu ein Hinweis, warum du Sicherungen nicht nur auf der SD-Karte lassen solltest.</p>
+  </header>
+  <div class="prose docs">
+<ul>
+<li>Ein Raspberry Pi 4 oder 5 mit 4 GB RAM und einem <strong>64-Bit-System</strong> (<code>uname -m</code> zeigt <code>aarch64</code>); das
+  Image gibt es für <code>linux/arm64</code>. Im Leerlauf braucht Nodvard Deck rund 100 MB Arbeitsspeicher.
+  Docker mit Docker Compose muss installiert sein.</li>
+<li>Eine SD-Karte kann sterben: Sicherungen nicht nur auf dem Pi lassen (<a href="erst-einrichtung.html#6-das-dashboard-selbst-sichern">Erst-Einrichtung, Abschnitt 6</a>);
+  eine USB-SSD hält länger als eine SD-Karte.</li>
+<li>Läuft auf dem Pi Portainer, gelten die beiden Portainer-Wege oben genauso.</li>
+</ul>
+<pre><code class="language-bash">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+sudo docker compose up -d
+curl -s http://localhost:8080/api/v1/health      # erwartet: &quot;status&quot;:&quot;ok&quot;
+</code></pre>
+<p>Ist dein Benutzer in der Gruppe <code>docker</code>, lässt du <code>sudo</code> weg. Der erste Start dauert etwas, weil das
+Image erst geladen wird.</p>
+<ul>
+<li><strong>Öffnen:</strong> <code>http://&lt;Adresse-des-Pi&gt;:8080</code></li>
+<li><strong>Port schon belegt?</strong> Neben die <code>compose.yml</code> eine Datei <code>.env</code> mit der Zeile <code>NODVARD_DECK_PORT=8081</code>
+  legen und <code>sudo docker compose up -d</code> noch einmal ausführen. Die Adresse ist dann <code>…:8081</code>.</li>
+<li><strong>Einrichtungscode:</strong> <code>sudo docker compose logs nodvard-deck | grep -A1 Einrichtungscode</code> im selben
+  Ordner.</li>
+<li><strong>Aktualisieren:</strong> im selben Ordner <code>sudo docker compose pull &amp;&amp; sudo docker compose up -d</code>. Die Daten
+  bleiben erhalten.</li>
+</ul>
+<h2>Wie es weitergeht</h2>
+<ul>
+<li><a href="erst-einrichtung.html">Erst-Einrichtung von Nodvard Deck</a></li>
+<li><a href="../sicherung-nas-nfs.html">Sicherungen auf ein NAS oder NFS</a></li>
+<li><a href="../loslegen.html">Alle Wege zur Installation</a></li>
+</ul>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.15.0). <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../docs/">Anleitungen</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../faq.html">Häufige Fragen</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>

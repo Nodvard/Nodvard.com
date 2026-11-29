@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Proxmox to Nodvard Deck: API token</title>
+<meta name="description" content="Connect Proxmox VE to Nodvard Deck: with a password in one step or with your own API token, with few rights and the certificate fingerprint.">
+<link rel="canonical" href="https://nodvard.com/en/docs/proxmox-token.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/proxmox-token.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docs/proxmox-token.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/proxmox-token.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Connect Proxmox to Nodvard Deck: API token">
+<meta property="og:description" content="Connect Proxmox VE to Nodvard Deck: with a password in one step or with your own API token, with few rights and the certificate fingerprint.">
+<meta property="og:url" content="https://nodvard.com/en/docs/proxmox-token.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Connect Proxmox to Nodvard Deck: API token">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect Proxmox to Nodvard Deck: API token">
+<meta name="twitter:description" content="Connect Proxmox VE to Nodvard Deck: with a password in one step or with your own API token, with few rights and the certificate fingerprint.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://nodvard.com/en/docs/"},{"@type":"ListItem","position":3,"name":"Proxmox API token for Nodvard Deck","item":"https://nodvard.com/en/docs/proxmox-token.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../../docs/proxmox-token.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Proxmox API token for Nodvard Deck</h1>
+    <p class="lead">How to connect Proxmox VE to Nodvard Deck with as few rights as possible: the quick way with a password, the variants “view only” and “everything Deck can do”, and the certificate fingerprint.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose docs">
+<blockquote>
+<p>The Nodvard Deck interface is currently available in German only; an English interface is planned. UI labels are given in English with the German original in quotes.</p>
+</blockquote>
+<p>As of 29 September 2026. The privileges listed here are derived from the Proxmox calls in the Nodvard Deck code
+(<code>extensions/proxmox</code>, <code>extensions/backups</code>, no other extension talks to Proxmox) and
+checked against the privilege requirements of the Proxmox API (Proxmox VE 9, double-checked
+against VE 8). Special cases for Proxmox VE 8 and older versions are listed under
+<a href="#notes">Notes</a> at the very bottom.</p>
+<h2 id="quick-way-connect-with-a-password">Quick way: connect with a password</h2>
+<p>Instead of the commands below, Nodvard Deck can set up the access itself. On the <strong>"Proxmox"</strong> page click
+<strong>"Connect with password"</strong> („Mit Passwort verbinden“; admin rights in Nodvard Deck needed), enter the address
+(<code>https://…:8006</code>; <code>http://</code> is refused) and <strong>compare the SHA-256 fingerprint</strong> of the certificate with the one in
+Proxmox (node → System → Certificates, column "Fingerprint"; <code>pveproxy-ssl.pem</code> if present, otherwise <code>pve-ssl.pem</code>).
+Then enter user (default <code>root@pam</code>), password, an optional short name and "view and control" (default) or "view
+only". If the "Proxmox backups" module is on, "Also connect Proxmox backups" („Auch Proxmox-Backups verbinden“, on by
+default) creates a separate access for it. If your account asks for a second factor, Nodvard Deck asks for the code
+(TOTP app, recovery key or YubiKey OTP; WebAuthn/U2F keys are not supported, use the manual way). Proxmox VE 7.1 or
+newer is required.</p>
+<p>The password is used for exactly one login, only towards a server presenting exactly the confirmed certificate, and
+is never stored or logged. If the certificate changes after the login, Nodvard Deck stops at once and says so (the
+password went only to the confirmed server) and shows the new fingerprint. Nodvard Deck then creates (idempotently) the
+role <code>NodvardDeck</code> (or <code>NodvardDeckRO</code>), the user <code>nodvard@pve</code> without password, the API token <code>nodvard@pve!deck</code>
+(<code>deck-2</code>, … if it exists; existing tokens are never deleted) with privilege separation, and ACLs on <code>/</code> for user and
+token. Role privileges: <code>Sys.Audit</code>, <code>VM.Audit</code>, <code>VM.GuestAgent.Audit</code> (VE 9 only), <code>Datastore.Audit</code>; for "view and
+control" additionally <code>VM.PowerMgmt</code>, <code>VM.Snapshot</code>, <code>VM.Console</code>, <code>VM.Config.CPU</code>, <code>VM.Config.Memory</code>,
+<code>VM.Config.Options</code>, <code>Sys.PowerMgmt</code>, <code>Sys.Modify</code> and <code>VM.Config.Disk</code> (the last two are also needed just to read
+pending updates and guest disks). No backup privileges for this token.</p>
+<p>With "Also connect Proxmox backups" the backups module gets its own user <code>nodvard-backup@pve</code> (no password) and token
+<code>nodvard-backup@pve!deck</code> (privilege separation) with the role <code>NodvardDeckBackup</code> on <code>/</code> (<code>Sys.Audit</code>, <code>VM.Audit</code>,
+<code>Datastore.Audit</code>, <code>VM.Backup</code>, <code>Sys.Modify</code>, <code>Datastore.AllocateSpace</code>, <code>SDN.Use</code>; "view only": <code>NodvardDeckBackupRO</code>
+with the first three), and for "view and control" the role <code>NodvardDeckBackupStore</code> (<code>Datastore.Audit</code>,
+<code>Datastore.AllocateSpace</code>, <code>Datastore.Allocate</code>) only on storages with content "backup", plus the pool <code>nodvard-kopien</code>
+with the role <code>NodvardDeckRestore</code> (<code>VM.Allocate</code>, <code>VM.Audit</code>, <code>VM.Config.Options</code>, <code>VM.Config.Network</code>) only on that
+pool (for restoring a backup as a copy). Same ACLs for <code>nodvard-backup@pve</code>; <code>nodvard@pve</code> gets none of them. Proxmox
+also lets this access delete backups and restore a backup over an existing guest, Nodvard Deck never does either. If
+<code>nodvard-backup@pve</code> already has a token without privilege separation, no backup access is created. An existing pool
+<code>nodvard-kopien</code> is only used if its comment is exactly "Nodvard Deck: wiederhergestellte Kopien" and it holds nothing
+foreign (no storage; guests only if <code>nodvard-backup@pve</code> already had <code>NodvardDeckRestore</code> there). An existing backups
+connection to the same address never gets a weaker certificate check (it remembers the confirmed fingerprint like the
+Proxmox connection) and stays switched off if it was. If that part fails,
+the Proxmox connection still stays.</p>
+<p>Token secrets are stored as <code>proxmox-token:&lt;name&gt;</code> and <code>backups-token:&lt;name&gt;</code>. A secret under that name that the
+extension did not create (e.g. added by hand through the secrets API) is never changed or deleted: connecting stops
+before anything is stored and says so (HTTP 409, code <code>secret_foreign</code>).</p>
+<p>Nodvard Deck reads once with each new token and only then stores connections and token secrets; right after that it
+reads in nodes, VMs and containers in the background. Every error message lists what was already created in Proxmox.
+Old tokens of Nodvard Deck that no connection uses any more are listed on the Proxmox page in the "Connections" tab →
+"Old tokens" („Verbindungen“ → „Alte Tokens“) with the command to delete them (<code>pveum user token remove nodvard@pve
+deck-2</code>, <code>pveum user token remove nodvard-backup@pve deck</code>); Nodvard Deck does not delete them itself, because a token
+needs <code>User.Modify</code> for that, which would let it give itself all privileges of its user. To undo everything: remove
+the connections in Nodvard Deck, then on the Proxmox server <code>pveum user delete nodvard@pve</code> and
+<code>pveum user delete nodvard-backup@pve</code>, <code>pveum role delete</code> for <code>NodvardDeck</code>, <code>NodvardDeckBackup</code>,
+<code>NodvardDeckBackupStore</code>, <code>NodvardDeckRestore</code> and <code>pveum pool delete nodvard-kopien</code>. Details in the section
+<a href="#quick-way-connect-with-a-password">Quick way: connect with a password</a>.</p>
+<h2 id="in-brief">In brief</h2>
+<ul>
+<li>Nodvard Deck talks to Proxmox only through the web API (port 8006) and logs in with an
+  <strong>API token</strong>, never with a password.</li>
+<li>Two extensions need the token: <strong>Proxmox VE</strong> (servers, VMs, containers) and
+  <strong>Proxmox-Backups</strong> (backup jobs and backups). Each has its own server list and its own token
+  field. You can enter the same token in both.</li>
+<li>The examples assume two separate Proxmox servers without a cluster: <code>pve1</code> (192.168.1.20)
+  and <code>pve2</code> (192.168.1.21). Users and tokens then exist <strong>per server</strong>: run the commands
+  below on <strong>each</strong> of them. The token has the same name everywhere (<code>nodvard@pve!dashboard</code>),
+  but the secret is different on each server. In a cluster, users, roles and tokens apply to
+  all nodes, so doing it once is enough.</li>
+<li>Do <strong>not</strong> use <code>root@pam</code>. A dedicated user <code>nodvard@pve</code> with its own role may do only
+  what Nodvard Deck needs, and can be locked or deleted at any time.</li>
+</ul>
+<h2 id="which-variant">Which variant?</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function in Nodvard Deck</th>
+<th>A: view only</th>
+<th>B: everything</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover nodes, VMs and containers; status, utilization, history</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>View hardware and snapshots, disks/SMART, task history, storage usage</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Real IP addresses of the VMs (via the guest agent)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Backup jobs, last run, "Not backed up" list („nicht gesichert“)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>"Proxmox updates" tile („Proxmox-Updates“; pending packages)</td>
+<td>no ¹</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Storage overview: which guest disks are on which storage</td>
+<td>no ²</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Backups: existing backups per guest</td>
+<td>only with A+ ³</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Start, hard power off, reboot</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Create, delete, roll back snapshots</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Change hardware (cores, RAM, autostart, start order)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Console</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Refresh package lists, reboot node</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Start a backup now / retry</td>
+<td>no</td>
+<td>yes, with an extra role for the backup storage</td>
+</tr>
+<tr>
+<td>Create and change backup jobs</td>
+<td>no</td>
+<td>yes, with an extra role for the backup storage</td>
+</tr>
+<tr>
+<td>Restore a backup as a copy („Als Kopie wiederherstellen“)</td>
+<td>no</td>
+<td>yes, with its own pool and the extra role "NodvardDeckRestore" (<a href="#restore-as-a-copy-backups">below</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ Proxmox only returns the list of pending updates with <code>Sys.Modify</code>, even though Nodvard Deck
+only reads it. The tile then shows "Not available: … HTTP 403: the token lacks a privilege for this query"
+(„Nicht abrufbar: … HTTP 403: Dem Token fehlt ein Recht für diese Abfrage.“), followed by the reason Proxmox gives
+(„Grund laut Proxmox: …“).
+² Proxmox only shows guest disks in the storage content with <code>VM.Config.Disk</code>.
+³ Proxmox only shows existing backups to someone who may back up the guest (<code>VM.Backup</code>) and
+may allocate space on the storage (<code>Datastore.AllocateSpace</code>). With read-only privileges the
+list stays empty.</p>
+<h2 id="how-permissions-work-read-once-then-it-just-works">How permissions work (read once, then it just works)</h2>
+<ul>
+<li><strong>Role</strong> = a list of privileges. <strong>Permission</strong> = "this user/token gets this role on this
+  path". Path <code>/</code> with "Propagate" applies to everything below it.</li>
+<li><strong>Privilege separation</strong> (<code>--privsep 1</code>, the default): the token may do only what <strong>the user
+  and the token both</strong> may do. That is why both always get the same permission below. If the
+  line for the user is missing, the token may do nothing at all (HTTP 403).</li>
+<li>A permission on a deeper path (e.g. <code>/storage/local</code>) <strong>replaces</strong> the privileges inherited
+  from <code>/</code> there; it does not add to them. This matters for variant B.</li>
+</ul>
+<p>All commands run on the Proxmox server as root: in the Proxmox web interface click the node
+on the left → "Shell", or use <code>ssh root@192.168.1.20</code> (second server: <code>192.168.1.21</code>).</p>
+<h2 id="variant-a-view-only">Variant A: view only</h2>
+<pre><code class="language-bash">pveum role add NodvardRO --privs &quot;Sys.Audit VM.Audit VM.GuestAgent.Audit Datastore.Audit&quot;
+pveum user add nodvard@pve --comment &quot;Nodvard Deck (API token only)&quot;
+pveum user token add nodvard@pve dashboard --privsep 1 --comment &quot;Nodvard Deck&quot;
+pveum acl modify / --users nodvard@pve --roles NodvardRO
+pveum acl modify / --tokens 'nodvard@pve!dashboard' --roles NodvardRO
+</code></pre>
+<p><code>pveum user token add</code> shows a table with <code>full-tokenid</code> (<code>nodvard@pve!dashboard</code>) and
+<code>value</code>, <strong><code>value</code> is the secret and is shown only this one time.</strong> Copy it right away.
+<code>nodvard@pve</code> does not need a password; without a password nobody can log in to the Proxmox
+web interface with it either.</p>
+<p><strong>A+, additionally the list of existing backups.</strong> Note: with these two privileges the token
+can also trigger backups through the Proxmox API and <strong>delete</strong> existing backups of the guests.
+The same applies to variant B. Nodvard Deck itself never deletes a backup directly. But if you start a
+backup in Nodvard Deck ("Start a backup now / retry", variant B only), Proxmox may prune afterwards
+according to the job's retention.</p>
+<pre><code class="language-bash">pveum role modify NodvardRO --append 1 --privs &quot;VM.Backup Datastore.AllocateSpace&quot;
+</code></pre>
+<h2 id="variant-b-everything-nodvard-deck-can-do">Variant B: everything Nodvard Deck can do</h2>
+<pre><code class="language-bash">pveum role add NodvardFull --privs &quot;Sys.Audit Sys.Modify Sys.PowerMgmt VM.Audit VM.GuestAgent.Audit VM.PowerMgmt VM.Console VM.Snapshot VM.Config.CPU VM.Config.Memory VM.Config.Options VM.Config.Disk VM.Backup Datastore.Audit Datastore.AllocateSpace&quot;
+pveum user add nodvard@pve --comment &quot;Nodvard Deck (API token only)&quot;
+pveum user token add nodvard@pve dashboard --privsep 1 --comment &quot;Nodvard Deck&quot;
+pveum acl modify / --users nodvard@pve --roles NodvardFull
+pveum acl modify / --tokens 'nodvard@pve!dashboard' --roles NodvardFull
+</code></pre>
+<p><strong>Creating and changing backup jobs</strong> additionally requires <code>Datastore.Allocate</code> in Proxmox on
+the job's backup storage (when changing a job, also on its previous storage). The same applies to
+<strong>starting a backup now / retry</strong>: Nodvard Deck sends the job's settings and retention along. If the
+job has a retention, Proxmox may prune afterwards and delete older backups of the guest on that
+storage, including manual ones and those of other jobs; the confirmation prompt says so. Without a
+retention of its own, <code>keep-all=1</code> is sent and everything is kept.
+On that storage <code>Datastore.Allocate</code> also allows deleting files, so grant it only there, not on <code>/</code>. And because the
+deeper path replaces the inherited privileges, Audit and AllocateSpace are part of this role:</p>
+<pre><code class="language-bash">pvesm status                      # shows the names of your storages
+pveum role add NodvardBackupStore --privs &quot;Datastore.Audit Datastore.AllocateSpace Datastore.Allocate&quot;
+pveum acl modify /storage/STORAGE_NAME --users nodvard@pve --roles NodvardBackupStore
+pveum acl modify /storage/STORAGE_NAME --tokens 'nodvard@pve!dashboard' --roles NodvardBackupStore
+</code></pre>
+<p>Replace <code>STORAGE_NAME</code> with the storage your backup jobs write to; if you have several backup
+storages, repeat the two <code>acl</code> lines for each storage.</p>
+<h3 id="restore-as-a-copy-backups">Restore as a copy (Backups)</h3>
+<p>„Als Kopie wiederherstellen“ creates a <strong>new</strong> guest from a backup: new number, new MAC addresses, autostart off,
+network cards disconnected if you want. Nodvard Deck does not touch the original; it reads its settings from the
+backup. Autostart is switched off right when the copy is created; disconnecting the network cards and setting the note
+only works once Proxmox has finished the restore. If the action ends earlier (dashboard restart, more than 45 minutes),
+the backup watch catches up (every 15 minutes) and reports back; do not start the copy until then. There is exactly one
+message at the end: finished setting up, refused or failed by Proxmox, or the copy could not be found. The watch only
+sets up guests that are in the pool <code>nodvard-kopien</code> (see below). Before creating anything, Nodvard Deck checks the
+token's privileges (<code>GET /access/permissions</code>) and the Proxmox version, and creates nothing without the required ones.</p>
+<p><strong>Only in its own pool.</strong> Every copy is created in the pool <code>nodvard-kopien</code>, the name is fixed. The token needs the
+privilege to create guests (<code>VM.Allocate</code>) only on this pool and nowhere else: Nodvard Deck cannot create a guest
+outside the pool, and guests you create in Proxmox yourself stay out of reach. As a member of the pool the copy inherits
+the pool's privileges, which is how Nodvard Deck can finish setting it up afterwards. The setup "connect Proxmox with a
+password" creates pool and privileges itself as soon as it is in your version (the roles <code>NodvardDeckBackup</code> on <code>/</code>,
+<code>NodvardDeckBackupStore</code> on the backup storage and <code>NodvardDeckRestore</code> on <code>/pool/nodvard-kopien</code>; <code>Mapping.Use</code> is not
+part of it). If you created the token by hand, you need these privileges:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Privilege</th>
+<th>Where</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VM.Allocate</code></td>
+<td>on the pool <code>nodvard-kopien</code></td>
+<td>create the new guest</td>
+</tr>
+<tr>
+<td><code>VM.Audit</code></td>
+<td>on the pool</td>
+<td>read the copy back afterwards</td>
+</tr>
+<tr>
+<td><code>VM.Config.Options</code></td>
+<td>on the pool</td>
+<td>name, note and "autostart off"</td>
+</tr>
+<tr>
+<td><code>VM.Config.Network</code></td>
+<td>on the pool</td>
+<td>disconnect the copy's network cards; for containers also set the new name</td>
+</tr>
+<tr>
+<td><code>SDN.Use</code> (Proxmox VE 8 and later)</td>
+<td>on <code>/</code></td>
+<td>attach the copy to the same bridges as the original</td>
+</tr>
+<tr>
+<td><code>Datastore.AllocateSpace</code> (already in B)</td>
+<td>on the target storage</td>
+<td>create the copy's disks</td>
+</tr>
+<tr>
+<td><code>VM.Backup</code> for the backed-up guest and <code>Datastore.AllocateSpace</code> (already in B or <code>NodvardBackupStore</code>)</td>
+<td>backup storage</td>
+<td>read the backup</td>
+</tr>
+<tr>
+<td><code>Sys.Modify</code> (already in B)</td>
+<td>on <code>/</code></td>
+<td>only for privileged containers</td>
+</tr>
+<tr>
+<td><code>Mapping.Use</code></td>
+<td>on the mapping (<code>/mapping/pci/…</code>, <code>/mapping/usb/…</code>)</td>
+<td>only if the VM passes a device through via a mapping; only to be granted by you</td>
+</tr>
+<tr>
+<td><code>Sys.Audit</code> (already in B)</td>
+<td>on <code>/</code></td>
+<td>check that no HA rule exists for the new number (it would start the copy)</td>
+</tr>
+</tbody>
+</table></div>
+<p>You create pool and role on the Proxmox server as root (the user AND the token get the role, as with the other roles
+above):</p>
+<pre><code class="language-bash">pveum pool add nodvard-kopien --comment &quot;Nodvard Deck: wiederhergestellte Kopien&quot;
+pveum role add NodvardDeckRestore --privs &quot;VM.Allocate VM.Audit VM.Config.Options VM.Config.Network&quot;
+pveum acl modify /pool/nodvard-kopien --users nodvard@pve --roles NodvardDeckRestore
+pveum acl modify /pool/nodvard-kopien --tokens 'nodvard@pve!dashboard' --roles NodvardDeckRestore
+# Proxmox VE 8 and later only: the copy may use the original's bridges
+pveum role add NodvardDeckNet --privs &quot;SDN.Use&quot;
+pveum acl modify / --users nodvard@pve --roles NodvardDeckNet
+pveum acl modify / --tokens 'nodvard@pve!dashboard' --roles NodvardDeckNet
+</code></pre>
+<p>If the pool or the privilege on it is missing, the dialog „Als Kopie wiederherstellen“ stays locked, and Nodvard Deck
+shows these commands (with your token ID) right there. Without <code>Pool.Audit</code> the token cannot see whether the pool
+exists; Nodvard Deck concludes it from <code>VM.Allocate</code> on the pool, because Proxmox removes the privileges together with
+the pool.</p>
+<p><strong>Keeping a copy.</strong> The copy stays a member of the pool until you take it out, and the token keeps its privileges on
+it. If you want to keep it, take it out of the pool: in Proxmox under Datacenter → Permissions → Pools →
+<code>nodvard-kopien</code> → Members select the copy and click „Remove“ (this does not delete it, it only leaves the pool; in the
+German interface: Rechenzentrum → Rechte → Pools → Mitglieder → Entfernen). There is deliberately no button for it in
+Nodvard Deck: it would need the <code>Pool.Allocate</code> privilege.</p>
+<p><strong>Proxmox version.</strong> Restoring a <strong>VM</strong> as a copy works from <strong>Proxmox VE 7.2</strong>: only there does Proxmox take <code>name</code> and
+<code>onboot</code> from the call when restoring (qemu-server 7.2-1). On an older server Nodvard Deck creates nothing and says so
+(„Eine VM als Kopie wiederherstellen braucht Proxmox VE 7.2 oder neuer. Dein Server hat …“). On VE 7.0 and 7.1 the
+normal updates (Shield → Updates) bring it up to date. On VE 6 and older a big update to a new major version is
+needed, which the update center does not apply; Proxmox describes the way in its upgrade guide in the Proxmox wiki, and
+Nodvard Deck says so too. <strong>Containers</strong> also work on older versions, with two limits: up to Proxmox VE 5 <code>unique</code>
+(new MAC addresses) is missing, so Nodvard Deck creates nothing there. And up to VE 7.0 Proxmox additionally required
+<code>Permissions.Modify</code> or <code>Pool.Allocate</code> on the pool when creating a container in a pool (pve-container before 4.1-4);
+Nodvard Deck does not give the token that, so there it only works after the updates (on VE 6 after the update to VE 7).
+If the version cannot be read, Nodvard Deck creates the copy anyway (Proxmox checks itself) and points this out.</p>
+<p><strong>Caution:</strong> In Proxmox <code>VM.Allocate</code> also allows <strong>deleting</strong> guests, in the pool <code>nodvard-kopien</code>, that means the
+copies. Nodvard Deck never deletes a guest, but the token could. If you do not need the feature, leave pool and role out:
+the restore then stays locked and creates nothing. Proxmox VE 7 has no <code>SDN.Use</code> yet; leave it out there. Containers that
+bind folders or devices of the server (bind mounts) can only be restored by <code>root@pam</code>; Nodvard Deck therefore refuses
+such a backup right away. The same applies to VMs that pass through PCI or USB devices without a mapping.</p>
+<h3 id="what-you-can-leave-out-in-b">What you can leave out in B</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Privilege</th>
+<th>What Nodvard Deck needs it for</th>
+<th>If it is missing …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sys.PowerMgmt</code></td>
+<td>"Reboot node" („Knoten neu starten“)</td>
+<td>only this button fails</td>
+</tr>
+<tr>
+<td><code>Sys.Modify</code> (on <code>/</code>)</td>
+<td>"Proxmox updates" tile („Proxmox-Updates“), "Refresh package lists" („Paketlisten aktualisieren“), creating/changing backup jobs, starting a backup now / retry for jobs with a bandwidth limit or ionice, start order for VMs</td>
+<td>the updates tile shows HTTP 403, these actions fail</td>
+</tr>
+<tr>
+<td><code>VM.Console</code></td>
+<td>Console</td>
+<td>no console</td>
+</tr>
+<tr>
+<td><code>VM.Config.Disk</code></td>
+<td>Guest disks in the storage overview (Nodvard Deck only reads, but with this privilege Proxmox also allows growing/moving disks)</td>
+<td>this list is missing</td>
+</tr>
+<tr>
+<td><code>VM.GuestAgent.Audit</code></td>
+<td>Real IP addresses of the VMs</td>
+<td>Nodvard Deck enters the address of the Proxmox server as a placeholder; then set the correct address by hand (<a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#e3-correcting-the-address">FIRST-SETUP.md</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you want to add <code>Sys.Modify</code> or the privileges for making changes later: changing the role
+is enough, the token and the Nodvard Deck settings stay, e.g.
+<code>pveum role modify NodvardRO --append 1 --privs "VM.PowerMgmt"</code>.</p>
+<h2 id="the-same-in-the-proxmox-web-interface">The same in the Proxmox web interface</h2>
+<p>Datacenter → Permissions („Rechenzentrum → Rechte“), menu names as in the English Proxmox
+interface, with the German label in quotes; they can differ slightly depending on the version:</p>
+<ol>
+<li><strong>Roles</strong> („Rollen“) → "Create" („Erstellen“): name <code>NodvardRO</code> or <code>NodvardFull</code>, tick the
+   privileges as above.</li>
+<li><strong>Users</strong> („Benutzer“) → "Add" („Hinzufügen“): user name <code>nodvard</code>, realm "Proxmox VE
+   authentication server".</li>
+<li><strong>API Tokens</strong> („API-Token“) → "Add": user <code>nodvard@pve</code>, token ID <code>dashboard</code>, <strong>leave</strong> the
+   "Privilege Separation" („Privilegientrennung“) checkbox <strong>ticked</strong>. Copy the secret that is shown
+   right away.</li>
+<li><strong>Permissions</strong> („Rechte“) → "Add" → "User Permission" („Benutzer-Berechtigung“): path <code>/</code>,
+   user <code>nodvard@pve</code>, role as above, "Propagate" („Vererben“) on. Then "Add" once more → "API Token
+   Permission" („API-Token-Berechtigung“): path <code>/</code>, token <code>nodvard@pve!dashboard</code>, same role.</li>
+<li>Only for variant B, for backup jobs and "Start a backup now / retry": the same with path
+   <code>/storage/STORAGE_NAME</code> and role <code>NodvardBackupStore</code>, again for the user <strong>and</strong> the token.</li>
+</ol>
+<h2 id="check-before-you-enter-it-in-nodvard-deck">Check before you enter it in Nodvard Deck</h2>
+<p>On the Proxmox server, shows what the token can really do:</p>
+<pre><code class="language-bash">pveum user token permissions nodvard@pve dashboard
+</code></pre>
+<p>From the machine running Nodvard Deck (checks network, token and privileges in one go;
+<code>NODE_NAME</code> is the name shown in the Proxmox web interface on the left under "Datacenter"):</p>
+<pre><code class="language-bash">curl -sk -H 'Authorization: PVEAPIToken=nodvard@pve!dashboard=YOUR-SECRET-HERE' \
+  https://192.168.1.20:8006/api2/json/nodes/NODE_NAME/status
+</code></pre>
+<p>Keep the <strong>single</strong> quotes, otherwise bash trips over the <code>!</code>.
+A response with <code>{"data":{...}}</code> = all good. <code>401</code> = token ID or secret wrong.
+<code>403 … Permission check failed</code> = permission missing (usually the line for the user).</p>
+<h2 id="enter-it-in-nodvard-deck">Enter it in Nodvard Deck</h2>
+<p>Turn on <strong>Settings → Extensions → "Proxmox VE"</strong> („Einstellungen → Erweiterungen → Proxmox VE“;
+switch on the right), then "Configure" („Konfigurieren“):</p>
+<ol>
+<li>Under "Proxmox servers" („Proxmox-Server“) click <strong>"Add server"</strong> („Server hinzufügen“) and
+   fill in:
+   - <strong>Short name</strong> („Kurzname“): <code>pve1</code> (or <code>pve2</code>). Do not change it after the first
+     discovery, the short name is part of the server names (e.g. <code>proxmox-pve1-vm-100</code>).
+   - <strong>Address</strong> („Adresse“): <code>https://192.168.1.20:8006</code> (second server:
+     <code>https://192.168.1.21:8006</code>)
+   - <strong>API token ID</strong> („API-Token-ID“): <code>nodvard@pve!dashboard</code>
+   - <strong>Certificate fingerprint (SHA-256)</strong> („Fingerabdruck des Zertifikats (SHA-256)“): enter it here, or confirm it
+     after saving on the Proxmox page in the "Connections" tab („Verbindungen“) → <strong>"Certificate"</strong> („Zertifikat“), see the next
+     section. "Allow self-signed certificate" („Selbstsigniertes Zertifikat erlauben“) is deprecated and no longer
+     needed.</li>
+<li>Top right: <strong>"Save"</strong> („Speichern“). Only after that does the row
+   <strong>"API token secret, pve1"</strong> („API-Token-Geheimnis, pve1“) appear further down under
+   "Credentials" („Zugangsdaten“).</li>
+<li>Paste the secret there → "Save". The badge changes from "Missing" („Fehlt“) to
+   "Stored" („Hinterlegt“).</li>
+<li>Do the same for <code>pve2</code>.</li>
+</ol>
+<p>Then turn on <strong>Settings → Extensions → "Proxmox-Backups"</strong> („Einstellungen → Erweiterungen → Proxmox-Backups“),
+click "Configure" („Konfigurieren“) and, under "Proxmox servers for backups"
+(„Proxmox-Server für Backups“), create the same entries, <strong>with the same short names</strong> as in
+Proxmox VE. Otherwise the Proxmox-Backups page cannot find the guest names and shows only VM IDs.</p>
+<p>Proxmox discovery runs every 5 minutes. After that at the latest, nodes, VMs and containers
+show up on the "Proxmox" page and in the "Overview" („Übersicht“).</p>
+<p>Good to know:</p>
+<ul>
+<li><strong>Replacing the token:</strong> in the row "API token secret, …" („API-Token-Geheimnis, …“)
+  click "Replace" („Ersetzen“), enter the new value and click "Replace" again. On the
+  Proxmox page ("Connections" tab, „Verbindungen“) or Proxmox-Backups page (under "Manage connections"
+  („Verbindungen verwalten“)) the button is
+  called "Replace token" („Token ersetzen“) when a token exists and "Set token" („Token setzen“)
+  when it is missing.</li>
+<li><strong>Changing the address or removing a connection:</strong> Nodvard Deck then deletes the token secret of
+  this connection (also when removing it under "Manage connections" („Verbindungen verwalten“));
+  after a new address you enter it again. The same applies to a new short name. A different spelling
+  of the same address (upper/lower case in the host name, <code>:443</code> with <code>https://</code>, trailing <code>/</code>) does
+  not count as a change.</li>
+<li><strong>No redirects:</strong> Nodvard Deck never follows redirects when calling Proxmox, not even when opening
+  the console. So enter the final address of the node (<code>https://…:8006</code>, not <code>http://</code>), not a reverse proxy that
+  redirects. Otherwise queries, "Test connection" („Verbindung testen“) and the console fail with "Der Server hat die
+  Verbindung auf eine andere Adresse umgeleitet …" (the server redirected the connection to another address).</li>
+<li><strong>No proxy from the environment:</strong> Nodvard Deck always connects directly to the address you entered, also when
+  opening the console. A proxy set in the environment of Nodvard Deck (<code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code> etc.) is never used
+  for this, so the address must be directly reachable from the machine running Nodvard Deck.</li>
+<li><strong>Temporarily switching a server off</strong> without losing the token: Proxmox page → "Connections" tab
+  („Verbindungen“), or Proxmox-Backups page → "Manage connections" („Verbindungen verwalten“) → click the "active" („aktiv“) button (it
+  changes to "disabled" („deaktiviert“)).</li>
+</ul>
+<h2 id="certificate-remember-the-fingerprint">Certificate: remember the fingerprint</h2>
+<ul>
+<li>Proxmox ships with a self-signed certificate. Nodvard Deck normally checks certificates against recognised
+  certificate authorities, so with the default certificate this fails ("Das Zertifikat von Proxmox wird nicht
+  akzeptiert. …", the Proxmox certificate is not accepted; with a self-signed certificate, compare its fingerprint
+  and remember it under "Manage connections", button "Certificate").</li>
+<li><strong>Remember the fingerprint:</strong> Proxmox page → "Connections" tab („Verbindungen“; Backups page: "Manage connections")
+  → at the connection <strong>"Certificate"</strong> („Zertifikat“). Nodvard Deck only reads the certificate (nothing is sent) and shows
+  its fingerprint. Compare it in Proxmox: node → <strong>System</strong> → <strong>Certificates</strong>, column "Fingerprint" (<code>pveproxy-ssl.pem</code>
+  if the row exists, otherwise <code>pve-ssl.pem</code>), or on the server with
+  <code>openssl x509 -noout -fingerprint -sha256 -in /etc/pve/local/pve-ssl.pem</code>. If it matches, tick the box and press
+  <strong>"Remember fingerprint"</strong> („Fingerabdruck merken“). From then on the connection only talks to the server that shows
+  exactly this certificate, if it shows another one, the connection fails before the token goes out. "Allow
+  self-signed certificate" is switched off at the same time. You can also enter the value by hand (extension settings,
+  field "Certificate fingerprint (SHA-256)", with or without colons). The <a href="#quick-way-connect-with-a-password">quick way</a>
+  does this by itself.</li>
+<li><strong>Certificate changed</strong> (new certificate in Proxmox, e.g. after a reinstall): the connection reports "Der Server
+  zeigt ein anderes Zertifikat als das gemerkte …" (the server shows a different certificate than the remembered one)
+  and stops. Under "Certificate" you then see the new and the previously remembered fingerprint. Compare the new one
+  in Proxmox and press <strong>"Confirm new fingerprint"</strong> („Neuen Fingerabdruck bestätigen“). Only what the server shows at
+  that moment is stored. If you did not change the certificate yourself, confirm nothing, another machine may be
+  answering at that address. Every confirmation made here is in the log („Proxmox: Fingerabdruck des Zertifikats bestätigt“ or
+  „Proxmox-Backups: …“, with old and new fingerprint). If the address of a connection changes, the remembered
+  fingerprint is dropped.</li>
+<li>If the field holds something that is not a fingerprint, Nodvard Deck does not connect to the server (it never falls
+  back to "do not verify"); the table then shows "Fingerabdruck ungültig" (fingerprint invalid).</li>
+<li><strong>"Allow self-signed certificate"</strong> (deprecated; shown in the table as „wird nicht geprüft“, not verified) turns the
+  check off completely for this connection. It stays for older settings but does not apply while a fingerprint is set.
+  The remaining risk with it: someone who gets into your network and impersonates Proxmox could read the token. With a
+  remembered fingerprint that is no longer possible.</li>
+<li>A publicly trusted certificate (e.g. Let's Encrypt via Proxmox's ACME feature, requires a domain of your own) is
+  checked normally without a fingerprint. Leave the field empty then: Let's Encrypt renews the certificate every few
+  weeks, and with a remembered fingerprint you would have to confirm it again each time.</li>
+</ul>
+<h2 id="proxmox-without-a-subscription">Proxmox without a subscription</h2>
+<ul>
+<li>The API works fully without a subscription; the token has nothing to do with it.</li>
+<li>Without a subscription the <strong>enterprise package repository answers with <code>401</code></strong>. Nodvard Deck
+  shows this in the Nodvard Shield update center („Update-Zentrale“) as a notice, not as an error
+  ("The Proxmox enterprise package repository requires a subscription (401) …" -
+  „Die Proxmox-Enterprise-Paketquelle verlangt ein Abo (401) …“).</li>
+<li>Remedy in Proxmox: node → Updates → Repositories: disable the <code>enterprise</code> repositories
+  (PVE and Ceph) and add the "No-Subscription" repository via "Add".</li>
+</ul>
+<h2 id="reference-which-call-needs-which-privilege">Reference: which call needs which privilege</h2>
+<p><strong>"Proxmox VE" extension</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>What Nodvard Deck does</th>
+<th>Proxmox call</th>
+<th>Privilege</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check the connection</td>
+<td><code>GET /version</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>List nodes</td>
+<td><code>GET /nodes</code></td>
+<td>none (utilization only with <code>Sys.Audit</code>)</td>
+</tr>
+<tr>
+<td>Node status, utilization, history</td>
+<td><code>GET /nodes/{n}/status</code>, <code>/rrddata</code></td>
+<td><code>Sys.Audit</code></td>
+</tr>
+<tr>
+<td>Disks, SMART and ZFS pools</td>
+<td><code>GET /nodes/{n}/disks/list</code>, <code>/disks/smart</code>, <code>/disks/zfs</code></td>
+<td><code>Sys.Audit</code> (SMART on <code>/</code>)</td>
+</tr>
+<tr>
+<td>Task history, log, result of an action</td>
+<td><code>GET /nodes/{n}/tasks</code>, <code>…/tasks/{upid}/status</code>, <code>…/log</code></td>
+<td><code>Sys.Audit</code> (for tasks started by others, e.g. nightly backups)</td>
+</tr>
+<tr>
+<td>Installed kernels</td>
+<td><code>GET /nodes/{n}/apt/versions</code></td>
+<td><code>Sys.Audit</code></td>
+</tr>
+<tr>
+<td>Pending updates</td>
+<td><code>GET /nodes/{n}/apt/update</code></td>
+<td><code>Sys.Modify</code></td>
+</tr>
+<tr>
+<td>Refresh package lists</td>
+<td><code>POST /nodes/{n}/apt/update</code></td>
+<td><code>Sys.Modify</code></td>
+</tr>
+<tr>
+<td>Reboot node</td>
+<td><code>POST /nodes/{n}/status</code></td>
+<td><code>Sys.PowerMgmt</code></td>
+</tr>
+<tr>
+<td>List VMs/containers, status</td>
+<td><code>GET …/qemu</code>, <code>…/lxc</code>, <code>…/status/current</code></td>
+<td><code>VM.Audit</code> (guests without this privilege are simply missing)</td>
+</tr>
+<tr>
+<td>View configuration, pending changes, snapshots, history</td>
+<td><code>GET …/config</code>, <code>…/pending</code>, <code>…/snapshot</code>, <code>…/rrddata</code></td>
+<td><code>VM.Audit</code></td>
+</tr>
+<tr>
+<td>IP address of a container</td>
+<td><code>GET …/lxc/{id}/interfaces</code></td>
+<td><code>VM.Audit</code></td>
+</tr>
+<tr>
+<td>IP address of a VM (guest agent)</td>
+<td><code>GET …/qemu/{id}/agent/network-get-interfaces</code></td>
+<td><code>VM.GuestAgent.Audit</code> (PVE 9), <code>VM.Monitor</code> (PVE 8)</td>
+</tr>
+<tr>
+<td>Storage usage</td>
+<td><code>GET /nodes/{n}/storage</code></td>
+<td><code>Datastore.Audit</code> per storage (without it: storage invisible)</td>
+</tr>
+<tr>
+<td>Storage content</td>
+<td><code>GET …/storage/{s}/content</code></td>
+<td><code>Datastore.Audit</code>; guest disks additionally <code>VM.Config.Disk</code>, backups <code>VM.Backup</code> + <code>Datastore.AllocateSpace</code></td>
+</tr>
+<tr>
+<td>Start, hard power off, reboot</td>
+<td><code>POST …/status/start</code>, <code>/stop</code>, <code>/reboot</code></td>
+<td><code>VM.PowerMgmt</code></td>
+</tr>
+<tr>
+<td>Create, delete snapshot</td>
+<td><code>POST …/snapshot</code>, <code>DELETE …/snapshot/{name}</code></td>
+<td><code>VM.Snapshot</code></td>
+</tr>
+<tr>
+<td>Roll back snapshot</td>
+<td><code>POST …/snapshot/{name}/rollback</code></td>
+<td><code>VM.Snapshot</code> or <code>VM.Snapshot.Rollback</code> (either is enough, B has <code>VM.Snapshot</code>)</td>
+</tr>
+<tr>
+<td>Hardware: cores, sockets</td>
+<td><code>PUT …/config</code></td>
+<td><code>VM.Config.CPU</code></td>
+</tr>
+<tr>
+<td>Hardware: RAM, balloon, swap</td>
+<td><code>PUT …/config</code></td>
+<td><code>VM.Config.Memory</code></td>
+</tr>
+<tr>
+<td>Hardware: autostart</td>
+<td><code>PUT …/config</code></td>
+<td><code>VM.Config.Options</code></td>
+</tr>
+<tr>
+<td>Hardware: start order</td>
+<td><code>PUT …/config</code></td>
+<td><code>VM.Config.Options</code>, for VMs additionally <code>Sys.Modify</code> on <code>/</code></td>
+</tr>
+<tr>
+<td>Console</td>
+<td><code>POST …/vncproxy</code>, <code>GET …/vncwebsocket</code></td>
+<td><code>VM.Console</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>"Proxmox-Backups" extension</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>What Nodvard Deck does</th>
+<th>Proxmox call</th>
+<th>Privilege</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show backup jobs</td>
+<td><code>GET /cluster/backup</code>, <code>/cluster/backup/{id}</code></td>
+<td><code>Sys.Audit</code> on <code>/</code></td>
+</tr>
+<tr>
+<td>"Not backed up" list („nicht gesichert“)</td>
+<td><code>GET /cluster/backup-info/not-backed-up</code></td>
+<td><code>Sys.Audit</code> on <code>/</code></td>
+</tr>
+<tr>
+<td>Backup runs (including the nightly ones)</td>
+<td><code>GET /nodes/{n}/tasks?typefilter=vzdump</code></td>
+<td><code>Sys.Audit</code></td>
+</tr>
+<tr>
+<td>Reason for a failed run (plain language)</td>
+<td><code>GET /nodes/{n}/tasks/{upid}/log</code></td>
+<td><code>Sys.Audit</code> (without it: only the status of the run)</td>
+</tr>
+<tr>
+<td>Resolve guests, disk sizes for the space check</td>
+<td><code>GET /cluster/resources</code>, <code>…/config</code></td>
+<td><code>VM.Audit</code></td>
+</tr>
+<tr>
+<td>Backup storage</td>
+<td><code>GET /nodes/{n}/storage?content=backup</code></td>
+<td><code>Datastore.Audit</code></td>
+</tr>
+<tr>
+<td>Existing backups</td>
+<td><code>GET …/storage/{s}/content?content=backup</code></td>
+<td><code>VM.Backup</code> + <code>Datastore.AllocateSpace</code></td>
+</tr>
+<tr>
+<td>Back up now / retry</td>
+<td><code>POST /nodes/{n}/vzdump</code></td>
+<td><code>VM.Backup</code> + <code>Datastore.AllocateSpace</code> + <code>Datastore.Allocate</code> on the storage (a retention is always sent, <code>keep-all=1</code> if the job has none); for jobs with a bandwidth limit or ionice additionally <code>Sys.Modify</code> on <code>/</code></td>
+</tr>
+<tr>
+<td>Create, change a job</td>
+<td><code>POST /cluster/backup</code>, <code>PUT /cluster/backup/{id}</code></td>
+<td><code>Sys.Modify</code> on <code>/</code> + <code>Datastore.Allocate</code> on the storage</td>
+</tr>
+<tr>
+<td>Restore as a copy: check the backup</td>
+<td><code>GET …/storage/{s}/content?content=backup&amp;vmid=…</code>, <code>GET /nodes/{n}/vzdump/extractconfig</code></td>
+<td><code>VM.Backup</code> + <code>Datastore.AllocateSpace</code></td>
+</tr>
+<tr>
+<td>Restore as a copy: free number, target storage</td>
+<td><code>GET /cluster/nextid</code>, <code>GET /nodes/{n}/storage?content=images</code>, <code>…/storage/{s}/status</code></td>
+<td>none; <code>Datastore.Audit</code> or <code>Datastore.AllocateSpace</code></td>
+</tr>
+<tr>
+<td>Restore as a copy</td>
+<td><code>POST /nodes/{n}/qemu</code> or <code>/lxc</code> (always with <code>pool=nodvard-kopien</code>, <code>unique=1</code> and <code>onboot=0</code>, never with <code>force</code> or <code>start</code>)</td>
+<td><code>VM.Allocate</code>, <code>VM.Config.Options</code> (containers: also <code>VM.Config.Network</code>) on the pool <code>nodvard-kopien</code>, <code>Datastore.AllocateSpace</code> on the target, reading the backup as above, VE 8 and later <code>SDN.Use</code>, privileged containers <code>Sys.Modify</code></td>
+</tr>
+<tr>
+<td>Restore as a copy: own privileges (also on the pool), version, HA rules</td>
+<td><code>GET /access/permissions?path=…</code>, <code>GET /version</code>, <code>GET /cluster/ha/resources</code></td>
+<td>none (own privileges, version); <code>Sys.Audit</code> on <code>/</code> for HA</td>
+</tr>
+<tr>
+<td>Progress of the restore</td>
+<td><code>GET /nodes/{n}/tasks/{upid}/status</code>, <code>GET /nodes/{n}/tasks?typefilter=qmrestore\|vzrestore</code></td>
+<td>none (own task)</td>
+</tr>
+<tr>
+<td>Finish the copy (disconnect network cards, note)</td>
+<td><code>GET</code>/<code>PUT /nodes/{n}/qemu\|lxc/{new number}/config</code></td>
+<td><code>VM.Audit</code>, <code>VM.Config.Network</code>, <code>VM.Config.Options</code> (they come through the pool)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><strong>If something fails with <code>403</code>:</strong> <code>pveum user token permissions nodvard@pve dashboard</code> shows
+  which privileges the token really has; the tables above help to find the missing one.
+  "Start a backup now / retry" names the required privileges itself on a <code>403</code>, and so does restoring as a copy.</li>
+<li><strong>Proxmox VE 8:</strong> <code>VM.GuestAgent.Audit</code> does not exist there yet, and <code>pveum role add</code>
+  aborts with <code>invalid privilege 'VM.GuestAgent.Audit'</code>. In that case simply leave that
+  privilege out (<code>pveversion</code> shows the version). Better <strong>not</strong> grant the VE 8 counterpart
+  <code>VM.Monitor</code>: there it also allows running commands inside the VM and setting passwords.
+  Enter the VM addresses by hand instead.</li>
+<li><strong>Backup jobs:</strong> That Proxmox requires <code>Datastore.Allocate</code> (not just <code>AllocateSpace</code>) on
+  the storage applies to VE 8 and 9. Older versions may have been more generous, the
+  additional role does no harm there.</li>
+</ul>
+<p class="note-small">This guide follows the guide in the repository (version 0.15.0). <a href="https://github.com/nodvard/deck/blob/main/docs/en/PROXMOX-TOKEN.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../docs/">Guides</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../../assets/copy.js" defer></script>
+</body>
+</html>

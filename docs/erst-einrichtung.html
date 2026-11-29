@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nodvard Deck einrichten: Schritt für Schritt</title>
+<meta name="description" content="Von der Anmeldung bis zum ersten Server: die Erst-Einrichtung von Nodvard Deck in sieben Schritten mit Server-Anbindung, Push und Sicherung.">
+<link rel="canonical" href="https://nodvard.com/docs/erst-einrichtung.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/erst-einrichtung.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/docs/first-setup.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/erst-einrichtung.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/docs/erst-einrichtung.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/docs/erst-einrichtung.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Nodvard Deck einrichten: Schritt für Schritt">
+<meta property="og:description" content="Von der Anmeldung bis zum ersten Server: die Erst-Einrichtung von Nodvard Deck in sieben Schritten mit Server-Anbindung, Push und Sicherung.">
+<meta property="og:url" content="https://nodvard.com/docs/erst-einrichtung.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Nodvard Deck einrichten: Schritt für Schritt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nodvard Deck einrichten: Schritt für Schritt">
+<meta name="twitter:description" content="Von der Anmeldung bis zum ersten Server: die Erst-Einrichtung von Nodvard Deck in sieben Schritten mit Server-Anbindung, Push und Sicherung.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://nodvard.com/docs/"},{"@type":"ListItem","position":3,"name":"Erst-Einrichtung von Nodvard Deck","item":"https://nodvard.com/docs/erst-einrichtung.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../en/docs/first-setup.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Erst-Einrichtung von Nodvard Deck</h1>
+    <p class="lead">Die Schritte 1 bis 7 aus der Anleitung im Repository: Schnellstart, Einrichtungsassistent, erster Server, Erweiterungen, Push-Nachrichten, Sicherung und typische Stolpersteine. Das Nachschlagewerk mit allen Einzelheiten steht auf GitHub.</p>
+  </header>
+  <div class="prose docs">
+<p>Diese Anleitung beschreibt die aktuelle Einrichtung von Nodvard Deck.</p>
+<p>In wenigen Minuten zum laufenden Dashboard. Du brauchst nur einen Rechner mit Docker, der durchläuft: einen Raspberry Pi,
+ein NAS, einen kleinen Server oder eine VM. Die Abschnitte 1 bis 7 führen in dieser Reihenfolge durch die Einrichtung.
+Technik, Sonderfälle und alles zum Nachschlagen stehen im <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#anhang">Anhang</a> und in eigenen Anleitungen.</p>
+<p>Im Dashboard öffnet <strong>„Anleitung“</strong> diese Seite in einem neuen Tab: unten in der Navigation der Einstellungen und über
+die Suche (Strg+K, „Anleitung“, „Hilfe“ oder „Doku“). An vielen Stellen steht ein Link direkt am passenden Abschnitt.</p>
+<!-- Die Marken <a id="…"></a> halten Links älterer Versionen gültig (sie verlinken diese Datei auf main). Nicht entfernen. -->
+
+<p><strong>Einrichten</strong></p>
+<ol>
+<li><a href="#1-schnellstart">Schnellstart</a>: Nodvard Deck mit drei Befehlen starten</li>
+<li><a href="#2-einrichtungsassistent-setup">Einrichtungsassistent</a>: Konto anlegen, Zeitzone, Module</li>
+<li><a href="#3-den-ersten-server-verbinden">Den ersten Server verbinden</a>: Server anlegen, SSH-Zugang, Verbindung prüfen</li>
+<li><a href="#4-erweiterungen-einschalten">Erweiterungen einschalten</a>: ein guter Anfang, mit oder ohne
+   <a href="#42-proxmox-verbinden">Proxmox</a></li>
+<li><a href="#5-push-nachrichten-ntfy">Push-Nachrichten (ntfy)</a>: Meldungen aufs Handy</li>
+<li><a href="#6-das-dashboard-selbst-sichern">Das Dashboard selbst sichern</a>: verschlüsselt und nach Zeitplan</li>
+<li><a href="#7-typische-stolpersteine">Typische Stolpersteine</a>, auch <a href="#73-ausgesperrt-notfall-befehle">Ausgesperrt? Notfall-Befehle</a></li>
+</ol>
+<p><strong>Nachschlagen:</strong> <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#anhang">Anhang</a> A bis M und die eigenen Anleitungen
+<a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Installation je Plattform</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/14-ROOT-RECHTE.md">Root-Rechte und Hilfsskripte</a>,
+<a href="synology-dsm.html">Synology DSM</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/16-SICHERUNG.md">Sicherung im Detail</a>,
+<a href="https://github.com/nodvard/deck/blob/main/docs/17-OHNE-OBERFLAECHE.md">Ohne Oberfläche</a>, <a href="proxmox-token.html">Proxmox-Token</a> und
+<a href="reverse-proxy.html">Reverse-Proxy</a>.</p>
+<h2 id="1-schnellstart">1. Schnellstart</h2>
+<p><a id="1-container-starten"></a></p>
+<p>Nodvard Deck läuft als Docker-Container. Das fertige Image kommt aus der GitHub-Container-Registry
+(<code>ghcr.io/nodvard/deck</code>, für x86-Rechner und Raspberry Pi), es wird nichts gebaut. Auf einem Rechner mit Docker und
+Docker Compose sind es drei Befehle:</p>
+<pre><code class="language-bash">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d
+</code></pre>
+<p>Danach im Browser <strong><code>http://&lt;Adresse-des-Rechners&gt;:8080</code></strong> öffnen, z. B. <strong>http://192.168.1.10:8080</strong> (auf demselben
+Rechner <strong>http://localhost:8080</strong>). Dort wartet der Einrichtungsassistent (<a href="#2-einrichtungsassistent-setup">Abschnitt 2</a>).
+Er fragt als Erstes nach einem Einrichtungscode aus dem Protokoll des Containers; wo der steht, zeigt
+<a href="#21-den-einrichtungscode-finden">2.1</a>.</p>
+<ul>
+<li><strong>Erster Start:</strong> Das Image wird geladen, danach legt der Container die Datenbank an. Bis zu fünf
+  Minuten ist das normal. Kontrolle auf demselben Rechner: <code>curl -s http://localhost:8080/api/v1/health</code> zeigt
+  <code>"status":"ok"</code>.</li>
+<li><strong>Noch kein Docker?</strong> Wie du es installierst, zeigt die <a href="https://docs.docker.com/engine/install/">Anleitung von Docker</a>
+  für dein System; Docker Compose gehört dort dazu.</li>
+<li><strong>„permission denied“ unter Linux:</strong> Dann <code>sudo</code> vor <code>docker</code> schreiben. Ist dein Benutzer in der Gruppe <code>docker</code>, geht
+  es ohne. Die Beispiele in dieser Anleitung schreiben <code>sudo docker …</code>.</li>
+<li><strong>Windows oder macOS zum Ausprobieren:</strong> <a href="https://docs.docker.com/desktop/">Docker Desktop</a> installieren und starten,
+  dann die drei Befehle in einem Terminal eingeben (Windows: PowerShell, macOS: Terminal). In PowerShell <code>curl.exe</code> statt
+  <code>curl</code> schreiben und die Befehle einzeln ausführen. Für den Dauerbetrieb ist ein Rechner besser, der immer läuft.</li>
+<li><strong>Port 8080 schon belegt?</strong> (Meldung „port is already allocated“ oder „address already in use“): Neben die
+  <code>compose.yml</code> eine Datei <code>.env</code> mit der Zeile <code>NODVARD_DECK_PORT=8081</code> legen und <code>docker compose up -d</code> noch einmal
+  ausführen. Die Adresse ist dann <code>…:8081</code>, auch bei der Kontrolle oben.</li>
+<li><strong>Aktualisieren:</strong> im selben Ordner <code>docker compose pull &amp;&amp; docker compose up -d</code>. Die Daten bleiben erhalten
+  (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#i-updates">Anhang I</a>).</li>
+</ul>
+<p>Alle weiteren Befehle in dieser Anleitung (Einrichtungscode, Protokoll, Notfall-Befehle, Wiederherstellen) laufen im
+Ordner mit der <code>compose.yml</code>, hier also nach <code>cd ~/nodvard-deck</code>.</p>
+<h3 id="11-andere-wege-nas-portainer-und-mehr">1.1 Andere Wege: NAS, Portainer und mehr</h3>
+<p><a id="11-installation-ohne-das-repo"></a>
+<a id="im-terminal"></a>
+<a id="mit-einer-web-oberfläche"></a>
+<a id="auf-einem-nas"></a>
+<a id="raspberry-pi-proxmox-und-docker-desktop"></a></p>
+<p>Kein Terminal zur Hand, oder läuft bei dir schon eine Oberfläche für Container? Für jeden dieser Wege gibt es eine eigene
+Schritt-für-Schritt-Anleitung in <strong><a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Installation je Plattform</a></strong>, jeweils mit Öffnen, anderem Port,
+Einrichtungscode und Aktualisieren:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Du hast …</th>
+<th>Anleitung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eine Web-Oberfläche für Container</td>
+<td><a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#portainer-weg-1-aus-dem-repository">Portainer</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#dockge">Dockge</a></td>
+</tr>
+<tr>
+<td>ein NAS</td>
+<td><a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#synology-container-manager-dsm-72-oder-neuer">Synology</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#ugreen-ugos-pro-app-docker">UGREEN</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#qnap-container-station-3">QNAP</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#unraid">Unraid</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#truenas-scale-ab-2410">TrueNAS SCALE</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#openmediavault-plugin-compose">OpenMediaVault</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#zimaos-und-casaos">ZimaOS und CasaOS</a></td>
+</tr>
+<tr>
+<td>ein bestimmtes Gerät</td>
+<td><a href="raspberry-pi.html">Raspberry Pi</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#proxmox-vm-oder-lxc-container">Proxmox (VM oder LXC)</a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#docker-desktop-windows-macos-zum-ausprobieren">Docker Desktop</a></td>
+</tr>
+<tr>
+<td>Docker ohne Compose oder Podman</td>
+<td><a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#ein-einzelner-docker-run-befehl-ohne-compose"><code>docker run</code></a>, <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#podman">Podman</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mit Portainer oder einer NAS-Oberfläche gibt es den Ordner mit der <code>compose.yml</code> nicht: Protokoll und Neustart findest du
+beim Container in der Oberfläche, Befehle wie die Notfall-Befehle gibst du in seiner Konsole ein
+(<a href="#73-ausgesperrt-notfall-befehle">7.3</a>). Daten als eigener Ordner und selbst bauen: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#a-installation-im-detail">Anhang A</a>.</p>
+<h3 id="verbindung-absichern">Verbindung absichern</h3>
+<p>Beim Aufruf über <code>http://&lt;Rechner-IP&gt;:8080</code> ist die Verbindung unverschlüsselt. Im Heimnetz kann dein
+Sitzungs-Cookie mitgelesen werden. Deshalb erscheint in Schritt 1 der Einrichtung und unter
+<strong>Einstellungen → System → Vertrauenswürdiger Proxy</strong> ein Warnbalken. Du kannst ihn für die Sitzung
+ausblenden. Bei der nächsten Anmeldung erscheint er wieder, solange du HTTP verwendest. Bei HTTPS
+und beim Zugriff über <code>localhost</code>, <code>127.0.0.1</code> oder <code>::1</code> erscheint er nicht.</p>
+<p>Du kannst die Verbindung auf zwei Wegen schützen:</p>
+<ul>
+<li><strong>HTTPS über einen Reverse-Proxy:</strong> Richte mit <strong>Nginx Proxy Manager</strong> oder <strong>Caddy</strong> ein Zertifikat
+  und HTTPS ein. Rufe Deck danach nur über die HTTPS-Adresse auf. Trage die Adresse deines Proxys unter
+  <strong>Einstellungen → System → Vertrauenswürdiger Proxy</strong> (<code>system.trusted_proxies</code>) ein, damit Deck
+  dessen HTTPS-Angabe erkennt. Die <a href="reverse-proxy.html">Proxy-Anleitung</a> erklärt beide Wege.
+  Beschränke den direkten Zugriff auf Port 8080 auf den Proxy, damit der unverschlüsselte Weg nicht
+  weiter für andere Geräte offensteht.</li>
+<li><strong>Zugriff nur über Tailscale oder ein VPN:</strong> Erlaube den Zugriff auf Deck ausschließlich über das
+  verschlüsselte Netz und sperre Port 8080 für direkte Verbindungen aus dem Heimnetz und Internet.
+  Verwende anschließend die Tailscale- oder VPN-Adresse. Bei HTTP innerhalb des Tunnels bleibt der
+  Warnbalken sichtbar, weil Deck den Schutz durch das VPN nicht erkennen kann.</li>
+</ul>
+<h2 id="2-einrichtungsassistent-setup">2. Einrichtungsassistent (/setup)</h2>
+<p>Solange es noch keinen Benutzer gibt, leitet die Anmeldeseite automatisch auf <code>/setup</code> um. Der Assistent hat sieben
+Schritte; nur der erste ist Pflicht, alles andere lässt sich überspringen und später in den Einstellungen nachholen.</p>
+<p><strong>Du hast schon eine Sicherung?</strong> Im ersten Schritt gibt es <strong>„Sicherung einspielen“</strong>: Datei hochladen,
+Passwort eingeben, Zusammenfassung prüfen, einspielen, danach meldest du dich mit dem Konto aus der Sicherung an
+und musst nichts neu einrichten (<a href="#62-wiederherstellen-sicherung-einspielen">6.2</a>). Auch dort wird der
+Einrichtungscode (unten) verlangt.</p>
+<h3 id="21-den-einrichtungscode-finden">2.1 Den Einrichtungscode finden</h3>
+<p>Damit nicht jeder im Netz, der die Seite zuerst öffnet, das erste Konto (und damit den Inhaber) bekommt, verlangt
+<code>/setup</code> einen <strong>Einrichtungscode</strong>. Nodvard Deck würfelt ihn beim Start und schreibt ihn ins <strong>Protokoll (Log) des
+Containers</strong>: in einer klar umrahmten Box aus <code>+</code>, <code>=</code> und <code>|</code>, der Code zusätzlich allein in einer Zeile,
+etwa <code>K7MQ-X2VD-H9PA</code>.
+Groß-/Kleinschreibung, Striche und Leerzeichen sind beim Eintippen egal. Im Assistenten klappt „Wo finde ich den Code?“
+dieselbe Hilfe auf.</p>
+<ul>
+<li><strong>Im Terminal</strong> (im Ordner mit der <code>compose.yml</code>):</li>
+</ul>
+<p><code>bash
+  sudo docker compose logs nodvard-deck | grep -A1 Einrichtungscode
+  # Einrichtungscode: K7MQ-X2VD-H9PA (im Browser eingeben)</code></p>
+<p>Windows PowerShell hat kein <code>grep</code>, dort:
+  <code>docker compose logs nodvard-deck | Select-String -Context 0,4 Einrichtungscode</code>. Es geht auch ganz ohne Filter:
+  <code>docker compose logs nodvard-deck</code> zeigt das ganze Protokoll, der Code steht im Rahmen.
+- <strong>Docker Desktop:</strong> links <strong>Containers</strong> → den Container von Nodvard Deck auswählen → Reiter <strong>Logs</strong>.
+- <strong>Portainer:</strong> <strong>Containers</strong> → <code>nodvard-deck-nodvard-deck-1</code> (allgemein <code>&lt;Stack-Name&gt;-nodvard-deck-1</code>) → <strong>Logs</strong>.
+- <strong>Synology Container Manager:</strong> <strong>Container</strong> → den Container von Nodvard Deck auswählen → <strong>Action</strong> → <strong>Details</strong> →
+  <strong>Log</strong>.
+- <strong>Unraid:</strong> Symbol des Containers → <strong>Logs</strong>.
+- <strong>Andere NAS und Oberflächen:</strong> steht beim jeweiligen Weg in <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Installation je Plattform</a>.</p>
+<p>Der automatisch erzeugte Code bleibt über Neustarts gleich. Solange kein Konto existiert, steht er bei jedem Start
+erneut in der Box. Sobald das erste Konto angelegt ist, wird der Code ungültig und seine Datei gelöscht.
+Alte Einträge im Container-Protokoll bleiben sichtbar.</p>
+<p><strong>Den Code selbst festlegen (optional):</strong> Die Compose-Dateien unter <code>deploy/</code> reichen
+<code>NODVARD_DECK_SETUP_CODE</code> an den Container weiter. Vor dem ersten Start legst du neben deiner <code>compose.yml</code> eine
+Textdatei mit dem genauen Namen <strong><code>.env</code></strong> an (nicht <code>.env.txt</code>). Darin steht eine Zeile:</p>
+<pre><code class="language-dotenv">NODVARD_DECK_SETUP_CODE=HIER-EIGENEN-CODE-EINTRAGEN
+</code></pre>
+<p>Ersetze den Platzhalter durch einen eigenen, schwer zu erratenden Code. Er muss insgesamt mindestens <strong>12 Buchstaben
+oder Ziffern</strong> enthalten. Es zählen nur <code>A</code> bis <code>Z</code>, <code>a</code> bis <code>z</code> und <code>0</code> bis <code>9</code>. Andere Zeichen, auch Umlaute,
+Striche und Leerzeichen, werden entfernt; Kleinbuchstaben werden zu Großbuchstaben. Starte anschließend mit
+<code>docker compose up -d</code>.
+Bei der Installation aus dem Repository liegt die <code>.env</code> neben <code>deploy/docker-compose.yml</code>.</p>
+<p><strong>Portainer:</strong> Beim Anlegen des Stacks unter <strong>Environment variables</strong> den Namen <code>NODVARD_DECK_SETUP_CODE</code> und
+deinen Code als Wert eintragen, dann den Stack starten. Die Compose-Datei enthält die passende Weitergabe bereits.
+Auch ein selbst vorgegebener Code steht in der Box im Container-Protokoll und wird im Assistenten eingegeben.</p>
+<p>Ohne Variable oder mit leerem Wert verwendet Nodvard Deck einen zufälligen Code. Ein zu kurzer Wert wird mit
+einem Hinweis im Protokoll ignoriert; dann gilt der bereits gespeicherte oder ein neu erzeugter Zufallscode.
+Die Variable wirkt <strong>nur, solange noch kein Konto existiert</strong>. Nach der Einrichtung wird sie ignoriert und beim
+Start ein Hinweis ohne den Wert protokolliert. Sie kann kein weiteres Konto anlegen und kein Passwort zurücksetzen.
+Entferne die Zeile danach aus der <code>.env</code> bzw. aus den Stack-Variablen.
+Mehr zum Code (Fehlversuche, wo er gespeichert ist): <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#b1-der-einrichtungscode">Anhang B.1</a>.</p>
+<h3 id="22-die-sieben-schritte">2.2 Die sieben Schritte</h3>
+<ol>
+<li><strong>Administrator-Konto anlegen</strong> (Pflicht): Einrichtungscode, Benutzername (mindestens 3 Zeichen, nur Kleinbuchstaben,
+   Ziffern sowie <code>.</code>, <code>-</code> und <code>_</code>, z. B. <code>admin</code>) und ein Passwort mit mindestens 8 Zeichen. Dieses erste Konto ist der
+   <strong>Inhaber</strong>. Der Inhaber darf immer alles, auch wenn später Rollen verstellt werden, so kann man sich nicht
+   aussperren.</li>
+<li><strong>Zeitzone:</strong> Vorausgewählt ist die Zeitzone deines Geräts. Danach richten sich Zeitpläne (etwa das Morgen-Briefing)
+   und Wartungsfenster.</li>
+<li><strong>Was willst du nutzen?</strong> Module per Klick einschalten; keins ist Pflicht. Welche sich für den Anfang lohnen, steht in
+   <a href="#4-erweiterungen-einschalten">Abschnitt 4</a>. Module mit dem Hinweis „Braucht danach noch Angaben“ richtest du nach dem
+   Assistenten unter Einstellungen → Erweiterungen ein.</li>
+<li><strong>Zwei-Faktor-Anmeldung</strong> (optional, aber empfohlen): „Jetzt einrichten“, dein Passwort bestätigen, den QR-Code mit
+   der Authenticator-App scannen und den sechsstelligen Code eingeben. Danach erscheinen <strong>einmalig die
+   Wiederherstellungs-Codes</strong>: kopieren oder als Textdatei speichern, gern im Passwortmanager oder ausgedruckt.
+   Nachholen geht unter Einstellungen → Mein Konto (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#c-zwei-faktor-und-wiederherstellungs-codes">Anhang C</a>).</li>
+<li><strong>Aussehen</strong> (optional): Produktname, Untertitel und Akzentfarbe. Logo, Theme und mehr gibt es später unter
+   Einstellungen → Darstellung.</li>
+<li><strong>Nutzungsdaten</strong> (optional): Drei unabhängige Stufen, alles aus. „Weiter ohne Teilen“ überspringt die Freigabe. <a href="https://github.com/nodvard/deck/blob/main/docs/18-NUTZUNGSDATEN.md">Was gesendet wird</a>.</li>
+<li><strong>Fertig:</strong> Der Schritt nennt den Notfall-Befehl für ein vergessenes Passwort (<a href="#73-ausgesperrt-notfall-befehle">7.3</a>).
+   „Weiter zum Dashboard“ öffnet das Cockpit.</li>
+</ol>
+<p>Jeder Schritt im Einzelnen, auch eigenes CSS und sein Notausgang: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#b-einrichtungsassistent-im-detail">Anhang B</a>.</p>
+<p><strong>Die Karte „Erste Schritte“:</strong> Auf der Startseite (Cockpit) führt oben eine Checkliste durch
+genau diese Schritte, Server anlegen, SSH-Zugang hinterlegen, Verbindung prüfen, Module
+einrichten, Push-Nachrichten, erstes Widget, jeder mit einem Knopf zum richtigen Ort. Die
+Häkchen setzt Nodvard Deck selbst aus dem, was schon eingerichtet ist. „SSH-Zugang hinterlegen“ zählt einen
+Schlüssel erst, wenn sich Nodvard Deck damit wirklich angemeldet hat (ein Passwort sofort); bis dahin führt
+<strong>„Befehl ansehen“</strong> zur Seite des Servers mit schon aufgeklapptem Einrichtungsbefehl. „Verbindung prüfen“ ist erst
+abgehakt, wenn eine Anmeldung bestätigt ist: Dass der Server antwortet, reicht nicht. Es erscheinen nur Schritte,
+für die du das Recht hast. Die Karte verschwindet von allein, wenn alles erledigt ist; mit
+<strong>„Ausblenden“</strong> nimmst du sie früher weg (gilt für dein Konto auf jedem Gerät). Auch leere Seiten
+(Terminal, Dateien, Server-Seite, Docker, Gameserver, Proxmox) sagen jetzt, was fehlt, und
+bieten den Knopf zum nächsten Schritt an.</p>
+<h2 id="3-den-ersten-server-verbinden">3. Den ersten Server verbinden</h2>
+<p><a id="5-server-und-ssh-zugang"></a></p>
+<p>Damit Nodvard Deck einen Server überwachen und bedienen kann, legst du ihn an und gibst ihm einen SSH-Zugang. Alles dazu
+steht auf einer Seite: <strong>Einstellungen → Server &amp; Zugänge</strong>. Dort legst du Server an, richtest ihren SSH-Zugang ein und
+prüfst, ob die Verbindung klappt. Die Seite ist für das Handy gedacht und nur für Benutzer mit dem Recht <code>hosts.write</code>
+(Inhaber und <code>admin</code>) sichtbar.</p>
+<ul>
+<li>Den <strong>Rechner, auf dem Nodvard Deck läuft</strong> (z. B. ein Raspberry Pi), legst du genauso von Hand an, wenn er kein
+  Proxmox-Gast ist.</li>
+<li><strong>Proxmox-Knoten, VMs und Container</strong> liest das Modul „Proxmox VE“ von selbst ein (<a href="#42-proxmox-verbinden">4.2</a>).</li>
+<li>Terminal, Server-Zustand, Docker, Nodvard Shield, Gameserver und Skripte brauchen für jeden Server einen
+  <strong>SSH-Zugang</strong> (Benutzer + Schlüssel oder Passwort). Den speichert Nodvard Deck verschlüsselt; der private Schlüssel
+  verlässt den Tresor nie und wird nirgends angezeigt.</li>
+</ul>
+<p><strong>Noch keinen Server zur Hand?</strong> Im Cockpit zeigt <strong>„Mit Beispieldaten ansehen“</strong> ausgedachte Server, damit du siehst, wie
+alles gefüllt aussieht (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e2-beispieldaten">Anhang E.2</a>).</p>
+<h3 id="31-server-anlegen">3.1 Server anlegen</h3>
+<ol>
+<li><strong>Server hinzufügen</strong> drücken (bei einer leeren Liste gibt es den Knopf auch in der Mitte). Kommst du über
+   „Server hinzufügen“ im Cockpit oder in der Karte „Erste Schritte“, ist das Formular schon offen.</li>
+<li><strong>Kurzname</strong>, klein, ohne Leerzeichen, z. B. <code>bastel-pi</code>. Er lässt sich später <strong>nicht</strong>
+   mehr ändern (Nodvard Shield und andere Erweiterungen erkennen den Server daran).</li>
+<li><strong>Anzeigename</strong> (so heißt der Server in den Listen; leer = Kurzname) und <strong>Adresse</strong>
+   (IP oder Rechnername, ohne <code>http://</code> und ohne Port, z. B. <code>192.168.1.30</code>).</li>
+<li><strong>Betriebssystem:</strong> Linux oder Windows. Für Windows-Server gibt es keinen
+   Einrichtungsbefehl und keine Rechte-Prüfung. Einen Windows-Server (etwa einen Gameserver) wirklich als Windows
+   eintragen: Lange Befehle schickt Nodvard Deck sonst auf Linux-Art, und die scheitern unter Windows.</li>
+<li><strong>Markierungen:</strong> Die festen Auswahlkästchen erklären, wofür die jeweilige Markierung verwendet wird:
+   - <strong>Docker verwalten</strong> (<code>docker</code>): voller Zugang zum Modul Docker, etwa für Container, Stacks und
+     Image-Updates. Auch die Container-Wache von Nodvard Shield nimmt ab Werk diese Server.
+   - <strong>Docker nur bedienen</strong> (<code>docker-bedienen</code>): Container und ihre Logs ansehen sowie Container starten,
+     stoppen und neu starten. Die Einrichtung verwendet dafür ein begrenztes Hilfsskript statt der Gruppe <code>docker</code>.
+     Sind beide Docker-Haken gesetzt, gilt der volle Zugang.
+   - <strong>Gameserver</strong> (<code>gameserver</code>): Der Server erscheint im Modul Gameserver.
+   - <strong>Nodvard Deck läuft hier</strong> (<code>dashboard</code>): Das Modul System sperrt hier Neustarts von Docker und
+     containerd. Nodvard Shield plant diesen Server bei automatischen Updates zuletzt ein und verschiebt
+     seinen Neustart hinter die Zusammenfassung.
+   - <strong>NAS</strong> (<code>nas</code>): Kennzeichnet den Server als NAS und schaltet keine zusätzlichen Funktionen frei.</li>
+</ol>
+<p>Unter <strong>Eigene Markierungen</strong> bleiben eigene Namen möglich, mit Komma oder Leerzeichen getrennt.
+   Die Kästchen setzen die Standard-Markierungen. Hast du die Server-Markierung in einem Modul geändert,
+   trägst du den passenden Namen dort als eigene Markierung ein. Die Markierungen lassen sich später ändern,
+   auch bei Proxmox-VMs. Von Erweiterungen verwaltete Markierungen bleiben erhalten und sind nicht änderbar;
+   ein passendes Auswahlkästchen ist bereits angehakt und gesperrt.
+6. <strong>Anlegen.</strong> Die Seite des neuen Servers öffnet sich und bietet gleich den nächsten Schritt an.</p>
+<p>Falsche Eingaben meldet die Seite direkt am Feld auf Deutsch (z. B. „Kurzname: nur
+Kleinbuchstaben, Ziffern, - und _ …“).</p>
+<p>Adresse später korrigieren (etwa bei Proxmox-VMs ohne Gast-Agent): <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e3-adresse-korrigieren">Anhang E.3</a>.</p>
+<h3 id="32-ssh-zugang-einrichten-drei-wege">3.2 SSH-Zugang einrichten: drei Wege</h3>
+<p>Auf der Seite des Servers, Karte <strong>SSH-Zugang</strong>:</p>
+<ul>
+<li><strong>SSH-Schlüssel erzeugen (empfohlen).</strong> Nodvard Deck erzeugt einen eigenen Schlüssel nur für
+  diesen Server. Du gibst nur den <strong>Benutzer auf dem Server</strong> an (Vorgabe <code>nodvard</code>, ein eigener
+  Benutzer nur für Nodvard Deck; wird angelegt, falls es ihn noch nicht gibt, bei Proxmox-Knoten <code>root</code> nehmen) und den Port (22).
+  Danach zeigt die Seite den <strong>Einrichtungsbefehl</strong> (3.3).</li>
+<li><strong>Passwort eingeben.</strong> Für einen Benutzer, den es auf dem Server schon gibt. Das Passwort wird
+  verschlüsselt gespeichert und nie wieder angezeigt. Ein Schlüssel ist sicherer.</li>
+<li><strong>Eigenen Schlüssel einfügen.</strong> Den privaten Schlüssel (Text, der mit <code>-----BEGIN …</code> beginnt,
+  <strong>ohne Passphrase</strong>) einfügen. Danach gibt es auch dazu den Einrichtungsbefehl für den Server.</li>
+</ul>
+<p>Was du eintippst oder einfügst, wird beim Abschicken aus dem Formular gelöscht.</p>
+<h3 id="33-einrichtungsbefehl-auf-dem-server-ausführen">3.3 Einrichtungsbefehl auf dem Server ausführen</h3>
+<p>Der Befehl ist <strong>ein Einzeiler</strong>. Mit <strong>Kopieren</strong> (geht auch auf <code>http://</code>, ohne
+sicheren Kontext) in die Zwischenablage, auf dem Server anmelden (per <code>ssh</code>, am Bildschirm oder über die
+Konsole deiner VM-Verwaltung), einfügen, Enter. Er</p>
+<ul>
+<li>legt den Benutzer an, falls nötig (ohne Passwort, Anmeldung nur mit dem Schlüssel),</li>
+<li>trägt den öffentlichen Schlüssel in <code>~/.ssh/authorized_keys</code> ein (mit <code>restrict,pty</code>: Terminal, Dateien und Befehle
+  gehen, Weiterleitungen nicht; Dropbear bekommt passende Optionen, siehe <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e4-was-der-einrichtungsbefehl-genau-tut">Anhang E.4</a>),</li>
+<li>richtet auf Wunsch <strong>Root-Rechte ohne Passwort</strong> und die <strong>Gruppe docker</strong> ein (siehe <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#f-root-rechte-ohne-passwort-und-gruppe-docker">Anhang F</a>).</li>
+</ul>
+<p>Unter „Was macht der Befehl?“ steht derselbe Ablauf lesbar, Zeile für Zeile. Der Befehl läuft als root direkt, sonst
+über <code>sudo</code>. Er funktioniert auf Proxmox (kein sudo) ebenso wie auf Debian oder dem Pi und lässt sich gefahrlos
+mehrfach ausführen. Ab Version 0.13.0 verankert der Befehl bei klassischem sudo Prüfsummen für die Hilfsskripte.
+Auf Systemen mit <code>sudo-rs</code> (Standard ab Ubuntu 25.10) wird die Absicherung per Prüfsumme nicht unterstützt.</p>
+<p><strong>Root-Rechte und Gruppe docker:</strong> Am Befehl musst du dafür nichts von Hand ändern. Die Seite setzt die Haken „Root-Rechte
+ohne Passwort“ und „Zur Gruppe docker hinzufügen“ selbst, weil die eingeschalteten Module melden, was sie brauchen.
+Ohne beide Haken bekommst du die <strong>schlanke Variante</strong>: eigener Benutzer, nur Schlüssel, keine Root-Rechte. Die reicht für
+Terminal, Dateien und Skripte. Was die Haken erlauben: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#f-root-rechte-ohne-passwort-und-gruppe-docker">Anhang F</a>.</p>
+<h4 id="mit-passwort-einrichten-nodvard-deck-führt-den-befehl-aus">Mit Passwort einrichten (Nodvard Deck führt den Befehl aus)</h4>
+<p>Du musst den Befehl nicht selbst einfügen: Im Kasten <strong>„Server für diesen Schlüssel einrichten“</strong> wählst du statt
+„Befehl selbst einfügen“ den zweiten Weg, <strong>„Mit Passwort einrichten (Nodvard Deck führt den Befehl aus)“</strong>. Das gibt
+es für Zugänge mit Schlüssel (erzeugt oder eigener) auf Linux-Servern. Es ist etwas anderes als der Zugang „Passwort
+eingeben“ aus <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#32-ssh-zugang-einrichten--drei-wege">3.2</a>: Hier brauchst du das Passwort nur für diese eine
+Einrichtung, und es wird nie gespeichert. Danach meldet sich Nodvard Deck mit dem Schlüssel an.</p>
+<ul>
+<li><strong>Was du eingibst:</strong> einmal das Konto (Vorgabe <code>root</code>) und sein Passwort. Das Konto muss sich per SSH mit Passwort
+  anmelden dürfen: <code>root</code> oder ein Konto mit sudo. Debian und Ubuntu lassen <code>root</code> meist nicht mit Passwort herein; nimm
+  dann ein Konto mit sudo (das Formular sagt das am Feld). Bei einem Konto ohne <code>root</code> nimmt sudo dasselbe Passwort;
+  nimmst du den Haken „Für sudo dasselbe Passwort nehmen“ weg, muss das Konto sudo ohne Passwort dürfen.</li>
+<li><strong>Was passiert:</strong> Nodvard Deck meldet sich damit <strong>einmal</strong> an, führt <strong>genau denselben Befehl</strong> aus wie in 3.3 (die
+  Haken „Root-Rechte ohne Passwort“ und „Gruppe docker“ darüber gelten auch hier), schließt die Verbindung und prüft
+  danach mit dem neuen Schlüssel wie bei „Verbindung prüfen“ (<a href="#34-verbindung-prüfen">3.4</a>). Darunter stehen die
+  Meldungen des Befehls und das Ergebnis der Prüfung. Hatte der Server noch keinen Standard-Zugang, wird dieser Zugang
+  der Standard. Beim Ersetzen eines Zugangs (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e7-zugang-ersetzen-löschen-gruppen">Anhang E.7</a>) zählt die Prüfung wie „Neuen
+  Zugang prüfen“; danach kannst du „Neuen Zugang verwenden“ drücken.</li>
+<li><strong>Das Passwort wird nie gespeichert:</strong> nicht in der Datenbank, nicht im Tresor, nicht im Protokoll und nicht im Log.
+  Das Feld wird beim Absenden sofort geleert, und der Browser soll es nicht merken. Im Protokoll steht, dass es einen
+  Versuch gab („Server mit Passwort einrichten“, <code>host.setup_with_password</code>), mit Server, Konto und Ergebnis, nie das
+  Passwort.</li>
+<li><strong>Der Server-Schlüssel muss bekannt sein.</strong> Das Passwort geht nie an einen Server, dessen Fingerabdruck Nodvard Deck
+  noch nicht kennt oder der sich geändert hat. Kennt Nodvard Deck ihn noch nicht, zeigt das Formular den Fingerabdruck
+  zum Vergleichen und Bestätigen (wie in <a href="#34-verbindung-prüfen">3.4</a>); danach gibst du das Passwort noch einmal ein.
+  Bei einem geänderten Schlüssel gibt es nur die Warnung, ohne Bestätigen-Knopf.</li>
+</ul>
+<p>Grenzen, Warnung ohne HTTPS und was noch nicht geht: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e5-mit-passwort-einrichten-grenzen-und-sicherheit">Anhang E.5</a>.</p>
+<h3 id="34-verbindung-prüfen">3.4 Verbindung prüfen</h3>
+<p>Karte <strong>Verbindung prüfen</strong> (bis zu 30 Sekunden). Die Seite zeigt Punkt für Punkt, was klappt
+und was nicht, mit Hinweis, was zu tun ist:</p>
+<ol>
+<li><strong>Server erreichbar</strong>, Adresse, Port, Firewall, läuft SSH?</li>
+<li><strong>Server-Schlüssel</strong>, siehe unten.</li>
+<li><strong>Anmeldung</strong>, nimmt der Server den Schlüssel bzw. das Passwort?</li>
+<li><strong>Root-Rechte</strong>, geht <code>sudo</code> ohne Passwort? (Nur ein Hinweis, kein Fehler: Die schlanke
+   Variante ohne Root-Rechte ist erlaubt.)</li>
+<li><strong>Was Erweiterungen brauchen</strong>, z. B. Docker ohne sudo für das Modul Docker.</li>
+<li><strong>Betriebssystem</strong>, z. B. „Debian 12 · aarch64 · Raspberry Pi 4 Model B“.</li>
+</ol>
+<p><strong>Der Server-Schlüssel (Fingerabdruck):</strong> Jeder SSH-Server hat einen eigenen Fingerabdruck.</p>
+<ul>
+<li><strong>Neu:</strong> Beim ersten Mal zeigt die Prüfung den Fingerabdruck und hält an. Bis dahin ging <strong>kein
+  Passwort und kein Schlüssel</strong> an den Server. Vergleiche den Fingerabdruck mit dem auf dem Server
+  (<code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>, die Seite zeigt den Befehl zum
+  Kopieren) und drücke <strong>„Fingerabdruck stimmt, bestätigen“</strong>. Danach prüft die Seite gleich weiter. Im eigenen
+  Heimnetz und bei einem frisch eingerichteten Server ist Bestätigen in Ordnung; bei einem Server im Internet
+  vergleiche den Fingerabdruck wirklich.</li>
+<li><strong>Geändert:</strong> Zeigt der Server später einen anderen Fingerabdruck, erscheint eine deutliche
+  Warnung, <strong>ohne</strong> Bestätigen-Knopf. Das passiert nach einer Neuinstallation des Servers, aber
+  auch, wenn sich jemand dazwischenschaltet. War es eine Neuinstallation: Karte <strong>Server-Schlüssel</strong>
+  → <strong>Vergessen</strong>, dann erneut prüfen und den neuen Fingerabdruck bestätigen. Wenn nicht: erst
+  herausfinden, warum.</li>
+<li>Zu viele Prüfungen hintereinander bremst die Seite („Zu viele Prüfungen. Bitte in N Minuten …“).</li>
+</ul>
+<p>Ab der Liste geht es auch schneller: <strong>Prüfen</strong> neben jedem Server zeigt das Ergebnis kurz
+(„4 von 5 in Ordnung“), und die Server-Seite (<code>/hosts/&lt;ID&gt;</code>) hat eine Karte <strong>Zugang</strong> mit
+„Verbindung prüfen“.</p>
+<p>Wann das Abzeichen des Zugangs grün wird und wie neue Server-Schlüssel gemerkt werden: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e6-server-schlüssel-und-grüner-zugang">Anhang E.6</a>.
+Zugang ersetzen oder löschen, Gruppen, Server löschen: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e7-zugang-ersetzen-löschen-gruppen">Anhang E.7</a>.</p>
+<p><strong>Testen:</strong> Im Menü „Terminal“ taucht der Server jetzt auf (die Terminal-Erweiterung schaltet sich mit dem
+ersten SSH-Zugang ein, falls du sie nicht selbst ausgeschaltet hattest).
+Eine Sitzung öffnen, klappt die Anmeldung, klappt sie auch für alle anderen Erweiterungen. Eine
+Terminal-Sitzung ohne Eingabe und Ausgabe schließt sich nach 30 Minuten von selbst.</p>
+<h2 id="4-erweiterungen-einschalten">4. Erweiterungen einschalten</h2>
+<p>Bei einer frischen Installation sind <strong>alle Erweiterungen aus</strong>, bis auf eine Ausnahme: <strong>Terminal
+schaltet sich von selbst ein</strong>, sobald du dem ersten Server einen SSH-Zugang gibst (Schlüssel
+erzeugen, Passwort oder eigener Schlüssel; siehe <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#32-ssh-zugang-einrichten--drei-wege">3.2</a>). Das
+Protokoll hält es fest („Erweiterung automatisch eingeschaltet“). Das passiert nur, solange
+niemand Terminal je selbst ein- oder ausgeschaltet hat: Wer es bewusst ausschaltet, bei dem bleibt
+es aus. Bereits bestehende Installationen sind davon nicht betroffen.</p>
+<p>Im Einrichtungsassistenten (Schritt 3, siehe <a href="#2-einrichtungsassistent-setup">2.</a>) schaltest du die Module,
+die du nutzen willst, per Klick ein. Später geht das jederzeit unter Einstellungen →
+Erweiterungen, mit dem Schalter rechts, „Konfigurieren“ öffnet die
+Einstellungen der Erweiterung („Einrichtung nötig“ heißt: es fehlen noch Angaben oder der
+letzte Verbindungstest ist fehlgeschlagen). Öffnest du die Seite eines ausgeschalteten Moduls (etwa über ein
+Lesezeichen), sagt sie das, und <strong>„Einschalten“</strong> schaltet es dort gleich ein (ohne das Recht dazu steht da, dass ein
+Administrator es einschalten kann). Ein guter Anfang für fast jedes Heimnetz: Terminal, Server-Zustand,
+Nodvard Shield und Push-Nachrichten, dazu das Modul Docker, wenn auf einem Server Docker läuft, und
+Gameserver, wenn dort ein Spieleserver steht. <strong>Proxmox VE und Proxmox-Backups brauchst du nur, wenn du Proxmox
+nutzt</strong>, sonst lass sie aus (siehe <a href="#41-ohne-proxmox">4.1</a>). Der Rest nach Bedarf.</p>
+<p><strong>Serverrechte nachziehen und Prüfsummen setzen:</strong> Das Einschalten allein ergänzt keine Rechte auf dem Server.
+Schaltest du Docker oder Nodvard Shield erst nach der SSH-Einrichtung ein, können Docker-Gruppe und Hilfsskripte fehlen.
+Zudem führt sudo die Hilfsskripte ab Version 0.13.0 nur noch mit geprüfter Prüfsumme aus. Wiederhole die
+Server-Einrichtung nach der Aktualisierung auf 0.13.0 einmal auf jedem Server: Öffne unter
+<strong>Einstellungen → Server &amp; Zugänge</strong> den vorhandenen Zugang und führe für jeden betroffenen Server mit bestehendem Schlüsselzugang
+den neu angezeigten Einrichtungsbefehl erneut aus (<a href="#33-einrichtungsbefehl-auf-dem-server-ausführen">3.3</a>). Bis zur
+Wiederholung laufen die Server wie bisher. Prüfe danach die Verbindung erneut (<a href="#34-verbindung-prüfen">3.4</a>).</p>
+<p><strong>„Beta“:</strong> Gameserver, Home Assistant, Jellyfin, Netzwerk, Nginx Proxy Manager, Pi-hole, Plex, qBittorrent, Synology DSM,
+Uptime Kuma und Vaultwarden tragen das Kennzeichen „Beta“ (in den Einstellungen, im Assistenten, im Menü und über der Seite
+des Moduls). Sie funktionieren, sind aber noch nicht so gründlich erprobt wie der Rest. Rückmeldungen helfen.
+Netzwerk kommt nur in eigenen Builds als optionaler Wegweiser zu Pi-hole und Nginx Proxy Manager mit.</p>
+<p><strong>Synology DSM</strong> (Beta, nur lesend) zeigt Zustand, Speicher, Festplatten und Hyper Backup einer oder mehrerer Synology.
+Lege dafür in DSM ein eigenes Konto nur für Nodvard Deck an (für die meisten Angaben in der Gruppe „administrators“) und
+trag jedes Gerät unter Einstellungen → Erweiterungen → Synology DSM mit Kurzname, Adresse und Konto ein; das Passwort kommt
+in den Tresor. Alles Weitere (Zwei-Faktor, Zertifikat, mehrere Geräte, Meldungen, Hyper Backup):
+<a href="synology-dsm.html">Synology DSM</a>.</p>
+<p><strong>Zugangsdaten gehören zur Adresse.</strong> In den Einstellungen einer Erweiterung erst die Adresse eintragen
+und „Speichern“ drücken, dann in der Karte „Verbindung“ Token oder Passwort hinterlegen, vorher nimmt
+Nodvard Deck sie nicht an. Änderst du später die Adresse (etwa den ntfy-Server oder eine Proxmox-Adresse),
+löscht Nodvard Deck beim Speichern die Zugangsdaten dazu, und du trägst sie neu ein; die Seite weist
+vorher darauf hin. Eine andere Schreibweise derselben Adresse (Groß-/Kleinschreibung im Rechnernamen,
+Standardport, <code>/</code> am Ende, fehlendes <code>http://</code>) zählt nicht als Änderung.</p>
+<p>Mehr zu einzelnen Modulen (Docker, Nodvard Shield, Apps, Dateien, Adress-Check im Nginx Proxy Manager, Widgets) steht in
+<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#g-module-im-detail">Anhang G</a>.</p>
+<h3 id="41-ohne-proxmox">4.1 Ohne Proxmox</h3>
+<p>Nodvard Deck braucht kein Proxmox. Ein Raspberry Pi, eine Debian-VM, ein NAS oder ein paar Docker-Hosts
+reichen. Was dann anders ist:</p>
+<ul>
+<li><strong>Server legst du von Hand an</strong> (<a href="#31-server-anlegen">3.1</a>) und gibst jedem einen SSH-Zugang
+  (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#32-ssh-zugang-einrichten--drei-wege">3.2</a>). Die Module Proxmox VE und Proxmox-Backups bleiben aus; ihre Einträge
+  erscheinen dann weder im Menü noch im Cockpit.</li>
+<li><strong>Online oder offline:</strong> Nodvard Deck prüft von Hand angelegte Server von selbst alle 2 Minuten. Fällt einer aus oder
+  kommt wieder, gibt es eine Meldung, auf Wunsch auch als Push.</li>
+<li><strong>Auslastung und Verlauf</strong> (CPU, Arbeitsspeicher, Platte, Netz, Temperatur) kommen vom Modul <strong>Server-Zustand</strong> per
+  SSH, für Linux-Server mit SSH-Zugang.</li>
+<li><strong>Docker-Container</strong> startest, stoppst und aktualisierst du mit dem Modul <strong>Docker</strong>, für Server mit der Markierung
+  <code>docker</code>.</li>
+<li><strong>Updates, Virenschutz, Einbruchschutz:</strong> Nodvard Shield, für alle Linux-Server mit SSH-Zugang.</li>
+<li><strong>Eigene Kacheln</strong> für Router, NAS-Oberfläche oder Pi-hole legst du im Cockpit im Bereich „Apps“ mit
+  <strong>+ App hinzufügen</strong> an.</li>
+<li><strong>Konsole im Browser</strong> (Bildschirm eines Gasts) gibt es nur für Proxmox-Gäste. Für alle anderen Server nimmst du das
+  <strong>Terminal</strong>.</li>
+</ul>
+<p>Alles im Detail: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#g1-ohne-proxmox-im-detail">Anhang G.1</a>.</p>
+<h3 id="42-proxmox-verbinden">4.2 Proxmox verbinden</h3>
+<p><a id="7-proxmox-verbinden"></a></p>
+<p><strong>Nur wenn du Proxmox nutzt, sonst überspringst du diesen Abschnitt</strong> (siehe <a href="#41-ohne-proxmox">4.1</a>).</p>
+<ol>
+<li>Erweiterung <strong>„Proxmox VE“</strong> einschalten.</li>
+<li>Auf der Seite <strong>„Proxmox“</strong> auf <strong>„Mit Passwort verbinden“</strong> klicken. Dafür brauchst du in Nodvard Deck Admin-Rechte.</li>
+<li>Adresse (<code>https://…:8006</code>) und Passwort eines Proxmox-Administrators eingeben (Vorgabe <code>root@pam</code>). Hat Proxmox ein
+   selbst ausgestelltes Zertifikat, vergleichst du vorher dessen Fingerabdruck und bestätigst ihn.</li>
+</ol>
+<p>Nodvard Deck legt Benutzer, Rolle und Token in Proxmox selbst an, liest gleich danach Knoten, VMs und Container ein und
+vergisst das Passwort sofort. Den Fingerabdruck merkt es sich und prüft ihn danach bei jeder Anfrage. Ist
+„Proxmox-Backups“ eingeschaltet, bekommt es dabei gleich einen eigenen Zugang (Schalter „Auch Proxmox-Backups
+verbinden“). Je Proxmox-Server einmal.</p>
+<p>Schritt für Schritt, mit Zwei-Faktor oder lieber mit einem eigenen Token mit genau festgelegten Rechten:
+<strong><a href="proxmox-token.html">docs/10-PROXMOX-TOKEN.md</a></strong>. Der Weg von Hand in Kürze und was die Module von selbst melden:
+<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#g2-proxmox-im-detail">Anhang G.2</a>.</p>
+<h2 id="5-push-nachrichten-ntfy">5. Push-Nachrichten (ntfy)</h2>
+<p>Unter <strong>Einstellungen → Benachrichtigungen</strong> findest du alle Meldungsarten als Tabelle. Dort kannst du jede Art
+ein- oder ausschalten und ihre ntfy-Priorität auf <code>min</code>, <code>low</code>, <code>default</code>, <code>high</code> oder <code>urgent</code> setzen.
+<strong>„Wie bisher“</strong> übernimmt die bisherige Priorität nach Schweregrad. Standardmäßig sind alle Arten eingeschaltet.
+Nach einer Änderung <strong>„Speichern“</strong> drücken. Ausgeschaltete Push-Meldungen bleiben unter „Meldungen“ sichtbar;
+die Testnachricht wird weiterhin gesendet. Mindest-Stufen und Wartungsfenster gelten weiterhin.</p>
+<p><a id="8-push-nachrichten-ntfy"></a></p>
+<p>Einstellungen → Erweiterungen → <strong>„Push-Nachrichten“</strong> (früher „ntfy-Benachrichtigungen“) einschalten →
+„Konfigurieren“. Für ntfy:</p>
+<ul>
+<li><strong>ntfy-Server:</strong> z. B. <code>https://ntfy.sh</code> oder dein eigener. Nodvard Deck verbindet sich immer direkt damit, nie über
+  einen Proxy aus der Umgebung (<code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>). Kommt der Rechner mit Nodvard Deck nur über einen Proxy ins
+  Internet, ist <code>ntfy.sh</code> nicht erreichbar; nimm dann einen ntfy-Server im eigenen Netz.</li>
+<li><strong>Thema (Topic):</strong> der Kanal, den du in der ntfy-App abonnierst. Bei ntfy.sh schwer
+  erratbar wählen, denn dort kann jeder ein Thema mitlesen, der den Namen kennt. Der Knopf
+  <strong>„Zufällig wählen“</strong> neben dem Feld trägt einen zufälligen Namen ein.</li>
+<li><strong>Adresse des Dashboards (optional):</strong> <code>http://192.168.1.10:8080</code>. Dann öffnet ein Tipp
+  auf die Nachricht direkt die passende Seite. Muss mit <code>http://</code> oder <code>https://</code>
+  anfangen, sonst wird sie ignoriert.</li>
+<li><strong>Mindest-Stufe für Push-Nachrichten:</strong> „Alles (Info, Warnung, Kritisch)“ ist der Standard. Mit
+  „Ab Warnung“ oder „Nur Kritisch“ kommen kleinere Meldungen nicht mehr aufs Handy; sie stehen
+  weiter unter „Meldungen“. Die Testnachricht kommt immer an.</li>
+<li><strong>Lautstärke bei Info, Warnung und Kritisch:</strong> wie auffällig eine Meldung der jeweiligen Stufe
+  auf dem Handy ankommt, von „1, ohne Ton“ bis „5, sehr laut“. Ob Stufe 5 auch bei „Nicht
+  stören“ durchkommt, entscheidet dein Handy.</li>
+<li>„Speichern“.</li>
+<li><strong>Zugangsdaten → „Zugriffstoken (optional)“:</strong> nur, wenn dein ntfy-Server eine Anmeldung
+  verlangt.</li>
+</ul>
+<p>In der ntfy-App auf dem Handy denselben Server und dasselbe Thema abonnieren. Das Abtippen
+sparst du dir: Nach dem Speichern zeigt die Seite unter den Einstellungen einen <strong>QR-Code</strong>. Halte
+die Kamera deines Handys darauf, dann öffnet sich die ntfy-App und bietet an, das Thema zu
+abonnieren. Der Code enthält nur Server und Thema, nie das Zugriffstoken.</p>
+<p><strong>Testen:</strong> Seite „Nodvard Shield“ → „Briefing senden“. Das Erstellen kann bis zu einer halben
+Minute dauern, wenn ein Server nicht antwortet. Danach sagt dir die Seite, ob der Lagebericht
+(„Lagebericht, …“) auch als Push-Nachricht zugestellt wurde. Wenn nicht, ist ntfy noch nicht
+eingerichtet oder der ntfy-Server nicht erreichbar. Alle Nachrichten stehen außerdem im
+Dashboard unter „Meldungen“, auch dann, wenn die Push-Nachricht nicht ankommt. Dort kannst du eine Meldung mit dem
+Papierkorb löschen oder mit „Alle gelesenen löschen“ aufräumen. Von selbst löscht Nodvard Deck jede Nacht Meldungen, die
+älter als 90 Tage sind (ungelesene kritische Meldungen bleiben stehen, bis du sie liest); die Zahl stellst du unter
+Einstellungen → System → „Zeit &amp; Protokoll“ um.</p>
+<p><strong>Was im Lagebericht steht:</strong> Server, Schutzwert, Bedrohungen, Härtung, Updates, Einbruchschutz und, falls vorhanden, wie
+viele Vorschläge (aus allen Modulen) unter „Aktionen“ auf deine Bestätigung warten und welche Container in den letzten
+24 Stunden abgestürzt sind. Eine wartende Freigabe oder ein noch offener Absturz macht ihn zu „es gibt etwas zu tun“. Er
+kommt auch, wenn alles in Ordnung ist; bleibt er aus, ist Deck selbst vermutlich ausgefallen.</p>
+<p>Hast du die Mindest-Stufe auf „Ab Warnung“ oder „Nur Kritisch“ gestellt, teste lieber mit „Testnachricht
+senden“ (Karte „Verbindung“ unter den ntfy-Einstellungen): Ein Briefing ohne Probleme ist nur eine
+Info-Meldung und kommt dann nicht aufs Handy.</p>
+<h3 id="weitere-kanäle-telegram-discord-gotify-pushover-matrix-slack-mattermost">Weitere Kanäle (Telegram, Discord, Gotify, Pushover, Matrix, Slack, Mattermost)</h3>
+<p>Statt ntfy oder zusätzlich (bis zu 10 Kanäle): Unter <strong>„Weitere Kanäle“</strong> auf „Kanal hinzufügen“ klicken, einen
+<strong>Kurznamen</strong> wählen (z. B. <code>telegram</code>), die <strong>Mindest-Stufe</strong> (Vorgabe „Ab Warnung“) und ob er <strong>aktiv</strong> ist →
+„Speichern“. Danach unten unter <strong>Zugangsdaten</strong> beim Eintrag „Adresse des Kanals“ mit diesem Kurznamen die Adresse
+eintragen. Sie enthält Zugangsdaten (Bot-Token, Webhook-Schlüssel) und liegt deshalb nur im Tresor. Benennst du einen
+Kanal um, ist seine Adresse weg und muss neu eingetragen werden. Geschrieben wird sie wie bei Apprise:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dienst</th>
+<th>Adresse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telegram</td>
+<td><code>tgram://BOT-TOKEN/CHAT-ID</code> (mehrere Chats mit <code>/</code> getrennt; Kanäle als <code>@name</code>)</td>
+</tr>
+<tr>
+<td>Discord</td>
+<td><code>discord://WEBHOOK-ID/WEBHOOK-TOKEN</code> oder die Webhook-Adresse, die Discord anzeigt</td>
+</tr>
+<tr>
+<td>Gotify</td>
+<td><code>gotifys://SERVER/APP-TOKEN</code> (<code>gotify://</code> ohne HTTPS, Port mit <code>:</code>)</td>
+</tr>
+<tr>
+<td>Pushover</td>
+<td><code>pover://USER-KEY@APP-TOKEN</code> (optional <code>/GERÄT</code>)</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td><code>matrixs://ZUGRIFFSTOKEN@SERVER/!RAUM-ID:SERVER</code> oder <code>…/#raumname</code> (nur mit Zugriffstoken, nicht mit Passwort)</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td><code>slack://T…/B…/X…</code> oder die Webhook-Adresse von Slack</td>
+</tr>
+<tr>
+<td>Mattermost</td>
+<td><code>mmosts://SERVER/WEBHOOK-ID</code></td>
+</tr>
+<tr>
+<td>alles andere</td>
+<td><code>apprises://SERVER/SCHLÜSSEL</code>, eine eigene <a href="https://github.com/caronc/apprise-api">Apprise-API</a> (eigener Container), die dann an jeden von Apprise unterstützten Dienst weitergibt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nodvard Deck schickt die Nachrichten selbst und direkt an den Dienst (keine Zusatzsoftware, kein Proxy aus der
+Umgebung, keine Umleitungen). Telegram, Discord, Slack und Pushover brauchen dafür direkten Zugang ins Internet, und der
+Text jeder Meldung (z. B. Servernamen, Dateipfade, Adressen) geht an diesen Dienst. Sammel-Pings wie <code>@everyone</code>,
+<code>@channel</code>, <code>@all</code> oder <code>@room</code> aus einer Meldung bleiben nur Text. Ist die „Adresse des Dashboards“ oben
+eingetragen, steht unter jeder Nachricht ein Link dorthin.</p>
+<ul>
+<li><strong>„Testnachricht senden“</strong> schickt an ntfy und alle aktiven Kanäle gleichzeitig und nennt jeden, bei dem es nicht
+  geklappt hat.</li>
+<li><strong>„Verbindung testen“</strong> fragt jeden Dienst, ohne etwas zu senden: Bei Telegram, Discord, Pushover, Matrix und einer
+  Apprise-API prüft das Token bzw. den Schlüssel, bei Telegram auch, ob der Bot in jede Gruppe und jeden Kanal
+  schreiben darf, bei Matrix, ob das Konto in jedem Raum ist. Slack, Gotify und Mattermost erlauben das nicht (ebenso
+  private Telegram-Chats); dort steht ein Hinweis, und ein Fehler beim letzten Senden zählt mit.</li>
+<li>Den Kurznamen „ntfy“ gibt es nicht, er steht für den ntfy-Server oben.</li>
+<li>Fällt bei einer normalen Meldung ein Kanal (oder ein Chat eines Kanals) aus, bekommen die anderen sie trotzdem.</li>
+</ul>
+<h2 id="6-das-dashboard-selbst-sichern">6. Das Dashboard selbst sichern</h2>
+<p><a id="10-das-dashboard-selbst-sichern"></a></p>
+<p>Nodvard Deck sichert sich selbst: verschlüsselt, nach Zeitplan und auf Wunsch auf ein anderes Laufwerk oder ein NAS.
+Richte das gleich am Anfang ein; ohne Passwort und Wiederherstellungsschlüssel lässt sich keine Sicherung mehr öffnen.</p>
+<h3 id="61-in-der-oberfläche-empfohlen">6.1 In der Oberfläche (empfohlen)</h3>
+<p><a id="101-in-der-oberfläche-empfohlen"></a></p>
+<p><strong>Einstellungen → System → Sicherung.</strong> Nur der Inhaber (Owner) kann dort etwas ändern.</p>
+<ol>
+<li><strong>Sicherungspasswort festlegen</strong> (mindestens 12 Zeichen, zweimal eingeben, mit dem
+   Anmeldepasswort bestätigen). Nodvard Deck speichert das Passwort nicht, nur einen
+   öffentlichen Schlüssel. Danach erscheint <strong>einmal</strong> der <em>Wiederherstellungsschlüssel</em>
+   (<code>AGE-SECRET-KEY-1…</code>): kopieren oder als Datei speichern und gut aufbewahren.
+   <strong>Passwort und Schlüssel weg = Sicherungen wertlos.</strong> Niemand kann sie dann noch öffnen.</li>
+<li><strong>Automatisch sichern</strong> einschalten, Uhrzeit wählen und festlegen, wie viele Sicherungen
+   bleiben sollen (1 bis 60, ältere werden gelöscht).</li>
+<li><strong>Ordner:</strong> Standard ist <code>/app/data/backups</code> im Datenordner. Das schützt vor Fehlbedienung,
+   aber nicht vor einer kaputten SD-Karte. Besser einen Ordner von einem anderen Laufwerk oder
+   NAS einbinden: In der Compose-Datei (<code>compose.yml</code> aus <a href="#1-schnellstart">Abschnitt 1</a>,
+   bei einer Installation aus dem Repository <code>deploy/docker-compose.yml</code>) steht unter <code>volumes:</code>
+   schon die Zeile <code># - ./sicherungen:/backups</code>. Das <code>#</code> davor entfernen (oder einen NAS-Pfad statt
+   <code>./sicherungen</code> eintragen), im selben Ordner <code>mkdir sicherungen &amp;&amp; sudo chown 1000:1000 sicherungen</code>
+   ausführen (der Ordner muss dem Nutzer mit der Nummer 1000 gehören), mit <code>docker compose up -d</code>
+   übernehmen und in der Oberfläche als Ordner <code>/backups</code> wählen. Für ein NAS oder NFS siehe
+   <a href="#sicherungen-auf-ein-nas-oder-nfs">Sicherungen auf ein NAS oder NFS</a>.</li>
+<li><strong>Prüfen</strong> vergleicht eine Sicherung mit ihrer Prüfsumme (erkennt kaputte Dateien, ohne
+   Passwort). <strong>Herunterladen</strong> holt eine Sicherung auf den PC, <strong>Sicherung herunterladen</strong>
+   erstellt sofort eine frische, wahlweise mit dem Sicherungspasswort oder mit einem eigenen
+   Einmal-Passwort nur für diese Datei.</li>
+</ol>
+<h4 id="sicherungen-auf-ein-nas-oder-nfs">Sicherungen auf ein NAS oder NFS</h4>
+<p>Als Ziel nimmt Nodvard Deck nur <code>/app/data/backups</code> im Datenordner oder den eingebundenen Ordner <code>/backups</code> samt
+Unterordnern (etwa <code>/backups/deck</code>). Gemeint ist immer der Pfad <strong>im Container</strong>, nicht der auf dem Rechner oder dem NAS.
+In Kürze: den Ordner vom NAS auf dem Rechner einhängen (bei NFS so, dass er vor Docker bereitsteht), in der
+Compose-Datei als <code>/backups</code> einbinden, dem Nutzer 1000 Schreibrechte geben, testen und in der Oberfläche <code>/backups</code>
+wählen. Schritt für Schritt, mit der Zeile für <code>/etc/fstab</code>, den Rechten und den Fehlermeldungen beim Speichern:
+<a href="https://github.com/nodvard/deck/blob/main/docs/16-SICHERUNG.md#sicherungen-auf-ein-nas-oder-nfs">Sicherung im Detail</a>.</p>
+<h3 id="62-wiederherstellen-sicherung-einspielen">6.2 Wiederherstellen (Sicherung einspielen)</h3>
+<p><a id="102-wiederherstellen-sicherung-einspielen"></a></p>
+<p>Zwei Wege, derselbe Ablauf: <strong>Einstellungen → System → Wiederherstellen</strong> (nur der Inhaber, mit
+Anmeldepasswort) oder, auf einer <strong>frischen Installation</strong>, im Einrichtungsassistenten unter
+<strong>„Sicherung einspielen“</strong> (dort statt eines Kontos mit dem <strong>Einrichtungscode</strong> aus dem
+Protokoll des Containers, wie beim Anlegen des ersten Kontos).</p>
+<ol>
+<li><strong>Datei wählen</strong> (<code>.ndbak</code>) und hochladen. Es gibt eine Fortschrittsanzeige; die Datei geht als Strom
+   auf die Platte, nicht in den Speicher. Obergrenze 4 GiB (<code>NODVARD_DECK_RESTORE_MAX_UPLOAD_BYTES</code>).</li>
+<li><strong>Passwort oder Wiederherstellungsschlüssel</strong> eingeben (bei einer Datei „mit eigenem Einmal-Passwort“ nur
+   das Einmal-Passwort). Nodvard Deck entschlüsselt und prüft alles in einem getrennten Zwischenordner;
+   die Datenbank der Sicherung wird dabei nur gelesen und nie ausgeführt.</li>
+<li><strong>Zusammenfassung ansehen:</strong> erstellt am, Version, Kennung der Installation, Name des Inhabers, Zahl der
+   Nutzer und Server, Erweiterungen, Warnungen. <strong>age prüft nicht, wer eine Sicherung erstellt hat</strong>, wer das
+   Passwort kennt, kann eine bauen. Spiele nur Sicherungen ein, die du selbst erstellt hast.</li>
+<li><strong>„Einspielen und neu starten“.</strong> Das ersetzt <strong>alles, auch die Konten</strong>; danach melden sich alle neu an (mit
+   den Konten aus der Sicherung). Nodvard Deck beendet sich und startet neu; beim Start wird eingespielt, danach
+   migriert es wie immer. Die Seite wartet und führt dann zur Anmeldung.</li>
+</ol>
+<p>Gut zu wissen:</p>
+<ul>
+<li><strong>Neustart-Regel nötig.</strong> Der Neustart funktioniert nur, wenn der Container eine Neustart-Regel hat
+  (<code>restart: unless-stopped</code>; die mitgelieferten Compose-Dateien haben sie). Mit <code>docker run</code> ohne <code>--restart</code>
+  bleibt er danach aus: von Hand starten (<code>docker start …</code>), die Sicherung wird beim Start eingespielt.</li>
+<li><strong>Der alte Stand bleibt liegen</strong> unter <code>restore/replaced-&lt;Zeit&gt;</code> im Datenordner (mit alten Konten und
+  Schlüsseln), genau einer, und wird <strong>nach 30 Tagen automatisch gelöscht</strong> (die Karte nennt den Tag). Unter <em>Wiederherstellen</em> lässt er sich früher
+  mit dem Anmeldepasswort löschen.</li>
+<li><strong>Läuft die alte Installation noch</strong>, etwa auf einem anderen Gerät, haben beide dieselben Schlüssel und
+  Zugangsdaten. Danach nur eine betreiben.</li>
+<li><strong>Scheitert etwas</strong> (kaputte oder zu neue Sicherung, Fehler beim Verschieben, Migration schlägt fehl), kommt der
+  alte Stand zurück und die Karte nennt den Grund. Ein Absturz mitten im Einspielen wird beim nächsten Start
+  zurückgenommen. Eine Sicherung aus einer <strong>neueren</strong> Version oder mit einer Erweiterung, die hier fehlt, wird
+  mit Hinweis abgelehnt. Eine Vormerkung gilt eine Stunde, ein aufgegebener Zwischenstand wird nach einer Stunde
+  gelöscht.</li>
+<li>Was nicht in der Sicherung steckt (Messwerte, Git-Einstellungen der Erweiterungen, ein Anmelde-Geheimnis aus der
+  Umgebung): <a href="https://github.com/nodvard/deck/blob/main/docs/16-SICHERUNG.md#was-nicht-in-der-sicherung-steckt">Sicherung im Detail</a>.</li>
+</ul>
+<p><strong>Notfall ohne Oberfläche:</strong> im Ordner mit der Compose-Datei</p>
+<pre><code class="language-bash">cd ~/nodvard-deck
+sudo docker compose exec nodvard-deck python -m nodvard_deck.admin restore-backup /app/data/backups/nodvard-deck-sicherung-….ndbak
+sudo docker compose restart nodvard-deck      # eingespielt wird beim Start
+</code></pre>
+<p>(Die Datei muss im Container sichtbar sein; der Befehl fragt das Passwort ab und zeigt die Zusammenfassung. <code>compose exec</code> läuft im
+bestehenden Container; ein <code>compose run</code> daneben würde von der Sperre des Datenordners abgewiesen, siehe <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#i3-die-kopie-vor-der-migration">Anhang I.3</a>.)
+Bei einer Installation aus dem Repository geht dasselbe kürzer mit <code>deploy/restore.sh sicherung.ndbak</code>
+(<a href="https://github.com/nodvard/deck/blob/main/docs/16-SICHERUNG.md#mit-dem-skript-nur-installation-aus-dem-repository">Sicherung mit dem Skript</a>).
+Geht gar nichts mehr, liegt der alte Stand noch unter <code>restore/replaced-…</code>:
+<a href="https://github.com/nodvard/deck/blob/main/docs/16-SICHERUNG.md#wenn-gar-nichts-mehr-geht">Sicherung im Detail</a>.
+Eine <code>.ndbak</code>-Datei lässt sich im Notfall auch ganz ohne Nodvard Deck öffnen:
+<a href="https://github.com/nodvard/deck/blob/main/docs/16-SICHERUNG.md#notfall-eine-sicherung-ohne-nodvard-deck-öffnen">Sicherung im Detail</a>.</p>
+<h2 id="7-typische-stolpersteine">7. Typische Stolpersteine</h2>
+<p>Die häufigsten Hürden beim Start, jeweils mit dem nächsten Schritt. Alle weiteren Fehlermeldungen (Proxmox, Module,
+Anmeldung) stehen in <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#j-wenn-etwas-hakt">Anhang J</a>.</p>
+<h3 id="71-das-dashboard-ist-nicht-erreichbar">7.1 Das Dashboard ist nicht erreichbar</h3>
+<ul>
+<li><strong>Gleich nach dem Start:</strong> Der erste Start dauert bis zu fünf Minuten (Image laden, Datenbank anlegen). So lange zeigen
+  Oberflächen wie Portainer oder der Container-Bereich eines NAS den Container als „starting“ oder noch nicht als
+  „healthy“.</li>
+<li><strong>„port is already allocated“ oder „address already in use“:</strong> Port 8080 ist schon belegt. Nimm einen anderen
+  (<a href="#1-schnellstart">Abschnitt 1</a>; bei Oberflächen und NAS steht es beim jeweiligen Weg in
+  <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Installation je Plattform</a>). Auf einem QNAP nutzt die Oberfläche des NAS selbst Port 8080.</li>
+<li><strong>„unhealthy“ oder der Container startet nicht:</strong> Den Grund nennt das Protokoll, im Ordner mit der <code>compose.yml</code>:
+  <code>sudo docker compose logs --since 15m nodvard-deck</code> (bei Oberflächen beim Container unter „Logs“). Zeigt der Browser
+  statt des Dashboards eine <strong>Notseite</strong>, hilft <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#k-nodvard-deck-startet-nicht-die-notseite">Anhang K</a>.</li>
+<li><strong>Läuft es überhaupt?</strong> Auf dem Rechner mit Nodvard Deck zeigt <code>curl -s http://localhost:8080/api/v1/health</code>
+  <code>"status":"ok"</code>, und <code>sudo docker compose ps</code> nennt den Zustand des Containers. Geht das dort, aber nicht von einem
+  anderen Gerät aus, stimmen meist Adresse oder Port nicht.</li>
+<li><strong>„Server nicht erreichbar, bitte gleich noch einmal versuchen.“ bei der Anmeldung:</strong> Das Dashboard antwortet nicht;
+  dieselben Prüfungen wie eben. Steht stattdessen <strong>„Server meldet: …“</strong> da (auch beim Neuladen der Seite), antwortet das
+  Dashboard und nennt den Grund, z. B. dass die Platte voll ist, dann diesen Grund beheben. Abgemeldet wird man dabei
+  nicht.</li>
+<li><strong>Der Einrichtungscode wird nicht angenommen:</strong> Er steht im Protokoll des Containers (<a href="#21-den-einrichtungscode-finden">2.1</a>).
+  Falsch eingegebene Codes werden gebremst: Nach 10 Fehlversuchen gibt es einige Minuten Pause.</li>
+<li><strong>„Die Seite konnte nicht geladen werden“</strong> kommt meist direkt nach einem Update: Seite neu laden (F5).</li>
+</ul>
+<h3 id="72-der-server-lässt-sich-nicht-verbinden">7.2 Der Server lässt sich nicht verbinden</h3>
+<p>Was genau hakt, zeigt <strong>„Verbindung prüfen“</strong> auf der Seite des Servers Punkt für Punkt (<a href="#34-verbindung-prüfen">3.4</a>).
+Die häufigsten Meldungen:</p>
+<p><strong>„Der Server hat den Schlüssel nicht akzeptiert.“:</strong> Meist fehlt auf dem Server noch der Einrichtungsbefehl
+(<a href="#33-einrichtungsbefehl-auf-dem-server-ausführen">3.3</a>); ihn auszuführen ist gefahrlos, auch mehrmals. Verlangt der Server
+Zwei-Faktor-Authentifizierung (2FA): <a href="https://github.com/nodvard/deck/blob/main/docs/SSH-MIT-2FA.md">Server mit Zwei-Faktor-Authentifizierung anbinden</a>. Läuft dort
+Dropbear und wurde der Server mit einer älteren Version eingerichtet: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e4-was-der-einrichtungsbefehl-genau-tut">Anhang E.4</a>.</p>
+<p><strong>Server fehlt im Terminal / „Noch kein Server prüfbar“ oder „Keine Linux-Server mit SSH-Zugang gefunden“ bei Nodvard Shield:</strong> Kein
+SSH-Zugang hinterlegt: Einstellungen → Server &amp; Zugänge (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#32-ssh-zugang-einrichten--drei-wege">3.2</a>). Nodvard Shield nimmt außerdem nur Server, die als <code>linux</code>
+eingetragen sind, und, wenn in seinen Einstellungen „Nur Server mit Markierung“ ausgefüllt ist, nur Server mit dieser Markierung.</p>
+<p><strong>„Keine root-Rechte …“:</strong> sudo ohne Passwort fehlt (<a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#f-root-rechte-ohne-passwort-und-gruppe-docker">Anhang F</a>). Die Karte „Verbindung prüfen“ zeigt es unter „Root-Rechte“.</p>
+<p><strong>„Der Server-Schlüssel von diesem Server ist noch nicht bestätigt.“:</strong> Nodvard Deck kennt den
+Fingerabdruck dieses Servers noch nicht (neuer Server, und „Neue Server-Schlüssel erst nach meiner
+Bestätigung merken“ ist an) oder du hast ihn vergessen. Unter Server &amp; Zugänge beim Server „Verbindung
+prüfen“ drücken und den Fingerabdruck bestätigen (<a href="#34-verbindung-prüfen">3.4</a>).</p>
+<p><strong>„Host-Schlüssel … hat sich geändert“:</strong> Server neu installiert? Dann unter Server &amp; Zugänge
+beim Server in der Karte „Server-Schlüssel“ den alten vergessen, erneut prüfen und den neuen
+Fingerabdruck bestätigen. Wenn nicht: erst herausfinden, warum, das kann auch ein Angriff sein.</p>
+<p><strong>„Server antwortet nicht (Zeitüberschreitung …)“, „Der Server lehnt die Verbindung ab …“, „Kein Weg zum Server …“
+oder „Den Namen … kennt das Netz nicht.“</strong> im Terminal oder Dateimanager (dort mit „Zugriff auf die Quelle
+fehlgeschlagen:“ davor): Nodvard Deck erreicht den Server nicht. Der Satz nennt meist Adresse und Port. Prüfen, ob der
+Server an ist, die Adresse unter Server &amp; Zugänge stimmt und dort SSH läuft. Im Log steht dazu kein Traceback.</p>
+<h3 id="73-ausgesperrt-notfall-befehle">7.3 Ausgesperrt? Notfall-Befehle</h3>
+<p><a id="12-ausgesperrt-notfall-befehle"></a></p>
+<p>Wenn jemand, vor allem der Inhaber, Passwort oder Zwei-Faktor verloren hat und auch nicht
+mehr über die Weboberfläche hineinkommt, gibt es Befehle <strong>auf dem Rechner, auf dem Nodvard Deck
+läuft</strong> (z. B. dem Raspberry Pi), im Ordner mit der Compose-Datei. Wer sie ausführen kann, hat
+ohnehin Zugriff auf alles im Datenverzeichnis; deshalb braucht es keine Anmeldung, aber jede
+Änderung steht im Protokoll (Akteur <code>system/cli</code>).</p>
+<pre><code class="language-bash">cd ~/nodvard-deck
+sudo docker compose exec nodvard-deck python -m nodvard_deck.admin list-users
+sudo docker compose exec nodvard-deck python -m nodvard_deck.admin reset-password admin
+sudo docker compose exec nodvard-deck python -m nodvard_deck.admin disable-2fa admin
+</code></pre>
+<p>(<code>admin</code> steht hier für den Benutzernamen, den <code>list-users</code> zeigt; ein älterer Name mit Leerzeichen gehört in
+Anführungszeichen. Bei einer Installation aus dem Repository statt <code>cd ~/nodvard-deck</code> in den Ordner <code>deploy/</code> des
+Repositorys wechseln.)</p>
+<ul>
+<li><strong><code>list-users</code></strong> zeigt Benutzername, Inhaber/Benutzer, gesperrt oder aktiv und ob
+  Zwei-Faktor an ist.</li>
+<li><strong><code>reset-password &lt;benutzername&gt;</code></strong> setzt ein neues, zufälliges Passwort und <strong>gibt es aus</strong>
+  (z. B. <code>k7mq-x2vd-h9pa-tn4c</code>). Alle bestehenden Anmeldungen dieses Benutzers werden beendet.
+  Sonst ändert sich nichts (Zwei-Faktor bleibt). Nach der Anmeldung unter Mein Konto ein
+  eigenes Passwort setzen.</li>
+<li><strong><code>disable-2fa &lt;benutzername&gt;</code></strong> schaltet die Zwei-Faktor-Anmeldung ab, löscht die
+  Wiederherstellungs-Codes und beendet alle Anmeldungen. Danach geht es nur mit Passwort,
+  Zwei-Faktor lässt sich unter Mein Konto neu einrichten.</li>
+</ul>
+<p>Bei Fehlern (Benutzer gibt es nicht, Datenbank nicht erreichbar) steht eine verständliche
+Meldung da. Der Befehl ändert nur Benutzer, keine Server, keine Schlüssel, keine Einstellungen.</p>
+<p><strong>Ohne Befehlszeile</strong> (Portainer, Docker Desktop, NAS): die Konsole des Containers von Nodvard Deck öffnen und den
+Befehl dort <strong>ohne</strong> <code>sudo docker compose exec nodvard-deck</code> davor eingeben, also etwa
+<code>python -m nodvard_deck.admin reset-password admin</code>. Den Container erkennst du an „nodvard-deck“ im Namen, meist
+heißt er <code>nodvard-deck-nodvard-deck-1</code>. Die Konsole findest du so:</p>
+<ul>
+<li><strong>Portainer:</strong> Containers → Container von Nodvard Deck → Symbol „Exec Console“ → „Connect“.</li>
+<li><strong>Docker Desktop:</strong> „Containers“ → die Gruppe „nodvard-deck“ aufklappen → den Container darin anklicken → Reiter „Exec“.</li>
+<li><strong>Synology Container Manager:</strong> Container → den von Nodvard Deck auswählen → „Details“ → Reiter „Terminal“ → „Erstellen“.</li>
+<li><strong>Unraid:</strong> Reiter „Docker“ → Symbol des Containers von Nodvard Deck → „Console“.</li>
+</ul>
+<p>Dieselbe Anleitung steht auf der Anmeldeseite unter „Passwort vergessen?“.</p>
+<p><strong>Gut zu wissen:</strong> Wenn Nodvard Deck jemanden „überall abmeldet“ (Passwort geändert, Zwei-Faktor
+zurückgesetzt oder abgeschaltet, Notfall-Befehl) oder du dich abmeldest, endet die Sitzung sofort:
+Das Anmelde-Cookie im Browser wird ungültig und die nächste Anfrage damit wird abgelehnt. Offene
+Terminal- und Konsolen-Sitzungen einer beendeten Anmeldung schließen sich nach spätestens 15 Sekunden,
+die Live-Aktualisierung nach spätestens 30 Sekunden.</p>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.15.0). <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../docs/">Anleitungen</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../faq.html">Häufige Fragen</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>

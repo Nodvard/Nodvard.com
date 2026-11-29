@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linux-Updates auf mehreren Servern im Blick behalten</title>
+<meta name="description" content="Offene Paket-Updates, Sicherheitsupdates und Neustarts mehrerer Linux-Server an einem Ort sehen und einspielen, mit der Update-Zentrale von Shield.">
+<link rel="canonical" href="https://nodvard.com/linux-updates-mehrere-server.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/linux-updates-mehrere-server.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-updates-multiple-servers.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-updates-mehrere-server.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/linux-updates-mehrere-server.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-updates-mehrere-server.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Linux-Updates auf mehreren Servern im Blick behalten">
+<meta property="og:description" content="Offene Paket-Updates, Sicherheitsupdates und Neustarts mehrerer Linux-Server an einem Ort sehen und einspielen, mit der Update-Zentrale von Shield.">
+<meta property="og:url" content="https://nodvard.com/linux-updates-mehrere-server.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Linux-Updates auf mehreren Servern im Blick behalten">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linux-Updates auf mehreren Servern im Blick behalten">
+<meta name="twitter:description" content="Offene Paket-Updates, Sicherheitsupdates und Neustarts mehrerer Linux-Server an einem Ort sehen und einspielen, mit der Update-Zentrale von Shield.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=0150a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Linux-Updates im Blick","item":"https://nodvard.com/linux-updates-mehrere-server.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="en/linux-updates-multiple-servers.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Linux-Updates auf mehreren Servern im Blick behalten</h1>
+    <p class="lead">Bei einem Server fällt ein fehlendes Update schnell auf. Bei fünf oder zehn Servern nicht mehr. Hier steht, worauf du achtest und wie du offene Updates, Sicherheitsupdates und nötige Neustarts mit der Update-Zentrale von Nodvard Shield an einem Ort siehst.</p>
+  </header>
+  <div class="prose">
+    <h2>Das Problem mit vielen Servern</h2>
+    <p>Jeder Linux-Server sammelt Updates an. Auf Debian und Ubuntu zeigt <code>apt list --upgradable</code>, was offen ist, und ein Kernel-Update verlangt danach einen Neustart. Wer das von Hand auf jedem Server prüft, vergisst irgendwann einen. Typische Fragen: Welcher Server hat offene Sicherheitsupdates? Welcher wartet auf einen Neustart? Wann habe ich zuletzt geprüft?</p>
+
+    <h2>Die Update-Zentrale von Nodvard Shield</h2>
+    <p>Shield prüft deine Linux-Server per SSH. Ein Agent ist nicht nötig. Für Aufgaben, die root brauchen, legt die Einrichtung kleine Hilfsskripte mit einer eigenen sudo-Regel an.</p>
+    <ul>
+      <li><strong>Eine Übersicht:</strong> Die Update-Zentrale zeigt die offenen Sicherheitsupdates je Server, auch nötige Neustarts. Eine gemeinsame Übersicht führt zu Deck-, Paket- und Container-Updates.</li>
+      <li><strong>Ehrlich bei Lücken:</strong> Sie weist auf ungeprüfte Server, nicht unterstützte Paketmanager und nicht prüfbare oder veraltete Container-Ergebnisse hin. Findet die Suche keine Antwort vom Server, endet sie mit einem Zeitlimit.</li>
+      <li><strong>Täglich nachsehen:</strong> Die Einstellung „Täglich nach Updates suchen“ prüft alle Server auf anstehende Paket-Updates, Sicherheitsupdates und nötige Neustarts.</li>
+      <li><strong>Einspielen mit Freigabe:</strong> Updates spielst du selbst ein. Das ist eine Aktion, die du freigibst, und jede Aktion steht im Protokoll.</li>
+      <li><strong>Proxmox-Gäste:</strong> Der Reiter Updates zeigt auch die Proxmox-Gäste: ob sie laufen, wie Deck sie erreichen würde und welche ohne Zugang sind. Für einen Gast mit eigenem SSH-Zugang wählst du „Mit Snapshot aktualisieren“, dann legt Shield vor dem Update einen Snapshot an. Geht etwas schief, setzt du den Gast mit einem Klick und eigener Freigabe darauf zurück oder verwirfst den Snapshot.</li>
+      <li><strong>Gäste, die Deck nie geprüft hat,</strong> stehen als „noch nicht geprüft“ da und nicht als „aktuell“.</li>
+      <li><strong>Wochenbericht:</strong> Er enthält den gespeicherten Neustartbedarf und zeigt bei Servern ohne unterstützten Paketmanager „unbekannt“.</li>
+    </ul>
+
+    <h2>Automatik, wenn du sie willst</h2>
+    <p>Alles Folgende ist ab Werk aus und eine Entscheidung von dir:</p>
+    <ul>
+      <li><strong>Updates automatisch einspielen:</strong> Nach Zeitplan und ohne Rückfrage, Server für Server nacheinander. Jeder Lauf steht im Protokoll.</li>
+      <li><strong>Danach automatisch neu starten:</strong> Nur wenn ein Update einen Neustart verlangt und das letzte Update sauber durchgelaufen ist. Mit Vorsicht bei Servern, auf denen andere Dienste laufen. Einzelne Server schließt du vom Neustart aus, sie bekommen die Updates trotzdem.</li>
+      <li><strong>Nur Server mit einer Markierung:</strong> Du legst fest, welche Server automatisch aktualisiert werden, zum Beispiel mit „auto-update“.</li>
+      <li><strong>Proxmox:</strong> Für „Alle Updates“, das du selbst auslöst und freigibst, läuft auf Proxmox-Servern <code>apt-get dist-upgrade</code>, wie Proxmox es für Updates verlangt. Das schaltest du in den Shield-Einstellungen ein.</li>
+    </ul>
+
+    <h2>Schritt für Schritt</h2>
+    <ol>
+      <li>Trag deine Linux-Server in Deck ein und richte sie mit dem Befehl aus Deck ein.</li>
+      <li>Öffne Nodvard Shield und schalte „Täglich nach Updates suchen“ ein, falls es aus ist.</li>
+      <li>Schau in die Update-Zentrale. Dort stehen offene Updates und Neustarts je Server.</li>
+      <li>Spiel die Updates eines Servers ein und gib die Aktion frei. Danach prüfst du, ob ein Neustart nötig ist.</li>
+      <li>Entscheide nach ein paar Wochen, ob du für einzelne Server die Automatik einschalten willst.</li>
+    </ol>
+
+    <h2>Häufige Fragen</h2>
+    <ul>
+      <li><strong>Welche Systeme unterstützt Shield?</strong> Linux-Server mit SSH-Zugang. Bei Servern mit einem nicht unterstützten Paketmanager sagt Deck das, statt „aktuell“ zu melden.</li>
+      <li><strong>Spielt Deck von selbst Updates ein?</strong> Nur, wenn du die Automatik einschaltest. Ab Werk ist sie aus.</li>
+      <li><strong>Was ist mit Sicherheitslücken?</strong> Der CVE-Abgleich gleicht die installierten Pakete lokal mit öffentlichen Sicherheitsmeldungen ab. Er spielt keine Updates ein, und ein fehlgeschlagener Abgleich heißt nicht, dass nichts offen ist. Mehr dazu steht auf der Seite <a href="linux-server-schutz-zentral.html">Fail2ban und Virenschutz für mehrere Linux-Server</a>.</li>
+    </ul>
+    <p>Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch. Alle Funktionen von Shield stehen in der <a href="funktionen.html#shield">Funktionsübersicht</a>.</p>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Probier es mit Beispieldaten aus</h2>
+    <p class="intro">Installiert ist Deck in drei Befehlen, und die Beispieldaten zeigen dir alles, bevor deine eigenen Server dazukommen. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
+      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Danach öffnest du <code>http://&lt;dein-server&gt;:8080</code> im Browser. Den Einrichtungscode zeigt <code>docker compose logs nodvard-deck</code>.</p>
+    <div class="btns"><a class="btn btn-main" href="loslegen.html">Alle Wege zur Installation</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Fragen auf Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="docs/">Anleitungen</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="faq.html">Häufige Fragen</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="assets/copy.js" defer></script>
+</body>
+</html>
