@@ -63,10 +63,10 @@
 
       <div class="cmd">
       <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-home-assistant-download">Copy</button></div>
-      <pre><code id="cmd-home-assistant-download">curl -fsSL -o home-assistant.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/home-assistant.sh</code></pre>
+      <pre><code id="cmd-home-assistant-download">curl -fsSL -o home-assistant.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/home-assistant.sh</code></pre>
     </div>
       <h3>Check the file</h3>
-      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/home-assistant.sh">View script</a></p>
+      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/home-assistant.sh">View script</a></p>
       <div class="cmd">
       <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-home-assistant-review">Copy</button></div>
       <pre><code id="cmd-home-assistant-review">less home-assistant.sh</code></pre>
@@ -77,7 +77,7 @@
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-home-assistant-sha">Copy</button></div>
-      <pre><code id="cmd-home-assistant-sha">4022de68392fa806f896057e5695c304dda25ad6752ce74e2e32a7d7a86261b5</code></pre>
+      <pre><code id="cmd-home-assistant-sha">793e7091d37f538d1abe9929d078b7d2562de4669103c69056049960d4ef2121</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-home-assistant-dry">Copy</button></div>
@@ -89,7 +89,7 @@
     </div>
     </div>
     <h2>At a glance</h2>
-    <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8123 (TCP)</dd></div><div><dt>Defaults</dt><dd>2 cores, 3 GiB RAM, 24 GiB disk</dd></div><div><dt>Image</dt><dd><code>ghcr.io/home-assistant/home-assistant:2026.11.3</code></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+    <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8123 (TCP)</dd></div><div><dt>Defaults</dt><dd>2 cores, 3 GiB RAM, 24 GiB disk</dd></div><div><dt>Image</dt><dd><code>ghcr.io/home-assistant/home-assistant:2026.11.3</code></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
     <p><a href="https://www.home-assistant.io/installation/linux/">Documentation</a></p>
 
     <h2>How the script works</h2>
@@ -99,8 +99,8 @@
       <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
       <li>It uses DHCP by default. For a static address, set <code>NS_IP</code> and <code>NS_GATEWAY</code> together. Set <code>NS_DNS</code> if you need a specific name server.</li>
       <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
-      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/home-assistant/compose.yml</code> with the official image in a fixed version and starts it.</li>
-      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>It waits for DNS in the container, installs Docker and Docker Compose from the Debian packages, writes <code>/opt/home-assistant/compose.yml</code> with fixed image versions and starts the services.</li>
+      <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
     <h2>After installation</h2><p>Use the address and first step printed by the installer. For more details, follow the application documentation linked above.</p>

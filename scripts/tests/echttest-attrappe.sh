@@ -49,6 +49,11 @@ case "$command" in
       http://192.0.2.10:80/admin/) printf '302' ;;
       http://192.0.2.20:80/admin/) printf '401' ;;
       http://127.0.0.1:9883/) printf '200' ;;
+      http://192.0.2.10:9080/|http://192.0.2.20:9080/) printf '200' ;;
+      https://192.0.2.10:51515/|https://192.0.2.20:51515/)
+        [[ " $* " == *' --insecure '* ]] || exit 90
+        printf '401'
+        ;;
       *) exit 90 ;;
     esac
     ;;
@@ -56,7 +61,12 @@ case "$command" in
     if [[ $1 == --kill-after=30s ]]; then
       shift 2
       [[ $1 == bash && -r $2 && -r $NS_LXC_LIB && $NS_CTID == 198 && $NS_DRY_RUN == 0 ]] || exit 90
-      [[ ! -v NS_IP && ! -v NS_GATEWAY && ! -v NS_DNS ]] || exit 90
+      [[ $(umask) == 0022 ]] || exit 90
+      if [[ ${NS_TEST_CASE:-} == statisch ]]; then
+        [[ $NS_IP == 10.0.0.2/24 && $NS_GATEWAY == 10.0.0.1 && $NS_DNS == 10.0.0.53 ]] || exit 90
+      else
+        [[ ! -v NS_IP && ! -v NS_GATEWAY && ! -v NS_DNS ]] || exit 90
+      fi
       [[ ! -e "$state/ct" ]] || exit 91
       if [[ ${NS_TEST_CASE:-} == fremd ]]; then
         printf 'hostname: anderer-dienst\n' > "$state/ct"
@@ -64,11 +74,19 @@ case "$command" in
       fi
       printf 'hostname: %s\n' "$NS_HOSTNAME" > "$state/ct"
       [[ ${NS_TEST_CASE:-} != install ]] || exit 124
+    elif [[ $1 == 5s ]]; then
+      [[ $2 == bash && $3 == -c && $5 == nodvard-tcp && $7 == 5432 ]] || exit 90
+      if [[ -e "$state/reboot" ]]; then
+        [[ $6 == 192.0.2.20 && ${NS_TEST_CASE:-} != tcp2 ]]
+      else
+        [[ $6 == 192.0.2.10 ]]
+      fi
     else
       shift
       exec "$@"
     fi
     ;;
-  sleep|flock) ;;
+  sleep) ;;
+  flock) [[ $(umask) == 0077 ]] ;;
   *) exit 90 ;;
 esac

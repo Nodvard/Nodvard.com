@@ -7,7 +7,7 @@ Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens.
 Lade den Installer aus einem festen Git-Stand, lies die Datei und vergleiche ihre SHA-256-Prüfsumme mit dem [Katalog](katalog.json). Die [LXC-Bibliothek](lib/lxc.sh) lädt und prüft der Installer selbst. Die [Übersicht auf nodvard.com](https://nodvard.com/scripts/) enthält die Befehle und Prüfsummen weiterer getesteter Apps.
 
 ```bash
-curl -fsSLo pihole.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/pihole.sh
+curl -fsSLo pihole.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/pihole.sh
 less pihole.sh
 sha256sum pihole.sh
 ```
@@ -27,6 +27,14 @@ Ohne Netzwerkinformationen nutzt der Installer DHCP. Für eine feste Adresse set
 ```bash
 NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 bash pihole.sh
 ```
+
+## Einstellungen für einzelne Apps
+
+- **Ollama und Open WebUI** laufen im selben Compose-Projekt. Die Weboberfläche ist auf Port 8080 erreichbar und spricht Ollama intern an. Wähle ein Modell passend zum verfügbaren RAM. Für GPU-Betrieb müssen Proxmox und Docker Zugriff auf die GPU erhalten.
+- **qBittorrent** nutzt standardmäßig Port 8080 für die Weboberfläche. Mit `NS_QBITTORRENT_WEBUI_PORT=9080 bash qbittorrent.sh` setzt du den Webport auf 9080. BitTorrent nutzt Port 6881 für TCP und UDP.
+- **Kopia** startet mit HTTPS und einem selbstsignierten Zertifikat. Das Repository unter `/opt/kopia/repository` liegt zunächst auf der Containerplatte. Für Backups bei Ausfall dieser Platte brauchst du einen separaten Datenträger oder ein externes Repository.
+- **Minecraft** erfordert eine ausdrückliche Zustimmung. Lies die [Minecraft-EULA](https://www.minecraft.net/eula) und starte bei Zustimmung mit `NS_MINECRAFT_EULA=true bash minecraft.sh`. Die Abfrage gilt auch für den Trockenlauf.
+- **Traefik** bindet das Dashboard im LXC an `127.0.0.1:8080`. Prüfe es im Container mit `curl http://127.0.0.1:8080/dashboard/`. Weitere Router legst du als Dateien unter `/opt/traefik/dynamic/` ab.
 
 ## Prüfen und veröffentlichen
 

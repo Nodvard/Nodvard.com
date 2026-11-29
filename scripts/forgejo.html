@@ -65,10 +65,10 @@
 
       <div class="cmd">
       <div class="cmd-head"><span>Herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Herunterladen" data-done="Kopiert" hidden data-copy="cmd-forgejo-download">Kopieren</button></div>
-      <pre><code id="cmd-forgejo-download">curl -fsSL -o forgejo.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/forgejo.sh</code></pre>
+      <pre><code id="cmd-forgejo-download">curl -fsSL -o forgejo.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/forgejo.sh</code></pre>
     </div>
       <h3>Datei prüfen</h3>
-      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/411f766cdc73c09fe0083fd358dddaca8c06e4a4/scripts/ct/forgejo.sh">Skript ansehen</a></p>
+      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/forgejo.sh">Skript ansehen</a></p>
       <div class="cmd">
       <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-forgejo-review">Kopieren</button></div>
       <pre><code id="cmd-forgejo-review">less forgejo.sh</code></pre>
@@ -79,7 +79,7 @@
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-forgejo-sha">Kopieren</button></div>
-      <pre><code id="cmd-forgejo-sha">c58eacf6ed694341424923c1879247f5851725b6fa0b88c5d0dca22812b04498</code></pre>
+      <pre><code id="cmd-forgejo-sha">c715f6fa4702126c9838b86fe19bb73f2e912083a3f491eba0f58a03820b14a6</code></pre>
     </div>
       <div class="cmd">
       <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-forgejo-dry">Kopieren</button></div>
@@ -91,7 +91,7 @@
     </div>
     </div>
     <h2>Auf einen Blick</h2>
-    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP), SSH 2222 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>2 Kerne, 2 GiB RAM, 20 GiB Platte</dd></div><div><dt>Image</dt><dd><code>codeberg.org/forgejo/forgejo:17.0.2</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP), SSH 2222 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>2 Kerne, 2 GiB RAM, 20 GiB Platte</dd></div><div><dt>Image</dt><dd><code>codeberg.org/forgejo/forgejo:17.0.2</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
     <p><a href="https://forgejo.org/docs/latest/admin/installation/docker/">Dokumentation</a></p>
 
     <h2>So arbeitet das Skript</h2>
@@ -101,8 +101,8 @@
       <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
       <li>Standardmäßig nutzt es DHCP. Für eine feste Adresse setze <code>NS_IP</code> und <code>NS_GATEWAY</code> gemeinsam. Mit <code>NS_DNS</code> kannst du einen bestimmten Nameserver wählen.</li>
       <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
-      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/forgejo/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
-      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Es wartet im Container auf DNS, installiert Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/forgejo/compose.yml</code> mit festen Image-Versionen und startet die Dienste.</li>
+      <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
     <h2>Nach der Installation</h2><p>Nutze die Adresse und den ersten Schritt, die der Installer ausgibt. Weitere Schritte stehen in der oben verlinkten App-Dokumentation.</p>

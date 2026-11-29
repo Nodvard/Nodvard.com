@@ -16,6 +16,8 @@ KATEGORIEN = {
     "medien": ("Medien", "Media"), "smart-home": ("Smart Home", "Smart home"), "entwicklung": ("Entwicklung", "Development"),
     "dateien": ("Dateien", "Files"), "dokumente": ("Dokumente", "Documents"), "dashboards": ("Dashboards", "Dashboards"),
     "container": ("Container", "Containers"), "datenbanken": ("Datenbanken", "Databases"),
+    "ki": ("KI", "AI"), "downloads": ("Downloads", "Downloads"), "backup": ("Backup", "Backup"),
+    "spieleserver": ("Spieleserver", "Game servers"), "proxy": ("Proxy", "Proxy"),
     "nodvard": ("Nodvard", "Nodvard"),
 }
 MONATE_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -129,6 +131,11 @@ def vervollstaendigen(e):
                                  "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration"]
         e["anforderungen_en"] = ["Proxmox VE, as root in the shell of the node", "Internet access of the node",
                                  "Active storage for Debian 13 templates and for containers", "Network bridge with IPv4 DHCP or static IPv4 configuration"]
+        if sid == "minecraft":
+            e["anforderungen_de"].append(
+                "Lies die Minecraft-EULA. Setze bei Zustimmung NS_MINECRAFT_EULA=true vor den Installationsbefehl oder den Befehl für den Trockenlauf.")
+            e["anforderungen_en"].append(
+                "Read the Minecraft EULA. If you accept it, prefix the installation or dry-run command with NS_MINECRAFT_EULA=true.")
     else:
         so = SONDER[sid]
         e["ansehen"] = sk
@@ -246,6 +253,11 @@ def product(e):
             "dock-compose": "Nodvard Dock"}.get(e["id"], e["name"])
 
 
+def images(e):
+    hauptimage = [e] if e.get("image") else []
+    return hauptimage + e.get("nebenimages", [])
+
+
 def faktliste(rows):
     return '<dl class="script-facts">' + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
 
@@ -259,7 +271,8 @@ def karte(e, en):
     medium = install_type(e, en)
     system = target(e, en)
     vt = vorgaben_text(e, en)
-    suche = " ".join([name, beschr, kat, medium, system, product(e), e.get("image", ""), ports]).lower()
+    suche = " ".join([name, beschr, kat, medium, system, product(e), ports,
+                      *(info["image"] for info in images(e))]).lower()
     rows = [("Product" if en else "Produkt", esc(product(e))),
             ("Installation" if en else "Installationsart", esc(medium)),
             ("Target system" if en else "Zielsystem", esc(system)),
@@ -374,10 +387,17 @@ def detail(e, en):
     vt = vorgaben_text(e, en)
     if vt:
         rows.append(("Defaults" if en else "Vorgaben", esc(vt)))
-    image = e.get("image")
-    if image:
-        version = ":" + e["version"] if e.get("version") else ""
-        rows.append(("Image", f"<code>{esc(image + version)}</code>"))
+    image_refs = []
+    for info in images(e):
+        ref = info["image"]
+        if info.get("version"):
+            ref += ":" + info["version"]
+        image_refs.append(f"<code>{esc(ref)}</code>")
+    if image_refs:
+        if sid == "deck-lxc" and not e.get("version"):
+            image_refs[0] += (" (published version, determined during installation)" if en
+                              else " (veröffentlichte Version, wird beim Installieren ermittelt)")
+        rows.append(("Images" if len(image_refs) > 1 else "Image", "<br>".join(image_refs)))
     rows.append(("Download commit" if en else "Download-Commit", f'<a href="{esc(e["stand"])}"><code>{stand[:12]}</code></a>'))
     rows.append(("Last real test" if en else "Letzter Echttest", f'<time datetime="{e["getestet"]}">{datum(e["getestet"], en)}</time>'))
     for key, labels in (("test_version", ("Getestete Produktversion", "Tested product version")),
@@ -396,8 +416,8 @@ def detail(e, en):
       <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
       <li>It uses DHCP by default. For a static address, set <code>NS_IP</code> and <code>NS_GATEWAY</code> together. Set <code>NS_DNS</code> if you need a specific name server.</li>
       <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
-      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with the official image in a fixed version and starts it.</li>
-      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>It waits for DNS in the container, installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with fixed image versions and starts the services.</li>
+      <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
 """ if en else """    <h2>So arbeitet das Skript</h2>
@@ -407,8 +427,8 @@ def detail(e, en):
       <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
       <li>Standardmäßig nutzt es DHCP. Für eine feste Adresse setze <code>NS_IP</code> und <code>NS_GATEWAY</code> gemeinsam. Mit <code>NS_DNS</code> kannst du einen bestimmten Nameserver wählen.</li>
       <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
-      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
-      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Es wartet im Container auf DNS, installiert Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit festen Image-Versionen und startet die Dienste.</li>
+      <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
 """) % sid

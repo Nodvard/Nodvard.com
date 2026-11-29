@@ -178,9 +178,15 @@ class WerkzeugeTests(unittest.TestCase):
     def test_echttest_plan(self):
         lauf = self.wurzel / "lauf"
         lauf.mkdir()
-        echttest_daten.plan_erstellen(self.wurzel, lauf, ["pihole", "mosquitto"])
-        zeilen = [zeile.split("\t") for zeile in (lauf / "plan.tsv").read_text().splitlines()]
-        self.assertEqual([z[4:7] for z in zeilen], [["80", "/admin/", "eth0"], ["9883", "/", "loopback"]])
+        echttest_daten.plan_erstellen(self.wurzel, lauf, ["pihole", "mosquitto", "postgres", "kopia"])
+        plan = (lauf / "plan.tsv").read_bytes()
+        self.assertNotIn(b"\r", plan)
+        zeilen = [zeile.split("\t") for zeile in plan.decode().splitlines()]
+        self.assertEqual([z[4:7] for z in zeilen], [
+            ["80", "/admin/", "eth0"], ["9883", "/", "loopback"],
+            ["5432", "/", "eth0"], ["51515", "/", "eth0"],
+        ])
+        self.assertEqual([z[-1] for z in zeilen], ["http", "http", "tcp", "https"])
         self.assertEqual((lauf / "installer/pihole.sh").read_bytes(), (self.scripts / "ct/pihole.sh").read_bytes())
 
     def test_echttest_plan_verweigert_falsche_pruefsumme(self):
@@ -210,6 +216,22 @@ class WerkzeugeTests(unittest.TestCase):
             self.wurzel, {"schema": 1, "apps": [test | {"datum": "2026-11-28"}]}
         ), ([], []))
         self.assertEqual(next(e for e in lesen(self.katalog_pfad) if e["id"] == "homepage")["getestet"], "2026-11-29")
+
+    def test_testdatum_fuer_tcp(self):
+        e = self.katalog["postgres"]
+        test = {"id": "postgres", "bestanden": True, "status": "ok", "install_rc": 0,
+                "protokoll": "tcp", "tcp": True, "tcp_nach_neustart": True,
+                "neustart": True, "aufgeraeumt": True,
+                "sha256": e["sha256"], "lib_sha256": e["lib_sha256"], "datum": "2026-11-29"}
+
+        def einlesen(eintrag):
+            return katalog_testdatum.aktualisieren(self.wurzel, {"schema": 1, "apps": [eintrag]})
+
+        self.assertEqual(einlesen(test | {"tcp_nach_neustart": False}), ([], []))
+        self.assertEqual(einlesen(test | {"protokoll": "http", "http": 200, "http_nach_neustart": 200}),
+                         ([], ["postgres"]))
+        self.assertEqual(einlesen(test), (["postgres"], []))
+        self.assertEqual(next(e for e in lesen(self.katalog_pfad) if e["id"] == "postgres")["getestet"], "2026-11-29")
 
 
 if __name__ == "__main__":

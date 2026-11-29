@@ -17,6 +17,23 @@ case "$command" in
     esac
     ;;
   sleep) ;;
+  timeout)
+    [[ $1 == 60s && $2 == bash && $3 == -c ]] || exit 90
+    [[ ${NS_TEST_DNS_OFFLINE:-0} == 0 ]] || exit 124
+    shift
+    exec "$@"
+    ;;
+  runuser)
+    [[ "$*" == '-u _apt -- getent ahostsv4 deb.debian.org' ]] || exit 90
+    if [[ ! -e "$NS_TEST_TMP/dns" ]]; then
+      touch "$NS_TEST_TMP/dns"
+      exit 1
+    fi
+    ;;
+  apt-get)
+    [[ $1 == -o && $2 == Acquire::Retries=3 && -e "$NS_TEST_TMP/dns" ]] || exit 90
+    printf '%s\n' "$*" >> "$NS_TEST_TMP/apt"
+    ;;
   pvesm)
     printf 'Name Type Status Total Used Available\n'
     case "${!#}" in
