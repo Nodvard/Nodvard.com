@@ -6,10 +6,13 @@ werkzeug=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 datei="${ziel%/*}/.${ziel##*/}.png"
 
 # Das innere Limit lässt Zeit für pct pull und die optionale Konvertierung auf dem Host.
-pct exec "$ct" -- timeout --kill-after=5s 105s sh -ec '
+# Installation und Aufnahme getrennt: Chromium braucht beim ersten Mal mehrere Minuten.
+pct exec "$ct" -- timeout --kill-after=5s 330s sh -ec '
   export DEBIAN_FRONTEND=noninteractive
-  apt-get update
-  apt-get install -y --no-install-recommends chromium
+  apt-get update -q
+  apt-get install -y -q --no-install-recommends chromium
+' >&2
+pct exec "$ct" -- timeout --kill-after=5s 60s sh -ec '
   rm -f -- /tmp/bild.png
   url=$1
   profil=$(mktemp -d)

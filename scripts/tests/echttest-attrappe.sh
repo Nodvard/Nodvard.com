@@ -47,8 +47,12 @@ case "$command" in
             printf 'kernel 75497472\nslab 35651584\n'
             ;;
           timeout)
-            [[ $5 == --kill-after=5s && $6 == 105s && $7 == sh && $8 == -ec ]] || exit 90
-            [[ $9 == *'apt-get install -y --no-install-recommends chromium'* &&
+            [[ $5 == --kill-after=5s && $7 == sh && $8 == -ec ]] || exit 90
+            if [[ $6 == 330s ]]; then
+              [[ $9 == *'apt-get install -y -q --no-install-recommends chromium'* ]] || exit 90
+              exit 0
+            fi
+            [[ $6 == 60s &&
                $9 == *'chromium --headless --no-sandbox'* &&
                $9 == *'--screenshot=/tmp/bild.png --window-size=1280,800'* ]] || exit 90
             [[ ${10} == nodvard-bild && ! -e "$state/reboot" ]] || exit 90
@@ -111,7 +115,7 @@ case "$command" in
       printf 'hostname: %s\n' "$NS_HOSTNAME" > "$state/ct"
       [[ ${NS_TEST_CASE:-} != install ]] || exit 124
     elif [[ $1 == --kill-after=5s ]]; then
-      [[ $2 == 115s && $3 == bash && $4 == */echttest_bild.sh ]] || exit 90
+      [[ $2 == 420s && $3 == bash && $4 == */echttest_bild.sh ]] || exit 90
       [[ ${NS_TEST_CASE:-} != bild_timeout ]] || exit 124
       shift 2
       exec "$@"

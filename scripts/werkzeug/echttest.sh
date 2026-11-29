@@ -153,7 +153,7 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
       sek_bis_bereit=$((SECONDS - start))
       verbrauch_messen >>"$log" 2>&1
       if [[ $bild_pfad != - ]]; then
-        if ! bild=$(timeout --kill-after=5s 115s bash "$werkzeug/echttest_bild.sh" \
+        if ! bild=$(timeout --kill-after=5s 420s bash "$werkzeug/echttest_bild.sh" \
           "$ct" "$protokoll://127.0.0.1:$port$bild_pfad" "$lauf/$app" </dev/null 2>>"$log"); then
           bild=''
           printf 'Echttest-Bild fehlt oder hat das Zeitlimit erreicht.\n' >>"$log"
