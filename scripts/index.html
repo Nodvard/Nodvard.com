@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nodvard Scripts: Installation für Deck und Dock</title>
+<meta name="description" content="Installationsskripte für Nodvard Deck und Dock: Proxmox-Container, Docker Compose und Dock allein, mit Befehl zum Kopieren, Anforderungen und Testdatum.">
+<link rel="canonical" href="https://nodvard.com/scripts/">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Nodvard Scripts: Installation für Deck und Dock">
+<meta property="og:description" content="Installationsskripte für Nodvard Deck und Dock: Proxmox-Container, Docker Compose und Dock allein, mit Befehl zum Kopieren, Anforderungen und Testdatum.">
+<meta property="og:url" content="https://nodvard.com/scripts/">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Nodvard Scripts: Installation für Deck und Dock">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nodvard Scripts: Installation für Deck und Dock">
+<meta name="twitter:description" content="Installationsskripte für Nodvard Deck und Dock: Proxmox-Container, Docker Compose und Dock allein, mit Befehl zum Kopieren, Anforderungen und Testdatum.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=0150b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Scripts</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="lang" href="../en/scripts/" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Nodvard Scripts</h1>
+    <p class="lead">Installationsskripte und Befehle für Nodvard Deck und Nodvard Dock. Jede Karte hat den Befehl zum Kopieren, einen Link zum Ansehen des Skripts, die Anforderungen und, wo vorhanden, das Datum des letzten Echttests.</p>
+  </header>
+  <div class="prose">
+    <h2>Sieh dir ein Skript an, bevor du es ausführst</h2>
+    <p>Lade jedes Skript zuerst herunter und lies es, dann führst du es aus. Das Proxmox-Skript fragt ein paar Werte ab und zeigt mit <code>DECK_DRY_RUN=1</code> nur die geplanten Befehle. Du führst es als root aus, probier es also zuerst auf einem Knoten aus, auf dem ein Fehler keinen Schaden anrichtet. Nodvard Deck und Dock sind Beta. Die Lizenz ist PolyForm Noncommercial 1.0.0: Der Quelltext ist einsehbar, für den privaten Gebrauch kostet es nichts.</p>
+  </div>
+  <div class="script-grid">
+    <article class="script-card" id="lxc">
+      <h3>Deck im Proxmox-Container</h3>
+      <p>Legt auf dem Proxmox-Knoten einen unprivilegierten Debian-13-Container an, installiert darin Docker und die veröffentlichte Version von Nodvard Deck und startet den Container nach einem Neustart des Knotens von selbst. Mit DECK_DRY_RUN=1 siehst du vorher nur die geplanten Befehle.</p>
+      <div class="cmd">
+        <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-lxc">Kopieren</button></div>
+        <pre><code id="cmd-lxc">curl -fsSL -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/main/deploy/install-proxmox-lxc.sh
+less install-deck-lxc.sh
+bash install-deck-lxc.sh</code></pre>
+      </div>
+      <h4>Anforderungen</h4>
+      <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt</li><li>Vorgabe: 2 Kerne, 2 GiB RAM, 16 GiB Platte</li></ul>
+      <p class="script-tested"><strong>Letzter Echttest:</strong> 29.11.2026</p>
+      <p class="script-links"><a href="https://raw.githubusercontent.com/nodvard/deck/main/deploy/install-proxmox-lxc.sh">Skript ansehen</a> · <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md#proxmox-vm-oder-lxc-container">Installation je Plattform</a></p>
+    </article>
+    <article class="script-card" id="deck">
+      <h3>Deck mit Docker Compose</h3>
+      <p>Der offizielle Weg: eine Compose-Datei laden und starten. Das fertige Image kommt von GitHub, es wird nichts gebaut. Danach öffnest du Port 8080 im Browser, den Einrichtungscode zeigt docker compose logs nodvard-deck.</p>
+      <div class="cmd">
+        <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-deck">Kopieren</button></div>
+        <pre><code id="cmd-deck">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+      </div>
+      <h4>Anforderungen</h4>
+      <ul><li>Docker mit Docker Compose</li><li>Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)</li><li>Port 8080 frei</li></ul>
+      
+      <p class="script-links"><a href="https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml">Skript ansehen</a> · <a href="https://nodvard.com/loslegen.html">So installierst du Deck</a></p>
+    </article>
+    <article class="script-card" id="dock">
+      <h3>Dock allein</h3>
+      <p>Nur die Container-Verwaltung als eigenes, kleines Image: Container und Compose-Stacks auf deinen Servern, per SSH und ohne Agent. Danach öffnest du Port 8080 im Browser, den Einrichtungscode zeigt docker compose logs nodvard-dock.</p>
+      <div class="cmd">
+        <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-dock">Kopieren</button></div>
+        <pre><code id="cmd-dock">mkdir ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/main/compose.yml
+docker compose up -d</code></pre>
+      </div>
+      <h4>Anforderungen</h4>
+      <ul><li>Docker mit Docker Compose</li><li>Architektur: x86-64 oder arm64</li><li>Port 8080 frei</li></ul>
+      
+      <p class="script-links"><a href="https://raw.githubusercontent.com/nodvard/dock/main/compose.yml">Skript ansehen</a> · <a href="https://nodvard.com/dock.html">Nodvard Dock</a></p>
+    </article>
+  </div>
+  <div class="prose">
+    <h2>Weitere Skripte</h2>
+    <p>Weitere Skripte folgen hier. Die Liste zeigt nur Skripte, die auf einem echten Rechner ausprobiert wurden, deshalb wächst sie langsam. Fragen und Ideen sind auf <a href="https://discord.gg/gTTs7qMabt">Discord</a> willkommen.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../docs/">Anleitungen</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../faq.html">Häufige Fragen</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>
