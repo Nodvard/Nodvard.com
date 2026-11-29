@@ -1,0 +1,63 @@
+# Wartung der Nodvard Scripts
+
+Alle Befehle verwenden den Katalog und die Installer desselben Checkouts. Für die Versionsprüfung und die Übernahme des Testdatums genügen Python 3.9 oder neuer und die Standardbibliothek.
+
+## Images prüfen
+
+Vom Repository-Ordner aus:
+
+```bash
+python3 -B scripts/werkzeug/versionen_pruefen.py \
+  --bericht /var/tmp/nodvard-versionen.txt --patch /var/tmp/nodvard-versionen.patch
+```
+
+Die Prüfung liest öffentliche Tags über die OCI-Registry-APIs von Docker Hub, GHCR und Codeberg. Sie vergleicht numerische Versionen in derselben Image-Variante, beispielsweise Apache oder Alpine. Entwicklungs-Tags und Aliasse wie `latest` zählen dabei nicht als feste Versionen. Bei Datenbanken mit gesetzter `versionsserie` weist der Bericht auch auf neuere Serien hin. Externe Nodvard-Installer stehen im Bericht. Ihr Quellstand wird im jeweiligen Projekt gepflegt.
+
+Der Patch ändert die ausgewählten Image-Tags sowie die Versionen und die Installer-Prüfsummen im Katalog. Er setzt `getestet` für geänderte Installer auf null. Der Checkout wird beim Erstellen des Patches nur gelesen. Ist der Patch leer, gibt es keine vorgeschlagenen Änderungen. Bei Registry- oder Prüfsummenfehlern meldet der Aufruf Exitcode 1 und schreibt auch die verfügbaren Teilergebnisse. Einen Patch vor dem Anwenden prüfen:
+
+```bash
+git apply --check /var/tmp/nodvard-versionen.patch
+git apply /var/tmp/nodvard-versionen.patch
+```
+
+## Auf Proxmox testen
+
+Auf dem Proxmox-Knoten als root im Checkout ausführen. Ohne App-IDs werden alle lokalen Installer nacheinander getestet.
+
+```bash
+bash scripts/werkzeug/echttest.sh /var/tmp/nodvard-echttests pihole mosquitto
+```
+
+CT 198 muss clusterweit frei sein. Der Test legt für jede App einen unprivilegierten LXC neu an. Dafür braucht er Internet, IPv4-DHCP und aktive Speicher. Standardwerte sind local für Vorlagen, `local-lvm` für Container und `vmbr0` als Bridge. Die Variablen `NS_TEMPLATE_STORAGE`, `NS_STORAGE` und `NS_BRIDGE` können diese Werte überschreiben.
+
+Der Test installiert geprüfte Kopien aus dem Checkout. Er prüft den HTTP-Pfad aus dem Katalog vor und nach einem CT-Neustart. Antworten mit 2xx, 3xx oder 401 gelten als erreichbar. Mosquitto liefert die HTTP-Diagnose in CT 198 auf 127.0.0.1, während Clients den MQTT-Port 1883 verwenden. Bei Zigbee2MQTT prüft der Lauf den Einrichtungsassistenten. Für die Geräteanbindung sind ein Ethernet-Koordinator und ein MQTT-Broker erforderlich.
+
+Der Runner räumt den von ihm angelegten CT nach jedem Test auf. Bei einer belegten CT-ID oder fehlgeschlagenen Bereinigung hält der Lauf an. Pro Durchlauf gibt es ein eigenes Verzeichnis mit App-Logs sowie ergebnis.json. Der Pfad zur JSON-Datei erscheint auf stdout. Sobald ein App-Test fehlschlägt, ist der abschließende Exitcode 1. Die JSON-Datei kann dennoch bestandene Tests enthalten.
+
+## Wöchentlicher Lauf von CT 121
+
+Der Zeitplan auf CT 121 ruft wöchentlich die Versionsprüfung auf und legt Bericht und Patch in einem neuen Laufverzeichnis ab. Der Proxmox-Knoten braucht denselben zu prüfenden Checkout, etwa einen Staging-Checkout mit dem überprüften Versionspatch. CT 121 startet den Echttest dort per SSH und holt die Ergebnisdatei zurück. Beispiel mit `/srv/Nodvard.com` als Checkout und power als SSH-Host:
+
+```bash
+cd /srv/Nodvard.com || exit 1
+lauf=$(mktemp -d /var/tmp/nodvard-scripts.XXXXXXXX) || exit 1
+rc=0
+python3 -B scripts/werkzeug/versionen_pruefen.py \
+  --bericht "$lauf/versionen.txt" --patch "$lauf/versionen.patch" || rc=1
+ergebnis=$(ssh root@power 'cd /srv/Nodvard.com && bash scripts/werkzeug/echttest.sh /var/tmp/nodvard-echttests') || rc=1
+if [[ -n $ergebnis ]]; then
+  scp "root@power:$ergebnis" "$lauf/ergebnis.json" &&
+    python3 -B scripts/werkzeug/katalog_testdatum.py "$lauf/ergebnis.json" || rc=1
+else
+  rc=1
+fi
+exit "$rc"
+```
+
+Der Testdatum-Import übernimmt bestandene Tests anhand der SHA-256-Werte für Installer und Bibliothek. Ältere Daten überschreiben keine neueren. Nach einer Versionsänderung muss der aktualisierte Stand auf Proxmox und CT 121 übereinstimmen, bevor das neue Testdatum übernommen werden kann. Nach der Übernahme kann der Seitengenerator mit `python3 tools/katalog_erzeugen.py` laufen. Chat 1 richtet den Zeitplan ein.
+
+## Umfang der LXC-Installer
+
+- Gitea ist bereits durch den vorhandenen Forgejo-Installer abgedeckt.
+- Immich kann CPU-basiert laufen. Für Docker im LXC verweist Immich bei Problemen auf eine unterstützte VM. Die Kombination aus Immich und dessen VectorChord-Datenbank im unprivilegierten Standard-LXC wurde hier nicht auf Proxmox verifiziert. [Systemanforderungen von Immich](https://docs.immich.app/install/requirements/)
+- wg-easy benötigt NET_ADMIN und WireGuard-Unterstützung im Kernel des Proxmox-Knotens. Das offizielle Compose sieht zusätzlich SYS_MODULE und den Zugriff auf Kernelmodule vor. Die Standard-LXC-Konfiguration stellt diese Hostvoraussetzungen nicht sicher. [Installationsbeispiel von wg-easy](https://wg-easy.github.io/wg-easy/latest/examples/tutorials/basic-installation/)

@@ -14,9 +14,11 @@
     "image": "pihole/pihole",
     "version": "2026.11.0",
     "skript": "/scripts/ct/pihole.sh",
-    "sha256": "8accd9da22b39426d4e4c2964a243669fdd36120413c57ce3a6c6c1f3eed0fd2",
+    "sha256": "7437ba7173d776fcae1022c89043a3ec21227a56829b1587aae498c602523db9",
     "quelle": "https://docs.pi-hole.net/docker/",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 80, "pfad": "/admin/" }
   },
   {
     "id": "adguard-home",
@@ -33,9 +35,11 @@
     "image": "adguard/adguardhome",
     "version": "v1.0.0",
     "skript": "/scripts/ct/adguard-home.sh",
-    "sha256": "496309dbc574aec2931e07006081b598f4484bb552be1813ef63765e4e26acec",
+    "sha256": "c6fea507bc4ba48a14dd1110067f5b1ccb46a4dcb1c461f823db6d7bed94943a",
     "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 3000, "pfad": "/" }
   },
   {
     "id": "uptime-kuma",
@@ -50,9 +54,11 @@
     "image": "louislam/uptime-kuma",
     "version": "2.5.12",
     "skript": "/scripts/ct/uptime-kuma.sh",
-    "sha256": "c03dea9cbb880f683987b028da8e09b33ce703252fd7a0de13bb25250cc67535",
+    "sha256": "9059a9c1f289c4e5beb705fc47a0956e7f65222b77e646d7a59ca452a68b1296",
     "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 3001, "pfad": "/" }
   },
   {
     "id": "vaultwarden",
@@ -67,9 +73,11 @@
     "image": "vaultwarden/server",
     "version": "1.37.5",
     "skript": "/scripts/ct/vaultwarden.sh",
-    "sha256": "a10ae925ac699ce7fe0c89ca75c5e499d46e290fa097741349b445343441207a",
+    "sha256": "2f7dc56f6107f14c67426a354bad2bd6a32a2de770720e206c75e12f6d5adc41",
     "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 80, "pfad": "/" }
   },
   {
     "id": "nginx-proxy-manager",
@@ -86,9 +94,11 @@
     "image": "jc21/nginx-proxy-manager",
     "version": "2.17.1",
     "skript": "/scripts/ct/nginx-proxy-manager.sh",
-    "sha256": "453d3e5010ded98fdd45d6b43f3c686e0c72d74964e6b9242bc1acd6d41b778b",
+    "sha256": "6ef5a0b083017df285c7d7baac33d11b669bf724b3b25bde7c54b12e6d9690ef",
     "quelle": "https://nginxproxymanager.com/setup/",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 81, "pfad": "/" }
   },
   {
     "id": "jellyfin",
@@ -103,9 +113,11 @@
     "image": "ghcr.io/jellyfin/jellyfin",
     "version": "12.4",
     "skript": "/scripts/ct/jellyfin.sh",
-    "sha256": "b1121042bdc5dbe666330e7b72e2c370082b6a25f6823f2613312053a6bc4c11",
+    "sha256": "ccaa1a0ebf0133e5cd77496079b821ada8f7f43e338ea64df261ec7523beef4c",
     "quelle": "https://jellyfin.org/docs/general/installation/container/",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 8096, "pfad": "/" }
   },
   {
     "id": "home-assistant",
@@ -120,9 +132,11 @@
     "image": "ghcr.io/home-assistant/home-assistant",
     "version": "2026.11.3",
     "skript": "/scripts/ct/home-assistant.sh",
-    "sha256": "39cc888a02256a6523f0c386e8e45f75ac07dc050ec00d54add5d6a049323346",
+    "sha256": "4022de68392fa806f896057e5695c304dda25ad6752ce74e2e32a7d7a86261b5",
     "quelle": "https://www.home-assistant.io/installation/linux/",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 8123, "pfad": "/" }
   },
   {
     "id": "forgejo",
@@ -138,9 +152,308 @@
     "image": "codeberg.org/forgejo/forgejo",
     "version": "17.0.2",
     "skript": "/scripts/ct/forgejo.sh",
-    "sha256": "af2b8a019f41c00cbd9a7987009827b595c331354fcecee8b3b4cb8560dca944",
+    "sha256": "c58eacf6ed694341424923c1879247f5851725b6fa0b88c5d0dca22812b04498",
     "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
-    "getestet": "2026-11-29"
+    "getestet": "2026-11-29",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 3000, "pfad": "/" }
+  },
+  {
+    "id": "homepage",
+    "name": "Homepage",
+    "kategorie": "entwicklung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Ein Dashboard für Links und Statusinformationen aus dem Homelab.",
+    "beschreibung_en": "A dashboard for homelab links and service status.",
+    "ports": [
+      { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 512, "disk": 8 },
+    "image": "ghcr.io/gethomepage/homepage",
+    "version": "v2.8.0",
+    "skript": "/scripts/ct/homepage.sh",
+    "sha256": "43cd42e82bfd1524d743fbd21cd9c827a23abe823210c7ac04e51ed3ead788da",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 3000, "pfad": "/" },
+    "quelle": "https://gethomepage.dev/installation/docker/",
+    "getestet": null
+  },
+  {
+    "id": "dockge",
+    "name": "Dockge",
+    "kategorie": "entwicklung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Verwaltet Docker-Compose-Projekte auf dem Docker-Dienst dieses Containers.",
+    "beschreibung_en": "Manages Docker Compose projects on this container’s Docker daemon.",
+    "ports": [
+      { "port": 5001, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 12 },
+    "image": "louislam/dockge",
+    "version": "1.5.0",
+    "skript": "/scripts/ct/dockge.sh",
+    "sha256": "ee8f9c98ea221c1b78d6548dc32374fda1304567b32ad97face63b3259f19c77",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 5001, "pfad": "/" },
+    "quelle": "https://github.com/louislam/dockge",
+    "getestet": null
+  },
+  {
+    "id": "paperless-ngx",
+    "name": "Paperless-ngx",
+    "kategorie": "entwicklung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Importiert, durchsucht und archiviert Dokumente mit Texterkennung.",
+    "beschreibung_en": "Imports, searches, and archives documents with OCR.",
+    "ports": [
+      { "port": 8000, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 3072, "disk": 24 },
+    "image": "ghcr.io/paperless-ngx/paperless-ngx",
+    "version": "3.5.1",
+    "nebenimages": [
+      {
+        "image": "postgres",
+        "version": "18.7",
+        "versionsserie": "18"
+      },
+      {
+        "image": "redis",
+        "version": "8.10.3-alpine",
+        "versionsserie": "8"
+      }
+    ],
+    "skript": "/scripts/ct/paperless-ngx.sh",
+    "sha256": "61328488abbf2100c6c8c82e2c5dc93ee5e7295b151300de9250ec583a2d8397",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 8000, "pfad": "/" },
+    "quelle": "https://docs.paperless-ngx.com/setup/",
+    "getestet": null
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "kategorie": "entwicklung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Synchronisiert und teilt Dateien mit einer eigenen Cloud und MariaDB.",
+    "beschreibung_en": "Syncs and shares files with a self-hosted cloud backed by MariaDB.",
+    "ports": [
+      { "port": 80, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 3072, "disk": 32 },
+    "image": "nextcloud",
+    "version": "35.0.3-apache",
+    "nebenimages": [
+      {
+        "image": "mariadb",
+        "version": "11.8.10",
+        "versionsserie": "11.8"
+      }
+    ],
+    "skript": "/scripts/ct/nextcloud.sh",
+    "sha256": "3e1c290792866f0d0d24c6e5f748fb60d93017b9b7b9112aa07f6ae67bb35a60",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 80, "pfad": "/status.php" },
+    "quelle": "https://hub.docker.com/_/nextcloud",
+    "getestet": null
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "kategorie": "netzwerk",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Synchronisiert Ordner direkt zwischen freigegebenen Geräten.",
+    "beschreibung_en": "Syncs folders directly between approved devices.",
+    "ports": [
+      { "port": 8384, "protokoll": "tcp", "dienst": "Web" },
+      { "port": 22000, "protokoll": "tcp", "dienst": "Sync" },
+      { "port": 22000, "protokoll": "udp", "dienst": "QUIC" },
+      { "port": 21027, "protokoll": "udp", "dienst": "Lokale Erkennung" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 16 },
+    "image": "syncthing/syncthing",
+    "version": "2.1.7",
+    "skript": "/scripts/ct/syncthing.sh",
+    "sha256": "88044ea74f17a355cf8183443228f1d2f509ac1852da850fb1deb662ba1c2a1d",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 8384, "pfad": "/" },
+    "quelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
+    "getestet": null
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "kategorie": "ueberwachung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Visualisiert Messwerte und Ereignisse in Dashboards.",
+    "beschreibung_en": "Visualizes metrics and events in dashboards.",
+    "ports": [
+      { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 12 },
+    "image": "grafana/grafana",
+    "version": "13.3.2",
+    "skript": "/scripts/ct/grafana.sh",
+    "sha256": "2bc401365bcfa1fc83d07eda72389d345803a2cc700ea920fb59d812cecff4dc",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 3000, "pfad": "/api/health" },
+    "quelle": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
+    "getestet": null
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "kategorie": "ueberwachung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Erfasst und speichert Metriken von Diensten und Exportern.",
+    "beschreibung_en": "Collects and stores metrics from services and exporters.",
+    "ports": [
+      { "port": 9090, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 24 },
+    "image": "prom/prometheus",
+    "version": "v3.16.0",
+    "skript": "/scripts/ct/prometheus.sh",
+    "sha256": "fd186fafd1c37053566a2e1f27f7676f44dee0abc2e2c1c176880738ee597a7a",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 9090, "pfad": "/-/ready" },
+    "quelle": "https://prometheus.io/docs/prometheus/latest/installation/",
+    "getestet": null
+  },
+  {
+    "id": "influxdb",
+    "name": "InfluxDB",
+    "kategorie": "ueberwachung",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Speichert und analysiert Zeitreihen mit InfluxDB 2.",
+    "beschreibung_en": "Stores and analyzes time series with InfluxDB 2.",
+    "ports": [
+      { "port": 8086, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 24 },
+    "image": "influxdb",
+    "version": "2.9.1",
+    "versionsserie": "2",
+    "skript": "/scripts/ct/influxdb.sh",
+    "sha256": "13cf34e523e235c9c9c8b8699f49e27db45f02c339cdcdd0360da2af1a1ea9cf",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 8086, "pfad": "/health" },
+    "quelle": "https://docs.influxdata.com/influxdb/v2/install/",
+    "getestet": null
+  },
+  {
+    "id": "mosquitto",
+    "name": "Eclipse Mosquitto",
+    "kategorie": "smart-home",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Stellt einen MQTT-Broker mit Anmeldung für Geräte und Automationen bereit.",
+    "beschreibung_en": "Provides an authenticated MQTT broker for devices and automations.",
+    "ports": [
+      { "port": 1883, "protokoll": "tcp", "dienst": "MQTT" },
+      { "port": 9883, "protokoll": "tcp", "dienst": "HTTP (nur LXC-Loopback)" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 512, "disk": 8 },
+    "image": "eclipse-mosquitto",
+    "version": "2.1.4-alpine",
+    "skript": "/scripts/ct/mosquitto.sh",
+    "sha256": "cde9f178f9e8b415cfcbcb20d8d7bb2e675a8fdd7a8aee111009339ac5e58364",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 9883, "pfad": "/", "ziel": "loopback" },
+    "quelle": "https://hub.docker.com/_/eclipse-mosquitto",
+    "getestet": null
+  },
+  {
+    "id": "node-red",
+    "name": "Node-RED",
+    "kategorie": "smart-home",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Verbindet Dienste und Geräte in einem visuellen Flow-Editor.",
+    "beschreibung_en": "Connects services and devices in a visual flow editor.",
+    "ports": [
+      { "port": 1880, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 12 },
+    "image": "nodered/node-red",
+    "version": "5.0.10",
+    "skript": "/scripts/ct/node-red.sh",
+    "sha256": "323e2f4c3332f1d9401961f06352ea414b6e8dd603cdfe8cc390eb0be4dcdd99",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 1880, "pfad": "/" },
+    "quelle": "https://nodered.org/docs/getting-started/docker",
+    "getestet": null
+  },
+  {
+    "id": "zigbee2mqtt",
+    "name": "Zigbee2MQTT",
+    "kategorie": "smart-home",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Bindet Zigbee-Geräte über einen Ethernet-Koordinator und MQTT ein.",
+    "beschreibung_en": "Connects Zigbee devices through an Ethernet coordinator and MQTT.",
+    "ports": [
+      { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 10 },
+    "image": "ghcr.io/koenkk/zigbee2mqtt",
+    "version": "2.14.3",
+    "skript": "/scripts/ct/zigbee2mqtt.sh",
+    "sha256": "462df62d004dadbbdfe5cd4c35d75ec468c8f65955478a0dfa476d42b2a8c6cc",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 8080, "pfad": "/" },
+    "quelle": "https://www.zigbee2mqtt.io/guide/installation/02_docker.html",
+    "getestet": null
+  },
+  {
+    "id": "audiobookshelf",
+    "name": "Audiobookshelf",
+    "kategorie": "medien",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Organisiert und streamt Hörbücher und Podcasts.",
+    "beschreibung_en": "Organizes and streams audiobooks and podcasts.",
+    "ports": [
+      { "port": 13378, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 24 },
+    "image": "ghcr.io/advplyr/audiobookshelf",
+    "version": "2.38.0",
+    "skript": "/scripts/ct/audiobookshelf.sh",
+    "sha256": "8f9c4835719f01776189c9877e3bca2380bc247507ea7086b3112247346d58e4",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 13378, "pfad": "/" },
+    "quelle": "https://www.audiobookshelf.org/docs/",
+    "getestet": null
+  },
+  {
+    "id": "navidrome",
+    "name": "Navidrome",
+    "kategorie": "medien",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Streamt die eigene Musiksammlung an Browser und Subsonic-Clients.",
+    "beschreibung_en": "Streams your music library to browsers and Subsonic clients.",
+    "ports": [
+      { "port": 4533, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 16 },
+    "image": "deluan/navidrome",
+    "version": "0.64.2",
+    "skript": "/scripts/ct/navidrome.sh",
+    "sha256": "4c2fd22e3351516fff427969325adc68060e0e0b8ed5f6de1db8439414149f90",
+    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "echttest": { "port": 4533, "pfad": "/" },
+    "quelle": "https://www.navidrome.org/docs/installation/docker/",
+    "getestet": null
   },
   {
     "id": "deck-lxc",

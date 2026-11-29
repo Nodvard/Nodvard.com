@@ -1,3 +1,5 @@
 scripts/lib/*.sh text eol=lf
 scripts/ct/*.sh text eol=lf
 scripts/tests/*.sh text eol=lf
+scripts/werkzeug/*.sh text eol=lf
+scripts/katalog.json text eol=lf

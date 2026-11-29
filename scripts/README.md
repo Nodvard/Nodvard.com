@@ -1,6 +1,6 @@
 # Nodvard Scripts
 
-Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens. Der Knoten braucht Internetzugang, aktiven Speicher für Debian-13-Vorlagen und Container sowie eine Netzwerkbrücke mit IPv4-DHCP. Die acht Apps, ihre Ports, Ressourcen und Prüfsummen stehen im [Katalog](katalog.json).
+Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens. Der Knoten braucht Internetzugang, aktiven Speicher für Debian-13-Vorlagen und Container sowie eine Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration. Die Apps, ihre Ports, Ressourcen und Prüfsummen stehen im [Katalog](katalog.json).
 
 ## Start auf dem Proxmox-Knoten
 
@@ -20,16 +20,26 @@ NS_REMOVE_ON_ERROR=0 bash pihole.sh
 
 Der Trockenlauf nutzt den vorhandenen Proxmox-Vorlagenkatalog und zeigt die geplanten Änderungen an. Mit `NS_DRY_RUN=0` führst du die Installation aus. Nach einem Fehler löscht `NS_REMOVE_ON_ERROR=1` den in diesem Lauf angelegten Container. Ohne Einstellung fragt der Installer im Terminal nach. Ohne Terminal oder mit `NS_REMOVE_ON_ERROR=0` bleibt der Container für die Fehlersuche erhalten.
 
+Ohne Netzwerkinformationen nutzt der Installer DHCP. Für eine feste Adresse setze `NS_IP` als IPv4-CIDR und `NS_GATEWAY` als andere Hostadresse im selben Subnetz. Übergib optional `NS_DNS` als einzelnen IPv4-Nameserver. Ohne diese Angabe übernimmt Proxmox die Nameserver-Vorgabe des Knotens. Das Adresspaar muss zu der gewählten Bridge passen.
+
+```bash
+NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 bash pihole.sh
+```
+
 ## Prüfen und veröffentlichen
 
 ```bash
-for script in scripts/lib/*.sh scripts/ct/*.sh scripts/tests/*.sh; do
+for script in scripts/lib/*.sh scripts/ct/*.sh scripts/tests/*.sh scripts/werkzeug/*.sh; do
   bash -n "$script" || exit 1
 done
-shellcheck -x -P SCRIPTDIR scripts/lib/*.sh scripts/ct/*.sh scripts/tests/*.sh
+shellcheck -x -P SCRIPTDIR scripts/lib/*.sh scripts/ct/*.sh scripts/tests/*.sh scripts/werkzeug/*.sh
 bash scripts/tests/test-lxc.sh
+bash scripts/tests/test-echttest.sh
+python3 -B -m unittest discover -s scripts/tests -p 'test_*.py'
 ```
 
-Nach Änderungen an der Bibliothek berechne ihre SHA-256-Prüfsumme mit `sha256sum scripts/lib/lxc.sh` neu und übernimm sie in alle App-Skripte. Trage anschließend die SHA-256-Prüfsummen der App-Skripte neu im Katalog ein und veröffentliche sie zusammen mit der Bibliothek. Die Prüfsummen beziehen sich auf die Dateien mit LF-Zeilenenden.
+Nach Änderungen an der Bibliothek berechne ihre SHA-256-Prüfsumme mit `sha256sum scripts/lib/lxc.sh` neu und übernimm sie in alle App-Skripte. Trage anschließend die SHA-256-Prüfsummen der Bibliothek und der App-Skripte neu im Katalog ein und veröffentliche sie zusammen mit der Bibliothek. Die Prüfsummen beziehen sich auf die Dateien mit LF-Zeilenenden.
 
 Der Katalog enthält auch die drei vorhandenen Nodvard-Einträge. Für diese beziehen sich die Prüfsummen auf feste Git-Stände. Der Deck-LXC-Installer ermittelt seine Image-Version zur Laufzeit. Bei den beiden Compose-Dateien beschreibt das Versionsfeld den dort verwendeten Image-Tag. Bei den neuen Apps bleibt das Datum bis zum Echttest leer.
+
+Die [Wartungswerkzeuge](werkzeug/LIESMICH.md) prüfen Image-Versionen, testen die Installer auf Proxmox und übernehmen Testdaten.
