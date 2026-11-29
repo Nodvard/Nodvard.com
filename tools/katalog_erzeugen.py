@@ -9,6 +9,7 @@ import re
 import sys
 import unicodedata
 from datetime import date
+from scripts_einreichen import einreichen
 
 R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 BASE = "https://nodvard.com/"
@@ -25,7 +26,8 @@ MONATE_EN = ["January", "February", "March", "April", "May", "June", "July", "Au
 TYPEN = {"lxc": ("LXC", "LXC"), "vm": ("VM", "VM"), "docker": ("Docker", "Docker"),
          "proxmox-werkzeug": ("Proxmox-Werkzeug", "Proxmox tool")}
 HERKUNFT = {"nodvard": ("Geprüft von Nodvard", "Verified by Nodvard"), "community": ("Community", "Community")}
-ABSCHNITTE = {"": ("Katalog", "Catalog"), "generator.html": ("Generator", "Generator"), "docs/": ("Doku", "Docs")}
+ABSCHNITTE = {"": ("Katalog", "Catalog"), "generator.html": ("Generator", "Generator"),
+              "docs/": ("Doku", "Docs"), "einreichen.html": ("Mitmachen", "Contribute")}
 IPV4_OCTET = r"(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])"
 IPV4 = rf"(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{{2}}|2[01][0-9]|22[0-3])(?:\.{IPV4_OCTET}){{3}}"
 FELDER = (
@@ -212,6 +214,8 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, skript=None, 
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=ux2"')
     if abschnitt == "docs/":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
+    if abschnitt == "einreichen.html":
+        s = s.replace("</head>", f'<link rel="stylesheet" href="{"../" * dst.count("/")}assets/einreichen.css">\n</head>', 1)
 
     tiefe = dst.count("/") - en
     def up(mo):
@@ -481,7 +485,7 @@ def uebersicht(eintraege, en, beliebt):
   <div class="script-catalog-foot">
     <p>{'Read the downloaded file and compare its checksum before continuing. Each guide explains where to run the commands and what they change.' if en else 'Lies die heruntergeladene Datei und vergleiche ihre Prüfsumme. Jede Anleitung erklärt, wo du die Befehle ausführst und was sie ändern.'}</p>
     <p><a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">{'LXC installer license (MIT)' if en else 'Lizenz der LXC-Installer (MIT)'}</a></p>
-    <a href="{'../community.html#get-involved' if en else '../community.html#mitmachen'}">{'Suggest a script' if en else 'Skript vorschlagen'}</a>
+    <a href="einreichen.html">{'Request or submit a script' if en else 'Skript wünschen oder einreichen'}</a>
   </div>
 </div>
 </main>"""
@@ -919,13 +923,17 @@ def main():
              ("Doku zu Nodvard Scripts", "Nodvard Scripts documentation"),
              ("Voraussetzungen, Variablen, Trockenlauf, Updates und Fehlersuche für die LXC-Installer.",
               "Requirements, variables, dry runs, updates and troubleshooting for the LXC installers.")),
+            ("einreichen.html", "einreichen.html", einreichen(en, KATEGORIEN, bereichsnav), "einreichen.js",
+             ("Skript wünschen oder einreichen", "Request or submit a script"),
+             ("Schlage eine App vor oder reiche ein getestetes Proxmox-Skript über Discord oder GitHub ein.",
+              "Suggest an app or submit a tested Proxmox script through Discord or GitHub.")),
         ):
             seite_rahmen(pre + "scripts/" + datei, url + ziel, alt + ziel, f"{titel[en]} | Nodvard Scripts",
                          beschreibung[en], crumbs + [(ABSCHNITTE[ziel][en], url + ziel)], inhalt, en, skript=js, abschnitt=ziel)
             sm = sitemap_eintrag(sm, url + ziel)
         ids = {e["id"] for e in eintraege}
         for datei in sorted((R / pre / "scripts").glob("*.html")):
-            if datei.name not in {"index.html", "generator.html"} and datei.stem not in ids:
+            if datei.name != "index.html" and datei.name not in ABSCHNITTE and datei.stem not in ids:
                 datei.unlink()
                 sm = re.sub(r"\s*<url>\s*<loc>" + re.escape(url + datei.name) + r"</loc>.*?</url>", "", sm, flags=re.S)
         for e in eintraege:

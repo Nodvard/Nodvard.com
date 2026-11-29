@@ -1,0 +1,35 @@
+.submission #submission-ui { max-width: 52rem; }
+.submission-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.submission-tabs button {
+  min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+.submission-tabs button[aria-selected="true"] {
+  border-color: var(--accent); color: var(--accent); text-decoration: underline; text-underline-offset: 0.28em;
+}
+.submission-note { color: var(--soft); }
+.submission-grid, .submission .submission-resources {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 16px;
+}
+.submission-grid > div, .submission fieldset > div { min-width: 0; }
+.submission textarea {
+  box-sizing: border-box; display: block; width: 100%; min-width: 0; padding: 8px 12px; resize: vertical;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface);
+  color: var(--text); font: inherit; overflow-wrap: anywhere;
+}
+.submission #einreichung-compose, .submission-result textarea { font-family: monospace; }
+.submission .submission-confirmations { grid-template-columns: minmax(0, 1fr); }
+.submission .submission-confirmations label:has([type="checkbox"]) {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0;
+}
+.submission .submission-confirmations input[type="checkbox"] {
+  width: 1.25rem; height: 1.25rem; flex: 0 0 auto; min-height: 0; padding: 0; accent-color: var(--accent);
+}
+.submission-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.submission button.btn { font: inherit; text-align: start; white-space: normal; cursor: pointer; }
+.submission-result {
+  margin-top: 24px; padding: clamp(12px, 4vw, 24px); border: 1px solid var(--line-strong);
+  border-radius: var(--radius); overflow-wrap: anywhere;
+}
+.submission-result h2 { margin-top: 0; scroll-margin-top: 6rem; }
+.submission-result :is(textarea, ol) { margin: 8px 0 14px; }

@@ -91,5 +91,5 @@ docker compose ps</code></pre>
     <h3>Can the template and container share the same storage?</h3>
     <p>Yes, if Proxmox lists the active storage for both <code>vztmpl</code> and <code>rootdir</code>.</p>
     <h3>Where are the checksum and contribution instructions?</h3>
-    <p>The SHA-256 checksum of the installation file is on its detail page in the <a href="../">catalog</a>. The installers are under the MIT license. See <a href="../../community.html#get-involved">how to contribute</a> to submit a script.</p>
+    <p>The SHA-256 checksum of the installation file is on its detail page in the <a href="../">catalog</a>. The installers are under the MIT license. Use the <a href="../einreichen.html">request and submission form</a> to contribute.</p>
   </div>
