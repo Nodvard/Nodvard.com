@@ -21,14 +21,38 @@
       "kategorie": "netzwerk",
       "beschreibung_de": "Pi-hole filtert Werbung und Tracker über DNS für Geräte im lokalen Netzwerk.",
       "beschreibung_en": "Pi-hole filters ads and trackers over DNS for devices on the local network.",
-      "aliasse_de": ["Werbeblocker", "DNS-Filter", "Pi Hole"],
-      "aliasse_en": ["Ad blocker", "DNS filtering", "Pi Hole"],
-      "ports": [
-        { "port": 53, "protokoll": "tcp", "dienst": "DNS" },
-        { "port": 53, "protokoll": "udp", "dienst": "DNS" },
-        { "port": 80, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Werbeblocker",
+        "DNS-Filter",
+        "Pi Hole"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 8 },
+      "aliasse_en": [
+        "Ad blocker",
+        "DNS filtering",
+        "Pi Hole"
+      ],
+      "ports": [
+        {
+          "port": 53,
+          "protokoll": "tcp",
+          "dienst": "DNS"
+        },
+        {
+          "port": 53,
+          "protokoll": "udp",
+          "dienst": "DNS"
+        },
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 8
+      },
       "image": "pihole/pihole",
       "version": "2026.11.0",
       "skript": "/scripts/ct/pihole.sh",
@@ -36,7 +60,10 @@
       "quelle": "https://docs.pi-hole.net/docker/",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 80, "pfad": "/admin/" },
+      "echttest": {
+        "port": 80,
+        "pfad": "/admin/"
+      },
       "hinweise_de": [
         "Das Webpasswort setzt du in /opt/pihole mit docker compose exec pihole pihole setpassword. Die Weboberfläche liegt unter /admin/."
       ],
@@ -48,7 +75,9 @@
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Setze das Webpasswort im Container mit docker compose exec pihole pihole setpassword im Compose-Verzeichnis. DNS läuft auf Port 53 (TCP und UDP).",
-      "erster_schritt_en": "Set the web password by running docker compose exec pihole pihole setpassword from the Compose directory inside the container. DNS uses port 53 over TCP and UDP."
+      "erster_schritt_en": "Set the web password by running docker compose exec pihole pihole setpassword from the Compose directory inside the container. DNS uses port 53 over TCP and UDP.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "adguard-home",
@@ -63,14 +92,38 @@
       "kategorie": "netzwerk",
       "beschreibung_de": "AdGuard Home filtert DNS-Anfragen und verwaltet Regeln für Geräte im lokalen Netzwerk.",
       "beschreibung_en": "AdGuard Home filters DNS queries and manages rules for devices on the local network.",
-      "aliasse_de": ["Werbeblocker", "DNS-Filter", "Kindersicherung"],
-      "aliasse_en": ["Ad blocker", "DNS filtering", "Parental controls"],
-      "ports": [
-        { "port": 53, "protokoll": "tcp", "dienst": "DNS" },
-        { "port": 53, "protokoll": "udp", "dienst": "DNS" },
-        { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Werbeblocker",
+        "DNS-Filter",
+        "Kindersicherung"
       ],
-      "vorgaben": { "cores": 1, "memory": 512, "disk": 8 },
+      "aliasse_en": [
+        "Ad blocker",
+        "DNS filtering",
+        "Parental controls"
+      ],
+      "ports": [
+        {
+          "port": 53,
+          "protokoll": "tcp",
+          "dienst": "DNS"
+        },
+        {
+          "port": 53,
+          "protokoll": "udp",
+          "dienst": "DNS"
+        },
+        {
+          "port": 3000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
       "image": "adguard/adguardhome",
       "version": "v1.0.0",
       "skript": "/scripts/ct/adguard-home.sh",
@@ -78,13 +131,18 @@
       "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 3000, "pfad": "/" },
+      "echttest": {
+        "port": 3000,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Assistenten ein Admin-Konto an und wähle für die Weboberfläche alle Schnittstellen und Port 3000. DNS läuft auf Port 53 (TCP und UDP).",
-      "erster_schritt_en": "Create an admin account in the wizard. Bind the web interface to all interfaces on port 3000. DNS uses port 53 over TCP and UDP."
+      "erster_schritt_en": "Create an admin account in the wizard. Bind the web interface to all interfaces on port 3000. DNS uses port 53 over TCP and UDP.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "uptime-kuma",
@@ -99,12 +157,28 @@
       "kategorie": "ueberwachung",
       "beschreibung_de": "Uptime Kuma überwacht die Erreichbarkeit von Diensten und meldet Ausfälle.",
       "beschreibung_en": "Uptime Kuma monitors service availability and sends outage notifications.",
-      "aliasse_de": ["Verfügbarkeitsmonitor", "Statusseite", "Ausfallalarm"],
-      "aliasse_en": ["Uptime monitor", "Status page", "Downtime alerts"],
-      "ports": [
-        { "port": 3001, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Verfügbarkeitsmonitor",
+        "Statusseite",
+        "Ausfallalarm"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 10 },
+      "aliasse_en": [
+        "Uptime monitor",
+        "Status page",
+        "Downtime alerts"
+      ],
+      "ports": [
+        {
+          "port": 3001,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 10
+      },
       "image": "louislam/uptime-kuma",
       "version": "2.5.12",
       "skript": "/scripts/ct/uptime-kuma.sh",
@@ -112,13 +186,18 @@
       "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 3001, "pfad": "/" },
+      "echttest": {
+        "port": 3001,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Browser ein Admin-Konto an und füge deinen ersten Monitor hinzu.",
-      "erster_schritt_en": "Create an admin account in the browser and add your first monitor."
+      "erster_schritt_en": "Create an admin account in the browser and add your first monitor.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "vaultwarden",
@@ -133,12 +212,28 @@
       "kategorie": "sicherheit",
       "beschreibung_de": "Vaultwarden speichert und synchronisiert Passworttresore für Bitwarden-Clients.",
       "beschreibung_en": "Vaultwarden stores and syncs password vaults for Bitwarden clients.",
-      "aliasse_de": ["Passwortmanager", "Passworttresor", "Bitwarden-Server"],
-      "aliasse_en": ["Password manager", "Password vault", "Bitwarden server"],
-      "ports": [
-        { "port": 80, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Passwortmanager",
+        "Passworttresor",
+        "Bitwarden-Server"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 8 },
+      "aliasse_en": [
+        "Password manager",
+        "Password vault",
+        "Bitwarden server"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 8
+      },
       "image": "vaultwarden/server",
       "version": "1.37.5",
       "skript": "/scripts/ct/vaultwarden.sh",
@@ -146,13 +241,18 @@
       "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 80, "pfad": "/" },
+      "echttest": {
+        "port": 80,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Richte HTTPS über einen Reverse Proxy auf Port 80 dieses LXC ein und setze DOMAIN in Compose auf die HTTPS-Adresse. Webtresor und Browser-Erweiterungen benötigen HTTPS.",
-      "erster_schritt_en": "Set up HTTPS through a reverse proxy pointing to port 80 on this container. Set DOMAIN in Compose to the HTTPS address. The web vault and browser extensions require HTTPS."
+      "erster_schritt_en": "Set up HTTPS through a reverse proxy pointing to port 80 on this container. Set DOMAIN in Compose to the HTTPS address. The web vault and browser extensions require HTTPS.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "nginx-proxy-manager",
@@ -164,17 +264,41 @@
       "beschreibung_lang_en": "Nginx Proxy Manager maps hostnames to internal web services. The admin interface manages redirects and certificates. It uses separate ports for administration and proxied traffic.",
       "hinzugefuegt": "2026-11-29",
       "name": "Nginx Proxy Manager",
-      "kategorie": "netzwerk",
+      "kategorie": "proxy",
       "beschreibung_de": "Nginx Proxy Manager verwaltet Reverse-Proxy-Regeln und TLS-Zertifikate über eine Weboberfläche.",
       "beschreibung_en": "Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.",
-      "aliasse_de": ["Reverse Proxy", "HTTPS-Zertifikate", "NPM"],
-      "aliasse_en": ["Reverse proxy", "TLS certificates", "NPM"],
-      "ports": [
-        { "port": 80, "protokoll": "tcp", "dienst": "HTTP" },
-        { "port": 81, "protokoll": "tcp", "dienst": "Admin" },
-        { "port": 443, "protokoll": "tcp", "dienst": "HTTPS" }
+      "aliasse_de": [
+        "Reverse Proxy",
+        "HTTPS-Zertifikate",
+        "NPM"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 10 },
+      "aliasse_en": [
+        "Reverse proxy",
+        "TLS certificates",
+        "NPM"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "HTTP"
+        },
+        {
+          "port": 81,
+          "protokoll": "tcp",
+          "dienst": "Admin"
+        },
+        {
+          "port": 443,
+          "protokoll": "tcp",
+          "dienst": "HTTPS"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 10
+      },
       "image": "jc21/nginx-proxy-manager",
       "version": "2.17.1",
       "skript": "/scripts/ct/nginx-proxy-manager.sh",
@@ -182,13 +306,18 @@
       "quelle": "https://nginxproxymanager.com/setup/",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 81, "pfad": "/" },
+      "echttest": {
+        "port": 81,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Öffne die Verwaltung auf Port 81 und richte das Admin-Konto ein. Proxy-Verbindungen laufen auf Port 80 und 443.",
-      "erster_schritt_en": "Open the admin interface on port 81 and set up the admin account. Proxy connections use ports 80 and 443."
+      "erster_schritt_en": "Open the admin interface on port 81 and set up the admin account. Proxy connections use ports 80 and 443.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "jellyfin",
@@ -198,19 +327,39 @@
       "quellcode": "https://github.com/jellyfin/jellyfin",
       "beschreibung_lang_de": "Jellyfin verwaltet Filme, Serien und Musik auf deinem Server. Du weist der jeweiligen Bibliothek einen Ordner zu und rufst die Medien im Browser oder mit einem Jellyfin-Client ab. Lege große Sammlungen auf einem Datenträger ab, den du in den Container einbindest.",
       "beschreibung_lang_en": "Jellyfin organizes movies, series and music on your server. Assign a folder to each library and play your media in a browser or Jellyfin client. For large collections, mount a dedicated storage volume in the container.",
-      "hinweise_de": ["Prüfe bei einer eingebundenen Medienplatte, ob Jellyfin die Dateien im Container lesen kann."],
-      "hinweise_en": ["If you mount a media volume, check that Jellyfin can read its files inside the container."],
+      "hinweise_de": [
+        "Prüfe bei einer eingebundenen Medienplatte, ob Jellyfin die Dateien im Container lesen kann."
+      ],
+      "hinweise_en": [
+        "If you mount a media volume, check that Jellyfin can read its files inside the container."
+      ],
       "hinzugefuegt": "2026-11-29",
       "name": "Jellyfin",
       "kategorie": "medien",
       "beschreibung_de": "Jellyfin organisiert und streamt eigene Filme, Serien und Musik.",
       "beschreibung_en": "Jellyfin organizes and streams your movies, shows, and music.",
-      "aliasse_de": ["Medienserver", "Filme", "Streaming"],
-      "aliasse_en": ["Media server", "Movies", "Streaming"],
-      "ports": [
-        { "port": 8096, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Medienserver",
+        "Filme",
+        "Streaming"
       ],
-      "vorgaben": { "cores": 2, "memory": 4096, "disk": 32 },
+      "aliasse_en": [
+        "Media server",
+        "Movies",
+        "Streaming"
+      ],
+      "ports": [
+        {
+          "port": 8096,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 4096,
+        "disk": 32
+      },
       "image": "ghcr.io/jellyfin/jellyfin",
       "version": "12.4",
       "skript": "/scripts/ct/jellyfin.sh",
@@ -218,13 +367,18 @@
       "quelle": "https://jellyfin.org/docs/general/installation/container/",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8096, "pfad": "/" },
+      "echttest": {
+        "port": 8096,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Assistenten ein Admin-Konto an und füge /media als Medienbibliothek hinzu. Die Mediendateien liegen im LXC unter /opt/jellyfin/media.",
-      "erster_schritt_en": "Create an admin account in the wizard and add /media as a library. Media files live in /opt/jellyfin/media inside the container."
+      "erster_schritt_en": "Create an admin account in the wizard and add /media as a library. Media files live in /opt/jellyfin/media inside the container.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "home-assistant",
@@ -239,12 +393,28 @@
       "kategorie": "smart-home",
       "beschreibung_de": "Home Assistant Container bindet Smart-Home-Geräte ein und führt Automatisierungen aus.",
       "beschreibung_en": "Home Assistant Container connects smart home devices and runs automations.",
-      "aliasse_de": ["Hausautomation", "Smart-Home-Zentrale", "Hass"],
-      "aliasse_en": ["Home automation", "Smart home hub", "Hass"],
-      "ports": [
-        { "port": 8123, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Hausautomation",
+        "Smart-Home-Zentrale",
+        "Hass"
       ],
-      "vorgaben": { "cores": 2, "memory": 3072, "disk": 24 },
+      "aliasse_en": [
+        "Home automation",
+        "Smart home hub",
+        "Hass"
+      ],
+      "ports": [
+        {
+          "port": 8123,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 3072,
+        "disk": 24
+      },
       "image": "ghcr.io/home-assistant/home-assistant",
       "version": "2026.11.3",
       "skript": "/scripts/ct/home-assistant.sh",
@@ -252,13 +422,18 @@
       "quelle": "https://www.home-assistant.io/installation/linux/",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8123, "pfad": "/" },
+      "echttest": {
+        "port": 8123,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Browser das Besitzerkonto an und richte deine erste Integration ein.",
-      "erster_schritt_en": "Create the owner account in the browser and set up your first integration."
+      "erster_schritt_en": "Create the owner account in the browser and set up your first integration.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "forgejo",
@@ -273,13 +448,33 @@
       "kategorie": "entwicklung",
       "beschreibung_de": "Forgejo verwaltet Git-Repositories, Tickets und Code-Reviews auf einem eigenen Server.",
       "beschreibung_en": "Forgejo hosts Git repositories, issues, and code reviews on your own server.",
-      "aliasse_de": ["Git-Server", "Git-Hosting", "Codeverwaltung"],
-      "aliasse_en": ["Git server", "Git hosting", "Source control"],
-      "ports": [
-        { "port": 3000, "protokoll": "tcp", "dienst": "Web" },
-        { "port": 2222, "protokoll": "tcp", "dienst": "SSH" }
+      "aliasse_de": [
+        "Git-Server",
+        "Git-Hosting",
+        "Codeverwaltung"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 20 },
+      "aliasse_en": [
+        "Git server",
+        "Git hosting",
+        "Source control"
+      ],
+      "ports": [
+        {
+          "port": 3000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        },
+        {
+          "port": 2222,
+          "protokoll": "tcp",
+          "dienst": "SSH"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 20
+      },
       "image": "codeberg.org/forgejo/forgejo",
       "version": "17.0.2",
       "skript": "/scripts/ct/forgejo.sh",
@@ -287,13 +482,18 @@
       "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
       "getestet": "2026-11-29",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 3000, "pfad": "/" },
+      "echttest": {
+        "port": 3000,
+        "pfad": "/"
+      },
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Wähle im Assistenten SQLite und lege unter Administratoreinstellungen ein Admin-Konto an. Git über SSH ist auf Port 2222 erreichbar.",
-      "erster_schritt_en": "Select SQLite in the wizard and create an admin account in the administration settings. Git over SSH uses port 2222."
+      "erster_schritt_en": "Select SQLite in the wizard and create an admin account in the administration settings. Git over SSH uses port 2222.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "homepage",
@@ -310,24 +510,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Ein Dashboard für Links und Statusinformationen aus dem Homelab.",
       "beschreibung_en": "A dashboard for homelab links and service status.",
-      "aliasse_de": ["Homelab-Startseite", "Dashboard", "Linkübersicht"],
-      "aliasse_en": ["Homelab start page", "Dashboard", "Service bookmarks"],
-      "ports": [
-        { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Homelab-Startseite",
+        "Dashboard",
+        "Linkübersicht"
       ],
-      "vorgaben": { "cores": 1, "memory": 512, "disk": 8 },
+      "aliasse_en": [
+        "Homelab start page",
+        "Dashboard",
+        "Service bookmarks"
+      ],
+      "ports": [
+        {
+          "port": 3000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
       "image": "ghcr.io/gethomepage/homepage",
       "version": "v2.8.0",
       "skript": "/scripts/ct/homepage.sh",
       "sha256": "2e1efca05f0c8cdaeeaf73cd0599387d81a6a672b66d7b200c3618185cae1463",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 3000, "pfad": "/" },
+      "echttest": {
+        "port": 3000,
+        "pfad": "/"
+      },
       "quelle": "https://gethomepage.dev/installation/docker/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Bearbeite unter /opt/homepage/config die Datei services.yaml. Ergänze bei DNS-Namen oder geänderter DHCP-Adresse die erlaubten Hosts in /opt/homepage/.env und starte Compose neu.",
-      "erster_schritt_en": "Edit services.yaml under /opt/homepage/config. If you use a DNS name or the DHCP address changes, update the allowed hosts in /opt/homepage/.env and restart Compose."
+      "erster_schritt_en": "Edit services.yaml under /opt/homepage/config. If you use a DNS name or the DHCP address changes, update the allowed hosts in /opt/homepage/.env and restart Compose.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "dockge",
@@ -344,24 +565,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Verwaltet Docker-Compose-Projekte auf dem Docker-Dienst dieses Containers.",
       "beschreibung_en": "Manages Docker Compose projects on this container’s Docker daemon.",
-      "aliasse_de": ["Compose-Editor", "Stack-Verwaltung", "Docker-Oberfläche"],
-      "aliasse_en": ["Compose editor", "Stack management", "Docker UI"],
-      "ports": [
-        { "port": 5001, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Compose-Editor",
+        "Stack-Verwaltung",
+        "Docker-Oberfläche"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 12 },
+      "aliasse_en": [
+        "Compose editor",
+        "Stack management",
+        "Docker UI"
+      ],
+      "ports": [
+        {
+          "port": 5001,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 12
+      },
       "image": "louislam/dockge",
       "version": "1.5.0",
       "skript": "/scripts/ct/dockge.sh",
       "sha256": "dd9c03316648bc9cf798d3282723420fe516b3ec3954bd5b938e7ffd1b93d359",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 5001, "pfad": "/" },
+      "echttest": {
+        "port": 5001,
+        "pfad": "/"
+      },
       "quelle": "https://github.com/louislam/dockge",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege im Browser ein Admin-Konto an und erstelle einen Stack. Dockge verwaltet den Docker-Dienst in diesem LXC.",
-      "erster_schritt_en": "Create an admin account in the browser and add a stack. Dockge manages Docker in this container."
+      "erster_schritt_en": "Create an admin account in the browser and add a stack. Dockge manages Docker in this container.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "paperless-ngx",
@@ -378,12 +620,28 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Importiert, durchsucht und archiviert Dokumente mit Texterkennung.",
       "beschreibung_en": "Imports, searches, and archives documents with OCR.",
-      "aliasse_de": ["Dokumentenarchiv", "OCR", "Papierlos"],
-      "aliasse_en": ["Document archive", "OCR", "Paperless"],
-      "ports": [
-        { "port": 8000, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Dokumentenarchiv",
+        "OCR",
+        "Papierlos"
       ],
-      "vorgaben": { "cores": 2, "memory": 3072, "disk": 24 },
+      "aliasse_en": [
+        "Document archive",
+        "OCR",
+        "Paperless"
+      ],
+      "ports": [
+        {
+          "port": 8000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 3072,
+        "disk": 24
+      },
       "image": "ghcr.io/paperless-ngx/paperless-ngx",
       "version": "3.5.1",
       "nebenimages": [
@@ -401,13 +659,18 @@
       "skript": "/scripts/ct/paperless-ngx.sh",
       "sha256": "c7cb038575f04620807c1a7423ac39a2ddd1f5bd63ea94aa5947fd6d1d20b3fa",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8000, "pfad": "/" },
+      "echttest": {
+        "port": 8000,
+        "pfad": "/"
+      },
       "quelle": "https://docs.paperless-ngx.com/setup/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Führe in /opt/paperless-ngx docker compose exec paperless createsuperuser aus. Melde dich an und lade das erste Dokument hoch.",
-      "erster_schritt_en": "Run docker compose exec paperless createsuperuser in /opt/paperless-ngx. Sign in and upload your first document."
+      "erster_schritt_en": "Run docker compose exec paperless createsuperuser in /opt/paperless-ngx. Sign in and upload your first document.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "nextcloud",
@@ -424,12 +687,28 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Synchronisiert und teilt Dateien mit einer eigenen Cloud und MariaDB.",
       "beschreibung_en": "Syncs and shares files with a self-hosted cloud backed by MariaDB.",
-      "aliasse_de": ["Dateicloud", "Dateifreigabe", "Kalender"],
-      "aliasse_en": ["File cloud", "File sharing", "Calendar"],
-      "ports": [
-        { "port": 80, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Dateicloud",
+        "Dateifreigabe",
+        "Kalender"
       ],
-      "vorgaben": { "cores": 2, "memory": 3072, "disk": 32 },
+      "aliasse_en": [
+        "File cloud",
+        "File sharing",
+        "Calendar"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 3072,
+        "disk": 32
+      },
       "image": "nextcloud",
       "version": "35.0.3-apache",
       "nebenimages": [
@@ -442,13 +721,18 @@
       "skript": "/scripts/ct/nextcloud.sh",
       "sha256": "fda2714a66d12a6be685006175972cedc95d437b08b8fa3a099f569c56ea4598",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 80, "pfad": "/status.php" },
+      "echttest": {
+        "port": 80,
+        "pfad": "/status.php"
+      },
       "quelle": "https://hub.docker.com/_/nextcloud",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Melde dich als admin an. Das Admin-Passwort steht im LXC unter /opt/nextcloud/.env bei ADMIN_PASSWORD.",
-      "erster_schritt_en": "Sign in as admin using ADMIN_PASSWORD from /opt/nextcloud/.env inside the container."
+      "erster_schritt_en": "Sign in as admin using ADMIN_PASSWORD from /opt/nextcloud/.env inside the container.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "syncthing",
@@ -465,27 +749,60 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Synchronisiert Ordner direkt zwischen freigegebenen Geräten.",
       "beschreibung_en": "Syncs folders directly between approved devices.",
-      "aliasse_de": ["Dateisynchronisierung", "Ordnerabgleich", "Peer-to-Peer"],
-      "aliasse_en": ["File sync", "Folder synchronization", "Peer to peer"],
-      "ports": [
-        { "port": 8384, "protokoll": "tcp", "dienst": "Web" },
-        { "port": 22000, "protokoll": "tcp", "dienst": "Sync" },
-        { "port": 22000, "protokoll": "udp", "dienst": "QUIC" },
-        { "port": 21027, "protokoll": "udp", "dienst": "Lokale Erkennung" }
+      "aliasse_de": [
+        "Dateisynchronisierung",
+        "Ordnerabgleich",
+        "Peer-to-Peer"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 16 },
+      "aliasse_en": [
+        "File sync",
+        "Folder synchronization",
+        "Peer to peer"
+      ],
+      "ports": [
+        {
+          "port": 8384,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        },
+        {
+          "port": 22000,
+          "protokoll": "tcp",
+          "dienst": "Sync"
+        },
+        {
+          "port": 22000,
+          "protokoll": "udp",
+          "dienst": "QUIC"
+        },
+        {
+          "port": 21027,
+          "protokoll": "udp",
+          "dienst": "Lokale Erkennung"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 16
+      },
       "image": "syncthing/syncthing",
       "version": "2.1.7",
       "skript": "/scripts/ct/syncthing.sh",
       "sha256": "c3f7797c8e881152d5568d85ea16c9ff52f0f72cc78368acecfaf8423853bad2",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8384, "pfad": "/" },
+      "echttest": {
+        "port": 8384,
+        "pfad": "/"
+      },
       "quelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Setze in den GUI-Einstellungen Benutzername und Passwort. Füge danach ein Gerät und einen Ordner hinzu.",
-      "erster_schritt_en": "Set a username and password in the GUI settings, then add a device and a folder."
+      "erster_schritt_en": "Set a username and password in the GUI settings, then add a device and a folder.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "grafana",
@@ -502,24 +819,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Visualisiert Messwerte und Ereignisse in Dashboards.",
       "beschreibung_en": "Visualizes metrics and events in dashboards.",
-      "aliasse_de": ["Metrik-Dashboard", "Visualisierung", "Diagramme"],
-      "aliasse_en": ["Metrics dashboard", "Visualization", "Charts"],
-      "ports": [
-        { "port": 3000, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Metrik-Dashboard",
+        "Visualisierung",
+        "Diagramme"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 12 },
+      "aliasse_en": [
+        "Metrics dashboard",
+        "Visualization",
+        "Charts"
+      ],
+      "ports": [
+        {
+          "port": 3000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 12
+      },
       "image": "grafana/grafana",
       "version": "13.3.2",
       "skript": "/scripts/ct/grafana.sh",
       "sha256": "ea14c534c76e359be493f96353a1402d4784849e69c888825e8a3a88c9d02fa1",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 3000, "pfad": "/api/health" },
+      "echttest": {
+        "port": 3000,
+        "pfad": "/api/health"
+      },
       "quelle": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Melde dich als admin mit GF_ADMIN_PASSWORD aus /opt/grafana/.env an und füge Prometheus oder eine andere Datenquelle hinzu.",
-      "erster_schritt_en": "Sign in as admin using GF_ADMIN_PASSWORD from /opt/grafana/.env, then add Prometheus or another data source."
+      "erster_schritt_en": "Sign in as admin using GF_ADMIN_PASSWORD from /opt/grafana/.env, then add Prometheus or another data source.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "prometheus",
@@ -536,24 +874,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Erfasst und speichert Metriken von Diensten und Exportern.",
       "beschreibung_en": "Collects and stores metrics from services and exporters.",
-      "aliasse_de": ["Metriken sammeln", "Zeitreihen", "Monitoring"],
-      "aliasse_en": ["Metrics collection", "Time series", "Monitoring"],
-      "ports": [
-        { "port": 9090, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Metriken sammeln",
+        "Zeitreihen",
+        "Monitoring"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 24 },
+      "aliasse_en": [
+        "Metrics collection",
+        "Time series",
+        "Monitoring"
+      ],
+      "ports": [
+        {
+          "port": 9090,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 24
+      },
       "image": "prom/prometheus",
       "version": "v3.16.0",
       "skript": "/scripts/ct/prometheus.sh",
       "sha256": "eeb73d07a627392567649c9440e8e89c38b8ef3a7e37f481bd84f2bd22b0d58d",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 9090, "pfad": "/-/ready" },
+      "echttest": {
+        "port": 9090,
+        "pfad": "/-/ready"
+      },
       "quelle": "https://prometheus.io/docs/prometheus/latest/installation/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Öffne /targets. Ergänze eigene Ziele in /opt/prometheus/prometheus.yml und lade die Konfiguration mit docker compose restart neu.",
-      "erster_schritt_en": "Open /targets. Add scrape targets in /opt/prometheus/prometheus.yml and run docker compose restart to reload the configuration."
+      "erster_schritt_en": "Open /targets. Add scrape targets in /opt/prometheus/prometheus.yml and run docker compose restart to reload the configuration.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "influxdb",
@@ -570,25 +929,46 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Speichert und analysiert Zeitreihen mit InfluxDB 2.",
       "beschreibung_en": "Stores and analyzes time series with InfluxDB 2.",
-      "aliasse_de": ["Zeitreihendatenbank", "Sensordaten", "Metrikspeicher"],
-      "aliasse_en": ["Time series database", "Sensor data", "Metrics storage"],
-      "ports": [
-        { "port": 8086, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Zeitreihendatenbank",
+        "Sensordaten",
+        "Metrikspeicher"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 24 },
+      "aliasse_en": [
+        "Time series database",
+        "Sensor data",
+        "Metrics storage"
+      ],
+      "ports": [
+        {
+          "port": 8086,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 24
+      },
       "image": "influxdb",
       "version": "2.9.1",
       "versionsserie": "2",
       "skript": "/scripts/ct/influxdb.sh",
       "sha256": "06130b4eac4819cb6c114fa0cfe460bb4fb0f985badc7146d8f272f7856a899a",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8086, "pfad": "/health" },
+      "echttest": {
+        "port": 8086,
+        "pfad": "/health"
+      },
       "quelle": "https://docs.influxdata.com/influxdb/v2/install/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege im Webassistenten Benutzer, Organisation und Bucket an. Erzeuge anschließend ein API-Token für deine Datenquelle.",
-      "erster_schritt_en": "Create a user, organization, and bucket in the web wizard. Then generate an API token for your data source."
+      "erster_schritt_en": "Create a user, organization, and bucket in the web wizard. Then generate an API token for your data source.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "mosquitto",
@@ -605,25 +985,51 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Stellt einen MQTT-Broker mit Anmeldung für Geräte und Automationen bereit.",
       "beschreibung_en": "Provides an authenticated MQTT broker for devices and automations.",
-      "aliasse_de": ["MQTT-Broker", "IoT-Nachrichten", "Eclipse Mosquitto"],
-      "aliasse_en": ["MQTT broker", "IoT messaging", "Eclipse Mosquitto"],
-      "ports": [
-        { "port": 1883, "protokoll": "tcp", "dienst": "MQTT" },
-        { "port": 9883, "protokoll": "tcp", "dienst": "HTTP (nur LXC-Loopback)" }
+      "aliasse_de": [
+        "MQTT-Broker",
+        "IoT-Nachrichten",
+        "Eclipse Mosquitto"
       ],
-      "vorgaben": { "cores": 1, "memory": 512, "disk": 8 },
+      "aliasse_en": [
+        "MQTT broker",
+        "IoT messaging",
+        "Eclipse Mosquitto"
+      ],
+      "ports": [
+        {
+          "port": 1883,
+          "protokoll": "tcp",
+          "dienst": "MQTT"
+        },
+        {
+          "port": 9883,
+          "protokoll": "tcp",
+          "dienst": "HTTP (nur LXC-Loopback)"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
       "image": "eclipse-mosquitto",
       "version": "2.1.4-alpine",
       "skript": "/scripts/ct/mosquitto.sh",
       "sha256": "3b5d6ebe5852eee9f9e076cf9760b36c7e3100ffea0f3f5d0187f723648df2e3",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 9883, "pfad": "/", "ziel": "loopback" },
+      "echttest": {
+        "port": 9883,
+        "pfad": "/",
+        "ziel": "loopback"
+      },
       "quelle": "https://hub.docker.com/_/eclipse-mosquitto",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Verbinde deinen MQTT-Client als nodvard. Das Startpasswort steht im LXC unter /opt/mosquitto/.mqtt-password. Die HTTP-Diagnose ist im LXC auf 127.0.0.1:9883 erreichbar.",
-      "erster_schritt_en": "Connect your MQTT client as nodvard. Find the initial password in /opt/mosquitto/.mqtt-password. The HTTP diagnostic service is available inside the container at 127.0.0.1:9883."
+      "erster_schritt_en": "Connect your MQTT client as nodvard. Find the initial password in /opt/mosquitto/.mqtt-password. The HTTP diagnostic service is available inside the container at 127.0.0.1:9883.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "node-red",
@@ -640,24 +1046,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Verbindet Dienste und Geräte in einem visuellen Flow-Editor.",
       "beschreibung_en": "Connects services and devices in a visual flow editor.",
-      "aliasse_de": ["Automatisierung", "Ablaufeditor", "IoT-Flows"],
-      "aliasse_en": ["Automation", "Flow editor", "IoT flows"],
-      "ports": [
-        { "port": 1880, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Automatisierung",
+        "Ablaufeditor",
+        "IoT-Flows"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 12 },
+      "aliasse_en": [
+        "Automation",
+        "Flow editor",
+        "IoT flows"
+      ],
+      "ports": [
+        {
+          "port": 1880,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 12
+      },
       "image": "nodered/node-red",
       "version": "5.0.10",
       "skript": "/scripts/ct/node-red.sh",
       "sha256": "d79f91cdc5f3f697f7cc2441d1c0b0e486bf9d1a4f9e22ccf7a601d9169a44e1",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 1880, "pfad": "/" },
+      "echttest": {
+        "port": 1880,
+        "pfad": "/"
+      },
       "quelle": "https://nodered.org/docs/getting-started/docker",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Melde dich als admin mit dem Passwort aus /opt/node-red/.admin-password an. Erstelle einen Flow mit Inject und Debug und klicke Deploy.",
-      "erster_schritt_en": "Sign in as admin with the password from /opt/node-red/.admin-password. Create a flow with Inject and Debug, then click Deploy."
+      "erster_schritt_en": "Sign in as admin with the password from /opt/node-red/.admin-password. Create a flow with Inject and Debug, then click Deploy.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "zigbee2mqtt",
@@ -667,8 +1094,12 @@
       "quellcode": "https://github.com/Koenkk/zigbee2mqtt",
       "beschreibung_lang_de": "Zigbee2MQTT verbindet einen Zigbee-Koordinator mit einem MQTT-Broker. Gekoppelte Geräte melden darüber ihren Zustand und empfangen Befehle. Für einen USB-Koordinator muss das Gerät im Container verfügbar sein.",
       "beschreibung_lang_en": "Zigbee2MQTT links a Zigbee coordinator to an MQTT broker. Paired devices report state and receive commands through it. A USB coordinator must be available inside the container.",
-      "hinweise_de": ["Richte zuerst einen MQTT-Broker ein. Falls du einen USB-Koordinator nutzt, reiche das Gerät auf Proxmox und in Docker durch."],
-      "hinweise_en": ["Set up an MQTT broker first. For a USB coordinator, pass the device through Proxmox and Docker."],
+      "hinweise_de": [
+        "Richte zuerst einen MQTT-Broker ein. Falls du einen USB-Koordinator nutzt, reiche das Gerät auf Proxmox und in Docker durch."
+      ],
+      "hinweise_en": [
+        "Set up an MQTT broker first. For a USB coordinator, pass the device through Proxmox and Docker."
+      ],
       "hinzugefuegt": "2026-11-29",
       "name": "Zigbee2MQTT",
       "kategorie": "smart-home",
@@ -676,24 +1107,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Bindet Zigbee-Geräte über einen Ethernet-Koordinator und MQTT ein.",
       "beschreibung_en": "Connects Zigbee devices through an Ethernet coordinator and MQTT.",
-      "aliasse_de": ["Zigbee-Bridge", "Zigbee-Koordinator", "Z2M"],
-      "aliasse_en": ["Zigbee bridge", "Zigbee coordinator", "Z2M"],
-      "ports": [
-        { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Zigbee-Bridge",
+        "Zigbee-Koordinator",
+        "Z2M"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 10 },
+      "aliasse_en": [
+        "Zigbee bridge",
+        "Zigbee coordinator",
+        "Z2M"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 10
+      },
       "image": "ghcr.io/koenkk/zigbee2mqtt",
       "version": "2.14.3",
       "skript": "/scripts/ct/zigbee2mqtt.sh",
       "sha256": "8b5a520585d796798c302510e4f593fa4567dd2c17f02b069af0903a533cc543",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8080, "pfad": "/" },
+      "echttest": {
+        "port": 8080,
+        "pfad": "/"
+      },
       "quelle": "https://www.zigbee2mqtt.io/guide/installation/02_docker.html",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Wähle im Assistenten den Adaptertyp und den Ethernet-Koordinator mit tcp://IP:PORT. Trage den MQTT-Broker und seine Zugangsdaten ein.",
-      "erster_schritt_en": "In the wizard, choose the adapter type and set the Ethernet coordinator as tcp://IP:PORT. Enter the MQTT broker and its credentials."
+      "erster_schritt_en": "In the wizard, choose the adapter type and set the Ethernet coordinator as tcp://IP:PORT. Enter the MQTT broker and its credentials.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "audiobookshelf",
@@ -710,24 +1162,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Organisiert und streamt Hörbücher und Podcasts.",
       "beschreibung_en": "Organizes and streams audiobooks and podcasts.",
-      "aliasse_de": ["Hörbuchserver", "Hörbücher", "Podcasts"],
-      "aliasse_en": ["Audiobook server", "Audiobooks", "Podcasts"],
-      "ports": [
-        { "port": 13378, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Hörbuchserver",
+        "Hörbücher",
+        "Podcasts"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 24 },
+      "aliasse_en": [
+        "Audiobook server",
+        "Audiobooks",
+        "Podcasts"
+      ],
+      "ports": [
+        {
+          "port": 13378,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 24
+      },
       "image": "ghcr.io/advplyr/audiobookshelf",
       "version": "2.38.0",
       "skript": "/scripts/ct/audiobookshelf.sh",
       "sha256": "67b17c70380c985c537279f745acacae478f382a7166626f6749d301531e946f",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 13378, "pfad": "/" },
+      "echttest": {
+        "port": 13378,
+        "pfad": "/"
+      },
       "quelle": "https://www.audiobookshelf.org/docs/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege ein Admin-Konto an und erstelle eine Bibliothek für /audiobooks. Die Dateien liegen im LXC unter /opt/audiobookshelf/audiobooks.",
-      "erster_schritt_en": "Create an admin account and a library for /audiobooks. The files live in /opt/audiobookshelf/audiobooks inside the container."
+      "erster_schritt_en": "Create an admin account and a library for /audiobooks. The files live in /opt/audiobookshelf/audiobooks inside the container.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "navidrome",
@@ -744,24 +1217,45 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Streamt die eigene Musiksammlung an Browser und Subsonic-Clients.",
       "beschreibung_en": "Streams your music library to browsers and Subsonic clients.",
-      "aliasse_de": ["Musikserver", "Musikstreaming", "Subsonic"],
-      "aliasse_en": ["Music server", "Music streaming", "Subsonic"],
-      "ports": [
-        { "port": 4533, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Musikserver",
+        "Musikstreaming",
+        "Subsonic"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 16 },
+      "aliasse_en": [
+        "Music server",
+        "Music streaming",
+        "Subsonic"
+      ],
+      "ports": [
+        {
+          "port": 4533,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 16
+      },
       "image": "deluan/navidrome",
       "version": "0.64.2",
       "skript": "/scripts/ct/navidrome.sh",
       "sha256": "61b50db231eebf74673e62aec2ce26b6db53c7e7d97e749270805a35a14f13d9",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 4533, "pfad": "/" },
+      "echttest": {
+        "port": 4533,
+        "pfad": "/"
+      },
       "quelle": "https://www.navidrome.org/docs/installation/docker/",
       "getestet": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege das Admin-Konto an und kopiere Musik nach /opt/navidrome/music. Der nächste Scan nimmt die Dateien in die Bibliothek auf.",
-      "erster_schritt_en": "Create the admin account and copy music to /opt/navidrome/music. Navidrome adds the files on its next scan."
+      "erster_schritt_en": "Create the admin account and copy music to /opt/navidrome/music. Navidrome adds the files on its next scan.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "deck-lxc",
@@ -776,12 +1270,28 @@
       "kategorie": "nodvard",
       "beschreibung_de": "Installiert Nodvard Deck mit Docker Compose in einem unprivilegierten Debian-LXC auf Proxmox.",
       "beschreibung_en": "Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.",
-      "aliasse_de": ["Nodvard Deck", "Proxmox-Übersicht", "Serververwaltung"],
-      "aliasse_en": ["Nodvard Deck", "Proxmox dashboard", "Server management"],
-      "ports": [
-        { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Nodvard Deck",
+        "Proxmox-Übersicht",
+        "Serververwaltung"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 16 },
+      "aliasse_en": [
+        "Nodvard Deck",
+        "Proxmox dashboard",
+        "Server management"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 16
+      },
       "image": "ghcr.io/nodvard/deck",
       "version": null,
       "skript": "https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh",
@@ -792,7 +1302,9 @@
       "test_version": "Deck 0.15.0",
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29"
+      "geaendert": "2026-11-29",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "deck-compose",
@@ -807,12 +1319,28 @@
       "kategorie": "nodvard",
       "beschreibung_de": "Startet das veröffentlichte Image von Nodvard Deck auf einem Rechner mit Docker Compose.",
       "beschreibung_en": "Runs the published Nodvard Deck image on a machine with Docker Compose.",
-      "aliasse_de": ["Nodvard Deck", "Serverübersicht", "Homelab-Verwaltung"],
-      "aliasse_en": ["Nodvard Deck", "Server dashboard", "Homelab management"],
-      "ports": [
-        { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Nodvard Deck",
+        "Serverübersicht",
+        "Homelab-Verwaltung"
       ],
-      "vorgaben": { "cores": null, "memory": null, "disk": null },
+      "aliasse_en": [
+        "Nodvard Deck",
+        "Server dashboard",
+        "Homelab management"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": null,
+        "memory": null,
+        "disk": null
+      },
       "image": "ghcr.io/nodvard/deck",
       "version": "latest",
       "skript": "https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml",
@@ -822,7 +1350,9 @@
       "name_en": "Deck with Docker Compose",
       "typ": "docker",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29"
+      "geaendert": "2026-11-29",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "dock-compose",
@@ -837,12 +1367,28 @@
       "kategorie": "nodvard",
       "beschreibung_de": "Startet Nodvard Dock mit Docker Compose für die Container-Verwaltung auf mehreren Servern.",
       "beschreibung_en": "Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.",
-      "aliasse_de": ["Nodvard Dock", "Docker-Übersicht", "Stack-Verwaltung"],
-      "aliasse_en": ["Nodvard Dock", "Docker dashboard", "Stack management"],
-      "ports": [
-        { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Nodvard Dock",
+        "Docker-Übersicht",
+        "Stack-Verwaltung"
       ],
-      "vorgaben": { "cores": null, "memory": null, "disk": null },
+      "aliasse_en": [
+        "Nodvard Dock",
+        "Docker dashboard",
+        "Stack management"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": null,
+        "memory": null,
+        "disk": null
+      },
       "image": "ghcr.io/nodvard/dock",
       "version": "latest",
       "skript": "https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml",
@@ -852,7 +1398,9 @@
       "name_en": "Dock with Docker Compose",
       "typ": "docker",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29"
+      "geaendert": "2026-11-29",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "ollama",
@@ -870,12 +1418,28 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Lokaler Chat mit Ollama und Open WebUI. Modelle laufen auf der CPU. GPU-Betrieb erfordert eine separate Konfiguration.",
       "beschreibung_en": "Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration.",
-      "aliasse_de": ["Lokale Sprachmodelle", "LLM-Server", "Modellverwaltung"],
-      "aliasse_en": ["Local language models", "LLM server", "Model management"],
-      "ports": [
-        { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+      "aliasse_de": [
+        "Lokale Sprachmodelle",
+        "LLM-Server",
+        "Modellverwaltung"
       ],
-      "vorgaben": { "cores": 4, "memory": 8192, "disk": 40 },
+      "aliasse_en": [
+        "Local language models",
+        "LLM server",
+        "Model management"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 4,
+        "memory": 8192,
+        "disk": 40
+      },
       "image": "ghcr.io/open-webui/open-webui",
       "version": "v0.13.5-slim",
       "nebenimages": [
@@ -887,13 +1451,18 @@
       "skript": "/scripts/ct/ollama.sh",
       "sha256": "030418ad04a1499de9e1becd7f61e5706beca27bf83f8d42a0c92773463417ce",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8080, "pfad": "/health" },
+      "echttest": {
+        "port": 8080,
+        "pfad": "/health"
+      },
       "quelle": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege das erste Admin-Konto an und lade ein zur RAM-Größe passendes Modell. Ollama läuft auf der CPU. GPU-Betrieb erfordert die Gerätefreigabe in Proxmox und eine passende Docker-Konfiguration.",
-      "erster_schritt_en": "Create the first admin account and load a model that fits in RAM. Ollama uses the CPU. Using a GPU requires passing through the device in Proxmox and configuring Docker."
+      "erster_schritt_en": "Create the first admin account and load a model that fits in RAM. Ollama uses the CPU. Using a GPU requires passing through the device in Proxmox and configuring Docker.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "qbittorrent",
@@ -910,20 +1479,47 @@
       "herkunft": "nodvard",
       "beschreibung_de": "BitTorrent-Client mit Weboberfläche. Stell ihren Port mit NS_QBITTORRENT_WEBUI_PORT ein. Standard ist 8080.",
       "beschreibung_en": "BitTorrent client with a web interface. Set its port with NS_QBITTORRENT_WEBUI_PORT. The default is 8080.",
-      "aliasse_de": ["Torrent-Client", "BitTorrent", "Download-Manager"],
-      "aliasse_en": ["Torrent client", "BitTorrent", "Download manager"],
-      "ports": [
-        { "port": 8080, "protokoll": "tcp", "dienst": "Web" },
-        { "port": 6881, "protokoll": "tcp", "dienst": "BitTorrent" },
-        { "port": 6881, "protokoll": "udp", "dienst": "BitTorrent" }
+      "aliasse_de": [
+        "Torrent-Client",
+        "BitTorrent",
+        "Download-Manager"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 32 },
+      "aliasse_en": [
+        "Torrent client",
+        "BitTorrent",
+        "Download manager"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        },
+        {
+          "port": 6881,
+          "protokoll": "tcp",
+          "dienst": "BitTorrent"
+        },
+        {
+          "port": 6881,
+          "protokoll": "udp",
+          "dienst": "BitTorrent"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 32
+      },
       "image": "ghcr.io/linuxserver/qbittorrent",
       "version": "5.3.1",
       "skript": "/scripts/ct/qbittorrent.sh",
       "sha256": "b93ff3394b1d768c4cdd3f83013214c9d5d9912f510fa903f441504ada8afac2",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8080, "pfad": "/" },
+      "echttest": {
+        "port": 8080,
+        "pfad": "/"
+      },
       "quelle": "https://docs.linuxserver.io/images/docker-qbittorrent/",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
@@ -946,7 +1542,9 @@
           ],
           "replacesPort": 8080
         }
-      ]
+      ],
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "kopia",
@@ -963,24 +1561,46 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Verschlüsselte, deduplizierte Backups mit HTTPS-Weboberfläche und einem lokalen Repository.",
       "beschreibung_en": "Encrypted, deduplicated backups with an HTTPS web interface and a local repository.",
-      "aliasse_de": ["Datensicherung", "Datei-Backup", "Snapshots"],
-      "aliasse_en": ["Data backup", "File backup", "Snapshots"],
-      "ports": [
-        { "port": 51515, "protokoll": "tcp", "dienst": "HTTPS" }
+      "aliasse_de": [
+        "Datensicherung",
+        "Datei-Backup",
+        "Snapshots"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 32 },
+      "aliasse_en": [
+        "Data backup",
+        "File backup",
+        "Snapshots"
+      ],
+      "ports": [
+        {
+          "port": 51515,
+          "protokoll": "tcp",
+          "dienst": "HTTPS"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 32
+      },
       "image": "kopia/kopia",
       "version": "0.23.1",
       "skript": "/scripts/ct/kopia.sh",
       "sha256": "b8e3c8796f1c69362432e32fd6301c712d47f4821ea3effe1c5f85abd7483642",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 51515, "pfad": "/", "protokoll": "https" },
+      "echttest": {
+        "port": 51515,
+        "pfad": "/",
+        "protokoll": "https"
+      },
       "quelle": "https://kopia.io/docs/repository-server/",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Melde dich in der Weboberfläche als nodvard an. Die Zugangsdaten stehen in /opt/kopia/credentials.env, das selbstsignierte TLS-Zertifikat in /opt/kopia/config/server.crt. Das Repository liegt in /opt/kopia/repository.",
-      "erster_schritt_en": "Sign in as nodvard. Find the credentials in /opt/kopia/credentials.env and the self-signed TLS certificate in /opt/kopia/config/server.crt. The repository is in /opt/kopia/repository."
+      "erster_schritt_en": "Sign in as nodvard. Find the credentials in /opt/kopia/credentials.env and the self-signed TLS certificate in /opt/kopia/config/server.crt. The repository is in /opt/kopia/repository.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "postgres",
@@ -997,25 +1617,46 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Relationale PostgreSQL-Datenbank mit persistentem Speicher und einem generierten Startpasswort.",
       "beschreibung_en": "Relational PostgreSQL database with persistent storage and a generated initial password.",
-      "aliasse_de": ["PostgreSQL", "SQL-Datenbank", "Relationale Datenbank"],
-      "aliasse_en": ["PostgreSQL", "SQL database", "Relational database"],
-      "ports": [
-        { "port": 5432, "protokoll": "tcp", "dienst": "PostgreSQL" }
+      "aliasse_de": [
+        "PostgreSQL",
+        "SQL-Datenbank",
+        "Relationale Datenbank"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 16 },
+      "aliasse_en": [
+        "PostgreSQL",
+        "SQL database",
+        "Relational database"
+      ],
+      "ports": [
+        {
+          "port": 5432,
+          "protokoll": "tcp",
+          "dienst": "PostgreSQL"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 16
+      },
       "image": "postgres",
       "version": "19.0",
       "versionsserie": "19",
       "skript": "/scripts/ct/postgres.sh",
       "sha256": "705b86c26edccaceb19444673f590a4ecab9a5a8a12bffbac389596d8fcce4ab",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 5432, "protokoll": "tcp" },
+      "echttest": {
+        "port": 5432,
+        "protokoll": "tcp"
+      },
       "quelle": "https://hub.docker.com/_/postgres",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Verbinde dich mit der Datenbank nodvard als postgres. Das Startpasswort steht im LXC unter /opt/postgres/credentials.env. Lege für Anwendungen eigene Rollen mit passenden Rechten an.",
-      "erster_schritt_en": "Connect to the nodvard database as postgres. Find the initial password in /opt/postgres/credentials.env inside the container. Create separate roles with appropriate permissions for your applications."
+      "erster_schritt_en": "Connect to the nodvard database as postgres. Find the initial password in /opt/postgres/credentials.env inside the container. Create separate roles with appropriate permissions for your applications.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "mariadb",
@@ -1032,25 +1673,46 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Relationale MariaDB-Datenbank mit persistentem Speicher und separaten Startpasswörtern für Datenbank und Administration.",
       "beschreibung_en": "Relational MariaDB database with persistent storage and separate initial passwords for the database and administration.",
-      "aliasse_de": ["MySQL", "SQL-Datenbank", "Relationale Datenbank"],
-      "aliasse_en": ["MySQL", "SQL database", "Relational database"],
-      "ports": [
-        { "port": 3306, "protokoll": "tcp", "dienst": "MariaDB" }
+      "aliasse_de": [
+        "MySQL",
+        "SQL-Datenbank",
+        "Relationale Datenbank"
       ],
-      "vorgaben": { "cores": 2, "memory": 2048, "disk": 16 },
+      "aliasse_en": [
+        "MySQL",
+        "SQL database",
+        "Relational database"
+      ],
+      "ports": [
+        {
+          "port": 3306,
+          "protokoll": "tcp",
+          "dienst": "MariaDB"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 16
+      },
       "image": "mariadb",
       "version": "12.3.4",
       "versionsserie": "12.3",
       "skript": "/scripts/ct/mariadb.sh",
       "sha256": "7087436b097df2666947933adc2030117e55605978f46dbfbd6e0c7ff0a5ddb4",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 3306, "protokoll": "tcp" },
+      "echttest": {
+        "port": 3306,
+        "protokoll": "tcp"
+      },
       "quelle": "https://hub.docker.com/_/mariadb",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Verbinde dich mit der Datenbank nodvard als nodvard. Startpasswörter für nodvard und den lokalen root-Benutzer stehen im LXC unter /opt/mariadb/credentials.env.",
-      "erster_schritt_en": "Connect to the nodvard database as nodvard. Initial passwords for nodvard and the local root user are in /opt/mariadb/credentials.env inside the container."
+      "erster_schritt_en": "Connect to the nodvard database as nodvard. Initial passwords for nodvard and the local root user are in /opt/mariadb/credentials.env inside the container.",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "minecraft",
@@ -1068,18 +1730,37 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Vanilla-Server für Minecraft Java Edition mit persistenter Spielwelt. Die Installation erfordert die ausdrückliche Zustimmung zur Minecraft-EULA.",
       "beschreibung_en": "Vanilla Minecraft Java Edition server with a persistent world. Installation requires explicit acceptance of the Minecraft EULA.",
-      "aliasse_de": ["Minecraft Java", "Spieleserver", "Mehrspieler"],
-      "aliasse_en": ["Minecraft Java", "Game server", "Multiplayer"],
-      "ports": [
-        { "port": 25565, "protokoll": "tcp", "dienst": "Minecraft" }
+      "aliasse_de": [
+        "Minecraft Java",
+        "Spieleserver",
+        "Mehrspieler"
       ],
-      "vorgaben": { "cores": 4, "memory": 6144, "disk": 24 },
+      "aliasse_en": [
+        "Minecraft Java",
+        "Game server",
+        "Multiplayer"
+      ],
+      "ports": [
+        {
+          "port": 25565,
+          "protokoll": "tcp",
+          "dienst": "Minecraft"
+        }
+      ],
+      "vorgaben": {
+        "cores": 4,
+        "memory": 6144,
+        "disk": 24
+      },
       "image": "itzg/minecraft-server",
       "version": "2026.11.1-java25",
       "skript": "/scripts/ct/minecraft.sh",
       "sha256": "e4b7c26fba34cb52bf5ad0c17049cf41374a5d28251cdbbc5bf1904c18273c33",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 25565, "protokoll": "tcp" },
+      "echttest": {
+        "port": 25565,
+        "protokoll": "tcp"
+      },
       "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
@@ -1099,7 +1780,9 @@
           "link_de": "Minecraft-EULA lesen",
           "link_en": "Read the Minecraft EULA"
         }
-      ]
+      ],
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "traefik",
@@ -1116,26 +1799,56 @@
       "herkunft": "nodvard",
       "beschreibung_de": "Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC.",
       "beschreibung_en": "Reverse proxy with file-based configuration and a dashboard bound to the LXC loopback address.",
-      "aliasse_de": ["Reverse Proxy", "Docker-Routing", "HTTPS-Zertifikate"],
-      "aliasse_en": ["Reverse proxy", "Docker routing", "TLS certificates"],
-      "ports": [
-        { "port": 80, "protokoll": "tcp", "dienst": "HTTP" },
-        { "port": 443, "protokoll": "tcp", "dienst": "HTTPS" },
-        { "port": 8080, "protokoll": "tcp", "dienst": "Dashboard (127.0.0.1)" }
+      "aliasse_de": [
+        "Reverse Proxy",
+        "Docker-Routing",
+        "HTTPS-Zertifikate"
       ],
-      "vorgaben": { "cores": 1, "memory": 1024, "disk": 8 },
+      "aliasse_en": [
+        "Reverse proxy",
+        "Docker routing",
+        "TLS certificates"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "HTTP"
+        },
+        {
+          "port": 443,
+          "protokoll": "tcp",
+          "dienst": "HTTPS"
+        },
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Dashboard (127.0.0.1)"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 8
+      },
       "image": "traefik",
       "version": "v3.8.0",
       "skript": "/scripts/ct/traefik.sh",
       "sha256": "b02ee8ebde981ed8f47b0470d63f8a199bebd835119efb202c11aac97faaeeac",
       "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
-      "echttest": { "port": 8080, "pfad": "/dashboard/", "ziel": "loopback" },
+      "echttest": {
+        "port": 8080,
+        "pfad": "/dashboard/",
+        "ziel": "loopback"
+      },
       "quelle": "https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/",
       "getestet": "2026-11-29",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Rufe das Dashboard im LXC auf 127.0.0.1:8080 auf. Lege eigene Router und TLS-Einstellungen in /opt/traefik/dynamic/ ab. Die öffentlichen Einstiegspunkte heißen web (80) und websecure (443).",
-      "erster_schritt_en": "Open the dashboard from inside the container. Add routers and TLS settings under /opt/traefik/dynamic/. The public entry points are web (80) and websecure (443)."
+      "erster_schritt_en": "Open the dashboard from inside the container. Add routers and TLS settings under /opt/traefik/dynamic/. The public entry points are web (80) and websecure (443).",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     }
   ]
 }

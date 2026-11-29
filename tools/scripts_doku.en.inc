@@ -2,7 +2,9 @@
     <h1>Nodvard Scripts documentation</h1>
     <p class="lead">Prepare an LXC installer, preview its commands with a dry run and update apps inside the container.</p>
   </header>
-  <div class="prose docs">
+  <div class="script-doc-layout">
+  <nav class="scripts-doc-toc" aria-label="On this page">
+    <p>On this page</p>
     <ul class="script-doc-links">
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#how-it-works">How it works</a></li>
@@ -12,7 +14,10 @@
       <li><a href="#updates">Updates</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#app-logos">App logos</a></li>
     </ul>
+  </nav>
+  <article class="prose docs">
 
     <h2 id="requirements">Requirements</h2>
     <ul>
@@ -33,32 +38,72 @@
 
     <h2 id="variables">Variables</h2>
     <p>Set the variables before <code>bash</code>. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
-    <div class="tablewrap script-variables" tabindex="0" role="region" aria-labelledby="variables">
-      <table role="table">
-        <thead><tr><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">Default</th></tr></thead>
-        <tbody>
-          <tr id="NS_CTID" role="row"><th scope="row" role="rowheader"><code>NS_CTID</code></th><td role="cell">Unused ID with 3 to 9 digits, starting at 100.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Next unused ID reported by Proxmox</td></tr>
-          <tr id="NS_HOSTNAME" role="row"><th scope="row" role="rowheader"><code>NS_HOSTNAME</code></th><td role="cell">Up to 253 characters and 63 per label. Dot-separated labels can include letters, digits and interior hyphens.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>App ID</td></tr>
-          <tr id="NS_CORES" role="row"><th scope="row" role="rowheader"><code>NS_CORES</code></th><td role="cell">Positive whole number.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Per app</td></tr>
-          <tr id="NS_MEMORY" role="row"><th scope="row" role="rowheader"><code>NS_MEMORY</code></th><td role="cell">Positive whole number in MiB.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Per app</td></tr>
-          <tr id="NS_DISK" role="row"><th scope="row" role="rowheader"><code>NS_DISK</code></th><td role="cell">Positive whole number in GiB.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Per app</td></tr>
-          <tr id="NS_BRIDGE" role="row"><th scope="row" role="rowheader"><code>NS_BRIDGE</code></th><td role="cell">1 to 15 characters, starting with a letter. Digits, dots, underscores and hyphens are also accepted.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span><code>vmbr0</code></td></tr>
-          <tr id="NS_STORAGE" role="row"><th scope="row" role="rowheader"><code>NS_STORAGE</code></th><td role="cell">Active storage with <code>rootdir</code>. Use letters, digits, dots, underscores or hyphens.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>First matching storage</td></tr>
-          <tr id="NS_TEMPLATE_STORAGE" role="row"><th scope="row" role="rowheader"><code>NS_TEMPLATE_STORAGE</code></th><td role="cell">Active storage with <code>vztmpl</code>. Uses the same characters as <code>NS_STORAGE</code>.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>First matching storage</td></tr>
-          <tr id="NS_IP" role="row"><th scope="row" role="rowheader"><code>NS_IP</code></th><td role="cell">Static IPv4 address with a CIDR prefix from <code>/1</code> to <code>/31</code>.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Blank for DHCP</td></tr>
-          <tr id="NS_GATEWAY" role="row"><th scope="row" role="rowheader"><code>NS_GATEWAY</code></th><td role="cell">Required with a static IP. A different IPv4 host address in the same subnet.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Blank</td></tr>
-          <tr id="NS_DNS" role="row"><th scope="row" role="rowheader"><code>NS_DNS</code></th><td role="cell">Optional with a static IP. One IPv4 name server.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Proxmox node default</td></tr>
-          <tr id="NS_DRY_RUN" role="row"><th scope="row" role="rowheader"><code>NS_DRY_RUN</code></th><td role="cell"><code>1</code> previews the planned changes. <code>0</code> applies them.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span><code>0</code></td></tr>
-          <tr id="NS_REMOVE_ON_ERROR" role="row"><th scope="row" role="rowheader"><code>NS_REMOVE_ON_ERROR</code></th><td role="cell"><code>1</code> attempts to remove the container created in this run if it fails. <code>0</code> keeps it.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Default</span>Prompts in a terminal. Keeps the container without a terminal.</td></tr>
-        </tbody>
-      </table>
+    <div class="script-variable-list">
+      <details class="script-variable" id="NS_CTID">
+        <summary><code>NS_CTID</code><span>Next unused ID reported by Proxmox</span></summary>
+        <p>Unused ID with 3 to 9 digits, starting at 100.</p>
+      </details>
+      <details class="script-variable" id="NS_HOSTNAME">
+        <summary><code>NS_HOSTNAME</code><span>App ID</span></summary>
+        <p>Up to 253 characters and 63 per label. Dot-separated labels can include letters, digits and interior hyphens.</p>
+      </details>
+      <details class="script-variable" id="NS_CORES">
+        <summary><code>NS_CORES</code><span>Per app</span></summary>
+        <p>Positive whole number.</p>
+      </details>
+      <details class="script-variable" id="NS_MEMORY">
+        <summary><code>NS_MEMORY</code><span>Per app</span></summary>
+        <p>Positive whole number in MiB.</p>
+      </details>
+      <details class="script-variable" id="NS_DISK">
+        <summary><code>NS_DISK</code><span>Per app</span></summary>
+        <p>Positive whole number in GiB.</p>
+      </details>
+      <details class="script-variable" id="NS_BRIDGE">
+        <summary><code>NS_BRIDGE</code><span><code>vmbr0</code></span></summary>
+        <p>1 to 15 characters, starting with a letter. Digits, dots, underscores and hyphens are also accepted.</p>
+      </details>
+      <details class="script-variable" id="NS_STORAGE">
+        <summary><code>NS_STORAGE</code><span>First matching storage</span></summary>
+        <p>Active storage with <code>rootdir</code>. Use letters, digits, dots, underscores or hyphens.</p>
+      </details>
+      <details class="script-variable" id="NS_TEMPLATE_STORAGE">
+        <summary><code>NS_TEMPLATE_STORAGE</code><span>First matching storage</span></summary>
+        <p>Active storage with <code>vztmpl</code>. Uses the same characters as <code>NS_STORAGE</code>.</p>
+      </details>
+      <details class="script-variable" id="NS_IP">
+        <summary><code>NS_IP</code><span>Blank for DHCP</span></summary>
+        <p>Static IPv4 address with a CIDR prefix from <code>/1</code> to <code>/31</code>.</p>
+      </details>
+      <details class="script-variable" id="NS_GATEWAY">
+        <summary><code>NS_GATEWAY</code><span>Blank</span></summary>
+        <p>Required with a static IP. A different IPv4 host address in the same subnet.</p>
+      </details>
+      <details class="script-variable" id="NS_DNS">
+        <summary><code>NS_DNS</code><span>Proxmox node default</span></summary>
+        <p>Optional with a static IP. One IPv4 name server.</p>
+      </details>
+      <details class="script-variable" id="NS_DRY_RUN">
+        <summary><code>NS_DRY_RUN</code><span><code>0</code></span></summary>
+        <p><code>1</code> previews the planned changes. <code>0</code> applies them.</p>
+      </details>
+      <details class="script-variable" id="NS_REMOVE_ON_ERROR">
+        <summary><code>NS_REMOVE_ON_ERROR</code><span>Prompts in a terminal. Keeps the container without a terminal.</span></summary>
+        <p><code>1</code> attempts to remove the container created in this run if it fails. <code>0</code> keeps it.</p>
+      </details>
     </div>
 
-    <h3>App-specific settings</h3>
-    <dl>
-      <div id="NS_QBITTORRENT_WEBUI_PORT"><dt>qBittorrent web port</dt><dd>The default is 8080. Choose a port from 1 to 65535 and keep 6881 available for BitTorrent.</dd></div>
-      <div id="NS_MINECRAFT_EULA"><dt>Minecraft EULA</dt><dd>Set <code>NS_MINECRAFT_EULA=true</code> once you have accepted the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>.</dd></div>
-    </dl>
+    <h3 id="app-variables">App-specific settings</h3>
+    <div class="script-variable-list">
+      <details class="script-variable" id="NS_QBITTORRENT_WEBUI_PORT">
+        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span>8080</span></summary>
+        <p>Choose a port from 1 to 65535 and keep 6881 available for BitTorrent.</p>
+      </details>
+      <details class="script-variable" id="NS_MINECRAFT_EULA">
+        <summary><code>NS_MINECRAFT_EULA</code><span>Empty</span></summary>
+        <p>Set <code>NS_MINECRAFT_EULA=true</code> once you have accepted the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>.</p>
+      </details>
+    </div>
 
     <h2 id="dry-run">Dry run</h2>
     <p>Download the installer from the <a href="../">catalog</a> and read it. Set <code>NS_DRY_RUN=1</code> before the <code>bash</code> command. The installer downloads and verifies the library, runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>

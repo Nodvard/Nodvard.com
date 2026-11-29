@@ -32,12 +32,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Community","item":"https://nodvard.com/en/scripts/einreichen.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design1">
-<link rel="stylesheet" href="/assets/einreichen.css?v=ux3">
+<link rel="stylesheet" href="/assets/scripts.css?v=design2">
+<link rel="stylesheet" href="/assets/einreichen.css?v=design2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=design1" defer></script>
-<script src="/assets/scripts.js?v=design1" defer></script>
+<script src="/en/scripts/index-data.js?v=design2" defer></script>
+<script src="/assets/scripts.js?v=design2" defer></script>
 <script src="/assets/einreichen.js?v=ux3" defer></script>
 </head>
 <body class="scripts-app">
@@ -87,7 +87,7 @@
       <button id="tab-wunsch" type="button" role="tab" aria-controls="panel-wunsch" aria-selected="true">Request a script</button>
       <button id="tab-einreichung" type="button" role="tab" aria-controls="panel-einreichung" aria-selected="false" tabindex="-1">Submit a script</button>
     </div>
-    <p class="submission-note">All fields are required. Your details reach GitHub when you open its form and Discord when you submit the block. GitHub issues are public. Leave out passwords and tokens.</p>
+    <p class="submission-note">All fields are required. Leave out passwords and tokens.</p>
     <div id="panel-wunsch" role="tabpanel" aria-labelledby="tab-wunsch">
       <form class="script-form" data-kind="wunsch" autocomplete="off">
 
@@ -106,8 +106,10 @@
         <div><label for="wunsch-zweck">What would you use the app for?</label><textarea id="wunsch-zweck" name="zweck" required rows="4" maxlength="500"></textarea></div>
 
         <div class="submission-actions">
-          <button class="btn btn-main" type="submit" value="discord">Prepare for Discord</button>
-          <button class="btn btn-alt" type="submit" value="github">Open as a GitHub issue</button>
+            <div><button class="btn btn-main" type="submit" value="discord">Prepare for Discord</button>
+              <p>Creates a block of text to copy. Discord receives it when you submit it there.</p></div>
+            <div><button class="btn btn-alt" type="submit" value="github">Prepare a GitHub issue</button>
+              <p>Opening the form sends the prefilled details to GitHub. The issue is public once you submit it.</p></div>
         </div>
       </form>
     </div>
@@ -144,8 +146,10 @@
         </fieldset>
 
         <div class="submission-actions">
-          <button class="btn btn-main" type="submit" value="discord">Prepare for Discord</button>
-          <button class="btn btn-alt" type="submit" value="github">Open as a GitHub issue</button>
+            <div><button class="btn btn-main" type="submit" value="discord">Prepare for Discord</button>
+              <p>Creates a block of text to copy. Discord receives it when you submit it there.</p></div>
+            <div><button class="btn btn-alt" type="submit" value="github">Prepare a GitHub issue</button>
+              <p>Opening the form sends the prefilled details to GitHub. The issue is public once you submit it.</p></div>
         </div>
       </form>
     </div>
@@ -165,7 +169,7 @@
       </div>
     </section>
     <section class="submission-result" id="github-result" aria-labelledby="github-heading" hidden>
-      <h2 id="github-heading" tabindex="-1">Open as a GitHub issue</h2>
+      <h2 id="github-heading" tabindex="-1">Prepare a GitHub issue</h2>
       <p data-github-truncated hidden>The link contains only an excerpt of Compose. Replace it in the GitHub form with the full contents below.</p>
       <p data-github-manual hidden>The details exceed GitHub’s link limit. Copy the fields below into the GitHub template.</p>
       <p data-github-checkboxes>Confirm the license and test in the GitHub form.</p>
@@ -184,7 +188,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

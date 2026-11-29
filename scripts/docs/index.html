@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design1">
+<link rel="stylesheet" href="/assets/scripts.css?v=design2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=design1" defer></script>
-<script src="/assets/scripts.js?v=design1" defer></script>
+<script src="/scripts/index-data.js?v=design2" defer></script>
+<script src="/assets/scripts.js?v=design2" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -75,7 +75,9 @@
     <h1>Doku zu Nodvard Scripts</h1>
     <p class="lead">LXC-Installer vorbereiten, im Trockenlauf prüfen und Apps im Container aktualisieren.</p>
   </header>
-  <div class="prose docs">
+  <div class="script-doc-layout">
+  <nav class="scripts-doc-toc" aria-label="Auf dieser Seite">
+    <p>Auf dieser Seite</p>
     <ul class="script-doc-links">
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
@@ -85,7 +87,10 @@
       <li><a href="#updates">Updates</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#app-logos">App-Logos</a></li>
     </ul>
+  </nav>
+  <article class="prose docs">
 
     <h2 id="voraussetzungen">Voraussetzungen</h2>
     <ul>
@@ -106,32 +111,72 @@
 
     <h2 id="variablen">Variablen</h2>
     <p>Setze die Variablen vor <code>bash</code>. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
-    <div class="tablewrap script-variables" tabindex="0" role="region" aria-labelledby="variablen">
-      <table role="table">
-        <thead><tr><th scope="col">Variable</th><th scope="col">Wert</th><th scope="col">Vorgabe</th></tr></thead>
-        <tbody>
-          <tr id="NS_CTID" role="row"><th scope="row" role="rowheader"><code>NS_CTID</code></th><td role="cell">Freie ID mit 3 bis 9 Ziffern, ab 100.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Nächste freie ID laut Proxmox</td></tr>
-          <tr id="NS_HOSTNAME" role="row"><th scope="row" role="rowheader"><code>NS_HOSTNAME</code></th><td role="cell">Bis 253 Zeichen, je Namensabschnitt bis 63. Buchstaben, Ziffern und innere Bindestriche, durch Punkte getrennt.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>App-ID</td></tr>
-          <tr id="NS_CORES" role="row"><th scope="row" role="rowheader"><code>NS_CORES</code></th><td role="cell">Positive ganze Zahl.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Je App</td></tr>
-          <tr id="NS_MEMORY" role="row"><th scope="row" role="rowheader"><code>NS_MEMORY</code></th><td role="cell">Positive ganze Zahl in MiB.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Je App</td></tr>
-          <tr id="NS_DISK" role="row"><th scope="row" role="rowheader"><code>NS_DISK</code></th><td role="cell">Positive ganze Zahl in GiB.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Je App</td></tr>
-          <tr id="NS_BRIDGE" role="row"><th scope="row" role="rowheader"><code>NS_BRIDGE</code></th><td role="cell">1 bis 15 Zeichen, beginnt mit einem Buchstaben. Danach sind auch Ziffern, Punkt, Unterstrich und Bindestrich erlaubt.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span><code>vmbr0</code></td></tr>
-          <tr id="NS_STORAGE" role="row"><th scope="row" role="rowheader"><code>NS_STORAGE</code></th><td role="cell">Aktiver Speicher mit <code>rootdir</code>. Erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Erster passender Speicher</td></tr>
-          <tr id="NS_TEMPLATE_STORAGE" role="row"><th scope="row" role="rowheader"><code>NS_TEMPLATE_STORAGE</code></th><td role="cell">Aktiver Speicher mit <code>vztmpl</code>. Es gelten die gleichen Zeichen wie bei <code>NS_STORAGE</code>.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Erster passender Speicher</td></tr>
-          <tr id="NS_IP" role="row"><th scope="row" role="rowheader"><code>NS_IP</code></th><td role="cell">Feste IPv4-Adresse mit CIDR-Präfix von <code>/1</code> bis <code>/31</code>.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Leer für DHCP</td></tr>
-          <tr id="NS_GATEWAY" role="row"><th scope="row" role="rowheader"><code>NS_GATEWAY</code></th><td role="cell">Bei fester IP erforderlich. Andere IPv4-Hostadresse im selben Subnetz.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Leer</td></tr>
-          <tr id="NS_DNS" role="row"><th scope="row" role="rowheader"><code>NS_DNS</code></th><td role="cell">Optional bei fester IP. Einzelner IPv4-Nameserver.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Vorgabe des Proxmox-Knotens</td></tr>
-          <tr id="NS_DRY_RUN" role="row"><th scope="row" role="rowheader"><code>NS_DRY_RUN</code></th><td role="cell"><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span><code>0</code></td></tr>
-          <tr id="NS_REMOVE_ON_ERROR" role="row"><th scope="row" role="rowheader"><code>NS_REMOVE_ON_ERROR</code></th><td role="cell"><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</td><td role="cell"><span class="script-variable-default" aria-hidden="true">Vorgabe</span>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</td></tr>
-        </tbody>
-      </table>
+    <div class="script-variable-list">
+      <details class="script-variable" id="NS_CTID">
+        <summary><code>NS_CTID</code><span>Nächste freie ID laut Proxmox</span></summary>
+        <p>Freie ID mit 3 bis 9 Ziffern, ab 100.</p>
+      </details>
+      <details class="script-variable" id="NS_HOSTNAME">
+        <summary><code>NS_HOSTNAME</code><span>App-ID</span></summary>
+        <p>Bis 253 Zeichen, je Namensabschnitt bis 63. Buchstaben, Ziffern und innere Bindestriche, durch Punkte getrennt.</p>
+      </details>
+      <details class="script-variable" id="NS_CORES">
+        <summary><code>NS_CORES</code><span>Je App</span></summary>
+        <p>Positive ganze Zahl.</p>
+      </details>
+      <details class="script-variable" id="NS_MEMORY">
+        <summary><code>NS_MEMORY</code><span>Je App</span></summary>
+        <p>Positive ganze Zahl in MiB.</p>
+      </details>
+      <details class="script-variable" id="NS_DISK">
+        <summary><code>NS_DISK</code><span>Je App</span></summary>
+        <p>Positive ganze Zahl in GiB.</p>
+      </details>
+      <details class="script-variable" id="NS_BRIDGE">
+        <summary><code>NS_BRIDGE</code><span><code>vmbr0</code></span></summary>
+        <p>1 bis 15 Zeichen, beginnt mit einem Buchstaben. Danach sind auch Ziffern, Punkt, Unterstrich und Bindestrich erlaubt.</p>
+      </details>
+      <details class="script-variable" id="NS_STORAGE">
+        <summary><code>NS_STORAGE</code><span>Erster passender Speicher</span></summary>
+        <p>Aktiver Speicher mit <code>rootdir</code>. Erlaubt sind Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich.</p>
+      </details>
+      <details class="script-variable" id="NS_TEMPLATE_STORAGE">
+        <summary><code>NS_TEMPLATE_STORAGE</code><span>Erster passender Speicher</span></summary>
+        <p>Aktiver Speicher mit <code>vztmpl</code>. Es gelten die gleichen Zeichen wie bei <code>NS_STORAGE</code>.</p>
+      </details>
+      <details class="script-variable" id="NS_IP">
+        <summary><code>NS_IP</code><span>Leer für DHCP</span></summary>
+        <p>Feste IPv4-Adresse mit CIDR-Präfix von <code>/1</code> bis <code>/31</code>.</p>
+      </details>
+      <details class="script-variable" id="NS_GATEWAY">
+        <summary><code>NS_GATEWAY</code><span>Leer</span></summary>
+        <p>Bei fester IP erforderlich. Andere IPv4-Hostadresse im selben Subnetz.</p>
+      </details>
+      <details class="script-variable" id="NS_DNS">
+        <summary><code>NS_DNS</code><span>Vorgabe des Proxmox-Knotens</span></summary>
+        <p>Optional bei fester IP. Einzelner IPv4-Nameserver.</p>
+      </details>
+      <details class="script-variable" id="NS_DRY_RUN">
+        <summary><code>NS_DRY_RUN</code><span><code>0</code></span></summary>
+        <p><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</p>
+      </details>
+      <details class="script-variable" id="NS_REMOVE_ON_ERROR">
+        <summary><code>NS_REMOVE_ON_ERROR</code><span>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</span></summary>
+        <p><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</p>
+      </details>
     </div>
 
-    <h3>Einstellungen einzelner Apps</h3>
-    <dl>
-      <div id="NS_QBITTORRENT_WEBUI_PORT"><dt>qBittorrent-Webport</dt><dd>Die Vorgabe ist 8080. Wähle einen Port von 1 bis 65535 und halte 6881 für BitTorrent frei.</dd></div>
-      <div id="NS_MINECRAFT_EULA"><dt>Minecraft-EULA</dt><dd>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</dd></div>
-    </dl>
+    <h3 id="app-variablen">Einstellungen einzelner Apps</h3>
+    <div class="script-variable-list">
+      <details class="script-variable" id="NS_QBITTORRENT_WEBUI_PORT">
+        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span>8080</span></summary>
+        <p>Wähle einen Port von 1 bis 65535 und halte 6881 für BitTorrent frei.</p>
+      </details>
+      <details class="script-variable" id="NS_MINECRAFT_EULA">
+        <summary><code>NS_MINECRAFT_EULA</code><span>Leer</span></summary>
+        <p>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</p>
+      </details>
+    </div>
 
     <h2 id="trockenlauf">Trockenlauf</h2>
     <p>Lade den Installer aus dem <a href="../">Katalog</a> herunter und lies ihn. Setze <code>NS_DRY_RUN=1</code> vor dem Aufruf mit <code>bash</code>. Der Installer lädt und prüft die Bibliothek, führt die Prüfungen am Knoten aus und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>
@@ -178,7 +223,7 @@ docker compose ps</code></pre>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li><li><a href="../../scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Skriptwünsche</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
