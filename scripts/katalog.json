@@ -22,7 +22,7 @@
     "hinweise_de": ["Das Webpasswort setzt du in /opt/pihole mit docker compose exec pihole pihole setpassword. Die Weboberfläche liegt unter /admin/."],
     "hinweise_en": ["Set the web password from /opt/pihole with docker compose exec pihole pihole setpassword. The web interface is at /admin/."],
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -47,7 +47,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -70,7 +70,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3001, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -93,7 +93,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 80, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -118,7 +118,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 81, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -141,7 +141,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8096, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -164,7 +164,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8123, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -188,7 +188,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/" },
     "typ": "lxc",
-    "herkunft": "community",
+    "herkunft": "nodvard",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -211,7 +211,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/" },
     "quelle": "https://gethomepage.dev/installation/docker/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -234,7 +234,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 5001, "pfad": "/" },
     "quelle": "https://github.com/louislam/dockge",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -269,7 +269,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8000, "pfad": "/" },
     "quelle": "https://docs.paperless-ngx.com/setup/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -299,7 +299,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 80, "pfad": "/status.php" },
     "quelle": "https://hub.docker.com/_/nextcloud",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -325,7 +325,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8384, "pfad": "/" },
     "quelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -348,7 +348,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/api/health" },
     "quelle": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -371,7 +371,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 9090, "pfad": "/-/ready" },
     "quelle": "https://prometheus.io/docs/prometheus/latest/installation/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -395,7 +395,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8086, "pfad": "/health" },
     "quelle": "https://docs.influxdata.com/influxdb/v2/install/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -419,7 +419,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 9883, "pfad": "/", "ziel": "loopback" },
     "quelle": "https://hub.docker.com/_/eclipse-mosquitto",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -442,7 +442,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 1880, "pfad": "/" },
     "quelle": "https://nodered.org/docs/getting-started/docker",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -465,7 +465,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8080, "pfad": "/" },
     "quelle": "https://www.zigbee2mqtt.io/guide/installation/02_docker.html",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -488,7 +488,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 13378, "pfad": "/" },
     "quelle": "https://www.audiobookshelf.org/docs/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -511,7 +511,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 4533, "pfad": "/" },
     "quelle": "https://www.navidrome.org/docs/installation/docker/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
     "geaendert": "2026-11-29"
   },
@@ -604,7 +604,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8080, "pfad": "/health" },
     "quelle": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -629,7 +629,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8080, "pfad": "/" },
     "quelle": "https://docs.linuxserver.io/images/docker-qbittorrent/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -652,7 +652,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 51515, "pfad": "/", "protokoll": "https" },
     "quelle": "https://kopia.io/docs/repository-server/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -676,7 +676,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 5432, "protokoll": "tcp" },
     "quelle": "https://hub.docker.com/_/postgres",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -700,7 +700,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3306, "protokoll": "tcp" },
     "quelle": "https://hub.docker.com/_/mariadb",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -723,7 +723,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 25565, "protokoll": "tcp" },
     "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   },
@@ -748,7 +748,7 @@
     "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8080, "pfad": "/dashboard/", "ziel": "loopback" },
     "quelle": "https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/",
-    "getestet": null,
+    "getestet": "2026-11-29",
     "geaendert": "2026-11-29",
     "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c"
   }

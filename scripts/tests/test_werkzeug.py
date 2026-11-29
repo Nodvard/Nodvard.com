@@ -15,7 +15,7 @@ sys.path.insert(0, str(SCRIPTS / "werkzeug"))
 import echttest_daten
 import katalog_testdatum
 import versionen_pruefen as versionen
-from katalog_daten import installer, katalog_text, lesen, sha256
+from katalog_daten import atomar_schreiben, installer, katalog_text, lesen, sha256
 
 
 class KatalogTests(unittest.TestCase):
@@ -117,7 +117,9 @@ class WerkzeugeTests(unittest.TestCase):
         shutil.copytree(SCRIPTS / "ct", self.scripts / "ct")
         shutil.copytree(SCRIPTS / "lib", self.scripts / "lib")
         self.katalog_pfad = self.scripts / "katalog.json"
-        shutil.copyfile(SCRIPTS / "katalog.json", self.katalog_pfad)
+        # Echte Testdaten zurücksetzen, damit die Tests nicht vom Katalogstand abhängen.
+        eintraege = [e | {"getestet": None} for e in lesen(SCRIPTS / "katalog.json")]
+        atomar_schreiben(self.katalog_pfad, katalog_text(eintraege))
         self.katalog = {e["id"]: e for e in lesen(self.katalog_pfad)}
 
     def fake_tags(self, registry, repo):

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traefik | Nodvard Scripts</title>
+<meta name="description" content="Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC. Befehl, Anforderungen, Ports und Prüfsumme.">
+<link rel="canonical" href="https://nodvard.com/scripts/traefik.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/traefik.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/traefik.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/traefik.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/traefik.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/traefik.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Traefik | Nodvard Scripts">
+<meta property="og:description" content="Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta property="og:url" content="https://nodvard.com/scripts/traefik.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Traefik | Nodvard Scripts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Traefik | Nodvard Scripts">
+<meta name="twitter:description" content="Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=0150d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Traefik","item":"https://nodvard.com/scripts/traefik.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Skripte</summary><ul><li><a href="../scripts/">Katalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Doku</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="../scripts/">Skripte</a>
+    <details class="mobile-menu">
+      <summary>Menü</summary>
+      <nav aria-label="Hauptmenü"><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../scripts/generator.html">Skriptgenerator</a></li><li><a href="../scripts/docs/">Skript-Doku</a></li><li><a class="lang" href="../en/scripts/traefik.html" hreflang="en" lang="en" title="Read the English start page">English</a></li></ul></nav>
+    </details>
+    <a class="lang" href="../en/scripts/traefik.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap script-detail">
+  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li></ul></nav>
+  <header class="page-head">
+    <p><a href="./">Alle Skripte</a></p>
+    <h1>Traefik</h1>
+    <p class="lead">Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC.</p>
+    <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Geprüft von Nodvard</span></p>
+  </header>
+  <div class="prose docs">
+    <h2>Vor dem Start</h2>
+    <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
+    <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul>
+    <p><a href="generator.html?skript=traefik">Befehl anpassen</a></p>
+    <div class="script-actions">
+
+      <div class="cmd">
+      <div class="cmd-head"><span>Herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Herunterladen" data-done="Kopiert" hidden data-copy="cmd-traefik-download">Kopieren</button></div>
+      <pre><code id="cmd-traefik-download">curl -fsSL -o traefik.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/traefik.sh</code></pre>
+    </div>
+      <h3>Datei prüfen</h3>
+      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/traefik.sh">Skript ansehen</a></p>
+      <div class="cmd">
+      <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-traefik-review">Kopieren</button></div>
+      <pre><code id="cmd-traefik-review">less traefik.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-traefik-verify">Kopieren</button></div>
+      <pre><code id="cmd-traefik-verify">sha256sum traefik.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-traefik-sha">Kopieren</button></div>
+      <pre><code id="cmd-traefik-sha">b02ee8ebde981ed8f47b0470d63f8a199bebd835119efb202c11aac97faaeeac</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-traefik-dry">Kopieren</button></div>
+      <pre><code id="cmd-traefik-dry">NS_DRY_RUN=1 bash traefik.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-traefik-start">Kopieren</button></div>
+      <pre><code id="cmd-traefik-start">bash traefik.sh</code></pre>
+    </div>
+    </div>
+    <h2>Auf einen Blick</h2>
+    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>HTTP 80 (TCP), HTTPS 443 (TCP), Dashboard (127.0.0.1) 8080 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>1 Kern, 1 GiB RAM, 8 GiB Platte</dd></div><div><dt>Image</dt><dd><code>traefik:v3.8.0</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <p><a href="https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/">Dokumentation</a></p>
+
+    <h2>So arbeitet das Skript</h2>
+    <ul>
+      <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
+      <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
+      <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
+      <li>Standardmäßig nutzt es DHCP. Für eine feste Adresse setze <code>NS_IP</code> und <code>NS_GATEWAY</code> gemeinsam. Mit <code>NS_DNS</code> kannst du einen bestimmten Nameserver wählen.</li>
+      <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
+      <li>Es wartet im Container auf DNS, installiert Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/traefik/compose.yml</code> mit festen Image-Versionen und startet die Dienste.</li>
+      <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
+    </ul>
+    <h2>Nach der Installation</h2><p>Nutze die Adresse und den ersten Schritt, die der Installer ausgibt. Weitere Schritte stehen in der oben verlinkten App-Dokumentation.</p>
+    <p><a href="docs/#ablauf">Doku zu den LXC-Installern lesen</a></p>
+    <p><a href="./">Alle Skripte</a></p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../docs/">Anleitungen</a></li><li><a href="../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>

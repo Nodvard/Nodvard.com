@@ -73,7 +73,7 @@
     </div>
     <fieldset class="script-categories">
       <legend>Categories</legend>
-      <div class="script-chips"><button type="button" data-filter="alle" aria-pressed="true">All</button><button type="button" data-filter="netzwerk" aria-pressed="false">Networking</button><button type="button" data-filter="sicherheit" aria-pressed="false">Security</button><button type="button" data-filter="ueberwachung" aria-pressed="false">Monitoring</button><button type="button" data-filter="medien" aria-pressed="false">Media</button><button type="button" data-filter="smart-home" aria-pressed="false">Smart home</button><button type="button" data-filter="entwicklung" aria-pressed="false">Development</button><button type="button" data-filter="nodvard" aria-pressed="false">Nodvard</button></div>
+      <div class="script-chips"><button type="button" data-filter="alle" aria-pressed="true">All</button><button type="button" data-filter="netzwerk" aria-pressed="false">Networking</button><button type="button" data-filter="sicherheit" aria-pressed="false">Security</button><button type="button" data-filter="ueberwachung" aria-pressed="false">Monitoring</button><button type="button" data-filter="medien" aria-pressed="false">Media</button><button type="button" data-filter="smart-home" aria-pressed="false">Smart home</button><button type="button" data-filter="entwicklung" aria-pressed="false">Development</button><button type="button" data-filter="dateien" aria-pressed="false">Files</button><button type="button" data-filter="dokumente" aria-pressed="false">Documents</button><button type="button" data-filter="dashboards" aria-pressed="false">Dashboards</button><button type="button" data-filter="container" aria-pressed="false">Containers</button><button type="button" data-filter="datenbanken" aria-pressed="false">Databases</button><button type="button" data-filter="ki" aria-pressed="false">AI</button><button type="button" data-filter="downloads" aria-pressed="false">Downloads</button><button type="button" data-filter="backup" aria-pressed="false">Backup</button><button type="button" data-filter="spieleserver" aria-pressed="false">Game servers</button><button type="button" data-filter="proxy" aria-pressed="false">Proxy</button><button type="button" data-filter="nodvard" aria-pressed="false">Nodvard</button></div>
     </fieldset>
     <p id="skripte-zahl" data-text="{n} scripts" data-singular="{n} script" role="status"></p>
   </div>
@@ -81,10 +81,18 @@
     <li class="script-card" data-kat="netzwerk" data-typ="lxc" data-suche="adguard home adguard home filters dns queries and manages rules for devices on the local network. networking proxmox lxc debian 13 (proxmox ve) adguard home dns 53 (tcp, udp), web 3000 (tcp) adguard/adguardhome" data-name="AdGuard Home" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Networking</p>
       <h2><a href="adguard-home.html">AdGuard Home</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>AdGuard Home filters DNS queries and manages rules for devices on the local network.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>AdGuard Home</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>DNS 53 (TCP, UDP), Web 3000 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 0.5 GiB RAM, 8 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="adguard-home.html" aria-label="Open guide – AdGuard Home">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="medien" data-typ="lxc" data-suche="audiobookshelf organizes and streams audiobooks and podcasts. media proxmox lxc debian 13 (proxmox ve) audiobookshelf web 13378 (tcp) ghcr.io/advplyr/audiobookshelf" data-name="Audiobookshelf" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Media</p>
+      <h2><a href="audiobookshelf.html">Audiobookshelf</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Organizes and streams audiobooks and podcasts.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Audiobookshelf</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 13378 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 24 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="audiobookshelf.html" aria-label="Open guide – Audiobookshelf">Open guide</a></p>
     </li>
     <li class="script-card" data-kat="nodvard" data-typ="lxc" data-suche="deck in a proxmox container installs nodvard deck with docker compose in an unprivileged debian lxc on proxmox. nodvard proxmox lxc debian 13 (proxmox ve) nodvard deck web 8080 (tcp) ghcr.io/nodvard/deck" data-name="Deck in a Proxmox container" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Nodvard</p>
@@ -110,50 +118,194 @@
       <dl class="script-facts"><div><dt>Product</dt><dd>Nodvard Dock</dd></div><div><dt>Installation</dt><dd>Docker Compose</dd></div><div><dt>Target system</dt><dd>Docker host</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="dock-compose.html" aria-label="Open guide – Dock with Docker Compose">Open guide</a></p>
     </li>
+    <li class="script-card" data-kat="container" data-typ="lxc" data-suche="dockge manages docker compose projects on this container’s docker daemon. containers proxmox lxc debian 13 (proxmox ve) dockge web 5001 (tcp) louislam/dockge" data-name="Dockge" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Containers</p>
+      <h2><a href="dockge.html">Dockge</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Manages Docker Compose projects on this container’s Docker daemon.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Dockge</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 5001 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 12 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="dockge.html" aria-label="Open guide – Dockge">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="smart-home" data-typ="lxc" data-suche="eclipse mosquitto provides an authenticated mqtt broker for devices and automations. smart home proxmox lxc debian 13 (proxmox ve) eclipse mosquitto mqtt 1883 (tcp), http (nur lxc-loopback) 9883 (tcp) eclipse-mosquitto" data-name="Eclipse Mosquitto" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Smart home</p>
+      <h2><a href="mosquitto.html">Eclipse Mosquitto</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Provides an authenticated MQTT broker for devices and automations.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Eclipse Mosquitto</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>MQTT 1883 (TCP), HTTP (nur LXC-Loopback) 9883 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 0.5 GiB RAM, 8 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="mosquitto.html" aria-label="Open guide – Eclipse Mosquitto">Open guide</a></p>
+    </li>
     <li class="script-card" data-kat="entwicklung" data-typ="lxc" data-suche="forgejo forgejo hosts git repositories, issues, and code reviews on your own server. development proxmox lxc debian 13 (proxmox ve) forgejo web 3000 (tcp), ssh 2222 (tcp) codeberg.org/forgejo/forgejo" data-name="Forgejo" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Development</p>
       <h2><a href="forgejo.html">Forgejo</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Forgejo hosts Git repositories, issues, and code reviews on your own server.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Forgejo</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP), SSH 2222 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 20 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="forgejo.html" aria-label="Open guide – Forgejo">Open guide</a></p>
     </li>
+    <li class="script-card" data-kat="dashboards" data-typ="lxc" data-suche="grafana visualizes metrics and events in dashboards. dashboards proxmox lxc debian 13 (proxmox ve) grafana web 3000 (tcp) grafana/grafana" data-name="Grafana" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Dashboards</p>
+      <h2><a href="grafana.html">Grafana</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Visualizes metrics and events in dashboards.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Grafana</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 12 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="grafana.html" aria-label="Open guide – Grafana">Open guide</a></p>
+    </li>
     <li class="script-card" data-kat="smart-home" data-typ="lxc" data-suche="home assistant home assistant container connects smart home devices and runs automations. smart home proxmox lxc debian 13 (proxmox ve) home assistant web 8123 (tcp) ghcr.io/home-assistant/home-assistant" data-name="Home Assistant" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Smart home</p>
       <h2><a href="home-assistant.html">Home Assistant</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Home Assistant Container connects smart home devices and runs automations.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Home Assistant</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8123 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 3 GiB RAM, 24 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="home-assistant.html" aria-label="Open guide – Home Assistant">Open guide</a></p>
     </li>
+    <li class="script-card" data-kat="dashboards" data-typ="lxc" data-suche="homepage a dashboard for homelab links and service status. dashboards proxmox lxc debian 13 (proxmox ve) homepage web 3000 (tcp) ghcr.io/gethomepage/homepage" data-name="Homepage" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Dashboards</p>
+      <h2><a href="homepage.html">Homepage</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>A dashboard for homelab links and service status.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Homepage</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 0.5 GiB RAM, 8 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="homepage.html" aria-label="Open guide – Homepage">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="datenbanken" data-typ="lxc" data-suche="influxdb stores and analyzes time series with influxdb 2. databases proxmox lxc debian 13 (proxmox ve) influxdb web 8086 (tcp) influxdb" data-name="InfluxDB" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Databases</p>
+      <h2><a href="influxdb.html">InfluxDB</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Stores and analyzes time series with InfluxDB 2.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>InfluxDB</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8086 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 24 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="influxdb.html" aria-label="Open guide – InfluxDB">Open guide</a></p>
+    </li>
     <li class="script-card" data-kat="medien" data-typ="lxc" data-suche="jellyfin jellyfin organizes and streams your movies, shows, and music. media proxmox lxc debian 13 (proxmox ve) jellyfin web 8096 (tcp) ghcr.io/jellyfin/jellyfin" data-name="Jellyfin" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Media</p>
       <h2><a href="jellyfin.html">Jellyfin</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Jellyfin organizes and streams your movies, shows, and music.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Jellyfin</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8096 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 4 GiB RAM, 32 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="jellyfin.html" aria-label="Open guide – Jellyfin">Open guide</a></p>
     </li>
+    <li class="script-card" data-kat="backup" data-typ="lxc" data-suche="kopia repository server encrypted, deduplicated backups with an https web interface and a local repository. backup proxmox lxc debian 13 (proxmox ve) kopia repository server https 51515 (tcp) kopia/kopia" data-name="Kopia Repository Server" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Backup</p>
+      <h2><a href="kopia.html">Kopia Repository Server</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Encrypted, deduplicated backups with an HTTPS web interface and a local repository.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Kopia Repository Server</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>HTTPS 51515 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 32 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="kopia.html" aria-label="Open guide – Kopia Repository Server">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="datenbanken" data-typ="lxc" data-suche="mariadb relational mariadb database with persistent storage and separate initial passwords for the database and administration. databases proxmox lxc debian 13 (proxmox ve) mariadb mariadb 3306 (tcp) mariadb" data-name="MariaDB" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Databases</p>
+      <h2><a href="mariadb.html">MariaDB</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Relational MariaDB database with persistent storage and separate initial passwords for the database and administration.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>MariaDB</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>MariaDB 3306 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 16 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="mariadb.html" aria-label="Open guide – MariaDB">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="spieleserver" data-typ="lxc" data-suche="minecraft java edition vanilla minecraft java edition server with a persistent world. installation requires explicit acceptance of the minecraft eula. game servers proxmox lxc debian 13 (proxmox ve) minecraft java edition minecraft 25565 (tcp) itzg/minecraft-server" data-name="Minecraft Java Edition" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Game servers</p>
+      <h2><a href="minecraft.html">Minecraft Java Edition</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Vanilla Minecraft Java Edition server with a persistent world. Installation requires explicit acceptance of the Minecraft EULA.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Minecraft Java Edition</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Minecraft 25565 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>4 cores, 6 GiB RAM, 24 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="minecraft.html" aria-label="Open guide – Minecraft Java Edition">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="medien" data-typ="lxc" data-suche="navidrome streams your music library to browsers and subsonic clients. media proxmox lxc debian 13 (proxmox ve) navidrome web 4533 (tcp) deluan/navidrome" data-name="Navidrome" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Media</p>
+      <h2><a href="navidrome.html">Navidrome</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Streams your music library to browsers and Subsonic clients.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Navidrome</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 4533 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 16 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="navidrome.html" aria-label="Open guide – Navidrome">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="dateien" data-typ="lxc" data-suche="nextcloud syncs and shares files with a self-hosted cloud backed by mariadb. files proxmox lxc debian 13 (proxmox ve) nextcloud web 80 (tcp) nextcloud mariadb" data-name="Nextcloud" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Files</p>
+      <h2><a href="nextcloud.html">Nextcloud</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Syncs and shares files with a self-hosted cloud backed by MariaDB.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Nextcloud</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 80 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 3 GiB RAM, 32 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="nextcloud.html" aria-label="Open guide – Nextcloud">Open guide</a></p>
+    </li>
     <li class="script-card" data-kat="netzwerk" data-typ="lxc" data-suche="nginx proxy manager nginx proxy manager manages reverse proxy rules and tls certificates through a web interface. networking proxmox lxc debian 13 (proxmox ve) nginx proxy manager http 80 (tcp), admin 81 (tcp), https 443 (tcp) jc21/nginx-proxy-manager" data-name="Nginx Proxy Manager" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Networking</p>
       <h2><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Nginx Proxy Manager</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 10 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="nginx-proxy-manager.html" aria-label="Open guide – Nginx Proxy Manager">Open guide</a></p>
     </li>
+    <li class="script-card" data-kat="smart-home" data-typ="lxc" data-suche="node-red connects services and devices in a visual flow editor. smart home proxmox lxc debian 13 (proxmox ve) node-red web 1880 (tcp) nodered/node-red" data-name="Node-RED" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Smart home</p>
+      <h2><a href="node-red.html">Node-RED</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Connects services and devices in a visual flow editor.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Node-RED</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 1880 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 12 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="node-red.html" aria-label="Open guide – Node-RED">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="ki" data-typ="lxc" data-suche="ollama + open webui local chat with ollama and open webui. models run on the cpu. gpu acceleration requires separate configuration. ai proxmox lxc debian 13 (proxmox ve) ollama + open webui web 8080 (tcp) ghcr.io/open-webui/open-webui ollama/ollama" data-name="Ollama + Open WebUI" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">AI</p>
+      <h2><a href="ollama.html">Ollama + Open WebUI</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Ollama + Open WebUI</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>4 cores, 8 GiB RAM, 40 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="ollama.html" aria-label="Open guide – Ollama + Open WebUI">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="dokumente" data-typ="lxc" data-suche="paperless-ngx imports, searches, and archives documents with ocr. documents proxmox lxc debian 13 (proxmox ve) paperless-ngx web 8000 (tcp) ghcr.io/paperless-ngx/paperless-ngx postgres redis" data-name="Paperless-ngx" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Documents</p>
+      <h2><a href="paperless-ngx.html">Paperless-ngx</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Imports, searches, and archives documents with OCR.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Paperless-ngx</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8000 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 3 GiB RAM, 24 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="paperless-ngx.html" aria-label="Open guide – Paperless-ngx">Open guide</a></p>
+    </li>
     <li class="script-card" data-kat="netzwerk" data-typ="lxc" data-suche="pi-hole pi-hole filters ads and trackers over dns for devices on the local network. networking proxmox lxc debian 13 (proxmox ve) pi-hole dns 53 (tcp, udp), web 80 (tcp) pihole/pihole" data-name="Pi-hole" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Networking</p>
       <h2><a href="pihole.html">Pi-hole</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Pi-hole filters ads and trackers over DNS for devices on the local network.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Pi-hole</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>DNS 53 (TCP, UDP), Web 80 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 8 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="pihole.html" aria-label="Open guide – Pi-hole">Open guide</a></p>
     </li>
+    <li class="script-card" data-kat="datenbanken" data-typ="lxc" data-suche="postgresql relational postgresql database with persistent storage and a generated initial password. databases proxmox lxc debian 13 (proxmox ve) postgresql postgresql 5432 (tcp) postgres" data-name="PostgreSQL" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Databases</p>
+      <h2><a href="postgres.html">PostgreSQL</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Relational PostgreSQL database with persistent storage and a generated initial password.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>PostgreSQL</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>PostgreSQL 5432 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 16 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="postgres.html" aria-label="Open guide – PostgreSQL">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="ueberwachung" data-typ="lxc" data-suche="prometheus collects and stores metrics from services and exporters. monitoring proxmox lxc debian 13 (proxmox ve) prometheus web 9090 (tcp) prom/prometheus" data-name="Prometheus" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Monitoring</p>
+      <h2><a href="prometheus.html">Prometheus</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Collects and stores metrics from services and exporters.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Prometheus</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 9090 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>2 cores, 2 GiB RAM, 24 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="prometheus.html" aria-label="Open guide – Prometheus">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="downloads" data-typ="lxc" data-suche="qbittorrent bittorrent client with a web interface. set its port with ns_qbittorrent_webui_port. the default is 8080. downloads proxmox lxc debian 13 (proxmox ve) qbittorrent web 8080 (tcp), bittorrent 6881 (tcp, udp) ghcr.io/linuxserver/qbittorrent" data-name="qBittorrent" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Downloads</p>
+      <h2><a href="qbittorrent.html">qBittorrent</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>BitTorrent client with a web interface. Set its port with NS_QBITTORRENT_WEBUI_PORT. The default is 8080.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>qBittorrent</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP), BitTorrent 6881 (TCP, UDP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 32 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="qbittorrent.html" aria-label="Open guide – qBittorrent">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="dateien" data-typ="lxc" data-suche="syncthing syncs folders directly between approved devices. files proxmox lxc debian 13 (proxmox ve) syncthing web 8384 (tcp), sync 22000 (tcp), quic 22000 (udp), lokale erkennung 21027 (udp) syncthing/syncthing" data-name="Syncthing" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Files</p>
+      <h2><a href="syncthing.html">Syncthing</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Syncs folders directly between approved devices.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Syncthing</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8384 (TCP), Sync 22000 (TCP), QUIC 22000 (UDP), Lokale Erkennung 21027 (UDP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 16 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="syncthing.html" aria-label="Open guide – Syncthing">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="proxy" data-typ="lxc" data-suche="traefik reverse proxy with file-based configuration and a dashboard bound to the lxc loopback address. proxy proxmox lxc debian 13 (proxmox ve) traefik http 80 (tcp), https 443 (tcp), dashboard (127.0.0.1) 8080 (tcp) traefik" data-name="Traefik" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Proxy</p>
+      <h2><a href="traefik.html">Traefik</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Reverse proxy with file-based configuration and a dashboard bound to the LXC loopback address.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Traefik</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>HTTP 80 (TCP), HTTPS 443 (TCP), Dashboard (127.0.0.1) 8080 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 8 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="traefik.html" aria-label="Open guide – Traefik">Open guide</a></p>
+    </li>
     <li class="script-card" data-kat="ueberwachung" data-typ="lxc" data-suche="uptime kuma uptime kuma monitors service availability and sends outage notifications. monitoring proxmox lxc debian 13 (proxmox ve) uptime kuma web 3001 (tcp) louislam/uptime-kuma" data-name="Uptime Kuma" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Monitoring</p>
       <h2><a href="uptime-kuma.html">Uptime Kuma</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Uptime Kuma monitors service availability and sends outage notifications.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Uptime Kuma</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3001 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 10 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="uptime-kuma.html" aria-label="Open guide – Uptime Kuma">Open guide</a></p>
@@ -161,10 +313,18 @@
     <li class="script-card" data-kat="sicherheit" data-typ="lxc" data-suche="vaultwarden vaultwarden stores and syncs password vaults for bitwarden clients. security proxmox lxc debian 13 (proxmox ve) vaultwarden web 80 (tcp) vaultwarden/server" data-name="Vaultwarden" data-geaendert="2026-11-29" data-getestet="2026-11-29">
       <p class="script-kat">Security</p>
       <h2><a href="vaultwarden.html">Vaultwarden</a></h2>
-      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
       <p>Vaultwarden stores and syncs password vaults for Bitwarden clients.</p>
       <dl class="script-facts"><div><dt>Product</dt><dd>Vaultwarden</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 80 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 8 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
       <p class="script-links"><a href="vaultwarden.html" aria-label="Open guide – Vaultwarden">Open guide</a></p>
+    </li>
+    <li class="script-card" data-kat="smart-home" data-typ="lxc" data-suche="zigbee2mqtt connects zigbee devices through an ethernet coordinator and mqtt. smart home proxmox lxc debian 13 (proxmox ve) zigbee2mqtt web 8080 (tcp) ghcr.io/koenkk/zigbee2mqtt" data-name="Zigbee2MQTT" data-geaendert="2026-11-29" data-getestet="2026-11-29">
+      <p class="script-kat">Smart home</p>
+      <h2><a href="zigbee2mqtt.html">Zigbee2MQTT</a></h2>
+      <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
+      <p>Connects Zigbee devices through an Ethernet coordinator and MQTT.</p>
+      <dl class="script-facts"><div><dt>Product</dt><dd>Zigbee2MQTT</dd></div><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 10 GiB disk</dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+      <p class="script-links"><a href="zigbee2mqtt.html" aria-label="Open guide – Zigbee2MQTT">Open guide</a></p>
     </li>
   </ul>
   <p id="skripte-leer" hidden>No matches. <button type="button" data-reset>Reset filters</button></p>

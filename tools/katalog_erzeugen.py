@@ -118,7 +118,7 @@ def vervollstaendigen(e):
     """Ergänzt Befehl, Anforderungen und Trockenlauf je nach Art des Eintrags."""
     sid = e["id"]
     e.setdefault("typ", "docker" if sid.endswith("-compose") else "lxc")
-    e.setdefault("herkunft", "nodvard" if e["kategorie"] == "nodvard" else "community")
+    e.setdefault("herkunft", "nodvard")  # Community-Einträge setzen herkunft ausdrücklich
     e.setdefault("geaendert", e["getestet"])
     sk = e.get("skript", "")
     if sk.startswith("/scripts/ct/"):
