@@ -1,0 +1,216 @@
+{
+  "apps": {
+    "pihole": {
+      "sterne": 62300,
+      "sterne_gerundet": true,
+      "version": "v6.6",
+      "versionsquelle": "https://github.com/pi-hole/pi-hole/releases/tag/v6.6",
+      "abgerufen": "2026-11-29"
+    },
+    "adguard-home": {
+      "sterne": 38900,
+      "sterne_gerundet": true,
+      "version": "v1.0.0",
+      "versionsquelle": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.0",
+      "abgerufen": "2026-11-29"
+    },
+    "uptime-kuma": {
+      "sterne": 95000,
+      "sterne_gerundet": true,
+      "version": "2.5.12",
+      "versionsquelle": "https://github.com/louislam/uptime-kuma/releases/tag/2.5.12",
+      "abgerufen": "2026-11-29"
+    },
+    "vaultwarden": {
+      "sterne": 71800,
+      "sterne_gerundet": true,
+      "version": "1.37.5",
+      "versionsquelle": "https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5",
+      "abgerufen": "2026-11-29"
+    },
+    "nginx-proxy-manager": {
+      "sterne": 34900,
+      "sterne_gerundet": true,
+      "version": "v2.17.1",
+      "versionsquelle": "https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.17.1",
+      "abgerufen": "2026-11-29"
+    },
+    "jellyfin": {
+      "sterne": 59900,
+      "sterne_gerundet": true,
+      "version": "v12.4",
+      "versionsquelle": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
+      "abgerufen": "2026-11-29"
+    },
+    "home-assistant": {
+      "sterne": 92500,
+      "sterne_gerundet": true,
+      "version": "2026.11.3",
+      "versionsquelle": "https://github.com/home-assistant/core/releases/tag/2026.11.3",
+      "abgerufen": "2026-11-29"
+    },
+    "forgejo": {
+      "version": "v17.0.2",
+      "versionsquelle": "https://forgejo.org/releases/",
+      "abgerufen": "2026-11-29"
+    },
+    "homepage": {
+      "sterne": 33900,
+      "sterne_gerundet": true,
+      "version": "v2.8.0",
+      "versionsquelle": "https://github.com/gethomepage/homepage/releases/tag/v2.8.0",
+      "abgerufen": "2026-11-29"
+    },
+    "dockge": {
+      "sterne": 24900,
+      "sterne_gerundet": true,
+      "version": "1.5.0",
+      "versionsquelle": "https://github.com/louislam/dockge/releases/tag/1.5.0",
+      "abgerufen": "2026-11-29"
+    },
+    "paperless-ngx": {
+      "sterne": 48800,
+      "sterne_gerundet": true,
+      "version": "v3.5.1",
+      "versionsquelle": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.1",
+      "abgerufen": "2026-11-29"
+    },
+    "nextcloud": {
+      "sterne": 37700,
+      "sterne_gerundet": true,
+      "version": "v35.0.3",
+      "versionsquelle": "https://github.com/nextcloud/server/releases/tag/v35.0.3",
+      "abgerufen": "2026-11-29"
+    },
+    "syncthing": {
+      "sterne": 91000,
+      "sterne_gerundet": true,
+      "version": "v2.1.7",
+      "versionsquelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
+      "abgerufen": "2026-11-29"
+    },
+    "grafana": {
+      "sterne": 78300,
+      "sterne_gerundet": true,
+      "version": "v13.3.2",
+      "versionsquelle": "https://github.com/grafana/grafana/releases/tag/v13.3.2",
+      "abgerufen": "2026-11-29"
+    },
+    "prometheus": {
+      "sterne": 68000,
+      "sterne_gerundet": true,
+      "version": "v3.16.0",
+      "versionsquelle": "https://github.com/prometheus/prometheus/releases/tag/v3.16.0",
+      "abgerufen": "2026-11-29"
+    },
+    "influxdb": {
+      "sterne": 31800,
+      "sterne_gerundet": true,
+      "version": "v2.9.1",
+      "versionsquelle": "https://github.com/influxdata/influxdb/releases/tag/v2.9.1",
+      "abgerufen": "2026-11-29"
+    },
+    "mosquitto": {
+      "sterne": 11500,
+      "sterne_gerundet": true,
+      "version": "2.1.4",
+      "versionsquelle": "https://mosquitto.org/blog/",
+      "abgerufen": "2026-11-29"
+    },
+    "node-red": {
+      "sterne": 23900,
+      "sterne_gerundet": true,
+      "version": "5.0.10",
+      "versionsquelle": "https://github.com/node-red/node-red/releases/tag/5.0.10",
+      "abgerufen": "2026-11-29"
+    },
+    "zigbee2mqtt": {
+      "sterne": 15900,
+      "sterne_gerundet": true,
+      "version": "2.14.3",
+      "versionsquelle": "https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.3",
+      "abgerufen": "2026-11-29"
+    },
+    "audiobookshelf": {
+      "sterne": 15200,
+      "sterne_gerundet": true,
+      "version": "v2.38.0",
+      "versionsquelle": "https://github.com/advplyr/audiobookshelf/releases/tag/v2.38.0",
+      "abgerufen": "2026-11-29"
+    },
+    "navidrome": {
+      "sterne": 25000,
+      "sterne_gerundet": true,
+      "version": "v0.64.2",
+      "versionsquelle": "https://github.com/navidrome/navidrome/releases/tag/v0.64.2",
+      "abgerufen": "2026-11-29"
+    },
+    "deck-lxc": {
+      "sterne": 19,
+      "version": "0.15.0",
+      "versionsquelle": "https://github.com/Nodvard/deck/blob/main/CHANGELOG.md",
+      "abgerufen": "2026-11-29"
+    },
+    "deck-compose": {
+      "sterne": 19,
+      "version": "0.15.0",
+      "versionsquelle": "https://github.com/Nodvard/deck/blob/main/CHANGELOG.md",
+      "abgerufen": "2026-11-29"
+    },
+    "dock-compose": {
+      "sterne": 1,
+      "abgerufen": "2026-11-29"
+    },
+    "ollama": {
+      "sterne": 188500,
+      "sterne_gerundet": true,
+      "version": "v0.40.19",
+      "versionsquelle": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+      "version_oberflaeche": "v0.13.5",
+      "abgerufen": "2026-11-29",
+      "versionsquelle_oberflaeche": "https://github.com/open-webui/open-webui/releases/tag/v0.13.5"
+    },
+    "qbittorrent": {
+      "sterne": 42100,
+      "sterne_gerundet": true,
+      "version": "5.3.1",
+      "versionsquelle": "https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.1",
+      "abgerufen": "2026-11-29"
+    },
+    "kopia": {
+      "sterne": 14900,
+      "sterne_gerundet": true,
+      "version": "v0.23.1",
+      "versionsquelle": "https://github.com/kopia/kopia/releases/tag/v0.23.1",
+      "abgerufen": "2026-11-29"
+    },
+    "postgres": {
+      "sterne": 23000,
+      "sterne_gerundet": true,
+      "version": "19.0",
+      "versionsquelle": "https://www.postgresql.org/support/versioning/",
+      "abgerufen": "2026-11-29"
+    },
+    "mariadb": {
+      "sterne": 8700,
+      "sterne_gerundet": true,
+      "version": "13.1.2",
+      "versionsquelle": "https://github.com/MariaDB/server/releases/tag/mariadb-13.1.2",
+      "abgerufen": "2026-11-29"
+    },
+    "minecraft": {
+      "sterne": 14600,
+      "sterne_gerundet": true,
+      "version": "26.3",
+      "versionsquelle": "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
+      "abgerufen": "2026-11-29"
+    },
+    "traefik": {
+      "sterne": 65800,
+      "sterne_gerundet": true,
+      "version": "v3.8.0",
+      "versionsquelle": "https://github.com/traefik/traefik/releases/tag/v3.8.0",
+      "abgerufen": "2026-11-29"
+    }
+  }
+}

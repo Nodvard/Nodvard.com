@@ -15,7 +15,7 @@ def feld(art, name, label, attribute, hilfe="", zusatz=""):
     return f'<div><label for="{id_}">{escape(label)}</label>{eingabe}{hinweis}{zusatz}</div>'
 
 
-def einreichen(en, kategorien, bereichsnav):
+def einreichen(en, kategorien):
     def t(de, englisch):
         return englisch if en else de
 
@@ -51,7 +51,6 @@ def einreichen(en, kategorien, bereichsnav):
     zahlen = 'inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"'
     return f"""<main id="{t("inhalt", "content")}">
 <div class="wrap script-guide submission">
-  {bereichsnav(en, "einreichen.html")}
   <header class="page-head">
     <h1>{t("Skript wünschen oder einreichen", "Request or submit a script")}</h1>
     <p class="lead">{t(

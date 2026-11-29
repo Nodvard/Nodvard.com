@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/kategorie/container.html">
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:site_name" content="Nodvard Scripts">
 <meta property="og:title" content="Container | Nodvard Scripts">
 <meta property="og:description" content="Verwalte Container und Compose-Stacks im eigenen Homelab.">
 <meta property="og:url" content="https://nodvard.com/scripts/kategorie/container.html">
@@ -28,134 +28,149 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ux3">
+<link rel="stylesheet" href="../../assets/site.css?v=0150d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Container","item":"https://nodvard.com/scripts/kategorie/container.html"}]}</script>
+<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/scripts.css?v=design1">
+<script>document.documentElement.classList.add("scripts-js")</script>
+<link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
+<script src="/scripts/index-data.js?v=design1" defer></script>
+<script src="/assets/scripts.js?v=design1" defer></script>
 </head>
-<body>
+<body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../.././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Dock</a></li><li><a href="../../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../../loslegen.html">Loslegen</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Skripte</summary><ul><li><a href="../../scripts/">Katalog</a></li><li><a href="../../scripts/generator.html">Generator</a></li><li><a href="../../scripts/docs/">Doku</a></li></ul></details></li><li><a href="../../community.html">Community</a></li><li><a href="../../faq.html">FAQ</a></li></ul></nav>
-    <a class="mobile-scripts" href="../../scripts/">Skripte</a>
-    <details class="mobile-menu">
-      <summary>Menü</summary>
-      <nav aria-label="Hauptmenü"><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Dock</a></li><li><a href="../../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../../loslegen.html">Loslegen</a></li><li><a href="../../community.html">Community</a></li><li><a href="../../faq.html">FAQ</a></li><li><a href="../../scripts/generator.html">Skriptgenerator</a></li><li><a href="../../scripts/docs/">Skript-Doku</a></li><li><a class="lang" href="../../en/scripts/kategorie/container.html" hreflang="en" lang="en" title="Read the English start page">English</a></li></ul></nav>
-    </details>
-    <a class="lang" href="../../en/scripts/kategorie/container.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../../loslegen.html">Installieren</a>
+<header class="scripts-header">
+  <div class="wrap scripts-header-inner">
+    <a class="scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html" aria-current="page">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Community</a></li></ul></nav>
+    <div class="scripts-header-actions">
+      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
+      <a class="scripts-action scripts-lang" href="../../en/scripts/kategorie/container.html" lang="en" hreflang="en"
+         aria-label="English">EN</a>
+      <a class="scripts-action scripts-home" href="/">Nodvard Deck</a>
+    </div>
   </div>
 </header>
+<dialog class="scripts-dialog scripts-quick" id="scripts-quick-search" aria-labelledby="scripts-quick-heading"
+        data-empty="Keine passenden Skripte."
+        data-prefix="/scripts/" data-count="{n} Treffer">
+  <header>
+    <div class="scripts-quick-input"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg>
+      <h2 id="scripts-quick-heading" class="sr">Schnellsuche</h2>
+      <label class="sr" for="scripts-quick-input">App, Aufgabe oder Port</label>
+      <input id="scripts-quick-input" type="search" placeholder="App, Aufgabe oder Port" autocomplete="off" autofocus>
+    </div>
+    <form method="dialog"><button class="scripts-action" aria-label="Suche schließen"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form>
+  </header>
+  <p class="sr" data-quick-status role="status"></p>
+  <ul data-quick-results aria-label="Suchergebnisse"></ul>
+  <p data-quick-empty hidden></p>
+  <p class="scripts-quick-hint"><kbd>↑</kbd> <kbd>↓</kbd> Auswählen <kbd>Enter</kbd> Öffnen</p>
+</dialog>
 <main id="inhalt">
 <div class="wrap script-catalog" data-base="../" data-category="container">
-  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="../">Katalog</a></li><li><a href="../generator.html">Generator</a></li><li><a href="../docs/">Doku</a></li><li><a href="../einreichen.html">Mitmachen</a></li></ul></nav>
   <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="../">Nodvard Scripts</a></li><li aria-current="page">Container</li></ol></nav>
-  <header class="page-head">
+  <header class="scripts-heading">
     <div class="script-category-title"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg><h1>Container</h1></div>
-    <p class="lead">Verwalte Container und Compose-Stacks im eigenen Homelab.</p>
+    <p>Verwalte Container und Compose-Stacks im eigenen Homelab.</p>
+    <p class="scripts-catalog-count">1 Skript</p>
   </header>
-  <section class="script-library" aria-labelledby="catalog-heading">
-    <div class="script-library-heading">
-      <h2 id="catalog-heading">Skripte entdecken</h2>
-      <a class="btn" href="../generator.html">Befehlsgenerator öffnen</a>
-    </div>
-    <div class="script-tools" data-werkzeuge hidden>
-      <div class="script-search">
-        <label for="skripte-suche">Skripte suchen</label>
-        <input type="search" id="skripte-suche" placeholder="App, Aufgabe oder Port, z. B. 8096" autocomplete="off">
+  <div class="scripts-catalog-layout">
+    <aside class="scripts-rail">
+      <h2><a href="../kategorien.html">Kategorien</a></h2>
+      <ul><li><a href="../kategorie/netzwerk.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#netzwerk"></use></svg> <span>Netzwerk</span><b>3</b></a></li><li><a href="../kategorie/sicherheit.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#sicherheit"></use></svg> <span>Sicherheit</span><b>1</b></a></li><li><a href="../kategorie/ueberwachung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ueberwachung"></use></svg> <span>Überwachung</span><b>2</b></a></li><li><a href="../kategorie/medien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#medien"></use></svg> <span>Medien</span><b>3</b></a></li><li><a href="../kategorie/smart-home.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg> <span>Smart Home</span><b>4</b></a></li><li><a href="../kategorie/entwicklung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#entwicklung"></use></svg> <span>Entwicklung</span><b>1</b></a></li><li><a href="../kategorie/dateien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dateien"></use></svg> <span>Dateien</span><b>2</b></a></li><li><a href="../kategorie/dokumente.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dokumente"></use></svg> <span>Dokumente</span><b>1</b></a></li><li><a href="../kategorie/dashboards.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg> <span>Dashboards</span><b>2</b></a></li><li><a href="../kategorie/container.html" aria-current="page"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg> <span>Container</span><b>1</b></a></li><li><a href="../kategorie/datenbanken.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg> <span>Datenbanken</span><b>3</b></a></li><li><a href="../kategorie/ki.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg> <span>KI</span><b>1</b></a></li><li><a href="../kategorie/downloads.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#downloads"></use></svg> <span>Downloads</span><b>1</b></a></li><li><a href="../kategorie/backup.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#backup"></use></svg> <span>Backup</span><b>1</b></a></li><li><a href="../kategorie/spieleserver.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#spieleserver"></use></svg> <span>Spieleserver</span><b>1</b></a></li><li><a href="../kategorie/proxy.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#proxy"></use></svg> <span>Proxy</span><b>1</b></a></li><li><a href="../kategorie/nodvard.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg> <span>Nodvard</span><b>3</b></a></li></ul>
+      <a class="scripts-rail-feed" href="../neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> Neue Skripte als RSS</a>
+    </aside>
+    <div class="scripts-catalog-body">
+      <section class="scripts-library" data-library hidden
+      data-recent-empty="Geöffnete Skripte erscheinen hier."
+      data-favorite-empty="Speichere Skripte über den Stern."
+      data-invalid="Die Datei ist kein Favoritenexport von Nodvard Scripts."
+      data-imported="Favoriten importiert.">
+      <div class="scripts-library-tabs" role="group" aria-label="Gespeicherte Skripte">
+        <button type="button" class="scripts-action" data-library-tab="recent" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#clock"></use></svg> Zuletzt angesehen <span data-library-count="recent">0</span></button>
+        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> Favoriten <span data-library-count="favorites">0</span></button>
       </div>
-      <button type="button" class="btn script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle>Filter (0)</button>
-      <div class="script-filters" id="skripte-filter" hidden>
-        <fieldset><legend>Kategorie</legend>
-          <div class="script-filter-options"><label class="script-check"><input type="checkbox" name="kategorie" value="netzwerk"><span>Netzwerk <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="sicherheit"><span>Sicherheit <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="ueberwachung"><span>Überwachung <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="medien"><span>Medien <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="smart-home"><span>Smart Home <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="entwicklung"><span>Entwicklung <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dateien"><span>Dateien <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dokumente"><span>Dokumente <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dashboards"><span>Dashboards <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="container"><span>Container <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="datenbanken"><span>Datenbanken <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="ki"><span>KI <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="downloads"><span>Downloads <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="backup"><span>Backup <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="spieleserver"><span>Spieleserver <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="proxy"><span>Proxy <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="nodvard"><span>Nodvard <small data-facet-count></small></span></label></div>
-        </fieldset>
-        <fieldset><legend>Installationsart</legend>
-          <div class="script-filter-options"><label class="script-check"><input type="checkbox" name="typ" value="lxc"><span>Proxmox-LXC <small data-facet-count></small></span></label><label class="script-check"><input type="checkbox" name="typ" value="docker"><span>Docker Compose <small data-facet-count></small></span></label></div>
-        </fieldset>
-        <div class="script-sort"><label for="skripte-sortierung">Sortieren nach</label>
-          <select id="skripte-sortierung">
-            <option value="">Relevanz oder Name (A bis Z)</option>
-            <option value="name">Name (A bis Z)</option>
-            <option value="updated">Zuletzt geändert</option>
-            <option value="tested">Zuletzt getestet</option>
-          </select></div>
-        <label class="script-check"><input type="checkbox" id="skripte-test"> Nur echt getestet</label>
+      <div class="scripts-library-panel" id="scripts-library-panel" hidden>
+        <div class="scripts-library-transfer" data-favorite-transfer hidden>
+          <button type="button" class="scripts-action" data-export>Exportieren</button>
+          <button type="button" class="scripts-action" data-import>Importieren</button>
+          <input type="file" accept=".json,application/json" data-import-file hidden>
+        </div>
+        <p data-library-status role="status"></p>
+        <ul data-library-items></ul>
       </div>
-      <div class="script-active" data-active hidden>
-        <ul aria-label="Aktive Filter" data-chips
-            data-remove="Filter entfernen"></ul>
-        <button type="button" class="btn" data-reset>Alle löschen</button>
-      </div>
-    </div>
-    <details class="script-category-links">
-      <summary>Kategorieseiten anzeigen</summary>
-      <ul><li><a href="../kategorie/netzwerk.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#netzwerk"></use></svg> Netzwerk <span>3</span></a></li><li><a href="../kategorie/sicherheit.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#sicherheit"></use></svg> Sicherheit <span>1</span></a></li><li><a href="../kategorie/ueberwachung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ueberwachung"></use></svg> Überwachung <span>2</span></a></li><li><a href="../kategorie/medien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#medien"></use></svg> Medien <span>3</span></a></li><li><a href="../kategorie/smart-home.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg> Smart Home <span>4</span></a></li><li><a href="../kategorie/entwicklung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#entwicklung"></use></svg> Entwicklung <span>1</span></a></li><li><a href="../kategorie/dateien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dateien"></use></svg> Dateien <span>2</span></a></li><li><a href="../kategorie/dokumente.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dokumente"></use></svg> Dokumente <span>1</span></a></li><li><a href="../kategorie/dashboards.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg> Dashboards <span>2</span></a></li><li><a href="../kategorie/container.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg> Container <span>1</span></a></li><li><a href="../kategorie/datenbanken.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg> Datenbanken <span>3</span></a></li><li><a href="../kategorie/ki.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg> KI <span>1</span></a></li><li><a href="../kategorie/downloads.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#downloads"></use></svg> Downloads <span>1</span></a></li><li><a href="../kategorie/backup.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#backup"></use></svg> Backup <span>1</span></a></li><li><a href="../kategorie/spieleserver.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#spieleserver"></use></svg> Spieleserver <span>1</span></a></li><li><a href="../kategorie/proxy.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#proxy"></use></svg> Proxy <span>1</span></a></li><li><a href="../kategorie/nodvard.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg> Nodvard <span>3</span></a></li></ul>
-    </details>
   </section>
-  <div class="script-highlights" hidden>
-
-
-  </div>
-  <section class="script-results" aria-labelledby="results-heading">
-    <div class="script-results-heading">
-      <h2 id="results-heading">Skripte</h2>
-      <p id="skripte-zahl" data-one="1 Treffer"
-         data-many="{n} Treffer"
-         data-partial="{n} Treffer · {shown} angezeigt" role="status">1 Skript</p>
-      <div class="script-view" role="group" aria-label="Ansicht" hidden>
-        <button type="button" data-view="cards" aria-pressed="true">Karten</button>
-        <button type="button" data-view="list" aria-pressed="false">Kompakte Liste</button>
+      <div class="script-tools" data-werkzeuge hidden>
+        <div class="scripts-sort" role="group" aria-label="Sortieren nach"><button type="button" data-sort="" aria-pressed="true">Nach Kategorie</button><button type="button" data-sort="newest" aria-pressed="false">Neueste</button><button type="button" data-sort="updated" aria-pressed="false">Zuletzt aktualisiert</button><button type="button" data-sort="tested" aria-pressed="false">Zuletzt getestet</button><button type="button" data-sort="name" aria-pressed="false">Name</button></div>
+        <div class="scripts-toolbar">
+          <div class="script-search">
+            <label class="sr" for="skripte-suche">Skripte filtern</label>
+            <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="Nach App oder Port filtern" autocomplete="off">
+          </div>
+          <div class="scripts-types" role="group" aria-label="Typ"><label class="script-check"><input type="checkbox" name="typ" value="lxc"><span>LXC <small data-facet-count>(29)</small></span></label><label class="script-check"><input type="checkbox" name="typ" value="docker"><span>Docker <small data-facet-count>(2)</small></span></label></div>
+          <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
+          <div class="script-view" role="group" aria-label="Ansicht">
+            <button type="button" data-view="cards" aria-pressed="true" aria-label="Raster" title="Raster"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#grid"></use></svg></button>
+            <button type="button" data-view="list" aria-pressed="false" aria-label="Liste" title="Liste"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#list"></use></svg></button>
+          </div>
+        </div>
+        <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
+          <header><h2 id="scripts-filter-heading">Filter</h2>
+          <form method="dialog"><button class="scripts-action" aria-label="Filter schließen"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
+          <fieldset><legend>Kategorie</legend>
+            <div class="script-filter-options"><label class="script-check"><input type="checkbox" name="kategorie" value="netzwerk"><span>Netzwerk <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="sicherheit"><span>Sicherheit <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="ueberwachung"><span>Überwachung <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="medien"><span>Medien <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="smart-home"><span>Smart Home <small data-facet-count>(4)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="entwicklung"><span>Entwicklung <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dateien"><span>Dateien <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dokumente"><span>Dokumente <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dashboards"><span>Dashboards <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="container"><span>Container <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="datenbanken"><span>Datenbanken <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="ki"><span>KI <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="downloads"><span>Downloads <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="backup"><span>Backup <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="spieleserver"><span>Spieleserver <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="proxy"><span>Proxy <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="nodvard"><span>Nodvard <small data-facet-count>(3)</small></span></label></div>
+          </fieldset>
+          <label class="script-check"><input type="checkbox" id="skripte-test"> Nur echt getestet</label>
+          <form class="scripts-filter-submit" method="dialog"><button class="scripts-action">Skripte anzeigen</button></form>
+        </dialog>
+        <div class="script-active" data-active hidden>
+          <ul aria-label="Aktive Filter" data-chips
+              data-remove="Filter entfernen"></ul>
+          <button type="button" class="scripts-action" data-reset>Alle löschen</button>
+        </div>
       </div>
-    </div>
-    <ul class="script-grid" data-skripte aria-labelledby="results-heading">
-<li class="script-card">
-      <div class="script-card-title">
-        <svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg>
-        <div><p class="script-kat" data-card="category">Container</p>
-        <h3 data-card="name">Dockge</h3></div>
-        <span class="script-badge" data-card="type">Proxmox-LXC</span>
+      <section class="script-results" aria-label="Skripte">
+        <div class="script-results-heading">
+          <p id="skripte-zahl" data-one="1 Treffer"
+             data-many="{n} Treffer"
+             data-partial="{n} Treffer · {shown} angezeigt" role="status">1 Skript</p>
+          <p data-preview hidden>Vorschau: 8 pro Kategorie</p>
+        </div>
+        <div data-groups hidden></div>
+        <ul class="script-grid" data-skripte><li class="script-card">
+      <span class="script-app-logo"><img src="/assets/scripts/logos/dockge.svg" width="40" height="40" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg></span>
+      <div class="script-card-copy">
+        <h2><a href="../dockge.html" data-entry="dockge" data-card="name">Dockge</a></h2>
+        <span class="script-badge" data-card="kindLabel">LXC</span>
       </div>
+      <button class="scripts-action scripts-star" type="button" data-favorite="dockge" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Verwaltet Docker-Compose-Projekte auf dem Docker-Dienst dieses Containers.</p>
-      <dl class="script-facts">
-        <div><dt>Zielsystem</dt><dd data-card="target">Debian 13 (Proxmox VE)</dd></div>
-        <div><dt>Ports</dt><dd data-card="ports">Web 5001 (TCP)</dd></div>
-        <div><dt>Ressourcen</dt><dd data-card="resource">1 Kern, 1 GiB RAM, 12 GiB Platte</dd></div>
-        <div><dt>Letzter Echttest</dt><dd data-card="testDate">29.11.2026</dd></div>
-      </dl>
-      <a class="script-card-link" href="../dockge.html" aria-label="Anleitung öffnen – Dockge">Anleitung öffnen<span aria-hidden="true"> →</span></a>
-    </li>
-    </ul>
-    <table class="script-table" role="table" aria-labelledby="results-heading" hidden>
-      <thead><tr><th scope="col">App</th><th scope="col">Installationsart</th><th scope="col">RAM</th><th scope="col">Platte</th><th scope="col">Letzter Echttest</th></tr></thead>
-      <tbody data-list></tbody>
-    </table>
-    <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><a></a></th><td role="cell" data-cell="type"><span class="script-cell-label" aria-hidden="true">Installationsart</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Platte</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Letzter Echttest</span><span data-value></span></td></tr></template>
-    <template id="script-card-template"><li class="script-card">
-      <div class="script-card-title">
-        <svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href=""></use></svg>
-        <div><p class="script-kat" data-card="category"></p>
-        <h3 data-card="name"></h3></div>
-        <span class="script-badge" data-card="type"></span>
+    </li></ul>
+        <table class="script-table" role="table" aria-label="Skripte" hidden>
+          <thead><tr><th scope="col">App</th><th scope="col">Typ</th><th scope="col">RAM</th><th scope="col">Platte</th><th scope="col">Letzter Echttest</th><th scope="col"><span class="sr">Favoriten</span></th></tr></thead>
+          <tbody data-list></tbody>
+        </table>
+        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><span class="script-app-logo"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href=""></use></svg></span><a></a></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Typ</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Platte</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Letzter Echttest</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
+        <template id="script-card-template"><li class="script-card">
+      <span class="script-app-logo"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href=""></use></svg></span>
+      <div class="script-card-copy">
+        <h2><a href="" data-entry="" data-card="name"></a></h2>
+        <span class="script-badge" data-card="kindLabel"></span>
       </div>
+      <button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description"></p>
-      <dl class="script-facts">
-        <div><dt>Zielsystem</dt><dd data-card="target"></dd></div>
-        <div><dt>Ports</dt><dd data-card="ports"></dd></div>
-        <div><dt>Ressourcen</dt><dd data-card="resource"></dd></div>
-        <div><dt>Letzter Echttest</dt><dd data-card="testDate"></dd></div>
-      </dl>
-      <a class="script-card-link" href="">Anleitung öffnen<span aria-hidden="true"> →</span></a>
     </li></template>
-    <div class="script-empty" hidden>
-      <p>Keine Treffer. Kürze den Suchbegriff oder entferne einen Filter.</p>
+        <div class="script-empty" hidden>
+          <p>Keine Treffer. Kürze den Suchbegriff oder entferne einen Filter.</p>
+        </div>
+        <button type="button" class="scripts-action" data-more hidden>Weitere laden</button>
+      </section>
     </div>
-    <button type="button" class="btn" data-more hidden>Weitere laden</button>
-    <noscript><p>Über die Kategorieseiten oben erreichst du alle Skripte.</p></noscript>
-  </section>
-  <div class="script-catalog-foot">
-    <p>Lies die heruntergeladene Datei und vergleiche ihre Prüfsumme. Jede Anleitung erklärt, wo du die Befehle ausführst und was sie ändern.</p>
-    <p><a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">Lizenz der LXC-Installer (MIT)</a></p>
-    <a href="../einreichen.html">Skript wünschen oder einreichen</a>
   </div>
+  <p class="scripts-mobile-feed"><a href="../neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> Neue Skripte als RSS</a></p>
 </div>
 </main>
 <footer class="foot">
@@ -165,8 +180,5 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js" defer></script>
-<script src="../index-data.js?v=ux3" defer></script>
-<script src="../../assets/scripts.js?v=ux3" defer></script>
 </body>
 </html>

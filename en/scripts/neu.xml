@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <atom:link href="https://nodvard.com/en/scripts/neu.xml" rel="self" type="application/rss+xml" />
+    <title>Nodvard Scripts</title>
+    <link>https://nodvard.com/en/scripts/</link>
+    <description>New scripts in the Nodvard catalog.</description>
+    <language>en</language>
+    <item>
+      <title>AdGuard Home</title>
+      <link>https://nodvard.com/en/scripts/adguard-home.html</link>
+      <guid>https://nodvard.com/en/scripts/adguard-home.html</guid>
+      <description>AdGuard Home filters DNS queries and manages rules for devices on the local network.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Audiobookshelf</title>
+      <link>https://nodvard.com/en/scripts/audiobookshelf.html</link>
+      <guid>https://nodvard.com/en/scripts/audiobookshelf.html</guid>
+      <description>Organizes and streams audiobooks and podcasts.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Deck with Docker Compose</title>
+      <link>https://nodvard.com/en/scripts/deck-compose.html</link>
+      <guid>https://nodvard.com/en/scripts/deck-compose.html</guid>
+      <description>Runs the published Nodvard Deck image on a machine with Docker Compose.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Deck in a Proxmox container</title>
+      <link>https://nodvard.com/en/scripts/deck-lxc.html</link>
+      <guid>https://nodvard.com/en/scripts/deck-lxc.html</guid>
+      <description>Installs Nodvard Deck with Docker Compose in an unprivileged Debian LXC on Proxmox.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Dock with Docker Compose</title>
+      <link>https://nodvard.com/en/scripts/dock-compose.html</link>
+      <guid>https://nodvard.com/en/scripts/dock-compose.html</guid>
+      <description>Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Dockge</title>
+      <link>https://nodvard.com/en/scripts/dockge.html</link>
+      <guid>https://nodvard.com/en/scripts/dockge.html</guid>
+      <description>Manages Docker Compose projects on this container’s Docker daemon.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Forgejo</title>
+      <link>https://nodvard.com/en/scripts/forgejo.html</link>
+      <guid>https://nodvard.com/en/scripts/forgejo.html</guid>
+      <description>Forgejo hosts Git repositories, issues, and code reviews on your own server.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Grafana</title>
+      <link>https://nodvard.com/en/scripts/grafana.html</link>
+      <guid>https://nodvard.com/en/scripts/grafana.html</guid>
+      <description>Visualizes metrics and events in dashboards.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Home Assistant</title>
+      <link>https://nodvard.com/en/scripts/home-assistant.html</link>
+      <guid>https://nodvard.com/en/scripts/home-assistant.html</guid>
+      <description>Home Assistant Container connects smart home devices and runs automations.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Homepage</title>
+      <link>https://nodvard.com/en/scripts/homepage.html</link>
+      <guid>https://nodvard.com/en/scripts/homepage.html</guid>
+      <description>A dashboard for homelab links and service status.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>InfluxDB</title>
+      <link>https://nodvard.com/en/scripts/influxdb.html</link>
+      <guid>https://nodvard.com/en/scripts/influxdb.html</guid>
+      <description>Stores and analyzes time series with InfluxDB 2.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Jellyfin</title>
+      <link>https://nodvard.com/en/scripts/jellyfin.html</link>
+      <guid>https://nodvard.com/en/scripts/jellyfin.html</guid>
+      <description>Jellyfin organizes and streams your movies, shows, and music.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Kopia Repository Server</title>
+      <link>https://nodvard.com/en/scripts/kopia.html</link>
+      <guid>https://nodvard.com/en/scripts/kopia.html</guid>
+      <description>Encrypted, deduplicated backups with an HTTPS web interface and a local repository.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>MariaDB</title>
+      <link>https://nodvard.com/en/scripts/mariadb.html</link>
+      <guid>https://nodvard.com/en/scripts/mariadb.html</guid>
+      <description>Relational MariaDB database with persistent storage and separate initial passwords for the database and administration.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Minecraft Java Edition</title>
+      <link>https://nodvard.com/en/scripts/minecraft.html</link>
+      <guid>https://nodvard.com/en/scripts/minecraft.html</guid>
+      <description>Vanilla Minecraft Java Edition server with a persistent world. Installation requires explicit acceptance of the Minecraft EULA.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Eclipse Mosquitto</title>
+      <link>https://nodvard.com/en/scripts/mosquitto.html</link>
+      <guid>https://nodvard.com/en/scripts/mosquitto.html</guid>
+      <description>Provides an authenticated MQTT broker for devices and automations.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Navidrome</title>
+      <link>https://nodvard.com/en/scripts/navidrome.html</link>
+      <guid>https://nodvard.com/en/scripts/navidrome.html</guid>
+      <description>Streams your music library to browsers and Subsonic clients.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Nextcloud</title>
+      <link>https://nodvard.com/en/scripts/nextcloud.html</link>
+      <guid>https://nodvard.com/en/scripts/nextcloud.html</guid>
+      <description>Syncs and shares files with a self-hosted cloud backed by MariaDB.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Nginx Proxy Manager</title>
+      <link>https://nodvard.com/en/scripts/nginx-proxy-manager.html</link>
+      <guid>https://nodvard.com/en/scripts/nginx-proxy-manager.html</guid>
+      <description>Nginx Proxy Manager manages reverse proxy rules and TLS certificates through a web interface.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Node-RED</title>
+      <link>https://nodvard.com/en/scripts/node-red.html</link>
+      <guid>https://nodvard.com/en/scripts/node-red.html</guid>
+      <description>Connects services and devices in a visual flow editor.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Ollama + Open WebUI</title>
+      <link>https://nodvard.com/en/scripts/ollama.html</link>
+      <guid>https://nodvard.com/en/scripts/ollama.html</guid>
+      <description>Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Paperless-ngx</title>
+      <link>https://nodvard.com/en/scripts/paperless-ngx.html</link>
+      <guid>https://nodvard.com/en/scripts/paperless-ngx.html</guid>
+      <description>Imports, searches, and archives documents with OCR.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Pi-hole</title>
+      <link>https://nodvard.com/en/scripts/pihole.html</link>
+      <guid>https://nodvard.com/en/scripts/pihole.html</guid>
+      <description>Pi-hole filters ads and trackers over DNS for devices on the local network.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PostgreSQL</title>
+      <link>https://nodvard.com/en/scripts/postgres.html</link>
+      <guid>https://nodvard.com/en/scripts/postgres.html</guid>
+      <description>Relational PostgreSQL database with persistent storage and a generated initial password.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Prometheus</title>
+      <link>https://nodvard.com/en/scripts/prometheus.html</link>
+      <guid>https://nodvard.com/en/scripts/prometheus.html</guid>
+      <description>Collects and stores metrics from services and exporters.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>qBittorrent</title>
+      <link>https://nodvard.com/en/scripts/qbittorrent.html</link>
+      <guid>https://nodvard.com/en/scripts/qbittorrent.html</guid>
+      <description>BitTorrent client with a web interface. Set its port with NS_QBITTORRENT_WEBUI_PORT. The default is 8080.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Syncthing</title>
+      <link>https://nodvard.com/en/scripts/syncthing.html</link>
+      <guid>https://nodvard.com/en/scripts/syncthing.html</guid>
+      <description>Syncs folders directly between approved devices.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Traefik</title>
+      <link>https://nodvard.com/en/scripts/traefik.html</link>
+      <guid>https://nodvard.com/en/scripts/traefik.html</guid>
+      <description>Reverse proxy with file-based configuration and a dashboard bound to the LXC loopback address.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Uptime Kuma</title>
+      <link>https://nodvard.com/en/scripts/uptime-kuma.html</link>
+      <guid>https://nodvard.com/en/scripts/uptime-kuma.html</guid>
+      <description>Uptime Kuma monitors service availability and sends outage notifications.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Vaultwarden</title>
+      <link>https://nodvard.com/en/scripts/vaultwarden.html</link>
+      <guid>https://nodvard.com/en/scripts/vaultwarden.html</guid>
+      <description>Vaultwarden stores and syncs password vaults for Bitwarden clients.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Zigbee2MQTT</title>
+      <link>https://nodvard.com/en/scripts/zigbee2mqtt.html</link>
+      <guid>https://nodvard.com/en/scripts/zigbee2mqtt.html</guid>
+      <description>Connects Zigbee devices through an Ethernet coordinator and MQTT.</description>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

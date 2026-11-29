@@ -72,8 +72,8 @@ function catalogResults(entries, state, byName) {
     if (categoryMatch && kindMatch && testMatch) hits.push({ entry, score });
   }
   hits.sort((a, b) => {
-    const key = state.sort;
-    const primary = key === "tested" || key === "updated"
+    const key = state.sort === "newest" ? "added" : state.sort;
+    const primary = key === "tested" || key === "updated" || key === "added"
       ? (b.entry[key] || "").localeCompare(a.entry[key] || "")
       : key === "name" ? 0 : b.score - a.score;
     return primary || byName(a.entry, b.entry);
@@ -94,7 +94,7 @@ function readCatalogState(query, hash, options) {
     categories: [...new Set(categories)],
     kinds: [...new Set(query.getAll("typ").filter((key) => options.kinds.includes(key)))],
     tested: query.get("echttest") === "1",
-    sort: ["name", "updated", "tested"].includes(sort) ? sort : "",
+    sort: ["name", "updated", "tested", "newest"].includes(sort) ? sort : "",
     view: ["cards", "list"].includes(view) ? view : "",
     limit: positiveInteger(query.get("anzahl")) || (positiveInteger(query.get("seite")) || 1) * options.pageSize,
   };
@@ -115,7 +115,7 @@ function catalogQuery(state, { category, pageSize }) {
   return query;
 }
 
-function initCatalog(data) {
+function initCatalog(data, updateStar) {
   const catalog = document.querySelector(".script-catalog");
   if (!catalog) return;
 
@@ -126,18 +126,20 @@ function initCatalog(data) {
   const search = document.getElementById("skripte-suche");
   const filters = document.getElementById("skripte-filter");
   const filterToggle = tools.querySelector("[data-filter-toggle]");
-  const sort = document.getElementById("skripte-sortierung");
+  const filterLabel = filterToggle.querySelector("[data-filter-label]");
+  const sortButtons = [...tools.querySelectorAll("[data-sort]")];
   const tested = document.getElementById("skripte-test");
   const count = document.getElementById("skripte-zahl");
-  const facets = [...filters.querySelectorAll("input[name]")].map((input) => {
+  const facets = [...tools.querySelectorAll("input[name]")].map((input) => {
     const counter = input.parentElement.querySelector("[data-facet-count]");
-    return { input, counter, label: counter.parentElement.textContent.trim() };
+    return { input, counter, label: counter.parentElement.firstChild.textContent.trim() };
   });
   const active = tools.querySelector("[data-active]");
   const chips = active.querySelector("[data-chips]");
   const reset = active.querySelector("[data-reset]");
-  const highlights = catalog.querySelector(".script-highlights");
-  const categoryLinks = catalog.querySelector(".script-category-links");
+  const groups = catalog.querySelector("[data-groups]");
+  const preview = catalog.querySelector("[data-preview]");
+  const categoryOrder = Object.keys(data.categories);
   const empty = catalog.querySelector(".script-empty");
   const more = catalog.querySelector("[data-more]");
   const template = document.getElementById("script-card-template");
@@ -159,23 +161,23 @@ function initCatalog(data) {
 
   const group = (input) => input.name === "kategorie" ? "categories" : "kinds";
 
-  function card(entry) {
-    const node = template.content.firstElementChild.cloneNode(true);
-    for (const field of node.querySelectorAll("[data-card]")) {
-      const key = field.dataset.card;
-      field.textContent = (key === "category" ? data.categories[entry.category] : entry[key]) || "—";
-    }
-    setIcon(node, entry.category);
+  function listItem(entry, compact) {
+    const source = compact ? rowTemplate : template;
+    const node = source.content.firstElementChild.cloneNode(true);
     const link = node.querySelector("a");
-    link.setAttribute("aria-label", link.textContent.trim().replace(/ →$/, "") + " – " + entry.name);
-    return node;
-  }
-
-  function row(entry) {
-    const node = rowTemplate.content.firstElementChild.cloneNode(true);
-    node.querySelector("a").textContent = entry.name;
-    for (const cell of node.querySelectorAll("[data-cell]")) {
-      cell.querySelector("[data-value]").textContent = entry[cell.dataset.cell] || "—";
+    link.href = prefix + entry.id + ".html";
+    link.dataset.entry = entry.id;
+    link.textContent = entry.name;
+    updateStar(node.querySelector("[data-favorite]"), entry.id);
+    setEntryLogo(node, entry);
+    if (compact) {
+      for (const cell of node.querySelectorAll("[data-cell]")) {
+        cell.querySelector("[data-value]").textContent = entry[cell.dataset.cell] || "—";
+      }
+    } else {
+      for (const field of node.querySelectorAll("[data-card]")) {
+        field.textContent = entry[field.dataset.card];
+      }
     }
     return node;
   }
@@ -183,10 +185,11 @@ function initCatalog(data) {
   function render() {
     const result = catalogResults(data.entries, state, byName);
     const hasQuery = Boolean(state.query.trim());
-    const hasFilters = state.categories.length || state.kinds.length || state.tested;
-    highlights.hidden = Boolean(options.category || hasQuery || hasFilters);
-    categoryLinks.hidden = Boolean(hasQuery || hasFilters);
-    catalog.classList.toggle("script-catalog-filtered", Boolean(hasQuery || hasFilters));
+    const categoryPage = Boolean(options.category && state.categories.length === 1 && state.categories[0] === options.category);
+    const defaultBrowse = !state.sort && !hasQuery && !state.kinds.length && !state.tested;
+    const grouped = defaultBrowse && !options.category && !state.categories.length;
+    const view = state.view || (mobile.matches && hasQuery ? "list" : "cards");
+    for (const button of sortButtons) button.setAttribute("aria-pressed", String(state.sort === button.dataset.sort));
 
     const selected = [];
     for (const { input, label, counter } of facets) {
@@ -200,11 +203,13 @@ function initCatalog(data) {
     if (state.tested) {
       selected.push({ label: tested.parentElement.textContent.trim(), amount: result.tested, input: tested });
     }
-    filterToggle.textContent = "Filter (" + selected.length + ")";
+    const filterCount = selected.length;
+    filterLabel.textContent = filterCount ? "Filter (" + filterCount + ")" : "Filter";
     chips.replaceChildren(...selected.map(({ label, amount, input }) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
+      button.className = "scripts-action";
       button.dataset.facet = input.value;
       button.textContent = label + " (" + amount + ") ×";
       button.setAttribute("aria-label", chips.dataset.remove + " – " + label + " (" + amount + ")");
@@ -220,24 +225,23 @@ function initCatalog(data) {
     }));
     active.hidden = !selected.length && !hasQuery;
 
-    const view = state.view || (mobile.matches && hasQuery ? "list" : "cards");
     for (const button of views) button.setAttribute("aria-pressed", String(button.dataset.view === view));
     const compact = view === "list";
-    grid.hidden = compact;
+    const groupedCards = grouped && !compact;
+    groups.hidden = !groupedCards;
+    preview.hidden = !groupedCards;
+    grid.hidden = compact || groupedCards;
     table.hidden = !compact || !result.results.length;
     total = result.results.length;
-    shown = Math.min(total, state.limit);
-    const items = result.results.slice(0, shown).map((entry) => {
-      const node = compact ? row(entry) : card(entry);
-      const link = node.querySelector("a");
-      link.href = prefix + entry.id + ".html";
-      link.dataset.entry = entry.id;
-      return node;
-    });
+    const categoryComparison = (a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
+    const ordered = grouped && compact ? result.results.sort(categoryComparison) : result.results;
+    shown = groupedCards || (categoryPage && defaultBrowse) ? total : Math.min(total, state.limit);
+    const items = groupedCards ? [] : ordered.slice(0, shown).map((entry) => listItem(entry, compact));
     grid.replaceChildren(...(compact ? [] : items));
     list.replaceChildren(...(compact ? items : []));
-    const countText = (shown < total ? count.dataset.partial : total === 1 ? count.dataset.one : count.dataset.many)
-      .replace("{n}", total).replace("{shown}", shown);
+    const countText = groupedCards || (categoryPage && defaultBrowse) ? count.dataset.initial :
+      (shown < total ? count.dataset.partial : total === 1 ? count.dataset.one : count.dataset.many)
+        .replace("{n}", total).replace("{shown}", shown);
     if (count.textContent !== countText) count.textContent = countText;
     empty.hidden = total !== 0;
     more.hidden = shown >= total;
@@ -247,12 +251,14 @@ function initCatalog(data) {
     const saved = history.state;
     state = readCatalogState(new URLSearchParams(location.search), location.hash.slice(1), options);
     search.value = state.query;
-    sort.value = state.sort;
     editingSearch = false;
     returnTo = saved?.entry || "";
     render();
     if (saved?.scroll !== undefined) {
-      if (returnTo) catalog.querySelector('[data-entry="' + CSS.escape(returnTo) + '"]')?.focus({ preventScroll: true });
+      if (returnTo) {
+        const links = catalog.querySelectorAll('[data-entry="' + CSS.escape(returnTo) + '"]');
+        [...links].find((link) => link.getClientRects().length)?.focus({ preventScroll: true });
+      }
       window.scrollTo({ top: saved.scroll, behavior: "instant" });
     }
   }
@@ -287,21 +293,22 @@ function initCatalog(data) {
   }
 
   filterToggle.addEventListener("click", () => {
-    filters.hidden = !filters.hidden;
-    filterToggle.setAttribute("aria-expanded", String(!filters.hidden));
-  });
-  filters.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      filterToggle.click();
-      filterToggle.focus();
+    if (!filters.open) {
+      filters.showModal();
+      filterToggle.setAttribute("aria-expanded", "true");
     }
   });
-  filters.addEventListener("change", (event) => {
-    if (event.target === sort) change({ sort: sort.value });
-    else changeFilter(event.target);
+  filters.addEventListener("close", () => {
+    filterToggle.setAttribute("aria-expanded", "false");
+    filterToggle.focus();
   });
+  tools.addEventListener("change", (event) => {
+    if (event.target.matches("#skripte-test, input[name]")) changeFilter(event.target);
+  });
+  for (const button of sortButtons) {
+    button.addEventListener("click", () => change({ sort: button.dataset.sort }));
+  }
   search.addEventListener("input", () => {
-    if (mobile.matches && !filters.hidden) filterToggle.click();
     change({ query: search.value }, editingSearch ? "replaceState" : "pushState");
     editingSearch = true;
   });
@@ -334,7 +341,7 @@ function initCatalog(data) {
   mobile.addEventListener("change", render);
   history.scrollRestoration = "manual";
   tools.hidden = false;
-  views[0].parentElement.hidden = false;
+  count.dataset.initial = count.textContent;
   readUrl();
 }
 
@@ -351,6 +358,318 @@ function initCatalogReturn() {
       history.back();
     }
   });
+}
+
+const favoritesKey = "nodvard-scripts.favorites";
+const recentKey = "nodvard-scripts.recent";
+const favoritesFormat = "nodvard-scripts-favorites";
+const recentLimit = 8;
+
+function storedIds(value) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((id) => typeof id === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)))];
+}
+
+function readIds(storage, key) {
+  try {
+    return storedIds(JSON.parse(storage.getItem(key)));
+  } catch {
+    return [];
+  }
+}
+
+function writeIds(storage, key, ids) {
+  try {
+    storage.setItem(key, JSON.stringify(ids));
+  } catch {
+    // Keep the current page usable with blocked or full browser storage.
+  }
+}
+
+function browserStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function rememberScript(ids, id) {
+  return storedIds([id, ...ids]).slice(0, recentLimit);
+}
+
+function toggleFavorite(ids, id) {
+  return ids.includes(id) ? ids.filter((item) => item !== id) : storedIds([...ids, id]);
+}
+
+function exportFavorites(ids) {
+  return JSON.stringify({ format: favoritesFormat, version: 1, ids: storedIds(ids) }, null, 2) + "\n";
+}
+
+function importFavorites(text, ids) {
+  const file = JSON.parse(text);
+  if (file?.format !== favoritesFormat || file.version !== 1 || !Array.isArray(file.ids)
+      || file.ids.some((id) => storedIds([id]).length !== 1)) {
+    throw new Error("Invalid favorites file");
+  }
+  return storedIds([...ids, ...file.ids]);
+}
+
+function quickMatches(entries, query, byName, limit = 8) {
+  const rank = entryRanker(query);
+  return entries.map((entry) => ({ entry, score: rank(entry) }))
+    .filter(({ score }) => score >= 0)
+    .sort((a, b) => b.score - a.score || byName(a.entry, b.entry))
+    .slice(0, limit).map(({ entry }) => entry);
+}
+
+function setEntryLogo(container, entry) {
+  const frame = container.querySelector(".script-app-logo");
+  setIcon(frame, entry.category);
+  if (!entry.logo) return;
+  const img = document.createElement("img");
+  img.src = entry.logo;
+  img.width = img.height = 40;
+  img.alt = "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  frame.prepend(img);
+}
+
+function buildScriptLink(entry, prefix, setEntry = false) {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = prefix + entry.id + ".html";
+  if (setEntry) link.dataset.entry = entry.id;
+  const info = document.createElement("span");
+  const title = document.createElement("strong");
+  title.textContent = entry.name;
+  const type = document.createElement("small");
+  type.textContent = entry.kindLabel;
+  info.append(title, type);
+  link.append(info);
+  item.append(link);
+  return item;
+}
+
+function initQuickSearch(data) {
+  const modal = document.getElementById("scripts-quick-search");
+  const trigger = document.querySelector("[data-quick-open]");
+  if (!modal || !trigger || typeof modal.showModal !== "function") return;
+  const input = modal.querySelector("input");
+  const results = modal.querySelector("[data-quick-results]");
+  const empty = modal.querySelector("[data-quick-empty]");
+  const status = modal.querySelector("[data-quick-status]");
+  const byName = compareEntries(document.documentElement.lang);
+  const index = new Map(data.entries.map((entry) => [entry.id, entry]));
+  const startingPoints = (data.startingPoints || []).map((id) => index.get(id)).filter(Boolean);
+  let previousFocus;
+  if (/Mac|iP(?:ad|hone)/.test(navigator.platform)) {
+    trigger.querySelector("[data-shortcut]").textContent = "⌘ K";
+  }
+
+  function render() {
+    const hits = !input.value.trim() && startingPoints.length
+      ? startingPoints : quickMatches(data.entries, input.value, byName);
+    results.replaceChildren(...hits.map((entry) => buildScriptLink(entry, modal.dataset.prefix)));
+    empty.hidden = hits.length > 0;
+    empty.textContent = empty.hidden ? "" : modal.dataset.empty;
+    status.textContent = modal.dataset.count.replace("{n}", hits.length);
+  }
+
+  function open() {
+    if (modal.open) {
+      input.focus();
+      input.select();
+      return;
+    }
+    previousFocus = document.activeElement;
+    input.value = "";
+    render();
+    modal.showModal();
+    input.focus();
+  }
+
+  modal.addEventListener("close", () => {
+    if (previousFocus?.isConnected) previousFocus.focus();
+  });
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      const rect = modal.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+    }
+  });
+  modal.addEventListener("keydown", (event) => {
+    const links = [...results.querySelectorAll("a")];
+    if (!links.length) return;
+    const position = links.indexOf(document.activeElement);
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      (links[position + 1] || input).focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      (position < 0 ? links.at(-1) : links[position - 1] || input).focus();
+    } else if (event.key === "Enter" && event.target === input && !event.isComposing) {
+      event.preventDefault();
+      links[0].click();
+    }
+  });
+  input.addEventListener("input", render);
+  trigger.addEventListener("click", open);
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      open();
+    }
+  });
+  trigger.hidden = false;
+}
+
+function initLibrary(data) {
+  const storage = browserStorage();
+  const index = new Map(data.entries.map((entry) => [entry.id, entry]));
+  const catalog = document.querySelector(".script-catalog");
+  const detail = document.querySelector("[data-detail]");
+  const library = document.querySelector("[data-library]");
+  let favorites = readIds(storage, favoritesKey);
+  let recent = readIds(storage, recentKey);
+  let active = "";
+  function trackDetail() {
+    if (!detail) return;
+    recent = rememberScript(recent, detail.dataset.detail);
+    writeIds(storage, recentKey, recent);
+  }
+  trackDetail();
+
+  function updateStar(button, id = button.dataset.favorite) {
+    const saved = favorites.includes(id);
+    button.dataset.favorite = id;
+    button.setAttribute("aria-pressed", String(saved));
+    const action = saved ? button.dataset.remove : button.dataset.label;
+    button.title = action;
+    button.setAttribute("aria-label", action + " · " + index.get(id).name);
+    button.hidden = false;
+  }
+
+  const renderStars = () => {
+    for (const button of document.querySelectorAll("[data-favorite]")) {
+      if (index.has(button.dataset.favorite)) updateStar(button);
+    }
+  };
+
+  function renderLibrary() {
+    if (!library) return;
+    const lists = { recent: recent.filter((id) => index.has(id)), favorites: favorites.filter((id) => index.has(id)) };
+    for (const button of library.querySelectorAll("[data-library-tab]")) {
+      const key = button.dataset.libraryTab;
+      button.setAttribute("aria-pressed", String(key === active));
+      button.querySelector("[data-library-count]").textContent = lists[key].length;
+    }
+    const panel = library.querySelector("#scripts-library-panel");
+    panel.hidden = !active;
+    if (!active) return;
+    const items = panel.querySelector("[data-library-items]");
+    items.replaceChildren(...lists[active].map((id) => buildScriptLink(index.get(id), catalog.dataset.base, true)));
+    panel.querySelector("[data-favorite-transfer]").hidden = active !== "favorites";
+    panel.querySelector("[data-library-status]").textContent = lists[active].length ? "" : library.dataset[
+      active === "favorites" ? "favoriteEmpty" : "recentEmpty"
+    ];
+  }
+
+  function saveFavorites(ids) {
+    favorites = ids;
+    writeIds(storage, favoritesKey, favorites);
+    renderStars();
+    renderLibrary();
+  }
+
+  function reload() {
+    if (!storage) return;
+    favorites = readIds(storage, favoritesKey);
+    recent = readIds(storage, recentKey);
+    renderStars();
+    renderLibrary();
+  }
+
+  document.addEventListener("click", (event) => {
+    const star = event.target.closest("[data-favorite]");
+    if (star && index.has(star.dataset.favorite)) saveFavorites(toggleFavorite(favorites, star.dataset.favorite));
+  });
+
+  if (library) {
+    for (const tab of library.querySelectorAll("[data-library-tab]")) {
+      tab.addEventListener("click", () => {
+        active = active === tab.dataset.libraryTab ? "" : tab.dataset.libraryTab;
+        renderLibrary();
+      });
+    }
+    const fileInput = library.querySelector("[data-import-file]");
+    library.querySelector("[data-import]").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const status = library.querySelector("[data-library-status]");
+      try {
+        if (file.size > 65536) throw new Error("Invalid favorites file");
+        saveFavorites(importFavorites(await file.text(), favorites));
+        status.textContent = library.dataset.imported;
+      } catch {
+        status.textContent = library.dataset.invalid;
+      } finally {
+        fileInput.value = "";
+      }
+    });
+    library.querySelector("[data-export]").addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([exportFavorites(favorites)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "nodvard-scripts-favorites.json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    library.hidden = false;
+    renderLibrary();
+  }
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === favoritesKey || event.key === recentKey || event.key === null) reload();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      reload();
+      trackDetail();
+    }
+  });
+  renderStars();
+  return updateStar;
+}
+
+function initShare() {
+  const button = document.querySelector("[data-share]");
+  if (!button) return;
+  const status = document.querySelector("[data-share-status]");
+  const url = document.querySelector('link[rel="canonical"]').href;
+
+  button.addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = button.dataset.copied;
+    } catch {
+      window.prompt(button.getAttribute("aria-label"), url);
+    }
+  });
+  button.hidden = false;
 }
 
 const networkFields = ["NS_IP", "NS_GATEWAY", "NS_DNS"];
@@ -754,11 +1073,15 @@ function initGenerator(data) {
 
 if (typeof module !== "undefined") {
   module.exports = { normalizeSearch, searchMatcher, entryRanker, catalogResults, readCatalogState, catalogQuery,
-    validateSettings, generateCommands };
+    validateSettings, generateCommands, readIds, writeIds, rememberScript, toggleFavorite,
+    exportFavorites, importFavorites, quickMatches };
 } else {
   initCatalogReturn();
   if (typeof nodvardScripts !== "undefined") {
-    initCatalog(nodvardScripts);
+    const updateStar = initLibrary(nodvardScripts);
+    initCatalog(nodvardScripts, updateStar);
+    initQuickSearch(nodvardScripts);
     initGenerator(nodvardScripts);
+    initShare();
   }
 }

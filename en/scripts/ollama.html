@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/ollama.html">
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:site_name" content="Nodvard Scripts">
 <meta property="og:title" content="Ollama + Open WebUI | Nodvard Scripts">
 <meta property="og:description" content="Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration. Command, requirements, ports and checksum.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/ollama.html">
@@ -28,73 +28,115 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=ux3">
+<link rel="stylesheet" href="../../assets/site.css?v=0150d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"AI","item":"https://nodvard.com/en/scripts/kategorie/ki.html"},{"@type":"ListItem","position":4,"name":"Ollama + Open WebUI","item":"https://nodvard.com/en/scripts/ollama.html"}]}</script>
+<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/scripts.css?v=design1">
+<script>document.documentElement.classList.add("scripts-js")</script>
+<link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
+<script src="/en/scripts/index-data.js?v=design1" defer></script>
+<script src="/assets/scripts.js?v=design1" defer></script>
 </head>
-<body>
+<body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
-    <a class="mobile-scripts" href="../scripts/">Scripts</a>
-    <details class="mobile-menu">
-      <summary>Menu</summary>
-      <nav aria-label="Main menu"><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../scripts/generator.html">Script generator</a></li><li><a href="../scripts/docs/">Script docs</a></li><li><a class="lang" href="../../scripts/ollama.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
-    </details>
-    <a class="lang" href="../../scripts/ollama.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
+<header class="scripts-header">
+  <div class="wrap scripts-header-inner">
+    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/" aria-current="page">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Community</a></li></ul></nav>
+    <div class="scripts-header-actions">
+      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
+      <a class="scripts-action scripts-lang" href="../../scripts/ollama.html" lang="de" hreflang="de"
+         aria-label="Deutsch">DE</a>
+      <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
+    </div>
   </div>
 </header>
-<main id="content">
-<div class="wrap script-detail">
-  <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li><li><a href="./einreichen.html">Contribute</a></li></ul></nav>
-  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Nodvard Scripts</a></li><li><a href="kategorie/ki.html">AI</a></li><li aria-current="page">Ollama + Open WebUI</li></ol></nav>
-  <header class="page-head">
-    <p class="script-back"><a href="./" data-catalog-back>← Back to catalog</a></p>
-    <h1>Ollama + Open WebUI</h1>
-    <div class="script-test-summary"><dl class="script-facts"><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd>Proxmox VE</dd></div><div><dt>Resource defaults</dt><dd>4 cores, 8 GiB RAM, 40 GiB disk</dd></div><div><dt>Images</dt><dd><code>ghcr.io/open-webui/open-webui:v0.13.5-slim</code><br><code>ollama/ollama:0.40.19</code></dd></div></dl></div>
-    <p class="lead">Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration.</p>
-    <div class="script-detail-tools"><p class="script-badges"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg> <span class="script-badge">LXC</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p><a class="btn btn-main" href="generator.html?skript=ollama">Customize in the generator</a></div>
-  </header>
-  <div class="prose docs">
-    <h2>Before you start</h2>
-    <p><strong>Run as root in the shell of the Proxmox node.</strong> Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
-    <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul>
-    <div class="script-actions">
-
-      <div class="cmd">
-      <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-ollama-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-ollama-download">curl -fsSL -o ollama.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/ollama.sh</code></pre>
+<dialog class="scripts-dialog scripts-quick" id="scripts-quick-search" aria-labelledby="scripts-quick-heading"
+        data-empty="No matching scripts."
+        data-prefix="/en/scripts/" data-count="{n} results">
+  <header>
+    <div class="scripts-quick-input"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg>
+      <h2 id="scripts-quick-heading" class="sr">Quick search</h2>
+      <label class="sr" for="scripts-quick-input">App, task or port</label>
+      <input id="scripts-quick-input" type="search" placeholder="App, task or port" autocomplete="off" autofocus>
     </div>
-      <h3>Check the file</h3>
-      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/ollama.sh">View script</a></p>
-      <div class="cmd">
+    <form method="dialog"><button class="scripts-action" aria-label="Close search"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form>
+  </header>
+  <p class="sr" data-quick-status role="status"></p>
+  <ul data-quick-results aria-label="Search results"></ul>
+  <p data-quick-empty hidden></p>
+  <p class="scripts-quick-hint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open</p>
+</dialog>
+<main id="content">
+<div class="wrap script-detail" data-detail="ollama">
+  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./" data-catalog-back>Nodvard Scripts</a></li><li><a href="kategorie/ki.html">AI</a></li><li aria-current="page">Ollama + Open WebUI</li></ol></nav>
+  <header class="scripts-detail-head">
+    <span class="script-app-logo"><img src="/assets/scripts/logos/ollama.svg" width="72" height="72" alt="" loading="eager" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg></span>
+    <div class="scripts-detail-title">
+      <h1>Ollama + Open WebUI</h1>
+      <p class="script-badges"><span class="script-badge">LXC</span>
+        <span class="script-badge">amd64 (tested), arm64 not yet tested</span>
+        <span class="script-badge scripts-test-badge"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#check"></use></svg> Tested on <time datetime="2026-11-29">29 November 2026</time></span></p>
+    </div>
+    <div class="scripts-detail-actions">
+      <a class="scripts-action" href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+Ollama+%2B+Open+WebUI&amp;body=Script%3A+ollama%0AGuide%3A+https%3A%2F%2Fnodvard.com%2Fen%2Fscripts%2Follama.html%0A%0AWhat+happened%3F%0A%0ASteps+to+reproduce%0A%0AProxmox+or+Docker+version%0A"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#issue"></use></svg> Report a problem</a>
+      <button class="scripts-action scripts-star" type="button" data-favorite="ollama" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
+      <button type="button" class="scripts-action" data-share data-copied="Link copied."
+        aria-label="Share" title="Share" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#share"></use></svg></button>
+      <span role="status" data-share-status></span>
+    </div>
+  </header>
+  <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#about">About</a></li><li><a href="#install">Install</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Changes</a></li></ul></nav>
+  <div class="scripts-detail-layout">
+    <div class="prose docs scripts-detail-main">
+      <section class="scripts-detail-panel" id="about">
+        <h2>About</h2>
+        <p>Ollama downloads and runs language models locally. Open WebUI provides the chat interface and connects to Ollama over the internal Compose network. Available memory determines how large a model you can load.</p>
+
+      </section>
+      <section class="scripts-detail-panel" id="install">
+        <header class="scripts-install-head"><h2>Install</h2><a class="scripts-action scripts-primary" href="generator.html?skript=ollama"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Customize in the generator</a></header>
+        <p><strong>Run as root in the shell of the Proxmox node.</strong> Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
+        <details class="scripts-requirements"><summary>Requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
+        <ol class="scripts-install-steps" role="list">
+          <li><h3>Download</h3>
+            <div class="cmd">
+      <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-ollama-download">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-ollama-download">curl -fsSL -o ollama.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/ollama.sh</code></pre>
+    </div></li>
+          <li><h3>Review and verify</h3>
+            <div class="cmd">
       <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-ollama-review">Copy</button></div>
       <pre tabindex="0"><code id="cmd-ollama-review">less ollama.sh</code></pre>
-    </div>
-      <div class="cmd">
+    </div><div class="cmd">
       <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-ollama-verify">Copy</button></div>
       <pre tabindex="0"><code id="cmd-ollama-verify">sha256sum ollama.sh</code></pre>
     </div>
-      <div class="cmd">
+            <div class="cmd">
       <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-ollama-sha">Copy</button></div>
       <pre tabindex="0"><code id="cmd-ollama-sha">030418ad04a1499de9e1becd7f61e5706beca27bf83f8d42a0c92773463417ce</code></pre>
-    </div>
-      <div class="cmd">
+    </div></li>
+          <li><h3>Preview</h3><div class="cmd">
       <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-ollama-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-ollama-dry">NS_DRY_RUN=1 bash ollama.sh</code></pre>
-    </div>
-      <div class="cmd">
+    </div></li>
+          <li><h3>Start</h3><div class="cmd">
       <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-ollama-start">Copy</button></div>
       <pre tabindex="0"><code id="cmd-ollama-start">bash ollama.sh</code></pre>
-    </div>
-    </div>
-    <h2>At a glance</h2>
-    <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
-    <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:8080/health</code>. Create the first admin account and load a model that fits in RAM. Ollama uses the CPU. Using a GPU requires passing through the device in Proxmox and configuring Docker.</p>
-    <p><a href="https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/">Documentation</a></p>
+    </div></li>
+        </ol>
+      </section>
 
-    <h2>How the script works</h2>
+      <section class="scripts-detail-panel scripts-outcome">
+        <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:8080/health</code>. Create the first admin account and load a model that fits in RAM. Ollama uses the CPU. Using a GPU requires passing through the device in Proxmox and configuring Docker.</p>
+      </section>
+      <section class="scripts-detail-panel" id="details">
+        <h2>Test details</h2>
+        <dl class="script-facts"><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd>Proxmox VE</dd></div><div><dt>Resource defaults</dt><dd>4 cores, 8 GiB RAM, 40 GiB disk</dd></div><div><dt>Images</dt><dd><code>ghcr.io/open-webui/open-webui:v0.13.5-slim</code><br><code>ollama/ollama:0.40.19</code></dd></div></dl>
+        <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div></dl>
+        <details class="scripts-requirements"><summary>How the script works</summary>    <h2>How the script works</h2>
     <ul>
       <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
       <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
@@ -105,9 +147,20 @@
       <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
+</details>
+        <p><a href="docs/#how-it-works">LXC installer docs</a></p>
+      </section>
+      <section class="scripts-detail-panel scripts-changes" id="changes">
+        <h2>Changes</h2>
+        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c">0a7077bc3193 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+      </section>
 
-    <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
-
+    </div>
+    <aside class="scripts-detail-aside" aria-label="Script facts">
+      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h2><dl class="script-facts"><div><dt>Latest version</dt><dd>Ollama <a href="https://github.com/ollama/ollama/releases/tag/v0.40.19">v0.40.19 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><br>Open WebUI <a href="https://github.com/open-webui/open-webui/releases/tag/v0.13.5">v0.13.5 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>MIT (Ollama) / Open WebUI License</dd></div><div><dt>Website</dt><dd><a href="https://ollama.com/">ollama.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://docs.openwebui.com/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/ollama/ollama">ollama/ollama <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="188.5k GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 188.5k</span></dd></div><div><dt>Web interface</dt><dd><a href="https://github.com/open-webui/open-webui">Open WebUI <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl></section>
+      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h2><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/ki.html">AI</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/ollama.sh">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">030418ad04a1499de9e1becd7f61e5706beca27bf83f8d42a0c92773463417ce</code></dd></div></dl></section>
+      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h2><dl class="script-facts"><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>amd64 (tested), arm64 not yet tested</dd></div><div><dt>CPU cores</dt><dd>4</dd></div><div><dt>RAM</dt><dd>8192 MiB</dd></div><div><dt>Disk</dt><dd>40 GiB</dd></div></dl></section>
+    </aside>
   </div>
 </div>
 </main>
@@ -119,6 +172,5 @@
 </footer>
 
 <script src="../../assets/copy.js" defer></script>
-<script src="../../assets/scripts.js?v=ux3" defer></script>
 </body>
 </html>
