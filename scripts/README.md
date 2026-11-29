@@ -26,6 +26,14 @@ Ohne Netzwerkinformationen nutzt der Installer DHCP. Für eine feste Adresse set
 NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 bash pihole.sh
 ```
 
+## Einstellungen für einzelne Apps
+
+- **Ollama und Open WebUI** laufen im selben Compose-Projekt. Die Weboberfläche ist auf Port 8080 erreichbar und spricht Ollama intern an. Wähle ein Modell passend zum verfügbaren RAM. Für GPU-Betrieb müssen Proxmox und Docker Zugriff auf die GPU erhalten.
+- **qBittorrent** nutzt standardmäßig Port 8080 für die Weboberfläche. Mit `NS_QBITTORRENT_WEBUI_PORT=9080 bash qbittorrent.sh` setzt du den Webport auf 9080. BitTorrent nutzt Port 6881 für TCP und UDP.
+- **Kopia** startet mit HTTPS und einem selbstsignierten Zertifikat. Das Repository unter `/opt/kopia/repository` liegt zunächst auf der Containerplatte. Für Backups bei Ausfall dieser Platte brauchst du einen separaten Datenträger oder ein externes Repository.
+- **Minecraft** erfordert eine ausdrückliche Zustimmung. Lies die [Minecraft-EULA](https://www.minecraft.net/eula) und starte bei Zustimmung mit `NS_MINECRAFT_EULA=true bash minecraft.sh`. Die Abfrage gilt auch für den Trockenlauf.
+- **Traefik** bindet das Dashboard im LXC an `127.0.0.1:8080`. Prüfe es im Container mit `curl http://127.0.0.1:8080/dashboard/`. Weitere Router legst du als Dateien unter `/opt/traefik/dynamic/` ab.
+
 ## Prüfen und veröffentlichen
 
 ```bash

@@ -59,17 +59,17 @@ bash forgejo.sh</code></pre>
     <p>With <code>NS_DRY_RUN=1</code> in front of the last command the script only prints the planned commands.</p>
     <p><a href="https://nodvard.com/scripts/ct/forgejo.sh">View script</a></p>
     <h2>Requirements</h2>
-    <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP</li></ul>
+    <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with DHCP or a static IPv4 address</li></ul>
     <h2>At a glance</h2>
-    <div class="tablewrap"><table><tr><th scope="row">Category</th><td>Development</td></tr><tr><th scope="row">Ports</th><td>Web 3000 (TCP), SSH 2222 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 2 GiB RAM, 20 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>codeberg.org/forgejo/forgejo</code> 17.0.2 (<a href="https://forgejo.org/docs/latest/admin/installation/docker/">official documentation</a>)</td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>af2b8a019f41c00cbd9a7987009827b595c331354fcecee8b3b4cb8560dca944</code></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></table></div>
+    <div class="tablewrap"><table><tr><th scope="row">Category</th><td>Development</td></tr><tr><th scope="row">Ports</th><td>Web 3000 (TCP), SSH 2222 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 2 GiB RAM, 20 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>codeberg.org/forgejo/forgejo</code> 17.0.2 (<a href="https://forgejo.org/docs/latest/admin/installation/docker/">official documentation</a>)</td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>c715f6fa4702126c9838b86fe19bb73f2e912083a3f491eba0f58a03820b14a6</code></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></table></div>
     <h2>How the script works</h2>
     <ul>
       <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
       <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
       <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
       <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
-      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/forgejo/compose.yml</code> with the official image in a fixed version and starts it.</li>
-      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>It waits for DNS in the container, installs Docker and Docker Compose from the Debian packages, writes <code>/opt/forgejo/compose.yml</code> with fixed image versions and starts the services.</li>
+      <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
     <p><a href="./">Back to all scripts</a></p>

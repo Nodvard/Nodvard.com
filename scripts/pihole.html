@@ -60,17 +60,17 @@ bash pihole.sh</code></pre>
     <p>Mit <code>NS_DRY_RUN=1</code> vor dem letzten Befehl zeigt das Skript nur die geplanten Befehle.</p>
     <p><a href="https://nodvard.com/scripts/ct/pihole.sh">Skript ansehen</a></p>
     <h2>Anforderungen</h2>
-    <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP</li></ul>
+    <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit DHCP oder statischer IPv4-Adresse</li></ul>
     <h2>Auf einen Blick</h2>
-    <div class="tablewrap"><table><tr><th scope="row">Kategorie</th><td>Netzwerk</td></tr><tr><th scope="row">Ports</th><td>DNS 53 (TCP, UDP), Web 80 (TCP)</td></tr><tr><th scope="row">Vorgaben</th><td>1 Kerne, 1 GiB RAM, 8 GiB Platte</td></tr><tr><th scope="row">Image</th><td><code>pihole/pihole</code> 2026.11.0 (<a href="https://docs.pi-hole.net/docker/">offizielle Dokumentation</a>)</td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>8accd9da22b39426d4e4c2964a243669fdd36120413c57ce3a6c6c1f3eed0fd2</code></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></table></div>
+    <div class="tablewrap"><table><tr><th scope="row">Kategorie</th><td>Netzwerk</td></tr><tr><th scope="row">Ports</th><td>DNS 53 (TCP, UDP), Web 80 (TCP)</td></tr><tr><th scope="row">Vorgaben</th><td>1 Kerne, 1 GiB RAM, 8 GiB Platte</td></tr><tr><th scope="row">Image</th><td><code>pihole/pihole</code> 2026.11.0 (<a href="https://docs.pi-hole.net/docker/">offizielle Dokumentation</a>)</td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>f7428902aadf886e5a43dec622476006df393da27a863363c216a07abdf8ced0</code></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></table></div>
     <h2>So arbeitet das Skript</h2>
     <ul>
       <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
       <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
       <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
       <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
-      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/pihole/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
-      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Es wartet im Container auf DNS, installiert Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/pihole/compose.yml</code> mit festen Image-Versionen und startet die Dienste.</li>
+      <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
     <p><a href="./">Zurück zu allen Skripten</a></p>

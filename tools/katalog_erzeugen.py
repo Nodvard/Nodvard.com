@@ -12,7 +12,11 @@ R = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 BASE = "https://nodvard.com/"
 KATEGORIEN = {
     "netzwerk": ("Netzwerk", "Networking"), "sicherheit": ("Sicherheit", "Security"), "ueberwachung": ("Überwachung", "Monitoring"),
-    "medien": ("Medien", "Media"), "smart-home": ("Smart Home", "Smart home"), "entwicklung": ("Entwicklung", "Development"),
+    "medien": ("Medien", "Media"), "smart-home": ("Smart Home", "Smart home"),
+    "dashboards": ("Dashboards", "Dashboards"), "dateien": ("Dateien", "Files"), "dokumente": ("Dokumente", "Documents"),
+    "entwicklung": ("Entwicklung", "Development"), "ki": ("KI", "AI"), "downloads": ("Downloads", "Downloads"),
+    "backup": ("Backup", "Backup"), "datenbank": ("Datenbanken", "Databases"),
+    "spieleserver": ("Spieleserver", "Game servers"), "proxy": ("Proxy", "Proxy"),
     "nodvard": ("Nodvard", "Nodvard"),
 }
 MONATE_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -64,9 +68,12 @@ def vervollstaendigen(e):
         e["ansehen"] = "https://nodvard.com" + sk
         e["trockenlauf"] = "NS_DRY_RUN=1"
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
-                                 "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP"]
+                                 "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit DHCP oder statischer IPv4-Adresse"]
         e["anforderungen_en"] = ["Proxmox VE, as root in the shell of the node", "Internet access of the node",
-                                 "Active storage for Debian 13 templates and for containers", "Network bridge with IPv4 DHCP"]
+                                 "Active storage for Debian 13 templates and for containers", "Network bridge with DHCP or a static IPv4 address"]
+        if sid == "minecraft":
+            e["anforderungen_de"].append("Minecraft-EULA lesen und bei Zustimmung den letzten Befehl mit NS_MINECRAFT_EULA=true starten")
+            e["anforderungen_en"].append("Read the Minecraft EULA and prefix the final command with NS_MINECRAFT_EULA=true if you accept it")
     else:
         so = SONDER[sid]
         e["ansehen"] = sk
@@ -156,7 +163,8 @@ def karte(e, en):
     vt = vorgaben_text(e, en)
     if vt:
         meta.append(vt)
-    suche = " ".join([name, beschr, kat, e.get("image", ""), ports]).lower()
+    images = [e.get("image", ""), *(info["image"] for info in e.get("nebenimages", []))]
+    suche = " ".join([name, beschr, kat, *images, ports]).lower()
     getest = datum(e["getestet"], en)
     return f"""    <article class="script-card" data-kat="{esc(e['kategorie'])}" data-suche="{esc(suche)}">
       <p class="script-kat">{esc(kat)}</p>
@@ -246,7 +254,9 @@ def detail(e, en):
     if e.get("image"):
         ver = f" {esc(e['version'])}" if e.get("version") else ((" (veröffentlichte Version, wird beim Installieren ermittelt)" if not en else " (published version, determined during installation)") if e["id"] == "deck-lxc" else "")
         link = f' (<a href="{esc(e["quelle"])}">{"official documentation" if en else "offizielle Dokumentation"}</a>)' if e.get("quelle") else ""
-        rows.append(("Image", f"<code>{esc(e['image'])}</code>{ver}{link}"))
+        images = [f"<code>{esc(e['image'])}</code>{ver}{link}"]
+        images += [f"<code>{esc(info['image'])}:{esc(info['version'])}</code>" for info in e.get("nebenimages", [])]
+        rows.append(("Images" if len(images) > 1 else "Image", "<br>".join(images)))
     rows.append((("SHA-256 of the file" if en else "SHA-256 der Datei"), f"<code>{esc(e['sha256'])}</code>"))
     rows.append((("Last real test" if en else "Letzter Echttest"), f'<time datetime="{e["getestet"]}">{datum(e["getestet"], en)}</time>'))
     tabelle = "<div class=\"tablewrap\"><table>" + "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in rows) + "</table></div>"
@@ -262,8 +272,8 @@ def detail(e, en):
       <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
       <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
       <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
-      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with the official image in a fixed version and starts it.</li>
-      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>It waits for DNS in the container, installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with fixed image versions and starts the services.</li>
+      <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
 """ if en else """    <h2>So arbeitet das Skript</h2>
@@ -272,8 +282,8 @@ def detail(e, en):
       <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
       <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
       <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
-      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
-      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Es wartet im Container auf DNS, installiert Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit festen Image-Versionen und startet die Dienste.</li>
+      <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
 """) % sid

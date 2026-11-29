@@ -54,6 +54,7 @@ run_app() {
   : > "$NS_TEST_LOG"
   env NS_TEST_LIB="$scratch/lxc.sh" NS_DRY_RUN=1 NS_REMOVE_ON_ERROR=0 \
     NS_IP= NS_GATEWAY= NS_DNS= NS_LXC_LIB= NS_CTID=123 NS_HOSTNAME='test-app.lan' NS_TEMPLATE_STORAGE=local NS_STORAGE=local-lvm \
+    NS_QBITTORRENT_WEBUI_PORT= NS_MINECRAFT_EULA=true \
     NS_CORES=2 NS_MEMORY=2048 NS_DISK=16 NS_BRIDGE=vmbr0 "$@" \
     bash "$script" </dev/null >"$out" 2>"$err"
 }
@@ -151,6 +152,29 @@ assert_has "$out" '/opt/pihole'
 assert_lacks "$NS_TEST_LOG" 'pct destroy'
 cases=$((cases + 1))
 
+# Führe den Anfang des echten Gastbefehls mit verzögertem DNS und ohne DNS aus.
+sed '/^systemctl /,$d' "$scratch/install" > "$scratch/pakete.sh"
+mkdir "$scratch/gast"
+for command in timeout runuser sleep apt-get; do
+  cp -- "$root/tests/proxmox-attrappe.sh" "$scratch/gast/$command"
+  chmod +x "$scratch/gast/$command"
+done
+: > "$NS_TEST_LOG"
+PATH="$scratch/gast:$PATH" bash "$scratch/pakete.sh" >"$out" 2>"$err" || fail 'Verzögerte DNS-Auflösung'
+expected=$'timeout 60s\nrunuser -u\nsleep 2\nrunuser -u\napt-get -o\napt-get -o'
+[[ $(cat "$NS_TEST_LOG") == "$expected" ]] || fail 'DNS muss vor beiden APT-Aufrufen funktionieren'
+assert_has "$scratch/apt" 'update'
+assert_has "$scratch/apt" 'install -y ca-certificates curl docker.io docker-compose'
+cases=$((cases + 1))
+
+: > "$NS_TEST_LOG"
+if PATH="$scratch/gast:$PATH" NS_TEST_DNS_OFFLINE=1 bash "$scratch/pakete.sh" >"$out" 2>"$err"; then
+  fail 'DNS-Zeitüberschreitung muss abbrechen'
+fi
+assert_has "$err" 'deb.debian.org innerhalb von 60 Sekunden'
+assert_lacks "$NS_TEST_LOG" 'apt-get'
+cases=$((cases + 1))
+
 expect_error "$fixture" 'konnte nicht installiert' NS_DRY_RUN=0 NS_REMOVE_ON_ERROR=1 NS_TEST_INSTALL_FAILS=1
 [[ $(tail -n 2 "$NS_TEST_LOG") == $'pct stop\npct destroy' ]] || fail 'Aufräumen bei Installationsfehler'
 assert_has "$err" 'wurde entfernt'
@@ -210,7 +234,7 @@ expect_error "$root/ct/pihole.sh" 'SHA-256-Prüfsumme' NS_LXC_LIB="$scratch/fals
 [[ ! -s $NS_TEST_LOG && ! -e "$scratch/fremder-code" ]] || fail 'Falsche lokale Bibliothek'
 cases=$((cases + 1))
 
-for app in homepage paperless-ngx nextcloud grafana prometheus mosquitto node-red; do
+for app in homepage paperless-ngx nextcloud grafana prometheus mosquitto node-red qbittorrent kopia postgres mariadb traefik; do
   run_app "$scratch/$app.sh" NS_DRY_RUN=0 || fail "Simulierte Installation für $app"
   [[ -s "$scratch/setup" ]] || fail "Fehlender Einrichtungsschritt für $app"
   bash -n "$scratch/setup" || fail "Bash-Syntax der Einrichtung für $app"
@@ -218,5 +242,26 @@ for app in homepage paperless-ngx nextcloud grafana prometheus mosquitto node-re
   assert_has "$scratch/hostname" 'test-app.lan'
   cases=$((cases + 1))
 done
+
+expect_error "$scratch/minecraft.sh" 'NS_MINECRAFT_EULA=true' NS_MINECRAFT_EULA=
+[[ ! -s $NS_TEST_LOG ]] || fail 'Der Abbruch wegen der EULA muss vor dem Laden der Bibliothek erfolgen'
+expect_error "$scratch/minecraft.sh" 'NS_MINECRAFT_EULA=true' NS_MINECRAFT_EULA=TRUE
+[[ ! -s $NS_TEST_LOG ]] || fail 'Die EULA verlangt die ausdrücklich gesetzte Zeichenfolge true'
+
+run_app "$scratch/qbittorrent.sh" NS_DRY_RUN=0 NS_QBITTORRENT_WEBUI_PORT=9080 || fail 'Eigener qBittorrent-Webport'
+assert_has "$scratch/compose.yml" '"9080:9080"'
+assert_has "$scratch/compose.yml" 'WEBUI_PORT: "9080"'
+assert_has "$out" 'http://192.0.2.10:9080/'
+cases=$((cases + 1))
+for port in 0 08080 6881 65536 '8080:8080'; do
+  expect_error "$scratch/qbittorrent.sh" 'NS_QBITTORRENT_WEBUI_PORT muss' NS_QBITTORRENT_WEBUI_PORT="$port"
+  [[ ! -s $NS_TEST_LOG ]] || fail 'Ein ungültiger Webport muss vor dem Laden der Bibliothek abbrechen'
+done
+
+run_app "$scratch/traefik.sh" NS_DRY_RUN=0 || fail 'Traefik-Installation'
+assert_has "$scratch/compose.yml" '--entrypoints.dashboard.address=127.0.0.1:8080'
+assert_lacks "$scratch/compose.yml" 'api.insecure'
+assert_has "$out" 'http://127.0.0.1:8080/dashboard/'
+cases=$((cases + 1))
 
 printf '%s Testfälle bestanden.\n' "$cases"

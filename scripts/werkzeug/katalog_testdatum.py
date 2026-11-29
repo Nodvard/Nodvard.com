@@ -20,12 +20,18 @@ def aktualisieren(wurzel, ergebnis):
     for test in ergebnis["apps"]:
         if (test.get("bestanden") is not True or test.get("status") != "ok"
                 or type(test.get("install_rc")) is not int or test["install_rc"] != 0
-                or not http_ok(test.get("http")) or not http_ok(test.get("http_nach_neustart"))
                 or test.get("neustart") is not True or test.get("aufgeraeumt") is not True):
             continue
         app = test["id"]
         eintrag = lokal.get(app)
+        protokoll = test.get("protokoll", "http")
+        if protokoll == "tcp":
+            if test.get("tcp") is not True or test.get("tcp_nach_neustart") is not True:
+                continue
+        elif protokoll not in {"http", "https"} or not (http_ok(test.get("http")) and http_ok(test.get("http_nach_neustart"))):
+            continue
         if (not eintrag or test.get("sha256") != eintrag["sha256"]
+                or protokoll != eintrag["echttest"].get("protokoll", "http")
                 or eintrag["sha256"] != sha256((wurzel / installer(eintrag)).read_bytes())
                 or test.get("lib_sha256") != lib_hash or eintrag["lib_sha256"] != lib_hash):
             uebersprungen.append(app)

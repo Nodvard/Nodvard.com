@@ -9,6 +9,7 @@ export NS_TEST_PYTHON=${NS_TEST_PYTHON:-$(command -v python3)}
 export NS_TEST_STATE="$scratch/zustand"
 export PATH="$scratch/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
+unset NS_IP NS_GATEWAY NS_DNS NS_QBITTORRENT_WEBUI_PORT
 
 for command in pct pvesh curl timeout sleep flock; do
   cp "$root/tests/echttest-attrappe.sh" "$scratch/bin/$command"
@@ -38,8 +39,15 @@ pruefen() {
   if [[ $fall == belegt ]]; then
     printf 'hostname: anderer-dienst\n' > "$NS_TEST_STATE/ct"
   fi
-  ergebnis=$(NS_TEST_CASE="$fall" NS_IP=10.0.0.2/24 NS_GATEWAY=10.0.0.1 NS_DNS=10.0.0.1 \
-    bash "$anwendung" "$scratch/ergebnisse" "$@") || rc=$?
+  ergebnis=$(
+    if [[ $fall == statisch ]]; then
+      export NS_IP=10.0.0.2/24 NS_GATEWAY=10.0.0.1 NS_DNS=10.0.0.53
+    fi
+    if [[ $fall == webport ]]; then
+      export NS_QBITTORRENT_WEBUI_PORT=9080
+    fi
+    NS_TEST_CASE="$fall" bash "$anwendung" "$scratch/ergebnisse" "$@"
+  ) || rc=$?
   [[ $rc == "$erwartet" ]]
   python3 -B - "$ergebnis" "$fall" <<'PY'
 import json
@@ -54,15 +62,26 @@ if case == "ok":
     assert [e["id"] for e in apps] == ["pihole", "mosquitto"]
     assert [(e["http"], e["http_nach_neustart"]) for e in apps] == [(302, 401), (200, 200)]
     assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
+elif case == "statisch":
+    assert len(apps) == 1 and apps[0]["bestanden"]
+elif case == "protokolle":
+    kopia, postgres = apps
+    assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
+    assert kopia["protokoll"] == "https" and (kopia["http"], kopia["http_nach_neustart"]) == (401, 401)
+    assert postgres["protokoll"] == "tcp" and postgres["tcp"] and postgres["tcp_nach_neustart"]
+elif case == "webport":
+    assert len(apps) == 1 and apps[0]["bestanden"]
 else:
     assert len(apps) == 1 and not apps[0]["bestanden"]
     expected = dict(belegt="ct_id_nicht_verfuegbar", fremd="aufraeumen",
                     install="installation", http="http", http2="http_nach_neustart",
-                    reboot="neustart", cleanup="aufraeumen")
+                    reboot="neustart", cleanup="aufraeumen", tcp2="tcp_nach_neustart")
     assert apps[0]["status"] == expected[case]
     assert apps[0]["aufgeraeumt"] == (case not in {"belegt", "fremd", "cleanup"})
     if case == "install":
         assert apps[0]["install_rc"] == 124
+    if case == "tcp2":
+        assert apps[0]["tcp"] and not apps[0]["tcp_nach_neustart"]
 PY
   case "$fall" in
     belegt|fremd)
@@ -76,6 +95,10 @@ PY
 }
 
 pruefen ok 0 pihole mosquitto
+pruefen statisch 0 pihole
+pruefen protokolle 0 kopia postgres
+pruefen tcp2 1 postgres
+pruefen webport 0 qbittorrent
 for test in belegt fremd install http http2 reboot cleanup; do
   pruefen "$test" 1 pihole
 done

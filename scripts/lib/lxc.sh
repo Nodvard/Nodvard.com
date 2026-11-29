@@ -191,8 +191,12 @@ ns_start_app() {
   command=$(cat <<'INSTALL'
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive TMPDIR=/tmp LC_ALL=C.UTF-8 LANG=C.UTF-8
-apt-get update
-apt-get install -y ca-certificates curl docker.io docker-compose
+if ! timeout 60s bash -c 'until runuser -u _apt -- getent ahostsv4 deb.debian.org >/dev/null 2>&1; do sleep 2; done'; then
+  printf 'Fehler: Im Container konnte _apt deb.debian.org innerhalb von 60 Sekunden nicht per DNS auflösen. Prüfe Gateway und Nameserver.\n' >&2
+  exit 1
+fi
+apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update
+apt-get -o Acquire::Retries=3 install -y ca-certificates curl docker.io docker-compose
 systemctl enable --now docker
 install -d -m 0750 "/opt/$1"
 cd "/opt/$1"
@@ -252,7 +256,7 @@ ns_install() {
   if [[ $NS_DRY_RUN == 1 ]]; then
     printf 'Trockenlauf beendet. Proxmox und die Container wurden nicht verändert.\n'
   else
-    printf '%s (CT %s) – Adresse: %s://%s:%s%s\n' "$app_name" "$NS_CTID" "${app_scheme:-http}" "$address" "$app_port" "${app_path-/}"
+    printf '%s (CT %s) – Adresse: %s://%s:%s%s\n' "$app_name" "$NS_CTID" "${app_scheme:-http}" "${app_host:-$address}" "$app_port" "${app_path-/}"
     printf '%s\n' "$app_first_step"
     printf 'Container öffnen: pct enter %s\nCompose-Verzeichnis: /opt/%s\n' "$NS_CTID" "$app_id"
   fi

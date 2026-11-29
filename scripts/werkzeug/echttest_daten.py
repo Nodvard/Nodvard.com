@@ -40,20 +40,23 @@ def plan_erstellen(wurzel, lauf, ids):
         if skript_hash != eintrag["sha256"] or lib_hash != eintrag["lib_sha256"]:
             raise ValueError(f"{app}: Prüfsumme passt nicht zum Katalog")
         test = eintrag["echttest"]
-        port, pfad = test["port"], test["pfad"]
+        protokoll = test.get("protokoll", "http")
+        port = test["port"]
+        pfad = "/" if protokoll == "tcp" else test["pfad"]
         ziel = test.get("ziel", "eth0")
         if (type(port) is not int or not 0 < port < 65536
                 or not any(p["port"] == port and p["protokoll"] == "tcp" for p in eintrag["ports"])
                 or not re.fullmatch(r"/[A-Za-z0-9._~/-]*", pfad)
-                or ziel not in {"eth0", "loopback"}):
-            raise ValueError(f"{app}: Ungültiger HTTP-Test im Katalog")
+                or ziel not in {"eth0", "loopback"}
+                or protokoll not in {"http", "https", "tcp"}):
+            raise ValueError(f"{app}: Ungültiger Diensttest im Katalog")
         vorgaben = [eintrag["vorgaben"][k] for k in ("cores", "memory", "disk")]
         if any(type(wert) is not int or wert < 1 for wert in vorgaben):
             raise ValueError(f"{app}: Ungültige Ressourcenvorgaben")
         (kopien / f"{app}.sh").write_bytes(daten)
-        werte = (app, *vorgaben, port, pfad, ziel, skript_hash, lib_hash)
+        werte = (app, *vorgaben, port, pfad, ziel, skript_hash, lib_hash, protokoll)
         zeilen.append("\t".join(map(str, werte)))
-    (lauf / "plan.tsv").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
+    atomar_schreiben(lauf / "plan.tsv", "\n".join(zeilen) + "\n")
 
 
 def http_ok(code):
@@ -63,21 +66,24 @@ def http_ok(code):
 def ergebnis_speichern(lauf, ct, zeile):
     pfad = lauf / "ergebnis.json"
     ergebnis = lesen(pfad) if pfad.exists() else {"schema": 1, "ctid": ct, "apps": []}
-    app, script, lib, rc, vorher, nachher, reboot, cleanup, dauer, status = zeile
+    app, script, lib, rc, vorher, nachher, reboot, cleanup, dauer, status, protokoll = zeile
     eintrag = {
         "id": app,
         "datum": datetime.now(timezone.utc).date().isoformat(),
         "sha256": script,
         "lib_sha256": lib,
         "install_rc": int(rc),
-        "http": int(vorher),
-        "http_nach_neustart": int(nachher),
+        "protokoll": protokoll,
         "neustart": reboot == "1",
         "aufgeraeumt": cleanup == "1",
         "dauer_sekunden": int(dauer),
         "status": status,
         "bestanden": status == "ok",
     }
+    if protokoll == "tcp":
+        eintrag.update(tcp=vorher == "1", tcp_nach_neustart=nachher == "1")
+    else:
+        eintrag.update(http=int(vorher), http_nach_neustart=int(nachher))
     ergebnis["apps"].append(eintrag)
     atomar_schreiben(pfad, json.dumps(ergebnis, ensure_ascii=False, indent=2) + "\n")
 
@@ -91,7 +97,7 @@ def main():
     ergebnis = sub.add_parser("ergebnis")
     ergebnis.add_argument("lauf", type=Path)
     ergebnis.add_argument("ct", type=int)
-    ergebnis.add_argument("werte", nargs=10)
+    ergebnis.add_argument("werte", nargs=11)
     args = parser.parse_args()
     try:
         if args.befehl == "plan":

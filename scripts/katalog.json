@@ -14,10 +14,10 @@
     "image": "pihole/pihole",
     "version": "2026.11.0",
     "skript": "/scripts/ct/pihole.sh",
-    "sha256": "7437ba7173d776fcae1022c89043a3ec21227a56829b1587aae498c602523db9",
+    "sha256": "f7428902aadf886e5a43dec622476006df393da27a863363c216a07abdf8ced0",
     "quelle": "https://docs.pi-hole.net/docker/",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 80, "pfad": "/admin/" }
   },
   {
@@ -35,10 +35,10 @@
     "image": "adguard/adguardhome",
     "version": "v1.0.0",
     "skript": "/scripts/ct/adguard-home.sh",
-    "sha256": "c6fea507bc4ba48a14dd1110067f5b1ccb46a4dcb1c461f823db6d7bed94943a",
+    "sha256": "019e0e3d9109c97483451dc59ee81df75a9d6e275c2fb877f55c783bedddf39a",
     "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/" }
   },
   {
@@ -54,10 +54,10 @@
     "image": "louislam/uptime-kuma",
     "version": "2.5.12",
     "skript": "/scripts/ct/uptime-kuma.sh",
-    "sha256": "9059a9c1f289c4e5beb705fc47a0956e7f65222b77e646d7a59ca452a68b1296",
+    "sha256": "589bd81e3712f8c3ef0daf504db829ac3b32353128e6b43b72d676090557069e",
     "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3001, "pfad": "/" }
   },
   {
@@ -73,10 +73,10 @@
     "image": "vaultwarden/server",
     "version": "1.37.5",
     "skript": "/scripts/ct/vaultwarden.sh",
-    "sha256": "2f7dc56f6107f14c67426a354bad2bd6a32a2de770720e206c75e12f6d5adc41",
+    "sha256": "abe905b42a0a3d97934a069d9dc6138a4fafd356e4e58decbe5f6ee85b624b07",
     "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 80, "pfad": "/" }
   },
   {
@@ -94,10 +94,10 @@
     "image": "jc21/nginx-proxy-manager",
     "version": "2.17.1",
     "skript": "/scripts/ct/nginx-proxy-manager.sh",
-    "sha256": "6ef5a0b083017df285c7d7baac33d11b669bf724b3b25bde7c54b12e6d9690ef",
+    "sha256": "eb485d6db590d1b67d52f84f2e74b2c9bee028fe8538fba16ca0bc09bf46e8ed",
     "quelle": "https://nginxproxymanager.com/setup/",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 81, "pfad": "/" }
   },
   {
@@ -113,10 +113,10 @@
     "image": "ghcr.io/jellyfin/jellyfin",
     "version": "12.4",
     "skript": "/scripts/ct/jellyfin.sh",
-    "sha256": "ccaa1a0ebf0133e5cd77496079b821ada8f7f43e338ea64df261ec7523beef4c",
+    "sha256": "b4de7e55c375d6a639562864cc833642b512564124864c9784d2184bc06775ad",
     "quelle": "https://jellyfin.org/docs/general/installation/container/",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8096, "pfad": "/" }
   },
   {
@@ -132,10 +132,10 @@
     "image": "ghcr.io/home-assistant/home-assistant",
     "version": "2026.11.3",
     "skript": "/scripts/ct/home-assistant.sh",
-    "sha256": "4022de68392fa806f896057e5695c304dda25ad6752ce74e2e32a7d7a86261b5",
+    "sha256": "793e7091d37f538d1abe9929d078b7d2562de4669103c69056049960d4ef2121",
     "quelle": "https://www.home-assistant.io/installation/linux/",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8123, "pfad": "/" }
   },
   {
@@ -152,16 +152,16 @@
     "image": "codeberg.org/forgejo/forgejo",
     "version": "17.0.2",
     "skript": "/scripts/ct/forgejo.sh",
-    "sha256": "c58eacf6ed694341424923c1879247f5851725b6fa0b88c5d0dca22812b04498",
+    "sha256": "c715f6fa4702126c9838b86fe19bb73f2e912083a3f491eba0f58a03820b14a6",
     "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
     "getestet": "2026-11-29",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/" }
   },
   {
     "id": "homepage",
     "name": "Homepage",
-    "kategorie": "entwicklung",
+    "kategorie": "dashboards",
     "typ": "lxc",
     "herkunft": "nodvard",
     "beschreibung_de": "Ein Dashboard für Links und Statusinformationen aus dem Homelab.",
@@ -173,8 +173,8 @@
     "image": "ghcr.io/gethomepage/homepage",
     "version": "v2.8.0",
     "skript": "/scripts/ct/homepage.sh",
-    "sha256": "43cd42e82bfd1524d743fbd21cd9c827a23abe823210c7ac04e51ed3ead788da",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "2e1efca05f0c8cdaeeaf73cd0599387d81a6a672b66d7b200c3618185cae1463",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/" },
     "quelle": "https://gethomepage.dev/installation/docker/",
     "getestet": null
@@ -194,8 +194,8 @@
     "image": "louislam/dockge",
     "version": "1.5.0",
     "skript": "/scripts/ct/dockge.sh",
-    "sha256": "ee8f9c98ea221c1b78d6548dc32374fda1304567b32ad97face63b3259f19c77",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "dd9c03316648bc9cf798d3282723420fe516b3ec3954bd5b938e7ffd1b93d359",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 5001, "pfad": "/" },
     "quelle": "https://github.com/louislam/dockge",
     "getestet": null
@@ -203,7 +203,7 @@
   {
     "id": "paperless-ngx",
     "name": "Paperless-ngx",
-    "kategorie": "entwicklung",
+    "kategorie": "dokumente",
     "typ": "lxc",
     "herkunft": "nodvard",
     "beschreibung_de": "Importiert, durchsucht und archiviert Dokumente mit Texterkennung.",
@@ -227,8 +227,8 @@
       }
     ],
     "skript": "/scripts/ct/paperless-ngx.sh",
-    "sha256": "61328488abbf2100c6c8c82e2c5dc93ee5e7295b151300de9250ec583a2d8397",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "c7cb038575f04620807c1a7423ac39a2ddd1f5bd63ea94aa5947fd6d1d20b3fa",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8000, "pfad": "/" },
     "quelle": "https://docs.paperless-ngx.com/setup/",
     "getestet": null
@@ -236,7 +236,7 @@
   {
     "id": "nextcloud",
     "name": "Nextcloud",
-    "kategorie": "entwicklung",
+    "kategorie": "dateien",
     "typ": "lxc",
     "herkunft": "nodvard",
     "beschreibung_de": "Synchronisiert und teilt Dateien mit einer eigenen Cloud und MariaDB.",
@@ -255,8 +255,8 @@
       }
     ],
     "skript": "/scripts/ct/nextcloud.sh",
-    "sha256": "3e1c290792866f0d0d24c6e5f748fb60d93017b9b7b9112aa07f6ae67bb35a60",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "fda2714a66d12a6be685006175972cedc95d437b08b8fa3a099f569c56ea4598",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 80, "pfad": "/status.php" },
     "quelle": "https://hub.docker.com/_/nextcloud",
     "getestet": null
@@ -264,7 +264,7 @@
   {
     "id": "syncthing",
     "name": "Syncthing",
-    "kategorie": "netzwerk",
+    "kategorie": "dateien",
     "typ": "lxc",
     "herkunft": "nodvard",
     "beschreibung_de": "Synchronisiert Ordner direkt zwischen freigegebenen Geräten.",
@@ -279,8 +279,8 @@
     "image": "syncthing/syncthing",
     "version": "2.1.7",
     "skript": "/scripts/ct/syncthing.sh",
-    "sha256": "88044ea74f17a355cf8183443228f1d2f509ac1852da850fb1deb662ba1c2a1d",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "c3f7797c8e881152d5568d85ea16c9ff52f0f72cc78368acecfaf8423853bad2",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8384, "pfad": "/" },
     "quelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
     "getestet": null
@@ -300,8 +300,8 @@
     "image": "grafana/grafana",
     "version": "13.3.2",
     "skript": "/scripts/ct/grafana.sh",
-    "sha256": "2bc401365bcfa1fc83d07eda72389d345803a2cc700ea920fb59d812cecff4dc",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "ea14c534c76e359be493f96353a1402d4784849e69c888825e8a3a88c9d02fa1",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 3000, "pfad": "/api/health" },
     "quelle": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
     "getestet": null
@@ -321,8 +321,8 @@
     "image": "prom/prometheus",
     "version": "v3.16.0",
     "skript": "/scripts/ct/prometheus.sh",
-    "sha256": "fd186fafd1c37053566a2e1f27f7676f44dee0abc2e2c1c176880738ee597a7a",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "eeb73d07a627392567649c9440e8e89c38b8ef3a7e37f481bd84f2bd22b0d58d",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 9090, "pfad": "/-/ready" },
     "quelle": "https://prometheus.io/docs/prometheus/latest/installation/",
     "getestet": null
@@ -343,8 +343,8 @@
     "version": "2.9.1",
     "versionsserie": "2",
     "skript": "/scripts/ct/influxdb.sh",
-    "sha256": "13cf34e523e235c9c9c8b8699f49e27db45f02c339cdcdd0360da2af1a1ea9cf",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "06130b4eac4819cb6c114fa0cfe460bb4fb0f985badc7146d8f272f7856a899a",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8086, "pfad": "/health" },
     "quelle": "https://docs.influxdata.com/influxdb/v2/install/",
     "getestet": null
@@ -365,8 +365,8 @@
     "image": "eclipse-mosquitto",
     "version": "2.1.4-alpine",
     "skript": "/scripts/ct/mosquitto.sh",
-    "sha256": "cde9f178f9e8b415cfcbcb20d8d7bb2e675a8fdd7a8aee111009339ac5e58364",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "3b5d6ebe5852eee9f9e076cf9760b36c7e3100ffea0f3f5d0187f723648df2e3",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 9883, "pfad": "/", "ziel": "loopback" },
     "quelle": "https://hub.docker.com/_/eclipse-mosquitto",
     "getestet": null
@@ -386,8 +386,8 @@
     "image": "nodered/node-red",
     "version": "5.0.10",
     "skript": "/scripts/ct/node-red.sh",
-    "sha256": "323e2f4c3332f1d9401961f06352ea414b6e8dd603cdfe8cc390eb0be4dcdd99",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "d79f91cdc5f3f697f7cc2441d1c0b0e486bf9d1a4f9e22ccf7a601d9169a44e1",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 1880, "pfad": "/" },
     "quelle": "https://nodered.org/docs/getting-started/docker",
     "getestet": null
@@ -407,8 +407,8 @@
     "image": "ghcr.io/koenkk/zigbee2mqtt",
     "version": "2.14.3",
     "skript": "/scripts/ct/zigbee2mqtt.sh",
-    "sha256": "462df62d004dadbbdfe5cd4c35d75ec468c8f65955478a0dfa476d42b2a8c6cc",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "8b5a520585d796798c302510e4f593fa4567dd2c17f02b069af0903a533cc543",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 8080, "pfad": "/" },
     "quelle": "https://www.zigbee2mqtt.io/guide/installation/02_docker.html",
     "getestet": null
@@ -428,8 +428,8 @@
     "image": "ghcr.io/advplyr/audiobookshelf",
     "version": "2.38.0",
     "skript": "/scripts/ct/audiobookshelf.sh",
-    "sha256": "8f9c4835719f01776189c9877e3bca2380bc247507ea7086b3112247346d58e4",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "67b17c70380c985c537279f745acacae478f382a7166626f6749d301531e946f",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 13378, "pfad": "/" },
     "quelle": "https://www.audiobookshelf.org/docs/",
     "getestet": null
@@ -449,8 +449,8 @@
     "image": "deluan/navidrome",
     "version": "0.64.2",
     "skript": "/scripts/ct/navidrome.sh",
-    "sha256": "4c2fd22e3351516fff427969325adc68060e0e0b8ed5f6de1db8439414149f90",
-    "lib_sha256": "5c929c8756c87c2dd45019e2b475bf61c07cc87c5f0514c5acdc7a18f4e88974",
+    "sha256": "61b50db231eebf74673e62aec2ce26b6db53c7e7d97e749270805a35a14f13d9",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
     "echttest": { "port": 4533, "pfad": "/" },
     "quelle": "https://www.navidrome.org/docs/installation/docker/",
     "getestet": null
@@ -505,5 +505,164 @@
     "sha256": "befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689",
     "quelle": "https://nodvard.com/dock.html",
     "getestet": "2026-11-29"
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama + Open WebUI",
+    "kategorie": "ki",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Lokaler Chat mit Ollama und Open WebUI. Modelle laufen auf der CPU. GPU-Betrieb erfordert eine separate Konfiguration.",
+    "beschreibung_en": "Local chat with Ollama and Open WebUI. Models run on the CPU. GPU acceleration requires separate configuration.",
+    "ports": [
+      { "port": 8080, "protokoll": "tcp", "dienst": "Web" }
+    ],
+    "vorgaben": { "cores": 4, "memory": 8192, "disk": 40 },
+    "image": "ghcr.io/open-webui/open-webui",
+    "version": "v0.13.5-slim",
+    "nebenimages": [
+      {
+        "image": "ollama/ollama",
+        "version": "0.40.19"
+      }
+    ],
+    "skript": "/scripts/ct/ollama.sh",
+    "sha256": "030418ad04a1499de9e1becd7f61e5706beca27bf83f8d42a0c92773463417ce",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 8080, "pfad": "/health" },
+    "quelle": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
+    "getestet": null
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "kategorie": "downloads",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "BitTorrent-Client mit Weboberfläche. Stell ihren Port mit NS_QBITTORRENT_WEBUI_PORT ein. Standard ist 8080.",
+    "beschreibung_en": "BitTorrent client with a web interface. Set its port with NS_QBITTORRENT_WEBUI_PORT. The default is 8080.",
+    "ports": [
+      { "port": 8080, "protokoll": "tcp", "dienst": "Web" },
+      { "port": 6881, "protokoll": "tcp", "dienst": "BitTorrent" },
+      { "port": 6881, "protokoll": "udp", "dienst": "BitTorrent" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 32 },
+    "image": "ghcr.io/linuxserver/qbittorrent",
+    "version": "5.3.1",
+    "skript": "/scripts/ct/qbittorrent.sh",
+    "sha256": "b93ff3394b1d768c4cdd3f83013214c9d5d9912f510fa903f441504ada8afac2",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 8080, "pfad": "/" },
+    "quelle": "https://docs.linuxserver.io/images/docker-qbittorrent/",
+    "getestet": null
+  },
+  {
+    "id": "kopia",
+    "name": "Kopia Repository Server",
+    "kategorie": "backup",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Verschlüsselte, deduplizierte Backups mit HTTPS-Weboberfläche und einem lokalen Repository.",
+    "beschreibung_en": "Encrypted, deduplicated backups with an HTTPS web interface and a local repository.",
+    "ports": [
+      { "port": 51515, "protokoll": "tcp", "dienst": "HTTPS" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 32 },
+    "image": "kopia/kopia",
+    "version": "0.23.1",
+    "skript": "/scripts/ct/kopia.sh",
+    "sha256": "b8e3c8796f1c69362432e32fd6301c712d47f4821ea3effe1c5f85abd7483642",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 51515, "pfad": "/", "protokoll": "https" },
+    "quelle": "https://kopia.io/docs/repository-server/",
+    "getestet": null
+  },
+  {
+    "id": "postgres",
+    "name": "PostgreSQL",
+    "kategorie": "datenbank",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Relationale PostgreSQL-Datenbank mit persistentem Speicher und einem generierten Startpasswort.",
+    "beschreibung_en": "Relational PostgreSQL database with persistent storage and a generated initial password.",
+    "ports": [
+      { "port": 5432, "protokoll": "tcp", "dienst": "PostgreSQL" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 16 },
+    "image": "postgres",
+    "version": "19.0",
+    "versionsserie": "19",
+    "skript": "/scripts/ct/postgres.sh",
+    "sha256": "705b86c26edccaceb19444673f590a4ecab9a5a8a12bffbac389596d8fcce4ab",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 5432, "protokoll": "tcp" },
+    "quelle": "https://hub.docker.com/_/postgres",
+    "getestet": null
+  },
+  {
+    "id": "mariadb",
+    "name": "MariaDB",
+    "kategorie": "datenbank",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Relationale MariaDB-Datenbank mit persistentem Speicher und separaten Startpasswörtern für Datenbank und Administration.",
+    "beschreibung_en": "Relational MariaDB database with persistent storage and separate initial passwords for the database and administration.",
+    "ports": [
+      { "port": 3306, "protokoll": "tcp", "dienst": "MariaDB" }
+    ],
+    "vorgaben": { "cores": 2, "memory": 2048, "disk": 16 },
+    "image": "mariadb",
+    "version": "12.3.4",
+    "versionsserie": "12.3",
+    "skript": "/scripts/ct/mariadb.sh",
+    "sha256": "7087436b097df2666947933adc2030117e55605978f46dbfbd6e0c7ff0a5ddb4",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 3306, "protokoll": "tcp" },
+    "quelle": "https://hub.docker.com/_/mariadb",
+    "getestet": null
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft Java Edition",
+    "kategorie": "spieleserver",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Vanilla-Server für Minecraft Java Edition mit persistenter Spielwelt. Die Installation erfordert die ausdrückliche Zustimmung zur Minecraft-EULA.",
+    "beschreibung_en": "Vanilla Minecraft Java Edition server with a persistent world. Installation requires explicit acceptance of the Minecraft EULA.",
+    "ports": [
+      { "port": 25565, "protokoll": "tcp", "dienst": "Minecraft" }
+    ],
+    "vorgaben": { "cores": 4, "memory": 6144, "disk": 24 },
+    "image": "itzg/minecraft-server",
+    "version": "2026.11.1-java25",
+    "skript": "/scripts/ct/minecraft.sh",
+    "sha256": "e4b7c26fba34cb52bf5ad0c17049cf41374a5d28251cdbbc5bf1904c18273c33",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 25565, "protokoll": "tcp" },
+    "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/",
+    "getestet": null
+  },
+  {
+    "id": "traefik",
+    "name": "Traefik",
+    "kategorie": "proxy",
+    "typ": "lxc",
+    "herkunft": "nodvard",
+    "beschreibung_de": "Reverse Proxy mit dateibasierter Konfiguration und Dashboard über die Loopback-Adresse des LXC.",
+    "beschreibung_en": "Reverse proxy with file-based configuration and a dashboard bound to the LXC loopback address.",
+    "ports": [
+      { "port": 80, "protokoll": "tcp", "dienst": "HTTP" },
+      { "port": 443, "protokoll": "tcp", "dienst": "HTTPS" },
+      { "port": 8080, "protokoll": "tcp", "dienst": "Dashboard (127.0.0.1)" }
+    ],
+    "vorgaben": { "cores": 1, "memory": 1024, "disk": 8 },
+    "image": "traefik",
+    "version": "v3.8.0",
+    "skript": "/scripts/ct/traefik.sh",
+    "sha256": "b02ee8ebde981ed8f47b0470d63f8a199bebd835119efb202c11aac97faaeeac",
+    "lib_sha256": "4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d",
+    "echttest": { "port": 8080, "pfad": "/dashboard/", "ziel": "loopback" },
+    "quelle": "https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/",
+    "getestet": null
   }
 ]
