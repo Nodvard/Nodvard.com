@@ -2,9 +2,9 @@
 
 *English version below.*
 
-Nodvard Scripts sind Installer für Apps auf Proxmox. Du kannst ein Skript vorschlagen.
+Nodvard Scripts sind Installer für Apps auf Proxmox. Über das [Formular](https://nodvard.com/scripts/einreichen.html) kannst du ein Skript wünschen oder einen selbst geschriebenen und getesteten Compose-Vorschlag über Discord oder GitHub einreichen.
 
-## So reichst du ein Skript ein
+## So schlägst du Änderungen am Katalog per Pull Request vor
 
 1. Öffne einen Pull Request im Repository dieser Webseite (`Nodvard/Nodvard.com`). Ein Skript je Pull Request.
 2. Lege das Skript unter `scripts/ct/<id>.sh` an und nimm einen Eintrag in `scripts/katalog.json` auf. `scripts/README.md` beschreibt den Aufbau und die Prüfsummen.
@@ -22,9 +22,9 @@ Nodvard Scripts sind Installer für Apps auf Proxmox. Du kannst ein Skript vorsc
 
 # Contributing to Nodvard Scripts
 
-Nodvard Scripts are installers for apps on Proxmox. You can suggest a script.
+Nodvard Scripts are installers for apps on Proxmox. Use the [form](https://nodvard.com/en/scripts/einreichen.html) to request a script or submit a Compose setup you wrote and tested through Discord or GitHub.
 
-## How to submit a script
+## How to propose catalog changes in a pull request
 
 1. Open a pull request in the repository of this website (`Nodvard/Nodvard.com`). One script per pull request.
 2. Put the script at `scripts/ct/<id>.sh` and add an entry to `scripts/katalog.json`. `scripts/README.md` describes the structure and the checksums.

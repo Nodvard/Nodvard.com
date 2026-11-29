@@ -91,5 +91,5 @@ docker compose ps</code></pre>
     <h3>Kann derselbe Speicher Vorlage und Container aufnehmen?</h3>
     <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
-    <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Wie du ein Skript einreichst, steht unter <a href="../../community.html#mitmachen">Mitmachen</a>.</p>
+    <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Über das <a href="../einreichen.html">Formular für Skriptwünsche und Einreichungen</a> kannst du mitmachen.</p>
   </div>

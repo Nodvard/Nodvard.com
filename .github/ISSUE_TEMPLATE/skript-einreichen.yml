@@ -1,0 +1,92 @@
+name: Skript einreichen / Submit a script
+description: Reiche dein getestetes Skript für Nodvard Scripts ein. Submit your tested script for Nodvard Scripts.
+labels:
+  - skript-einreichung
+body:
+  - type: markdown
+    attributes:
+      value: Issues sind öffentlich. Lass Passwörter und Tokens weg. Issues are public. Leave out passwords and tokens.
+  - type: input
+    id: app
+    attributes:
+      label: App-Name / App name
+    validations:
+      required: true
+  - type: input
+    id: kategorie
+    attributes:
+      label: Kategorie / Category
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Image mit fester Version / Image with a fixed version
+      placeholder: 'redis:7.4.1'
+    validations:
+      required: true
+  - type: input
+    id: ports
+    attributes:
+      label: Ports
+      placeholder: '80/tcp, 53/udp'
+    validations:
+      required: true
+  - type: input
+    id: kerne
+    attributes:
+      label: CPU-Kerne / CPU cores
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: RAM (MiB)
+    validations:
+      required: true
+  - type: input
+    id: platte
+    attributes:
+      label: Platte (GiB) / Disk (GiB)
+    validations:
+      required: true
+  - type: textarea
+    id: erster-schritt
+    attributes:
+      label: Erster Schritt nach der Installation / First step after installation
+    validations:
+      required: true
+  - type: textarea
+    id: compose
+    attributes:
+      label: Compose-Inhalt / Compose contents
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: quelle
+    attributes:
+      label: Quelle (Link) / Source (link)
+    validations:
+      required: true
+  - type: checkboxes
+    id: mit
+    attributes:
+      label: Lizenz / License
+      options:
+        - label: Ich habe den eingereichten Text selbst geschrieben und stelle ihn unter die MIT-Lizenz. I wrote the submitted text myself and license it under the MIT License.
+          required: true
+  - type: checkboxes
+    id: getestet
+    attributes:
+      label: Echttest / Real-world test
+      options:
+        - label: Ich habe das Skript auf Proxmox VE selbst getestet. I tested the script myself on Proxmox VE.
+          required: true
+  - type: input
+    id: proxmox
+    attributes:
+      label: Getestete Proxmox-VE-Version / Tested Proxmox VE version
+      placeholder: '9.1.1'
+    validations:
+      required: true
