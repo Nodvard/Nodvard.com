@@ -15,14 +15,14 @@
 <meta property="og:title" content="Docker updates with an automatic way back | Nodvard Deck">
 <meta property="og:description" content="Updating Docker containers and stacks: what to check first, how Nodvard Deck approves updates and goes back to the old version if a start fails.">
 <meta property="og:url" content="https://nodvard.com/en/docker-updates-with-rollback.html">
-<meta property="og:image" content="https://nodvard.com/assets/og/start-en.jpg">
+<meta property="og:image" content="https://nodvard.com/assets/og/dock-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Preview image: Docker updates with an automatic way back | Nodvard Deck">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docker updates with an automatic way back | Nodvard Deck">
 <meta name="twitter:description" content="Updating Docker containers and stacks: what to check first, how Nodvard Deck approves updates and goes back to the old version if a start fails.">
-<meta name="twitter:image" content="https://nodvard.com/assets/og/start-en.jpg">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/dock-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -47,6 +47,11 @@
     <p class="lead">A new image can take down a running service. Here is what to check before an update and what Nodvard Deck takes over: looking for new versions, having the update approved and going back to the old version if the container fails to start.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
+  <figure class="wide">
+    <picture><img src="../assets/img/docker-update-1040.webp" srcset="../assets/img/docker-update-1040.webp 1040w, ../assets/img/docker-update.webp 2080w" sizes="(min-width: 1152px) 1040px, 100vw" width="2080" height="1040" loading="lazy" decoding="async" alt="The Docker page with sample data: containers with the Image-Update column, one container shows Update verfügbar with the button Einspielen."></picture>
+    <figcaption>The Docker page with sample data, in German. For “beispiel-web” an update is available.</figcaption>
+  </figure>
+
   <div class="prose">
     <h2>Before the update</h2>
     <ul>
@@ -75,7 +80,7 @@
     <h2>Step by step: an update with Deck</h2>
     <ol>
       <li>Open the Docker page and choose “Image-Updates prüfen” (check image updates). Deck asks the image sources. The “Image-Update” column shows for each container whether a newer image exists.</li>
-      <li>Pick the container you want to update and choose the update. Beforehand Deck shows an overview: the new image is pulled and the container is recreated.</li>
+      <li>Pick the container you want to update and choose “Einspielen” (apply). Beforehand Deck shows an overview: the new image is pulled and the container is recreated.</li>
       <li>With “Vorschlagen” (propose) the update becomes an action. An admin approves it under “Aktionen” (actions).</li>
       <li>After the approval, Deck pulls the image and recreates the container. Under “Protokoll und Rückweg” (log and way back) you see what happened.</li>
       <li>If something went wrong, Deck offers “Zurück zur alten Version” (back to the old version) there. After a failed start this happens by itself if the setting is on.</li>

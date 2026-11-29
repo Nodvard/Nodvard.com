@@ -17,14 +17,14 @@
 <meta property="og:title" content="Docker-Updates einspielen mit automatischem Rückweg">
 <meta property="og:description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei Fehlstart zur alten Version zurückgeht.">
 <meta property="og:url" content="https://nodvard.com/docker-updates-mit-rueckweg.html">
-<meta property="og:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:image" content="https://nodvard.com/assets/og/dock-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vorschaubild: Docker-Updates einspielen mit automatischem Rückweg | Nodvard Deck">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docker-Updates einspielen mit automatischem Rückweg">
 <meta name="twitter:description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei Fehlstart zur alten Version zurückgeht.">
-<meta name="twitter:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/dock-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -48,6 +48,11 @@
     <h1>Docker-Updates einspielen, mit automatischem Rückweg</h1>
     <p class="lead">Ein neues Image kann einen laufenden Dienst lahmlegen. Hier steht, was du vor einem Update prüfst und was Nodvard Deck dabei übernimmt: nach neuen Versionen suchen, das Update freigeben lassen und bei einem Fehlstart zur alten Version zurückgehen.</p>
   </header>
+  <figure class="wide">
+    <picture><img src="assets/img/docker-update-1040.webp" srcset="assets/img/docker-update-1040.webp 1040w, assets/img/docker-update.webp 2080w" sizes="(min-width: 1152px) 1040px, 100vw" width="2080" height="1040" loading="lazy" decoding="async" alt="Die Docker-Seite mit Beispieldaten: Container mit der Spalte Image-Update, bei einem Container steht Update verfügbar mit dem Knopf Einspielen."></picture>
+    <figcaption>Die Docker-Seite mit Beispieldaten. Bei „beispiel-web“ ist ein Update verfügbar.</figcaption>
+  </figure>
+
   <div class="prose">
     <h2>Vor dem Update</h2>
     <ul>
@@ -76,7 +81,7 @@
     <h2>Schritt für Schritt: ein Update mit Deck</h2>
     <ol>
       <li>Öffne die Docker-Seite und wähle „Image-Updates prüfen“. Deck fragt die Image-Quellen. In der Spalte „Image-Update“ steht je Container, ob es ein neueres Image gibt.</li>
-      <li>Such den Container aus, den du aktualisieren willst, und wähle das Update. Vorher zeigt Deck eine Übersicht: Das neue Image wird geladen und der Container neu erstellt.</li>
+      <li>Such den Container aus, den du aktualisieren willst, und wähle „Einspielen“. Vorher zeigt Deck eine Übersicht: Das neue Image wird geladen und der Container neu erstellt.</li>
       <li>Mit „Vorschlagen“ wird das Update zu einer Aktion. Ein Admin gibt sie unter „Aktionen“ frei.</li>
       <li>Nach der Freigabe lädt Deck das Image und erstellt den Container neu. Unter „Protokoll und Rückweg“ siehst du, was gelaufen ist.</li>
       <li>Ging etwas schief, bietet Deck dort „Zurück zur alten Version“ an. Bei einem Fehlstart passiert das von selbst, sofern die Einstellung an ist.</li>
