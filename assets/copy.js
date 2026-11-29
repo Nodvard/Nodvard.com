@@ -35,6 +35,30 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
 
 // Leerzeichen und Zeilenumbrüche des Befehls bleiben beim Kopieren erhalten.
 document.querySelectorAll(".cmd pre code").forEach(function (code) {
+  if (code.closest(".scripts-terminal")) {
+    function highlightVariables() {
+      // Generator updates replace the whole command. Changes made here keep its text intact.
+      if (code.children.length) return;
+      var text = code.textContent;
+      var pattern = /(?<!\S)(?:NS|DECK)_[A-Z0-9_]+(?==)/g;
+      var parts = [];
+      var end = 0;
+      for (var match of text.matchAll(pattern)) {
+        var variable = document.createElement("span");
+        variable.className = "scripts-command-variable";
+        variable.textContent = match[0];
+        parts.push(text.slice(end, match.index), variable);
+        end = match.index + match[0].length;
+      }
+      if (parts.length) code.replaceChildren(...parts, text.slice(end));
+    }
+    highlightVariables();
+    if (code.hasAttribute("data-live-command")) {
+      new MutationObserver(highlightVariables).observe(code, { childList: true });
+    }
+    return;
+  }
+
   function formatLines() {
     var text = code.textContent;
     if (Array.from(code.children).every(function (child) { return child.className === "cmd-line"; })

@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
+<link rel="stylesheet" href="/assets/scripts.css?v=design3">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=mehr2" defer></script>
-<script src="/assets/scripts.js?v=mehr2" defer></script>
+<script src="/scripts/index-data.js?v=design3" defer></script>
+<script src="/assets/scripts.js?v=design3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -48,7 +48,7 @@
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../en/scripts/docs/" lang="en" hreflang="en"
-         aria-label="English">EN</a>
+         aria-label="English">English</a>
       <a class="scripts-action scripts-home" href="/">Nodvard Deck</a>
     </div>
   </div>
@@ -180,18 +180,52 @@
 
     <h2 id="trockenlauf">Trockenlauf</h2>
     <p>Lade den Installer aus dem <a href="../">Katalog</a> herunter und lies ihn. Setze <code>NS_DRY_RUN=1</code> vor dem Aufruf mit <code>bash</code>. Der Installer lädt und prüft die Bibliothek, führt die Prüfungen am Knoten aus und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>
-    <pre tabindex="0"><code>NS_CTID=123 NS_HOSTNAME=pihole NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 \
-NS_BRIDGE=vmbr0 NS_STORAGE=local-lvm NS_TEMPLATE_STORAGE=local \
-NS_DRY_RUN=1 bash pihole.sh</code></pre>
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Trockenlauf</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-docs-dry">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-dry">NS_CTID=123 \
+  NS_HOSTNAME=pihole \
+  NS_CORES=1 \
+  NS_MEMORY=1024 \
+  NS_DISK=8 \
+  NS_BRIDGE=vmbr0 \
+  NS_STORAGE=local-lvm \
+  NS_TEMPLATE_STORAGE=local \
+  NS_DRY_RUN=1 \
+  bash pihole.sh</code></pre>
+    </div>
 
     <h2 id="aufraeumen">Aufräumen bei Fehlern</h2>
     <p>Wenn das Skript nach dem erfolgreichen Anlegen eines neuen Containers fehlschlägt, fragt es im Terminal, ob dieser entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> versucht es, den Container zu stoppen und mit <code>pct destroy</code> zu löschen. Mit <code>0</code> bleibt er zur Diagnose erhalten. Schau vor einem erneuten Lauf mit <code>pct status 123</code> nach, ob die verwendete CT-ID noch belegt ist.</p>
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <pre tabindex="0"><code>NS_AKTION=update NS_CTID=123 bash pihole.sh
-NS_AKTION=sichern NS_CTID=123 NS_BACKUP_STORAGE=backup bash pihole.sh
-NS_AKTION=entfernen NS_CTID=123 bash pihole.sh</code></pre>
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Aktualisieren</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-docs-update">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-update">NS_AKTION=update \
+  NS_CTID=123 \
+  bash pihole.sh</code></pre>
+    </div>
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Sichern</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Sichern" data-done="Kopiert" hidden data-copy="cmd-docs-sichern">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-sichern">NS_AKTION=sichern \
+  NS_CTID=123 \
+  NS_BACKUP_STORAGE=backup \
+  bash pihole.sh</code></pre>
+    </div>
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Entfernen</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-docs-entfernen">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-entfernen">NS_AKTION=entfernen \
+  NS_CTID=123 \
+  bash pihole.sh</code></pre>
+    </div>
     <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
 
@@ -224,10 +258,11 @@ NS_AKTION=entfernen NS_CTID=123 bash pihole.sh</code></pre>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
     <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Skriptwünsche</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
+<script src="../../assets/copy.js?v=design3" defer></script>
 </body>
 </html>

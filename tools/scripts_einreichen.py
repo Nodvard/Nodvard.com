@@ -21,8 +21,8 @@ def einreichen(en, kategorien):
 
     wunsch = t("Skript wünschen", "Request a script")
     beitrag = t("Skript einreichen", "Submit a script")
-    discord = t("Für Discord vorbereiten", "Prepare for Discord")
-    github = t("GitHub-Issue vorbereiten", "Prepare a GitHub issue")
+    discord = t("Text für Discord kopieren", "Copy text for Discord")
+    github = t("GitHub-Issue öffnen", "Open GitHub issue")
     optionen = "".join(f'<option value="{key}">{escape(labels[en])}</option>' for key, labels in kategorien.items())
     optionen += f'<option value="sonstiges">{t("Sonstiges", "Other")}</option>'
 
@@ -44,13 +44,12 @@ def einreichen(en, kategorien):
     def aktionen():
         return f"""
         <div class="submission-actions">
-            <div><button class="btn btn-main" type="submit" value="discord">{discord}</button>
-              <p>{t("Erstellt einen Textblock zum Kopieren. Der Beitrag geht an Discord, sobald du ihn dort absendest.",
-                    "Creates a block of text to copy. Discord receives it when you submit it there.")}</p></div>
-            <div><button class="btn btn-alt" type="submit" value="github">{github}</button>
-              <p>{t("Beim Öffnen des Formulars werden die vorausgefüllten Angaben an GitHub übertragen. Das veröffentlichte Issue ist öffentlich.",
-                    "Opening the form sends the prefilled details to GitHub. The issue is public once you submit it.")}</p></div>
-        </div>"""
+          <button class="btn btn-main" type="submit" value="github">{github}</button>
+          <button class="btn btn-alt" type="submit" value="discord">{discord}</button>
+        </div>
+        <p class="submission-action-note">{t(
+            "GitHub öffnet ein vorausgefülltes Formular. Für Discord kopierst du den Text und fügst ihn dort in deine Nachricht ein.",
+            "GitHub opens a prefilled form. For Discord, copy the text and paste it into your message.")}</p>"""
 
     zahlen = 'inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"'
     return f"""<main id="{t("inhalt", "content")}">

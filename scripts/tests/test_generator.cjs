@@ -2,10 +2,14 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { spawnSync } = require("node:child_process");
+const { createHash } = require("node:crypto");
+const { tmpdir } = require("node:os");
 const path = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
-const { normalizeSearch, searchMatcher, validateSettings, generateCommands, maintenanceCommand } = require("../../assets/scripts.js");
+const { normalizeSearch, searchMatcher, validateSettings, generateCommands, terminalCommand,
+  maintenanceCommand } = require("../../assets/scripts.js");
 const root = path.join(__dirname, "../..");
 const read = (filename) => fs.readFileSync(path.join(root, filename), "utf8");
 const data = runInNewContext(read("scripts/index-data.js") + "\nnodvardScripts;");
@@ -109,6 +113,61 @@ test("generator verification uses the catalog SHA-256 and local filename in both
       assert.equal(entry.commands.verify,
         "printf '%s\\n' '" + checksum + "  " + filename + "' | sha256sum --check --strict",
         entry.id);
+    }
+  }
+});
+
+test("quick start gates both Bash and Docker execution on the verified download", () => {
+  for (const id of ["pihole", "deck-lxc", "deck-compose", "dock-compose"]) {
+    const entry = entries.get(id);
+    const docker = entry.kind === "docker";
+    const payload = docker ? "services: {}\n" : "printf 'started:%s\\n' \"\${NS_HOSTNAME:-default}\"\n";
+    const hash = createHash("sha256").update(payload).digest("hex");
+    const downloadStub = [
+      "curl() {",
+      "  [[ $1 == -fsSL && $2 == -o && $4 == https://* ]] || return 90",
+      "  printf %s '" + payload.replaceAll("'", "'\\''") + "' > \"$3\"",
+      "}",
+      "docker() {",
+      "  [[ \"$*\" == 'compose up -d' && -r compose.yml ]] || return 91",
+      "  printf 'started:docker\\n'",
+      "}",
+    ].join("\n");
+    const staticBlock = read("scripts/" + id + ".html").match(
+      new RegExp('<code id="cmd-' + id + '-quick">([^<]+)</code>'));
+    assert.ok(staticBlock, id);
+    const staticQuick = staticBlock[1].replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+    const generatorQuick = terminalCommand(generateCommands(entry, { NS_HOSTNAME: "node's pve" }).quick);
+    for (const [command, expected] of [
+      [staticQuick, docker ? "docker" : "default"],
+      [generatorQuick, docker ? "docker" : entry.configurable ? "node's pve" : "default"],
+    ]) {
+      assert.match(command, /sha256sum --check --strict &&\n/);
+      assert.match(command, /\\\n/);
+      const localCommand = command.replaceAll("~/", "./");
+      for (const valid of [true, false]) {
+        const folder = fs.mkdtempSync(path.join(tmpdir(), "nodvard-quick-"));
+        try {
+          const result = spawnSync(process.env.NODVARD_BASH || "bash", ["--noprofile", "--norc"], {
+            cwd: folder,
+            input: downloadStub + "\n" +
+              (valid ? localCommand.replace(entry.commands.checksum, hash) : localCommand) + "\n",
+            encoding: "utf8",
+          });
+          assert.ifError(result.error);
+          if (valid) {
+            assert.equal(result.status, 0, result.stderr);
+            assert.match(result.stdout, new RegExp("started:" + expected + "\\n"));
+          } else {
+            assert.equal(result.status, 1, result.stderr);
+            assert.ok(result.stdout.startsWith(entry.commands.review.split(" ").at(-1) + ":"));
+            assert.ok(result.stderr.length > 0);
+            assert.doesNotMatch(result.stdout, /started:/);
+          }
+        } finally {
+          fs.rmSync(folder, { recursive: true, force: true });
+        }
+      }
     }
   }
 });
