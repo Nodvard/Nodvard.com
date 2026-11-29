@@ -24,10 +24,6 @@ function compareEntries(locale) {
   return (a, b) => compare(a.name, b.name) || compare(a.id, b.id);
 }
 
-function setIcon(element, category) {
-  element.querySelector("use").setAttribute("href", "/assets/script-icons.svg#" + category);
-}
-
 function entryRanker(query) {
   const ports = new Set();
   let text = query.replace(/(?:^|\s)ports?:\s*(\d+)\b/gi, (_, port) => {
@@ -95,7 +91,7 @@ function readCatalogState(query, hash, options) {
     kinds: [...new Set(query.getAll("typ").filter((key) => options.kinds.includes(key)))],
     tested: query.get("echttest") === "1",
     sort: ["name", "updated", "tested", "newest"].includes(sort) ? sort : "",
-    view: ["cards", "list"].includes(view) ? view : "",
+    view: view === "liste" ? "list" : ["cards", "list", "grouped"].includes(view) ? view : "",
     limit: positiveInteger(query.get("anzahl")) || (positiveInteger(query.get("seite")) || 1) * options.pageSize,
   };
 }
@@ -115,6 +111,12 @@ function catalogQuery(state, { category, pageSize }) {
   return query;
 }
 
+function catalogView(options, state, narrow) {
+  const view = state.view;
+  if (view && (view !== "grouped" || !options.category)) return view;
+  return narrow && state.query.trim() ? "list" : "cards";
+}
+
 function initCatalog(data, updateStar) {
   const catalog = document.querySelector(".script-catalog");
   if (!catalog) return;
@@ -127,7 +129,8 @@ function initCatalog(data, updateStar) {
   const filters = document.getElementById("skripte-filter");
   const filterToggle = tools.querySelector("[data-filter-toggle]");
   const filterLabel = filterToggle.querySelector("[data-filter-label]");
-  const sortButtons = [...tools.querySelectorAll("[data-sort]")];
+  const sort = document.getElementById("skripte-sort");
+  const viewSelect = document.getElementById("skripte-ansicht");
   const tested = document.getElementById("skripte-test");
   const count = document.getElementById("skripte-zahl");
   const facets = [...tools.querySelectorAll("input[name]")].map((input) => {
@@ -138,13 +141,12 @@ function initCatalog(data, updateStar) {
   const chips = active.querySelector("[data-chips]");
   const reset = active.querySelector("[data-reset]");
   const groups = catalog.querySelector("[data-groups]");
-  const preview = catalog.querySelector("[data-preview]");
-  const categoryOrder = Object.keys(data.categories);
+  const groupSections = [...groups.querySelectorAll("[data-category-group]")];
+  const resultsHeading = catalog.querySelector("[data-results-heading]");
   const empty = catalog.querySelector(".script-empty");
   const more = catalog.querySelector("[data-more]");
   const template = document.getElementById("script-card-template");
   const rowTemplate = document.getElementById("script-row-template");
-  const views = [...catalog.querySelectorAll("[data-view]")];
   const byName = compareEntries(document.documentElement.lang);
   const mobile = window.matchMedia("(max-width: 670px)");
   const options = {
@@ -153,6 +155,7 @@ function initCatalog(data, updateStar) {
     pageSize: data.pageSize,
   };
   const prefix = catalog.dataset.base;
+  const entries = options.category ? data.entries.filter((entry) => entry.category === options.category) : data.entries;
   let state;
   let shown = 0;
   let total = 0;
@@ -171,6 +174,7 @@ function initCatalog(data, updateStar) {
     updateStar(node.querySelector("[data-favorite]"), entry.id);
     setEntryLogo(node, entry);
     if (compact) {
+      node.querySelector("[data-row-category]").textContent = entry.categoryLabel;
       for (const cell of node.querySelectorAll("[data-cell]")) {
         cell.querySelector("[data-value]").textContent = entry[cell.dataset.cell] || "—";
       }
@@ -184,13 +188,11 @@ function initCatalog(data, updateStar) {
   }
 
   function render() {
-    const result = catalogResults(data.entries, state, byName);
+    const result = catalogResults(entries, state, byName);
     const hasQuery = Boolean(state.query.trim());
-    const categoryPage = Boolean(options.category && state.categories.length === 1 && state.categories[0] === options.category);
-    const defaultBrowse = !state.sort && !hasQuery && !state.kinds.length && !state.tested;
-    const grouped = defaultBrowse && !options.category && !state.categories.length;
-    const view = state.view || (mobile.matches && hasQuery ? "list" : "cards");
-    for (const button of sortButtons) button.setAttribute("aria-pressed", String(state.sort === button.dataset.sort));
+    const view = catalogView(options, state, mobile.matches);
+    sort.value = state.sort;
+    viewSelect.value = view;
 
     const selected = [];
     for (const { input, label, counter } of facets) {
@@ -226,22 +228,31 @@ function initCatalog(data, updateStar) {
     }));
     active.hidden = !selected.length && !hasQuery;
 
-    for (const button of views) button.setAttribute("aria-pressed", String(button.dataset.view === view));
     const compact = view === "list";
-    const groupedCards = grouped && !compact;
-    groups.hidden = !groupedCards;
-    preview.hidden = !groupedCards;
-    grid.hidden = compact || groupedCards;
+    const grouped = view === "grouped";
+    groups.hidden = !grouped;
+    grid.hidden = compact || grouped;
     table.hidden = !compact || !result.results.length;
     total = result.results.length;
-    const categoryComparison = (a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
-    const ordered = grouped && compact ? result.results.sort(categoryComparison) : result.results;
-    shown = groupedCards || (categoryPage && defaultBrowse) ? total : Math.min(total, state.limit);
-    const items = groupedCards ? [] : ordered.slice(0, shown).map((entry) => listItem(entry, compact));
+    shown = Math.min(total, state.limit);
+    let items = [];
+    if (grouped) {
+      const byCategory = new Map(groupSections.map((section) => [section.dataset.categoryGroup, []]));
+      for (const entry of result.results) byCategory.get(entry.category)?.push(entry);
+      let remaining = shown;
+      for (const section of groupSections) {
+        const groupItems = byCategory.get(section.dataset.categoryGroup).slice(0, remaining);
+        section.hidden = !groupItems.length;
+        section.querySelector("ul").replaceChildren(...groupItems.map((entry) => listItem(entry, false)));
+        remaining -= groupItems.length;
+      }
+    } else {
+      items = result.results.slice(0, shown).map((entry) => listItem(entry, compact));
+    }
     grid.replaceChildren(...(compact ? [] : items));
     list.replaceChildren(...(compact ? items : []));
-    const countText = groupedCards || (categoryPage && defaultBrowse) ? count.dataset.initial :
-      (shown < total ? count.dataset.partial : total === 1 ? count.dataset.one : count.dataset.many)
+    resultsHeading.hidden = !selected.length && !hasQuery && shown === total;
+    const countText = (shown < total ? count.dataset.partial : total === 1 ? count.dataset.one : count.dataset.many)
         .replace("{n}", total).replace("{shown}", shown);
     if (count.textContent !== countText) count.textContent = countText;
     empty.hidden = total !== 0;
@@ -251,6 +262,8 @@ function initCatalog(data, updateStar) {
   function readUrl() {
     const saved = history.state;
     state = readCatalogState(new URLSearchParams(location.search), location.hash.slice(1), options);
+    if (options.category) state.categories = [options.category];
+    if (tested.parentElement.hidden) state.tested = false;
     search.value = state.query;
     editingSearch = false;
     returnTo = saved?.entry || "";
@@ -306,9 +319,7 @@ function initCatalog(data, updateStar) {
   tools.addEventListener("change", (event) => {
     if (event.target.matches("#skripte-test, input[name]")) changeFilter(event.target);
   });
-  for (const button of sortButtons) {
-    button.addEventListener("click", () => change({ sort: button.dataset.sort }));
-  }
+  sort.addEventListener("change", () => change({ sort: sort.value }));
   search.addEventListener("input", () => {
     change({ query: search.value }, editingSearch ? "replaceState" : "pushState");
     editingSearch = true;
@@ -316,16 +327,30 @@ function initCatalog(data, updateStar) {
   search.addEventListener("blur", () => { editingSearch = false; });
   reset.addEventListener("click", () => {
     search.value = "";
-    change({ query: "", categories: [], kinds: [], tested: false });
+    change({ query: "", categories: [options.category].filter(Boolean), kinds: [], tested: false });
     search.focus();
   });
   more.addEventListener("click", () => {
     const previous = shown;
     change({ limit: Math.min(total, shown + data.pageSize) }, "pushState", false);
-    (table.hidden ? grid : list).children[previous]?.querySelector("a").focus();
+    const container = !groups.hidden ? groups : !table.hidden ? list : grid;
+    container.querySelectorAll("[data-entry]")[previous]?.focus();
   });
-  for (const button of views) {
-    button.addEventListener("click", () => change({ view: button.dataset.view }, "pushState", false));
+  viewSelect.addEventListener("change", () => change({ view: viewSelect.value }, "pushState", false));
+  if (!options.category) {
+    const trigger = document.querySelector("[data-quick-open]");
+    trigger.removeAttribute("aria-haspopup");
+    trigger.setAttribute("aria-controls", search.id);
+    trigger.setAttribute("aria-label", search.labels[0].textContent);
+    if (/Mac|iP(?:ad|hone)/.test(navigator.platform)) trigger.querySelector("[data-shortcut]").textContent = "⌘ K";
+    trigger.addEventListener("click", () => search.focus());
+    document.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+    trigger.hidden = false;
   }
   catalog.addEventListener("click", (event) => {
     const link = event.target.closest("[data-entry]");
@@ -342,7 +367,6 @@ function initCatalog(data, updateStar) {
   mobile.addEventListener("change", render);
   history.scrollRestoration = "manual";
   tools.hidden = false;
-  count.dataset.initial = count.textContent;
   readUrl();
 }
 
@@ -426,15 +450,14 @@ function quickMatches(entries, query, byName, limit = 8) {
 
 function setEntryLogo(container, entry) {
   const frame = container.querySelector(".script-app-logo");
-  setIcon(frame, entry.category);
+  frame.querySelector("img")?.remove();
+  frame.querySelector(".script-logo-initials").textContent = entry.initials;
   if (!entry.logo) return;
   const img = document.createElement("img");
-  img.src = entry.logo;
   img.width = img.height = 40;
   img.alt = "";
-  img.loading = "lazy";
-  img.decoding = "async";
-  frame.prepend(img);
+  img.src = entry.logo;
+  frame.append(img);
 }
 
 function buildScriptLink(entry, prefix, setEntry = false) {
@@ -456,7 +479,7 @@ function buildScriptLink(entry, prefix, setEntry = false) {
 function initQuickSearch(data) {
   const modal = document.getElementById("scripts-quick-search");
   const trigger = document.querySelector("[data-quick-open]");
-  if (!modal || !trigger || typeof modal.showModal !== "function") return;
+  if (!modal || !trigger || !trigger.hasAttribute("aria-haspopup") || typeof modal.showModal !== "function") return;
   const input = modal.querySelector("input");
   const results = modal.querySelector("[data-quick-results]");
   const empty = modal.querySelector("[data-quick-empty]");
@@ -762,6 +785,7 @@ function initGenerator(data) {
   if (!form) return;
 
   const picker = document.querySelector("[data-picker]");
+  const examples = document.querySelector("[data-generator-examples]");
   const search = document.getElementById("generator-search");
   const popup = document.getElementById("generator-suggestions");
   const status = document.getElementById("generator-matches");
@@ -773,15 +797,14 @@ function initGenerator(data) {
   const appContainer = form.querySelector("[data-app-fields]");
   const steps = Array.from(layout.querySelectorAll("[data-step]"));
   const share = layout.querySelector("[data-share]");
-  const output = layout.querySelector(".script-output");
+  const settings = document.getElementById("generator-einstellungen");
+  const output = document.getElementById("generator-befehle");
   const switcher = layout.querySelector(".script-mobile-switch");
   const actionTabs = layout.querySelector("[data-action-tabs]");
   const actionButtons = [...actionTabs.querySelectorAll("[data-aktion]")];
   const maintenance = layout.querySelector("[data-maintenance]");
   const ctid = document.getElementById("maintenance-ctid");
   const storage = document.getElementById("maintenance-storage");
-  const panels = { settings: form, commands: output };
-  const panelScroll = new Map();
   const byName = compareEntries(document.documentElement.lang);
   const entries = [...data.entries].sort(byName);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
@@ -795,10 +818,10 @@ function initGenerator(data) {
   let action = "install";
 
   function updateMaintenance() {
-    const output = maintenance.querySelector("[data-maintenance-command]");
+    const command = maintenance.querySelector("[data-maintenance-command]");
     const text = maintenanceCommand(selected, action, ctid.value, storage.value);
-    output.querySelector("code").textContent = text;
-    output.hidden = !text;
+    command.querySelector("code").textContent = text;
+    command.hidden = !text;
   }
 
   function selectAction(key) {
@@ -807,7 +830,10 @@ function initGenerator(data) {
     const installing = action === "install";
     for (const button of actionButtons) button.setAttribute("aria-pressed", String(button.dataset.aktion === action));
     actionTabs.hidden = !selected.configurable;
-    form.hidden = !selected.configurable || !installing;
+    settings.hidden = !selected.configurable || !installing;
+    for (const field of layout.querySelectorAll("[data-setting-summary]")) {
+      field.hidden = !selected.configurable || !installing;
+    }
     output.hidden = !installing;
     switcher.hidden = !selected.configurable || !installing;
     maintenance.hidden = installing;
@@ -818,19 +844,11 @@ function initGenerator(data) {
   }
 
   function activatePanel(key) {
-    const previous = layout.dataset.panel;
-    if (key === previous) return;
-    panelScroll.set(previous, window.scrollY);
     layout.dataset.panel = key;
     for (const button of switcher.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button.dataset.panel === key));
     }
-    panels[key].focus({ preventScroll: true });
-    if (panelScroll.has(key)) {
-      window.scrollTo({ top: panelScroll.get(key), behavior: "instant" });
-    } else {
-      panels[key].scrollIntoView({ block: "start", behavior: "instant" });
-    }
+    if (key === "settings") settings.open = true;
   }
 
   switcher.addEventListener("click", (event) => {
@@ -946,12 +964,6 @@ function initGenerator(data) {
     item.append(label);
     if (!consent) item.append(input);
     item.append(help, error);
-    const docs = document.createElement("small");
-    const docsLink = document.createElement("a");
-    docsLink.href = "docs/#" + field.name;
-    docsLink.textContent = layout.dataset.docLabel;
-    docs.append(docsLink);
-    item.append(docs);
     appContainer.append(item);
     return { ...field, input };
   }
@@ -989,7 +1001,8 @@ function initGenerator(data) {
       else input.removeAttribute("aria-invalid");
       const error = document.getElementById(name + "-error");
       if (error) {
-        const hint = form.dataset[issue] || help || document.getElementById(name + "-help").textContent;
+        const fieldHelp = document.getElementById(name + "-help");
+        const hint = form.dataset[issue] || help || fieldHelp.dataset.hint || fieldHelp.textContent;
         const message = issue ? hint : "";
         if (error.textContent !== message) error.textContent = message;
       }
@@ -1017,6 +1030,20 @@ function initGenerator(data) {
       }
     }
     layout.querySelector('[data-selected="ports"]').textContent = ports || "—";
+    if (selected.configurable) {
+      const node = form.dataset.onNode;
+      const coreLabel = form.querySelector('label[for="NS_CORES"]').textContent;
+      const value = (name, fallback = "—") => !errors[name] && values[name] || fallback;
+      layout.querySelector('[data-selected="resource"]').textContent =
+        [value("NS_CORES") + " " + coreLabel, value("NS_MEMORY") + " MiB", value("NS_DISK") + " GiB"].join(" · ");
+      layout.querySelector("[data-settings-host]").textContent =
+        [value("NS_HOSTNAME"), value("NS_CTID", node)].join(" · ");
+      layout.querySelector("[data-settings-network]").textContent =
+        [value("NS_BRIDGE"), staticIP ? value("NS_IP") : "DHCP", staticIP && values.NS_GATEWAY && value("NS_GATEWAY"),
+          staticIP && values.NS_DNS && value("NS_DNS")].filter(Boolean).join(" · ");
+      layout.querySelector("[data-settings-storage]").textContent =
+        [value("NS_STORAGE", node), value("NS_TEMPLATE_STORAGE", node)].join(" / ");
+    }
 
     const query = new URLSearchParams({ skript: selected.id });
     if (action !== "install") query.set("aktion", action);
@@ -1035,11 +1062,9 @@ function initGenerator(data) {
     if (selected?.id !== entry.id) {
       ctid.value = "";
       storage.value = "";
-      panelScroll.clear();
-      layout.dataset.panel = "settings";
-      for (const button of switcher.querySelectorAll("button")) {
-        button.setAttribute("aria-pressed", String(button.dataset.panel === "settings"));
-      }
+      activatePanel("commands");
+      settings.open = false;
+      for (const part of settings.querySelectorAll("details")) part.open = false;
     }
     selected = entry;
     closeSuggestions();
@@ -1050,7 +1075,7 @@ function initGenerator(data) {
     appContainer.replaceChildren();
     fields = [...baseFields, ...entry.fields.map(appField)];
     setDefaults(query);
-    setIcon(layout, entry.category);
+    setEntryLogo(layout, entry);
     for (const field of layout.querySelectorAll("[data-selected]")) {
       const key = field.dataset.selected;
       field.textContent = (key === "category" ? data.categories[entry.category] : entry[key]) || "—";
@@ -1059,8 +1084,19 @@ function initGenerator(data) {
     layout.querySelector("[data-generator-source]").href = entry.source;
     layout.querySelector("[data-expected-checksum]").textContent = entry.commands.checksum;
     layout.querySelector("[data-standard]").hidden = entry.configurable;
+    for (const field of layout.querySelectorAll("[data-proof]")) {
+      const key = field.dataset.proof;
+      const target = field.querySelector("code") || field;
+      target.textContent = entry.proof[key];
+      field.parentElement.hidden = !entry.proof[key];
+      if (key === "commit") field.querySelector("a").href = entry.proof.stand;
+    }
     layout.querySelector("[data-docker]").hidden = entry.kind !== "docker";
     layout.querySelector("[data-proxmox]").hidden = entry.kind === "docker";
+    form.querySelector("[data-app-settings]").hidden = !entry.fields.length;
+    settings.hidden = !entry.configurable;
+    switcher.hidden = !entry.configurable;
+    examples.hidden = true;
     const hint = form.querySelector("[data-ram-hint]");
     hint.textContent = entry.ramHint;
     hint.hidden = !entry.ramHint;
@@ -1082,6 +1118,7 @@ function initGenerator(data) {
       category.value = "";
       populateCategory();
       layout.hidden = true;
+      examples.hidden = false;
     }
   }
 
@@ -1091,6 +1128,13 @@ function initGenerator(data) {
   category.addEventListener("change", populateCategory);
   categoryEntry.addEventListener("change", () => {
     if (byId.has(categoryEntry.value)) select(byId.get(categoryEntry.value), undefined, "pushState");
+  });
+  examples.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-generator-example]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    select(byId.get(link.dataset.generatorExample), undefined, "pushState");
+    search.focus({ preventScroll: true });
   });
   search.addEventListener("input", () => openSuggestions(search.value));
   search.addEventListener("click", () => {
@@ -1143,11 +1187,73 @@ function initGenerator(data) {
   picker.hidden = false;
 }
 
+function initCommandWrapping() {
+  const commands = [...document.querySelectorAll(".cmd:has([data-wrap])")];
+  if (!commands.length) return;
+  for (const cmd of commands) {
+    const button = cmd.querySelector("[data-wrap]");
+    const pre = cmd.querySelector("pre");
+    const code = pre.querySelector("code");
+    const expand = button.textContent;
+    const refresh = () => {
+      button.hidden = !cmd.classList.contains("cmd-wrap") && pre.scrollWidth <= pre.clientWidth;
+    };
+    button.addEventListener("click", () => {
+      const wrapped = cmd.classList.toggle("cmd-wrap");
+      button.setAttribute("aria-pressed", String(wrapped));
+      button.textContent = wrapped ? button.dataset.collapse : expand;
+      refresh();
+    });
+    new ResizeObserver(refresh).observe(pre);
+    if (code.hasAttribute("data-live-command")) {
+      new MutationObserver(refresh).observe(code, { childList: true, subtree: true });
+    }
+    refresh();
+  }
+}
+
+function initDocs() {
+  const links = [...document.querySelectorAll(".scripts-doc-toc a[href^='#']")];
+  if (!links.length) return;
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let scheduled = false;
+  function markSection() {
+    scheduled = false;
+    const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const readingLine = Math.max(88, inset + 32);
+    let active = 0;
+    for (let i = 1; i < sections.length && sections[i].getBoundingClientRect().top <= readingLine; i++) active = i;
+    for (const [index, link] of links.entries()) {
+      if (active === index) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function schedule() {
+    if (!scheduled) requestAnimationFrame(markSection);
+    scheduled = true;
+  }
+  function openVariable() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches(".script-variable")) target.open = true;
+    schedule();
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("hashchange", openVariable);
+  openVariable();
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { normalizeSearch, searchMatcher, entryRanker, catalogResults, readCatalogState, catalogQuery,
+  module.exports = { normalizeSearch, searchMatcher, entryRanker, catalogResults, readCatalogState, catalogQuery, catalogView,
     validateSettings, generateCommands, maintenanceCommand, readIds, writeIds, rememberScript, toggleFavorite,
     exportFavorites, importFavorites, quickMatches };
 } else {
+  document.addEventListener("error", (event) => {
+    if (event.target.matches?.(".script-app-logo img")) event.target.remove();
+  }, true);
+  for (const image of document.querySelectorAll(".script-app-logo img")) {
+    if (image.complete && !image.naturalWidth) image.remove();
+  }
   initCatalogReturn();
   if (typeof nodvardScripts !== "undefined") {
     const updateStar = initLibrary(nodvardScripts);
@@ -1157,4 +1263,6 @@ if (typeof module !== "undefined") {
     initShare();
     initDetailActions();
   }
+  initCommandWrapping();
+  initDocs();
 }

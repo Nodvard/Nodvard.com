@@ -1,135 +1,60 @@
-"""Fotografiert eine anonyme Weboberfläche eines frischen Echttest-CTs."""
+"""Validiert das CT-Bild und verwendet cwebp, falls auf dem Host vorhanden."""
 
-import http.client
-import io
-import ipaddress
-import os
 import shutil
 import subprocess
 import sys
-import tempfile
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
-from urllib.parse import urljoin, urlsplit
-
-DEMO = "demo.nodvard.local"
 
 
-def aufnehmen(ziel, ct, ip, port, pfad, schema):
-    ip = str(ipaddress.IPv4Address(ip))
-    if schema not in {"http", "https"} or not 0 < port < 65536:
-        raise ValueError("Ungültige Adresse für die Aufnahme.")
-    chromium = shutil.which("chromium") or shutil.which("chromium-browser")
+def png_groesse(daten):
+    if (len(daten) < 45 or daten[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+            or daten[-12:] != b"\x00\x00\x00\x00IEND\xaeB`\x82"):
+        return None
+    return int.from_bytes(daten[16:20], "big"), int.from_bytes(daten[20:24], "big")
+
+
+def webp_groesse(daten):
+    def zahl(wert):
+        return int.from_bytes(wert, "little")
+
+    if (len(daten) < 30 or daten[:4] != b"RIFF" or daten[8:12] != b"WEBP"
+            or zahl(daten[4:8]) != len(daten) - 8 or zahl(daten[16:20]) > len(daten) - 20):
+        return None
+    art, kopf = daten[12:16], daten[20:30]
+    if art == b"VP8 " and kopf[3:6] == b"\x9d\x01\x2a":
+        return zahl(kopf[6:8]) & 0x3fff, zahl(kopf[8:10]) & 0x3fff
+    if art == b"VP8L" and kopf[0] == 0x2f:
+        bits = zahl(kopf[1:5])
+        return (bits & 0x3fff) + 1, (bits >> 14 & 0x3fff) + 1
+    if art == b"VP8X":
+        return zahl(kopf[4:7]) + 1, zahl(kopf[7:10]) + 1
+    return None
+
+
+def speichern(png, basis):
+    if png.stat().st_size > 8_000_000 or png_groesse(png.read_bytes()) != (1280, 800):
+        raise ValueError("Ungültiges Chromium-PNG.")
     cwebp = shutil.which("cwebp")
-    if not chromium or not cwebp:
-        raise ValueError("Für Echttest-Bilder werden Chromium und cwebp benötigt.")
-    demo_host = DEMO if port == 80 else f"{DEMO}:{port}"
-    origin = f"http://{demo_host}"
-    gast = ["pct", "exec", ct, "--"] if ip == "127.0.0.1" else []
-    basis = [*gast, "curl", "-q", "--noproxy", "*", "-sS", "--max-time", "8", "--max-filesize",
-             "16000000", "-i", "-H", "Accept-Encoding: identity"]
-    if schema == "https":
-        basis.append("--insecure")
-
-    def holen(pfad, host):
-        antwort = subprocess.run([*basis, "-H", f"Host: {host}:{port}",
-                                   f"{schema}://{ip}:{port}{pfad}"],
-                                  check=True, stdout=subprocess.PIPE, timeout=12).stdout
-        # HTTPResponse verarbeitet den Status und die Header, auch bei Chunked Encoding.
-        class Antwort:
-            def makefile(self, *args):
-                return io.BytesIO(antwort)
-
-        response = http.client.HTTPResponse(Antwort())
-        response.begin()
-        # curl hat eine eventuelle Transfer-Kodierung bereits entfernt.
-        response.chunked = False
-        return response, response.read()
-
-    def weiterleitung(pfad, location):
-        if not location:
-            return None
-        url = urlsplit(urljoin(origin + pfad, location))
-        if (url.scheme not in {"http", "https"} or url.hostname not in {DEMO, ip}
-                or url.port not in {None, port} or url.username is not None):
-            return None
-        return url._replace(scheme="http", netloc=demo_host).geturl()
-
-    def webseite(host):
-        seite = pfad
-        for _ in range(8):
-            antwort, _ = holen(seite, host)
-            if 200 <= antwort.status < 300:
-                return antwort.headers.get_content_type() in {"text/html", "application/xhtml+xml"}
-            uri = weiterleitung(seite, antwort.getheader("Location")) if 300 <= antwort.status < 400 else None
-            if not uri:
-                return False
-            seite = urlsplit(uri)._replace(scheme="", netloc="", fragment="").geturl()
-        return False
-
-    host = next((host for host in (DEMO, ip) if webseite(host)), None)
-    if host is None:
-        raise ValueError("Keine anonyme HTML-Einstiegsseite erreichbar.")
-
-    class Proxy(BaseHTTPRequestHandler):
-        def do_GET(self):
-            url = urlsplit(self.path)
-            if (url.scheme != "http" or url.hostname != DEMO or (url.port or 80) != port or url.username is not None
-                    or not url.path.startswith("/") or url.path.startswith("//")):
-                self.send_error(403)
-                return
-            pfad = url._replace(scheme="", netloc="", fragment="").geturl()
-            try:
-                antwort, daten = holen(pfad, host)
-                location = weiterleitung(pfad, antwort.getheader("Location"))
-                if 300 <= antwort.status < 400 and not location:
-                    self.send_error(403)
-                    return
-                self.send_response(antwort.status)
-                self.send_header("Content-Type", antwort.getheader("Content-Type", "application/octet-stream"))
-                self.send_header("Content-Length", str(len(daten)))
-                if location:
-                    self.send_header("Location", location)
-                self.end_headers()
-                self.wfile.write(daten)
-            except (OSError, ValueError, http.client.HTTPException, subprocess.SubprocessError):
-                self.close_connection = True
-
-        def log_message(self, *args):
-            pass
-
-    with tempfile.TemporaryDirectory(prefix="nodvard-bild-") as temp, ThreadingHTTPServer(("127.0.0.1", 0), Proxy) as proxy:
-        png = Path(temp) / "ansicht.png"
-        browser = [chromium]
-        if os.geteuid() == 0:
-            from pwd import getpwnam
-
-            konto = getpwnam("nobody")
-            os.chown(temp, konto.pw_uid, konto.pw_gid)
-            browser = ["runuser", "-u", konto.pw_name, "--", "env", f"HOME={temp}", chromium]
-        server = Thread(target=proxy.serve_forever, daemon=True)
-        server.start()
+    if cwebp:
+        webp = png.with_suffix(".webp")
         try:
-            subprocess.run([*browser, "--headless", "--disable-dev-shm-usage",
-                            "--disable-background-networking", "--no-first-run", "--hide-scrollbars",
-                            "--host-resolver-rules=MAP * ~NOTFOUND", "--proxy-bypass-list=<-loopback>",
-                            f"--proxy-server=http://127.0.0.1:{proxy.server_port}",
-                            f"--user-data-dir={temp}/profil", "--window-size=1280,800",
-                            "--force-device-scale-factor=1", "--virtual-time-budget=8000",
-                            f"--unsafely-treat-insecure-origin-as-secure={origin}",
-                            f"--screenshot={png}", origin + pfad], check=True, timeout=40)
-            subprocess.run([cwebp, "-quiet", "-metadata", "none", "-q", "85", str(png), "-o", str(ziel)],
-                           check=True, timeout=15)
+            subprocess.run([cwebp, "-quiet", "-metadata", "none", "-q", "85", str(png), "-o", str(webp)],
+                           check=True, timeout=5)
+            if webp.stat().st_size <= 8_000_000 and webp_groesse(webp.read_bytes()) == (1280, 800):
+                ziel = basis.with_suffix(".webp")
+                webp.replace(ziel)
+                return ziel.name
+        except (OSError, subprocess.SubprocessError):
+            pass
         finally:
-            proxy.shutdown()
-            server.join()
+            webp.unlink(missing_ok=True)
+    ziel = basis.with_suffix(".png")
+    png.replace(ziel)
+    return ziel.name
 
 
 if __name__ == "__main__":
-    ziel, ct, ip, port, pfad, schema = sys.argv[1:]
     try:
-        aufnehmen(Path(ziel), ct, ip, int(port), pfad, schema)
-    except (OSError, ValueError, http.client.HTTPException, subprocess.SubprocessError) as fehler:
-        Path(ziel).unlink(missing_ok=True)
+        print(speichern(*(Path(pfad) for pfad in sys.argv[1:])))
+    except (OSError, ValueError) as fehler:
         sys.exit(f"Echttest-Bild fehlt. {fehler}")

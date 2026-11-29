@@ -93,11 +93,18 @@ dienst_pruefen() {
 verbrauch_messen() {
   sleep 120
   local bytes docker_ids
-  bytes=$(timeout 8s pct exec "$ct" -- cat /sys/fs/cgroup/memory.current) || bytes=''
+  # cgroup v2: anonymer Speicher und Kernel-Speicher, ohne Datei-Cache.
+  bytes=$(timeout 8s pct exec "$ct" -- cat /sys/fs/cgroup/memory.stat |
+    awk '$1 == "anon" && $2 ~ /^[0-9]+$/ {anon = $2}
+         $1 == "kernel" && $2 ~ /^[0-9]+$/ {kernel = $2}
+         END {if (anon != "" && kernel != "") printf "%.0f\n", anon + kernel}') || bytes=''
   if [[ $bytes =~ ^[0-9]{1,15}$ ]]; then
     ram=$(((bytes + 1048575) / 1048576))
+    ram_methode=cgroup_anon_kernel
   else
+    # Ältere CTs: Die Spalte "used" von free -m im Gast verwenden.
     ram=$(timeout 8s pct exec "$ct" -- env LC_ALL=C free -m | awk '$1 == "Mem:" {print $3}') || ram=''
+    if [[ $ram =~ ^[0-9]+$ ]]; then ram_methode=free_used; fi
   fi
   platte=$(timeout 8s pct exec "$ct" -- env LC_ALL=C df -BM --output=used / |
     awk 'NR == 2 {sub(/M$/, "", $1); print $1}') || platte=''
@@ -114,7 +121,7 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
   nummer=$((nummer + 1))
   hostname="ns-${lauf##*.}-$nummer"
   rc=125 vorher=000 nachher=000 neustart=0 cleanup=0 status=ok
-  ram='' platte='' container_anzahl='' sek_bis_bereit='' sek_nach_neustart='' bild=''
+  ram='' ram_methode='' platte='' container_anzahl='' sek_bis_bereit='' sek_nach_neustart='' bild=''
   start=$SECONDS
   if [[ $app == qbittorrent ]]; then
     port=${NS_QBITTORRENT_WEBUI_PORT:-$port}
@@ -144,15 +151,15 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
       status=$protokoll
     else
       sek_bis_bereit=$((SECONDS - start))
-      if [[ $bild_pfad != - ]]; then
-        ip=127.0.0.1
-        if [[ $pruefziel != loopback ]]; then ip=$(ct_ip) || ip=''; fi
-        if [[ -n $ip ]] && python3 -B "$werkzeug/echttest_bild.py" "$lauf/$app.webp" \
-          "$ct" "$ip" "$port" "$bild_pfad" "$protokoll" >>"$log" 2>&1; then
-          bild="$app.webp"
-        fi
-      fi
       verbrauch_messen >>"$log" 2>&1
+      if [[ $bild_pfad != - ]]; then
+        if ! bild=$(timeout --kill-after=5s 115s bash "$werkzeug/echttest_bild.sh" \
+          "$ct" "$protokoll://127.0.0.1:$port$bild_pfad" "$lauf/$app" </dev/null 2>>"$log"); then
+          bild=''
+          printf 'Echttest-Bild fehlt oder hat das Zeitlimit erreicht.\n' >>"$log"
+        fi
+        rm -f -- "$lauf/.$app.png" "$lauf/.$app.webp" 2>>"$log" || true
+      fi
       reboot_start=$SECONDS
       if ! timeout 120s pct reboot "$ct" --timeout 60 >>"$log" 2>&1; then
         status=neustart
@@ -174,7 +181,7 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
   fi
   python3 -B "$werkzeug/echttest_daten.py" ergebnis "$lauf" "$ct" "$app" \
     "$script_hash" "$lib_hash" "$rc" "$vorher" "$nachher" "$neustart" "$cleanup" "$((SECONDS - start))" "$status" "$protokoll" \
-    "$version" "$proxmox" "$ram" "$platte" "$container_anzahl" "$sek_bis_bereit" "$sek_nach_neustart" "$bild"
+    "$version" "$proxmox" "$ram" "$platte" "$container_anzahl" "$sek_bis_bereit" "$sek_nach_neustart" "$bild" "$ram_methode"
   printf '%s: %s (%s %s/%s)\n' "$app" "$status" "${protokoll^^}" "$vorher" "$nachher" >&2
   if [[ $status != ok ]]; then
     fehler=1

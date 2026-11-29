@@ -40,7 +40,7 @@ def aktualisieren(root):
                 raise ValueError("Ungültiges WebP")
             (folder / f"{sid}.{extension}").write_bytes(data)
             return
-        print(f"{sid}: Kategorie-Symbol")
+        print(f"{sid}: kein Logo gefunden, Anzeige als Kürzel")
 
     def fetch(sid):
         try:

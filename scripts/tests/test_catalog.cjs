@@ -5,7 +5,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
-const { entryRanker, catalogResults, readCatalogState, catalogQuery } = require("../../assets/scripts.js");
+const { entryRanker, catalogResults, readCatalogState, catalogQuery, catalogView } = require("../../assets/scripts.js");
 
 const root = join(__dirname, "../..");
 const catalog = (prefix) => runInNewContext(
@@ -73,4 +73,15 @@ test("category defaults, clearing a preset, old URLs and malformed URL parameter
   assert.deepEqual(state("", "", "netzwerk").categories, ["netzwerk"]);
   assert.equal(state("seite=2").limit, 48);
   assert.deepEqual(state("typ=bad&sortierung=__proto__&ansicht=abc&anzahl=-3&echttest=yes"), state());
+});
+
+test("catalog starts in grid and keeps grouping distinct from sorting and category scope", () => {
+  assert.equal(catalogView(options, state(), false), "cards");
+  assert.equal(catalogView(options, state(), true), "cards");
+  assert.equal(catalogView(options, state("suche=pihole"), true), "list");
+  assert.equal(catalogView(options, state("ansicht=liste"), false), "list");
+  const grouped = state("ansicht=grouped&sortierung=tested&suche=pihole");
+  assert.equal(catalogView(options, grouped, true), "grouped");
+  assert.deepEqual(state(catalogQuery(grouped, options)), grouped);
+  assert.equal(catalogView({ ...options, category: "medien" }, { ...grouped, query: "" }, false), "cards");
 });

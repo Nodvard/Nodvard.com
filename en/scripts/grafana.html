@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Dashboards","item":"https://nodvard.com/en/scripts/kategorie/dashboards.html"},{"@type":"ListItem","position":4,"name":"Grafana","item":"https://nodvard.com/en/scripts/grafana.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=mehr1">
+<link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=mehr1" defer></script>
-<script src="/assets/scripts.js?v=mehr1" defer></script>
+<script src="/en/scripts/index-data.js?v=mehr2" defer></script>
+<script src="/assets/scripts.js?v=mehr2" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -73,14 +73,13 @@
 <div class="wrap script-detail" data-detail="grafana">
   <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./" data-catalog-back>Nodvard Scripts</a></li><li><a href="kategorie/dashboards.html">Dashboards</a></li><li aria-current="page">Grafana</li></ol></nav>
   <header class="scripts-detail-head">
-    <span class="script-app-logo"><img src="/assets/scripts/logos/grafana.svg" width="72" height="72" alt="" loading="eager" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg></span>
+    <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GR</span><img src="/assets/scripts/logos/grafana.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
       <h1>Grafana</h1>
-      <p class="script-badges"><span class="script-badge">LXC</span>
-        <span class="script-badge">amd64 (tested), arm64 not yet tested</span>
-        <span class="script-badge scripts-test-badge"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#check"></use></svg> Tested on <time datetime="2026-11-29">29 November 2026</time></span></p>
+      <p class="scripts-detail-type">Proxmox LXC</p>
     </div>
     <div class="scripts-detail-actions">
+      <a class="scripts-action scripts-primary" href="#install">Prepare installation <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a>
       <a class="scripts-action" href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+Grafana&amp;body=Script%3A+grafana%0AGuide%3A+https%3A%2F%2Fnodvard.com%2Fen%2Fscripts%2Fgrafana.html%0A%0AWhat+happened%3F%0A%0ASteps+to+reproduce%0A%0AProxmox+or+Docker+version%0A"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#issue"></use></svg> Report a problem</a>
       <button class="scripts-action scripts-star" type="button" data-favorite="grafana" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <button type="button" class="scripts-action" data-share data-copied="Link copied."
@@ -88,42 +87,55 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#about">About</a></li><li><a href="#install" data-detail-tab>Install</a></li><li><a href="#update" data-detail-tab>Update</a></li><li><a href="#sichern" data-detail-tab>Back up</a></li><li><a href="#entfernen" data-detail-tab>Remove</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Changes</a></li></ul></nav>
+  <dl class="scripts-proof"><div><dt>Real-world test</dt><dd data-proof="date"><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Architecture</dt><dd data-proof="architecture">amd64</dd></div><div><dt>Image</dt><dd data-proof="image"><code>grafana/grafana:13.3.2</code></dd></div><div><dt>Script revision</dt><dd data-proof="commit"><a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></dd></div></dl>
+  <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#install" data-detail-tab>Install</a></li><li><a href="#update" data-detail-tab>Update</a></li><li><a href="#sichern" data-detail-tab>Back up</a></li><li><a href="#entfernen" data-detail-tab>Remove</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Script revision</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <div class="prose docs scripts-detail-main">
-      <section class="scripts-detail-panel" id="about">
-        <h2>About</h2>
+      <section class="scripts-detail-panel" id="about" aria-label="About the app">
         <p>Grafana presents data from connected sources in dashboards. A panel can display a Prometheus query as a time series, for example. Variables let you reuse the same view across hosts.</p>
 
       </section>
       <section class="scripts-detail-panel" id="install" data-detail-action>
-        <header class="scripts-install-head"><h2>Install</h2><a class="scripts-action scripts-primary" href="generator.html?skript=grafana"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Customize in the generator</a></header>
-        <p><strong>Run as root in the shell of the Proxmox node.</strong> Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
-        <details class="scripts-requirements"><summary>Requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
+        <header class="scripts-install-head"><h2>Install</h2><a class="scripts-action" href="generator.html?skript=grafana"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Customize in the generator</a></header>
+        <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
+        <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>amd64 tested</li><li>1 core, 1 GiB RAM, 12 GiB disk</li><li>Web 3000 (TCP)</li></ul>
+        <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
         <ol class="scripts-install-steps" role="list">
           <li><h3>Download</h3>
             <div class="cmd">
-      <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-grafana-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-grafana-download">curl -fsSL -o grafana.sh &#x27;https://nodvard.com/scripts/ct/grafana.sh?sha256=0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3&#x27;</code></pre>
+      <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-grafana-download">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-grafana-download">curl -fsSL -o grafana.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/grafana.sh</code></pre>
     </div></li>
           <li><h3>Review and verify</h3>
             <div class="cmd">
-      <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-grafana-review">Copy</button></div>
+      <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-grafana-review">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-review">less grafana.sh</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-grafana-verify">Copy</button></div>
+      <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-grafana-verify">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-verify">sha256sum grafana.sh</code></pre>
     </div>
             <div class="cmd">
-      <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-grafana-sha">Copy</button></div>
+      <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-grafana-sha">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-sha">0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3</code></pre>
     </div></li>
           <li><h3>Preview</h3><div class="cmd">
-      <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-grafana-dry">Copy</button></div>
+      <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-grafana-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-dry">NS_DRY_RUN=1 bash grafana.sh</code></pre>
     </div></li>
           <li><h3>Start</h3><div class="cmd">
-      <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-grafana-start">Copy</button></div>
+      <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-grafana-start">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-start">bash grafana.sh</code></pre>
     </div></li>
         </ol>
@@ -133,9 +145,11 @@
           <a class="scripts-action" href="generator.html?skript=grafana&amp;aktion=update">Open in generator</a></header>
         <p>Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
         <div class="cmd">
-      <div class="cmd-head"><span>Update</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-grafana-update">Copy</button></div>
+      <div class="cmd-head"><span>Update</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-grafana-update">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-update">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
-curl -fsSL -o grafana.sh &#x27;https://nodvard.com/scripts/ct/grafana.sh?sha256=0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3&#x27; &amp;&amp;
+curl -fsSL -o grafana.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/grafana.sh &amp;&amp;
 printf &#x27;%s\n&#x27; &#x27;0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3  grafana.sh&#x27; | sha256sum --check --strict &amp;&amp;
 NS_AKTION=update NS_CTID=&quot;$ctid&quot; bash grafana.sh</code></pre>
     </div>
@@ -145,10 +159,12 @@ NS_AKTION=update NS_CTID=&quot;$ctid&quot; bash grafana.sh</code></pre>
           <a class="scripts-action" href="generator.html?skript=grafana&amp;aktion=sichern">Open in generator</a></header>
         <p>Uses vzdump to back up the CT to the selected Proxmox storage.</p>
         <div class="cmd">
-      <div class="cmd-head"><span>Back up</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Back up" data-done="Copied" hidden data-copy="cmd-grafana-sichern">Copy</button></div>
+      <div class="cmd-head"><span>Back up</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Back up" data-done="Copied" hidden data-copy="cmd-grafana-sichern">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-sichern">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
 read -r -p &#x27;Backup storage &#x27; storage &amp;&amp;
-curl -fsSL -o grafana.sh &#x27;https://nodvard.com/scripts/ct/grafana.sh?sha256=0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3&#x27; &amp;&amp;
+curl -fsSL -o grafana.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/grafana.sh &amp;&amp;
 printf &#x27;%s\n&#x27; &#x27;0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3  grafana.sh&#x27; | sha256sum --check --strict &amp;&amp;
 NS_AKTION=sichern NS_CTID=&quot;$ctid&quot; NS_BACKUP_STORAGE=&quot;$storage&quot; bash grafana.sh</code></pre>
     </div>
@@ -158,9 +174,11 @@ NS_AKTION=sichern NS_CTID=&quot;$ctid&quot; NS_BACKUP_STORAGE=&quot;$storage&quo
           <a class="scripts-action" href="generator.html?skript=grafana&amp;aktion=entfernen">Open in generator</a></header>
         <p>Stops and deletes the CT after you type its ID in the terminal.</p>
         <div class="cmd">
-      <div class="cmd-head"><span>Remove</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-grafana-entfernen">Copy</button></div>
+      <div class="cmd-head"><span>Remove</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-grafana-entfernen">Copy</button></div>
       <pre tabindex="0"><code id="cmd-grafana-entfernen">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
-curl -fsSL -o grafana.sh &#x27;https://nodvard.com/scripts/ct/grafana.sh?sha256=0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3&#x27; &amp;&amp;
+curl -fsSL -o grafana.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/grafana.sh &amp;&amp;
 printf &#x27;%s\n&#x27; &#x27;0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3  grafana.sh&#x27; | sha256sum --check --strict &amp;&amp;
 NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash grafana.sh</code></pre>
     </div>
@@ -169,13 +187,14 @@ NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash grafana.sh</code></pre>
       <section class="scripts-detail-panel scripts-outcome">
         <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:3000/api/health</code>. Sign in as admin using GF_ADMIN_PASSWORD from /opt/grafana/.env, then add Prometheus or another data source.</p>
       </section>
-
-      <section class="scripts-detail-panel" id="details">
-        <h2>Test details</h2>
-        <dl class="script-facts"><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd>Proxmox VE</dd></div><div><dt>Resource defaults</dt><dd>1 core, 1 GiB RAM, 12 GiB disk</dd></div><div><dt>Image</dt><dd><code>grafana/grafana:13.3.2</code></dd></div></dl>
-        <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div></dl>
-        <h3>Recent real tests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Passed</strong> <code>13.3.2</code> <time datetime="2026-11-29">29 November 2026</time></li></ul>
-        <details class="scripts-requirements"><summary>How the script works</summary>    <h2>How the script works</h2>
+    </div>
+    <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
+      <h2 id="scripts-detail-facts">Details</h2>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Latest version from the project</dt><dd><a href="https://github.com/grafana/grafana/releases/tag/v13.3.2">v13.3.2 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>AGPL-3.0-only</dd></div><div><dt>Website</dt><dd><a href="https://grafana.com/oss/grafana/">grafana.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://grafana.com/docs/grafana/latest/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/grafana/grafana">grafana/grafana <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="78.3k GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 78.3k</span></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/dashboards.html">Dashboards</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/grafana.sh">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h3><dl class="script-facts"><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div><div><dt>CPU cores</dt><dd>1</dd></div><div><dt>RAM</dt><dd>1024 MiB</dd></div><div><dt>Disk</dt><dd>12 GiB</dd></div></dl></section>
+      <section><h3>Recent real tests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Passed</strong> <code>13.3.2</code> <time datetime="2026-11-29">29 November 2026</time></li></ul></section>
+      <details class="scripts-requirements"><summary>How the script works</summary>    <h2>How the script works</h2>
     <ul>
       <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
       <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
@@ -187,27 +206,24 @@ NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash grafana.sh</code></pre>
       <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
     </ul>
 </details>
-        <p><a href="docs/#how-it-works">LXC installer docs</a></p>
-      </section>
+      <p><a href="docs/#how-it-works">LXC installer docs</a></p>
+    </section>
+    <div class="prose docs scripts-detail-main scripts-detail-tail">
+
       <section class="scripts-detail-panel scripts-changes" id="changes">
-        <h2>Changes</h2>
-        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
-        <ol class="scripts-changelog"><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li></ol>
+        <h2>Script revision</h2>
+        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32">b2df1e188d4f <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+        <h3>Script history</h3><ol class="scripts-changelog"><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Messwerte und Bilder aus dem Echttest, Aktualisieren, Sichern und Entfernen, Änderungs- und Testverlauf <a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li></ol>
       </section>
-      <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="homepage.html"><span class="script-app-logo"><img src="/assets/scripts/logos/homepage.webp" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg></span><span><strong>Homepage</strong><small>Proxmox LXC</small></span></a></li></ul></section>
+      <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="homepage.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">HO</span><img src="/assets/scripts/logos/homepage.webp" width="28" height="28" alt=""></span><span><strong>Homepage</strong><small>Proxmox LXC</small></span></a></li></ul></section>
     </div>
-    <aside class="scripts-detail-aside" aria-label="Script facts">
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h2><dl class="script-facts"><div><dt>Latest version</dt><dd><a href="https://github.com/grafana/grafana/releases/tag/v13.3.2">v13.3.2 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>AGPL-3.0-only</dd></div><div><dt>Website</dt><dd><a href="https://grafana.com/oss/grafana/">grafana.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://grafana.com/docs/grafana/latest/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/grafana/grafana">grafana/grafana <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="78.3k GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 78.3k</span></dd></div></dl></section>
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h2><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/dashboards.html">Dashboards</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://nodvard.com/scripts/ct/grafana.sh?sha256=0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3</code></dd></div></dl></section>
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h2><dl class="script-facts"><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>amd64 (tested), arm64 not yet tested</dd></div><div><dt>CPU cores</dt><dd>1</dd></div><div><dt>RAM</dt><dd>1024 MiB</dd></div><div><dt>Disk</dt><dd>12 GiB</dd></div></dl></section>
-    </aside>
   </div>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

@@ -22,7 +22,7 @@ def einreichen(en, kategorien):
     wunsch = t("Skript wünschen", "Request a script")
     beitrag = t("Skript einreichen", "Submit a script")
     discord = t("Für Discord vorbereiten", "Prepare for Discord")
-    github = t("Als GitHub-Issue öffnen", "Open as a GitHub issue")
+    github = t("GitHub-Issue vorbereiten", "Prepare a GitHub issue")
     optionen = "".join(f'<option value="{key}">{escape(labels[en])}</option>' for key, labels in kategorien.items())
     optionen += f'<option value="sonstiges">{t("Sonstiges", "Other")}</option>'
 
@@ -44,8 +44,12 @@ def einreichen(en, kategorien):
     def aktionen():
         return f"""
         <div class="submission-actions">
-          <button class="btn btn-main" type="submit" value="discord">{discord}</button>
-          <button class="btn btn-alt" type="submit" value="github">{github}</button>
+            <div><button class="btn btn-main" type="submit" value="discord">{discord}</button>
+              <p>{t("Erstellt einen Textblock zum Kopieren. Der Beitrag geht an Discord, sobald du ihn dort absendest.",
+                    "Creates a block of text to copy. Discord receives it when you submit it there.")}</p></div>
+            <div><button class="btn btn-alt" type="submit" value="github">{github}</button>
+              <p>{t("Beim Öffnen des Formulars werden die vorausgefüllten Angaben an GitHub übertragen. Das veröffentlichte Issue ist öffentlich.",
+                    "Opening the form sends the prefilled details to GitHub. The issue is public once you submit it.")}</p></div>
         </div>"""
 
     zahlen = 'inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"'
@@ -70,8 +74,8 @@ def einreichen(en, kategorien):
       <button id="tab-einreichung" type="button" role="tab" aria-controls="panel-einreichung" aria-selected="false" tabindex="-1">{beitrag}</button>
     </div>
     <p class="submission-note">{t(
-        "Alle Felder sind Pflichtfelder. Deine Angaben erreichen GitHub beim Öffnen des Formulars und Discord beim Absenden des Blocks. GitHub-Issues sind öffentlich. Lass Passwörter und Tokens weg.",
-        "All fields are required. Your details reach GitHub when you open its form and Discord when you submit the block. GitHub issues are public. Leave out passwords and tokens.")}</p>
+        "Alle Felder sind Pflichtfelder. Lass Passwörter und Tokens weg.",
+        "All fields are required. Leave out passwords and tokens.")}</p>
     <div id="panel-wunsch" role="tabpanel" aria-labelledby="tab-wunsch">
       <form class="script-form" data-kind="wunsch" autocomplete="off">
         {grundfelder("wunsch")}

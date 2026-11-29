@@ -8,6 +8,8 @@ from pathlib import Path
 
 from katalog_daten import WURZEL, atomar_schreiben, installer, lesen, sha256, skripte
 
+RAM_METHODEN = {"cgroup_anon_kernel", "free_used"}
+
 
 def plan_erstellen(wurzel, lauf, ids):
     katalog = lesen(wurzel / "scripts/katalog.json")
@@ -73,7 +75,7 @@ def ergebnis_speichern(lauf, ct, zeile):
     pfad = lauf / "ergebnis.json"
     ergebnis = lesen(pfad) if pfad.exists() else {"schema": 1, "ctid": ct, "apps": []}
     (app, script, lib, rc, vorher, nachher, reboot, cleanup, dauer, status, protokoll,
-     version, proxmox, ram, platte, container_anzahl, bereit, nach_neustart, bild) = zeile
+     version, proxmox, ram, platte, container_anzahl, bereit, nach_neustart, bild, ram_methode) = zeile
     jetzt = datetime.now(timezone.utc)
     pve_version = re.search(r"(?:^|/)\d+\.\d+(?:\.\d+)*(?=[/\s]|$)", proxmox)
     eintrag = {
@@ -92,6 +94,7 @@ def ergebnis_speichern(lauf, ct, zeile):
         "status": status,
         "bestanden": status == "ok",
         "ram_mib_leerlauf": int(ram) if ram.strip().isdigit() else None,
+        "ram_methode": ram_methode if ram_methode in RAM_METHODEN else None,
         "platte_mib": int(platte) if platte.strip().isdigit() else None,
         "container_anzahl": int(container_anzahl) if container_anzahl.strip().isdigit() else None,
         "lxc_anzahl": 1 if bereit else None,
@@ -117,7 +120,7 @@ def main():
     ergebnis = sub.add_parser("ergebnis")
     ergebnis.add_argument("lauf", type=Path)
     ergebnis.add_argument("ct", type=int)
-    ergebnis.add_argument("werte", nargs=19)
+    ergebnis.add_argument("werte", nargs=20)
     args = parser.parse_args()
     try:
         if args.befehl == "plan":

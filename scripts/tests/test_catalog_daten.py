@@ -1,6 +1,7 @@
 """Prüfungen für App-Daten, zweisprachigen Katalog und die veröffentlichten Feeds."""
 from copy import deepcopy
 from email.utils import parsedate_to_datetime
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from app_daten_holen import aktualisieren, project
-from katalog_erzeugen import BASE, detail, display_name, vervollstaendigen
+from katalog_erzeugen import BASE, app_logo, detail, display_name, git, testnachweis, uebersicht, vervollstaendigen
 from scripts_daten import rss, validiere
 
 ENTRIES = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))["skripte"]
@@ -21,6 +22,45 @@ VISIBLE = [entry for entry in ENTRIES if entry.get("getestet") or entry.get("ver
 
 
 class CatalogDataTests(unittest.TestCase):
+    def test_test_proof_links_exact_revision_and_reports_missing_metadata(self):
+        entry = deepcopy(next(e for e in ENTRIES if e["id"] == "jellyfin"))
+        entry.pop("test_proxmox", None)
+        entry.pop("test_arch", None)
+        entry = vervollstaendigen(entry)
+        proof = testnachweis(entry, False)
+        self.assertIn("Version nicht erfasst", proof["environment"])
+        self.assertEqual(proof["architecture"], "Nicht erfasst")
+        documented = {**entry, "test_proxmox": "9.1.1", "test_arch": "amd64"}
+        proof = testnachweis(documented, True)
+        self.assertEqual(proof["environment"], "Proxmox VE 9.1.1")
+        self.assertEqual(proof["architecture"], "amd64")
+        self.assertEqual(proof["image"], f'{entry["image"]}:{entry["version"]}')
+        self.assertEqual(proof["stand"], entry["stand"])
+        commit = proof["stand"].rsplit("/", 1)[-1]
+        self.assertEqual(proof["commit"], commit[:12])
+        self.assertEqual(sha256(git("show", f'{commit}:{entry["skript"].lstrip("/")}')).hexdigest(), entry["sha256"])
+        untested = testnachweis({**documented, "getestet": None}, True)
+        self.assertEqual((untested["date"], untested["image"]), ("Untested", ""))
+
+    def test_installation_revisions_only_show_change_heading_with_change_notes(self):
+        entry = vervollstaendigen(deepcopy(ENTRIES[0]))
+        self.assertIn("<h2>Skriptstand</h2>", detail(entry, False, [], {}))
+        changed = {**entry, "aenderungen": [{"datum": "2026-11-29", "de": "Der Webport ist einstellbar.",
+                                          "en": "The web port can be configured."}]}
+        self.assertIn("<h2>Änderungen</h2>", detail(changed, False, [], {}))
+        self.assertIn("The web port can be configured.", detail(changed, True, [], {}))
+
+    def test_fallback_initials_and_category_specific_static_catalog(self):
+        self.assertIn('class="script-logo-initials">PN</span>', app_logo("paperless-ngx"))
+        self.assertNotIn("<img", app_logo("unlisted-app"))
+        entries = [vervollstaendigen(deepcopy(e)) for e in VISIBLE]
+        for en, label in ((False, "In Medien nach App oder Port filtern"), (True, "Filter Media by app or port")):
+            page = uebersicht(entries, en, "medien")
+            self.assertIn(f'placeholder="{label}"', page)
+            self.assertIn('<ul class="script-grid" data-skripte><li', page)
+            self.assertNotIn('name="typ" value="docker"', page)
+            self.assertNotIn('data-entry="pihole"', page)
+
     def test_all_entries_have_bilingual_data(self):
         validiere(ENTRIES)
         with self.assertRaisesRegex(ValueError, "beschreibung_lang_en"):

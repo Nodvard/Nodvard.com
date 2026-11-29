@@ -18,6 +18,11 @@ case "$command" in
         touch "$state/reboot"
         ;;
       stop) [[ -e "$state/ct" ]] ;;
+      pull)
+        [[ $3 == /tmp/bild.png && $4 == */.*.png && ! -e "$state/reboot" ]] || exit 90
+        [[ ${NS_TEST_CASE:-} != bild_fehler ]] || exit 1
+        cp -- "$state/bild.png" "$4"
+        ;;
       destroy)
         [[ "$*" == 'destroy 198 --purge 1' ]] || exit 90
         [[ ${NS_TEST_CASE:-} != cleanup ]] || exit 1
@@ -36,8 +41,22 @@ case "$command" in
             ;;
           curl) shift 3; curl "$@" ;;
           cat)
-            [[ $5 == /sys/fs/cgroup/memory.current && ${NS_TEST_CASE:-} != statisch ]] || exit 1
-            printf '327155712\n'
+            [[ $5 == /sys/fs/cgroup/memory.stat ]] || exit 90
+            printf 'file 560988160\nanon 251658240\n'
+            [[ ${NS_TEST_CASE:-} != statisch ]] || exit 0
+            printf 'kernel 75497472\nslab 35651584\n'
+            ;;
+          timeout)
+            [[ $5 == --kill-after=5s && $6 == 105s && $7 == sh && $8 == -ec ]] || exit 90
+            [[ $9 == *'apt-get install -y --no-install-recommends chromium'* &&
+               $9 == *'chromium --headless --no-sandbox'* &&
+               $9 == *'--screenshot=/tmp/bild.png --window-size=1280,800'* ]] || exit 90
+            [[ ${10} == nodvard-bild && ! -e "$state/reboot" ]] || exit 90
+            case ${11} in
+              http://127.0.0.1:80/admin/|http://127.0.0.1:9080/) ;;
+              *) exit 90 ;;
+            esac
+            printf 'foto %s\n' "${11}" >> "$state/commands"
             ;;
           env)
             [[ $5 == LC_ALL=C ]] || exit 90
@@ -91,6 +110,11 @@ case "$command" in
       fi
       printf 'hostname: %s\n' "$NS_HOSTNAME" > "$state/ct"
       [[ ${NS_TEST_CASE:-} != install ]] || exit 124
+    elif [[ $1 == --kill-after=5s ]]; then
+      [[ $2 == 115s && $3 == bash && $4 == */echttest_bild.sh ]] || exit 90
+      [[ ${NS_TEST_CASE:-} != bild_timeout ]] || exit 124
+      shift 2
+      exec "$@"
     elif [[ $1 == 5s ]]; then
       [[ $2 == bash && $3 == -c && $5 == nodvard-tcp && $7 == 5432 ]] || exit 90
       if [[ -e "$state/reboot" ]]; then

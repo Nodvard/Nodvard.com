@@ -17,16 +17,28 @@ for command in pct pvesh pveversion curl timeout sleep flock; do
 done
 cat > "$scratch/bin/python3" <<'SH'
 #!/usr/bin/env bash
-if [[ $2 == */echttest_bild.py ]]; then
-  printf 'foto %s %s %s\n' "$5" "$6" "$7" >> "$NS_TEST_STATE/commands"
-  case $3 in
-    */pihole.webp|*/qbittorrent.webp) printf 'webp-attrappe' > "$3"; exit 0 ;;
-    *) exit 1 ;;
-  esac
-fi
 exec "$NS_TEST_PYTHON" "$@"
 SH
 chmod +x "$scratch/bin/python3"
+python3 -B - "$NS_TEST_STATE/bild.png" <<'PY'
+import struct
+import sys
+import zlib
+from pathlib import Path
+
+def chunk(art, daten):
+    return struct.pack('>I', len(daten)) + art + daten + struct.pack('>I', zlib.crc32(art + daten))
+
+png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 1280, 800, 8, 0, 0, 0, 0))
+png += chunk(b'IDAT', zlib.compress(bytes(1281 * 800))) + chunk(b'IEND', b'')
+Path(sys.argv[1]).write_bytes(png)
+PY
+# Eine vorhandene Host-Installation darf das PNG-Fallback des Tests nicht verändern.
+cat > "$scratch/bin/cwebp" <<'SH'
+#!/usr/bin/env bash
+exit 1
+SH
+chmod +x "$scratch/bin/cwebp"
 # Der Runner prüft weiterhin UID, Proxmox-Kennung, Katalog und die echten SHA-256-Werte.
 mkdir "$scratch/scripts"
 cp -r "$root/ct" "$root/lib" "$root/katalog.json" "$root/werkzeug" "$scratch/scripts/"
@@ -63,6 +75,7 @@ import sys
 from pathlib import Path
 
 data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+lauf = Path(sys.argv[1]).parent
 case = sys.argv[2]
 assert data["schema"] == 1 and data["ctid"] == 198
 apps = data["apps"]
@@ -72,14 +85,16 @@ if case == "ok":
     assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
     assert all(e["test_proxmox"] == "9.1.4" and e["zeitpunkt"].endswith("+00:00") for e in apps)
     assert all(e["ram_mib_leerlauf"] == 312 and e["platte_mib"] == 2070 for e in apps)
+    assert all(e["ram_methode"] == "cgroup_anon_kernel" for e in apps)
     assert all(e["container_anzahl"] == 2 and e["lxc_anzahl"] == 1 for e in apps)
     assert all(e["sek_bis_bereit"] >= 0 and e["sek_nach_neustart"] >= 0 for e in apps)
-    assert apps[0]["bild"] == "pihole.webp" and apps[1]["bild"] is None
-    assert apps[0]["bild_sha256"] == hashlib.sha256(b"webp-attrappe").hexdigest()
+    assert apps[0]["bild"] == "pihole.png" and apps[1]["bild"] is None
+    assert apps[0]["bild_sha256"] == hashlib.sha256((lauf / "pihole.png").read_bytes()).hexdigest()
     assert apps[0]["version"] == "2026.11.0"
 elif case == "statisch":
     assert len(apps) == 1 and apps[0]["bestanden"]
     assert apps[0]["ram_mib_leerlauf"] == 313
+    assert apps[0]["ram_methode"] == "free_used"
 elif case == "protokolle":
     kopia, postgres = apps
     assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
@@ -88,7 +103,12 @@ elif case == "protokolle":
     assert kopia["bild"] is None and postgres["bild"] is None
 elif case == "webport":
     assert len(apps) == 1 and apps[0]["bestanden"]
-    assert apps[0]["bild"] == "qbittorrent.webp"
+    assert apps[0]["bild"] == "qbittorrent.png"
+elif case in {"bild_timeout", "bild_fehler"}:
+    app, = apps
+    assert app["bestanden"] and app["neustart"] and app["aufgeraeumt"]
+    assert app["bild"] is None and app["bild_sha256"] is None
+    assert not list(lauf.glob("*png"))
 else:
     assert len(apps) == 1 and not apps[0]["bestanden"]
     expected = dict(belegt="ct_id_nicht_verfuegbar", fremd="aufraeumen",
@@ -104,10 +124,18 @@ PY
   case "$fall" in
     ok)
       [[ $(grep -Ec '^foto ' "$NS_TEST_STATE/commands") == 1 ]]
-      grep -Fq 'foto 192.0.2.10 80 /admin/' "$NS_TEST_STATE/commands"
+      grep -Fxq 'foto http://127.0.0.1:80/admin/' "$NS_TEST_STATE/commands"
       [[ $(grep -Ec '^sleep 120$' "$NS_TEST_STATE/commands") == 2 ]]
+      awk '/^curl .*192\.0\.2\.10:80/ && !http {http=NR}
+           /^pct exec .*memory\.stat/ && !ram {ram=NR}
+           /^foto / {foto=NR} /^pct pull / {pull=NR}
+           /^pct reboot / && !reboot {reboot=NR}
+           END {exit !(http && http < ram && ram < foto && foto < pull && pull < reboot)}' "$NS_TEST_STATE/commands"
       ;;
-    webport) grep -Fq 'foto 192.0.2.10 9080 /' "$NS_TEST_STATE/commands" ;;
+    webport) grep -Fxq 'foto http://127.0.0.1:9080/' "$NS_TEST_STATE/commands" ;;
+    http) ! grep -Eq '^foto |^pct pull ' "$NS_TEST_STATE/commands" ;;
+    bild_timeout) ! grep -Eq '^foto |^pct pull ' "$NS_TEST_STATE/commands" ;;
+    bild_fehler) grep -Eq '^pct pull ' "$NS_TEST_STATE/commands" ;;
     belegt|fremd)
       [[ $(cat "$NS_TEST_STATE/ct") == 'hostname: anderer-dienst' ]]
       ! grep -Eq '^pct (stop|destroy|reboot) ' "$NS_TEST_STATE/commands"
@@ -123,6 +151,8 @@ pruefen statisch 0 pihole
 pruefen protokolle 0 kopia postgres
 pruefen tcp2 1 postgres
 pruefen webport 0 qbittorrent
+pruefen bild_timeout 0 pihole
+pruefen bild_fehler 0 pihole
 for test in belegt fremd install http http2 reboot cleanup; do
   pruefen "$test" 1 pihole
 done

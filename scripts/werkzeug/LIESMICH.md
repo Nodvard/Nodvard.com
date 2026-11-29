@@ -34,7 +34,9 @@ Der Test installiert geprüfte Kopien aus dem Checkout. Er prüft den Dienst aus
 
 Der Runner stoppt die Zeit vom Installerstart bis zur ersten erfolgreichen Dienstprobe und vom Beginn des Neustarts bis zur erneuten Antwort. Nach zwei Minuten Leerlauf liest er den RAM-Verbrauch aus dem CT-cgroup-Zähler, ersatzweise aus `free -m`. `df` misst die Belegung der CT-Platte. Die Containerzählung erfasst den LXC und die laufenden Container seines Compose-Projekts.
 
-Für Aufnahmen braucht Power `chromium` und `cwebp`. Chromium öffnet mit einem neuen Profil die anonyme Web-Einstiegsseite über `demo.nodvard.local`. Der Aufruf an den CT versucht zuerst diesen Hostnamen und verwendet bei Bedarf die CT-Adresse als Host-Header. Die Datei liegt als `<id>.webp` mit 1280 × 800 Pixeln im Laufverzeichnis neben `ergebnis.json`. TCP-Dienste und die Mosquitto-Diagnose erhalten keine Bilder. Wenn eine Weboberfläche ohne Anmeldung kein HTML liefert, bleibt der Bildwert leer.
+Der Runner misst nach zwei Minuten Leerlauf den belegten Arbeitsspeicher ohne Datei-Cache. Unter cgroup v2 addiert er `anon` und `kernel` aus `memory.stat`. Als Ausweichmethode verwendet er im CT die Spalte `used` von `free -m`.
+
+Nach bestandener HTTP- oder HTTPS-Prüfung und der Ressourcenmessung installiert der Runner das Debian-Paket `chromium` im Wegwerf-CT. Chromium öffnet die Einstiegsseite über `127.0.0.1` mit einem frischen Profil. Der Host holt die Aufnahme mit `pct pull` und wandelt sie mit vorhandenem `cwebp` in WebP um. Ist `cwebp` nicht verfügbar oder scheitert die Umwandlung, bleibt das PNG erhalten. Die Datei hat 1280 × 800 Pixel und liegt neben `ergebnis.json`. TCP-Dienste und die Mosquitto-Diagnose erhalten keine Bilder. Die Aufnahme hat 120 Sekunden Zeit. Bei Fehler oder Zeitüberschreitung geht der Test mit der Neustartprüfung weiter.
 
 Wenn der Lauf Minecraft enthält, gilt die Minecraft-EULA auch für den Testcontainer. Lies sie und setze bei Zustimmung ausdrücklich `NS_MINECRAFT_EULA=true` für den Runner. Ohne Zustimmung kannst du die übrigen App-IDs auswählen. Für qBittorrent übernimmt der Runner einen mit `NS_QBITTORRENT_WEBUI_PORT` gewählten Webport.
 
@@ -62,7 +64,7 @@ exit "$rc"
 
 `aufnehmen.py` übernimmt Messungen und den Verlauf passender Tests anhand der SHA-256-Werte für Installer und Bibliothek. Der ältere Aufruf `katalog_testdatum.py` startet denselben Import. Ältere Messungen überschreiben keine neueren. Nach einer Versionsänderung muss der aktualisierte Stand auf Proxmox und CT 121 übereinstimmen. Nach der Übernahme erzeugt `python3 -B tools/katalog_erzeugen.py` die Seiten neu.
 
-Für die Veröffentlichung kopiere das WebP neben die zugehörige `ergebnis.json`. Öffne es und prüfe, ob es die unveränderte Einstiegsseite zeigt und frei von echten Daten, Zugangsdaten und Heimnetz-Adressen ist. Gib anschließend die geprüfte App-ID frei. Wiederhole die Option für jedes geprüfte Bild.
+Für die Veröffentlichung kopiere das WebP oder PNG neben die zugehörige `ergebnis.json`. Öffne es und prüfe, ob es die unveränderte Einstiegsseite zeigt und frei von echten Daten, Zugangsdaten und Heimnetz-Adressen ist. Gib anschließend die geprüfte App-ID frei. Wiederhole die Option für jedes geprüfte Bild.
 
 ```bash
 python3 -B scripts/werkzeug/aufnehmen.py /var/tmp/nodvard-scripts/ergebnis.json --bild-freigeben pihole

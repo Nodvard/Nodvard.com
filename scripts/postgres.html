@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Datenbanken","item":"https://nodvard.com/scripts/kategorie/datenbanken.html"},{"@type":"ListItem","position":4,"name":"PostgreSQL","item":"https://nodvard.com/scripts/postgres.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=mehr1">
+<link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=mehr1" defer></script>
-<script src="/assets/scripts.js?v=mehr1" defer></script>
+<script src="/scripts/index-data.js?v=mehr2" defer></script>
+<script src="/assets/scripts.js?v=mehr2" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -73,14 +73,13 @@
 <div class="wrap script-detail" data-detail="postgres">
   <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="./" data-catalog-back>Nodvard Scripts</a></li><li><a href="kategorie/datenbanken.html">Datenbanken</a></li><li aria-current="page">PostgreSQL</li></ol></nav>
   <header class="scripts-detail-head">
-    <span class="script-app-logo"><img src="/assets/scripts/logos/postgres.svg" width="72" height="72" alt="" loading="eager" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg></span>
+    <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PO</span><img src="/assets/scripts/logos/postgres.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
       <h1>PostgreSQL</h1>
-      <p class="script-badges"><span class="script-badge">LXC</span>
-        <span class="script-badge">amd64 (getestet), arm64 noch ungetestet</span>
-        <span class="script-badge scripts-test-badge"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#check"></use></svg> Echt getestet am <time datetime="2026-11-29">29.11.2026</time></span></p>
+      <p class="scripts-detail-type">Proxmox-LXC</p>
     </div>
     <div class="scripts-detail-actions">
+      <a class="scripts-action scripts-primary" href="#install">Installation vorbereiten <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a>
       <a class="scripts-action" href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+PostgreSQL&amp;body=Skript%3A+postgres%0AAnleitung%3A+https%3A%2F%2Fnodvard.com%2Fscripts%2Fpostgres.html%0A%0AWas+ist+passiert%3F%0A%0ASchritte+zum+Nachstellen%0A%0AProxmox-+oder+Docker-Version%0A"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#issue"></use></svg> Problem melden</a>
       <button class="scripts-action scripts-star" type="button" data-favorite="postgres" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <button type="button" class="scripts-action" data-share data-copied="Link kopiert."
@@ -88,42 +87,55 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#about">Über</a></li><li><a href="#install" data-detail-tab>Installieren</a></li><li><a href="#update" data-detail-tab>Aktualisieren</a></li><li><a href="#sichern" data-detail-tab>Sichern</a></li><li><a href="#entfernen" data-detail-tab>Entfernen</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Änderungen</a></li></ul></nav>
+  <dl class="scripts-proof"><div><dt>Echttest</dt><dd data-proof="date"><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Architektur</dt><dd data-proof="architecture">amd64</dd></div><div><dt>Image</dt><dd data-proof="image"><code>postgres:19.0</code></dd></div><div><dt>Skriptstand</dt><dd data-proof="commit"><a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></dd></div></dl>
+  <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#install" data-detail-tab>Installieren</a></li><li><a href="#update" data-detail-tab>Aktualisieren</a></li><li><a href="#sichern" data-detail-tab>Sichern</a></li><li><a href="#entfernen" data-detail-tab>Entfernen</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Skriptstand</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <div class="prose docs scripts-detail-main">
-      <section class="scripts-detail-panel" id="about">
-        <h2>Über</h2>
+      <section class="scripts-detail-panel" id="about" aria-label="Über die App">
         <p>PostgreSQL stellt eine relationale SQL-Datenbank bereit. Anwendungen verbinden sich mit einem Datenbankkonto über das PostgreSQL-Protokoll. Datenbanken und Rollen kannst du mit psql oder einem kompatiblen Client verwalten.</p>
 
       </section>
       <section class="scripts-detail-panel" id="install" data-detail-action>
-        <header class="scripts-install-head"><h2>Installieren</h2><a class="scripts-action scripts-primary" href="generator.html?skript=postgres"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Im Generator anpassen</a></header>
-        <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
-        <details class="scripts-requirements"><summary>Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul></details>
+        <header class="scripts-install-head"><h2>Installieren</h2><a class="scripts-action" href="generator.html?skript=postgres"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Im Generator anpassen</a></header>
+        <p>Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
+        <ul class="scripts-install-requirements" aria-label="Voraussetzungen"><li>Auf dem Proxmox-Knoten als root ausführen</li><li>Debian 13 im Container</li><li>amd64 getestet</li><li>2 Kerne, 2 GiB RAM, 16 GiB Platte</li><li>PostgreSQL 5432 (TCP)</li></ul>
+        <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul></details>
         <ol class="scripts-install-steps" role="list">
           <li><h3>Herunterladen</h3>
             <div class="cmd">
-      <div class="cmd-head"><span>Datei herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Datei herunterladen" data-done="Kopiert" hidden data-copy="cmd-postgres-download">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-postgres-download">curl -fsSL -o postgres.sh &#x27;https://nodvard.com/scripts/ct/postgres.sh?sha256=547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6&#x27;</code></pre>
+      <div class="cmd-head"><span>Datei herunterladen</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Datei herunterladen" data-done="Kopiert" hidden data-copy="cmd-postgres-download">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-postgres-download">curl -fsSL -o postgres.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/postgres.sh</code></pre>
     </div></li>
           <li><h3>Datei lesen und prüfen</h3>
             <div class="cmd">
-      <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-postgres-review">Kopieren</button></div>
+      <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-postgres-review">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-review">less postgres.sh</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-postgres-verify">Kopieren</button></div>
+      <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-postgres-verify">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-verify">sha256sum postgres.sh</code></pre>
     </div>
             <div class="cmd">
-      <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-postgres-sha">Kopieren</button></div>
+      <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-postgres-sha">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-sha">547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6</code></pre>
     </div></li>
           <li><h3>Vorschau ausführen</h3><div class="cmd">
-      <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-postgres-dry">Kopieren</button></div>
+      <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-postgres-dry">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-dry">NS_DRY_RUN=1 bash postgres.sh</code></pre>
     </div></li>
           <li><h3>Starten</h3><div class="cmd">
-      <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-postgres-start">Kopieren</button></div>
+      <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-postgres-start">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-start">bash postgres.sh</code></pre>
     </div></li>
         </ol>
@@ -133,9 +145,11 @@
           <a class="scripts-action" href="generator.html?skript=postgres&amp;aktion=update">Im Generator öffnen</a></header>
         <p>Aktualisiert die Image-Tags aus diesem Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.</p>
         <div class="cmd">
-      <div class="cmd-head"><span>Aktualisieren</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-postgres-update">Kopieren</button></div>
+      <div class="cmd-head"><span>Aktualisieren</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-postgres-update">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-update">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
-curl -fsSL -o postgres.sh &#x27;https://nodvard.com/scripts/ct/postgres.sh?sha256=547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6&#x27; &amp;&amp;
+curl -fsSL -o postgres.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/postgres.sh &amp;&amp;
 printf &#x27;%s\n&#x27; &#x27;547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6  postgres.sh&#x27; | sha256sum --check --strict &amp;&amp;
 NS_AKTION=update NS_CTID=&quot;$ctid&quot; bash postgres.sh</code></pre>
     </div>
@@ -145,10 +159,12 @@ NS_AKTION=update NS_CTID=&quot;$ctid&quot; bash postgres.sh</code></pre>
           <a class="scripts-action" href="generator.html?skript=postgres&amp;aktion=sichern">Im Generator öffnen</a></header>
         <p>Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher.</p>
         <div class="cmd">
-      <div class="cmd-head"><span>Sichern</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Sichern" data-done="Kopiert" hidden data-copy="cmd-postgres-sichern">Kopieren</button></div>
+      <div class="cmd-head"><span>Sichern</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Sichern" data-done="Kopiert" hidden data-copy="cmd-postgres-sichern">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-sichern">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 read -r -p &#x27;Sicherungsspeicher &#x27; storage &amp;&amp;
-curl -fsSL -o postgres.sh &#x27;https://nodvard.com/scripts/ct/postgres.sh?sha256=547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6&#x27; &amp;&amp;
+curl -fsSL -o postgres.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/postgres.sh &amp;&amp;
 printf &#x27;%s\n&#x27; &#x27;547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6  postgres.sh&#x27; | sha256sum --check --strict &amp;&amp;
 NS_AKTION=sichern NS_CTID=&quot;$ctid&quot; NS_BACKUP_STORAGE=&quot;$storage&quot; bash postgres.sh</code></pre>
     </div>
@@ -158,9 +174,11 @@ NS_AKTION=sichern NS_CTID=&quot;$ctid&quot; NS_BACKUP_STORAGE=&quot;$storage&quo
           <a class="scripts-action" href="generator.html?skript=postgres&amp;aktion=entfernen">Im Generator öffnen</a></header>
         <p>Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.</p>
         <div class="cmd">
-      <div class="cmd-head"><span>Entfernen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-postgres-entfernen">Kopieren</button></div>
+      <div class="cmd-head"><span>Entfernen</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-postgres-entfernen">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-postgres-entfernen">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
-curl -fsSL -o postgres.sh &#x27;https://nodvard.com/scripts/ct/postgres.sh?sha256=547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6&#x27; &amp;&amp;
+curl -fsSL -o postgres.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/postgres.sh &amp;&amp;
 printf &#x27;%s\n&#x27; &#x27;547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6  postgres.sh&#x27; | sha256sum --check --strict &amp;&amp;
 NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash postgres.sh</code></pre>
     </div>
@@ -169,13 +187,14 @@ NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash postgres.sh</code></pre>
       <section class="scripts-detail-panel scripts-outcome">
         <h2>Nach der Installation</h2><p>Dienstadresse <code>&lt;container-ip&gt;:5432</code>. Verbinde dich mit der Datenbank nodvard als postgres. Das Startpasswort steht im LXC unter /opt/postgres/credentials.env. Lege für Anwendungen eigene Rollen mit passenden Rechten an.</p>
       </section>
-
-      <section class="scripts-detail-panel" id="details">
-        <h2>Testdetails</h2>
-        <dl class="script-facts"><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Testumgebung</dt><dd>Proxmox VE</dd></div><div><dt>Ressourcenvorgaben</dt><dd>2 Kerne, 2 GiB RAM, 16 GiB Platte</dd></div><div><dt>Image</dt><dd><code>postgres:19.0</code></dd></div></dl>
-        <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>PostgreSQL 5432 (TCP)</dd></div></dl>
-        <h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>19.0</code> <time datetime="2026-11-29">29.11.2026</time></li></ul>
-        <details class="scripts-requirements"><summary>So arbeitet das Skript</summary>    <h2>So arbeitet das Skript</h2>
+    </div>
+    <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
+      <h2 id="scripts-detail-facts">Details</h2>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Neueste Version laut Projekt</dt><dd><a href="https://www.postgresql.org/support/versioning/">19.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Lizenz</dt><dd>PostgreSQL</dd></div><div><dt>Webseite</dt><dd><a href="https://www.postgresql.org/">postgresql.org <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Doku</dt><dd><a href="https://www.postgresql.org/docs/">Öffnen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellcode</dt><dd><a href="https://github.com/postgres/postgres">postgres/postgres <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="23,0 Tsd. GitHub Sterne"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 23,0 Tsd.</span></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h3><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/datenbanken.html">Datenbanken</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/postgres.sh">Skript ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Prüfsumme</dt><dd><code class="scripts-checksum">547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Vorgaben</h3><dl class="script-facts"><div><dt>Ports</dt><dd>PostgreSQL 5432 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architektur</dt><dd>Vorlage passend zum Knoten</dd></div><div><dt>CPU-Kerne</dt><dd>2</dd></div><div><dt>RAM</dt><dd>2048 MiB</dd></div><div><dt>Platte</dt><dd>16 GiB</dd></div></dl></section>
+      <section><h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>19.0</code> <time datetime="2026-11-29">29.11.2026</time></li></ul></section>
+      <details class="scripts-requirements"><summary>So arbeitet das Skript</summary>    <h2>So arbeitet das Skript</h2>
     <ul>
       <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
       <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
@@ -187,27 +206,24 @@ NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash postgres.sh</code></pre>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
 </details>
-        <p><a href="docs/#ablauf">Doku zu den LXC-Installern</a></p>
-      </section>
+      <p><a href="docs/#ablauf">Doku zu den LXC-Installern</a></p>
+    </section>
+    <div class="prose docs scripts-detail-main scripts-detail-tail">
+
       <section class="scripts-detail-panel scripts-changes" id="changes">
-        <h2>Änderungen</h2>
-        <dl class="script-facts"><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
-        <ol class="scripts-changelog"><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li></ol>
+        <h2>Skriptstand</h2>
+        <dl class="script-facts"><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32">b2df1e188d4f <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+        <h3>Skriptverlauf</h3><ol class="scripts-changelog"><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Messwerte und Bilder aus dem Echttest, Aktualisieren, Sichern und Entfernen, Änderungs- und Testverlauf <a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></li><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li></ol>
       </section>
-      <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="influxdb.html"><span class="script-app-logo"><img src="/assets/scripts/logos/influxdb.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg></span><span><strong>InfluxDB</strong><small>Proxmox-LXC</small></span></a></li><li><a href="mariadb.html"><span class="script-app-logo"><img src="/assets/scripts/logos/mariadb.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg></span><span><strong>MariaDB</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
+      <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="influxdb.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">IN</span><img src="/assets/scripts/logos/influxdb.svg" width="28" height="28" alt=""></span><span><strong>InfluxDB</strong><small>Proxmox-LXC</small></span></a></li><li><a href="mariadb.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">MA</span><img src="/assets/scripts/logos/mariadb.svg" width="28" height="28" alt=""></span><span><strong>MariaDB</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
     </div>
-    <aside class="scripts-detail-aside" aria-label="Skriptdaten">
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h2><dl class="script-facts"><div><dt>Neueste Version</dt><dd><a href="https://www.postgresql.org/support/versioning/">19.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Lizenz</dt><dd>PostgreSQL</dd></div><div><dt>Webseite</dt><dd><a href="https://www.postgresql.org/">postgresql.org <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Doku</dt><dd><a href="https://www.postgresql.org/docs/">Öffnen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellcode</dt><dd><a href="https://github.com/postgres/postgres">postgres/postgres <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="23,0 Tsd. GitHub Sterne"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 23,0 Tsd.</span></dd></div></dl></section>
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h2><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/datenbanken.html">Datenbanken</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://nodvard.com/scripts/ct/postgres.sh?sha256=547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6">Skript ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Prüfsumme</dt><dd><code class="scripts-checksum">547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6</code></dd></div></dl></section>
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Vorgaben</h2><dl class="script-facts"><div><dt>Ports</dt><dd>PostgreSQL 5432 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architektur</dt><dd>amd64 (getestet), arm64 noch ungetestet</dd></div><div><dt>CPU-Kerne</dt><dd>2</dd></div><div><dt>RAM</dt><dd>2048 MiB</dd></div><div><dt>Platte</dt><dd>16 GiB</dd></div></dl></section>
-    </aside>
   </div>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../docs/">Anleitungen</a></li><li><a href="../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Skriptwünsche</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../docs/">Anleitungen</a></li><li><a href="../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
