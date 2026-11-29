@@ -5,7 +5,7 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 mkdir "$scratch/bin"
-for command in curl pct pvesm pveam pvesh dpkg sleep; do
+for command in curl pct pvesm pveam pvesh dpkg sleep flock vzdump docker; do
   cp -- "$root/tests/proxmox-attrappe.sh" "$scratch/bin/$command"
   chmod +x "$scratch/bin/$command"
 done
@@ -24,6 +24,7 @@ grep -qF '/etc/pve/.version' "$root/lib/lxc.sh"
 # Für die Attrappen werden nur die beiden Merkmale des Hosts ersetzt.
 sed -e 's/(( EUID == 0 ))/(( \${NS_TEST_EUID:-0} == 0 ))/' \
   -e 's|/etc/pve/\.version|$NS_TEST_PVE_VERSION|' \
+  -e 's|/run/nodvard-ct-|$NS_TEST_TMP/nodvard-ct-|' \
   "$root/lib/lxc.sh" > "$scratch/lxc.sh"
 fixture_hash=$(sha256sum -- "$scratch/lxc.sh")
 fixture_hash=${fixture_hash%% *}
@@ -263,5 +264,68 @@ assert_has "$scratch/compose.yml" '--entrypoints.dashboard.address=127.0.0.1:808
 assert_lacks "$scratch/compose.yml" 'api.insecure'
 assert_has "$out" 'http://127.0.0.1:8080/dashboard/'
 cases=$((cases + 1))
+
+mkdir -p "$scratch/opt/pihole"
+compose="$scratch/opt/pihole/compose.yml"
+run_app "$fixture" NS_DRY_RUN=0 || fail 'Pi-hole-Compose für Wartungsfälle'
+sed 's@pihole/pihole:2026.11.0@pihole/pihole:2026.10.0 # bisher@' "$scratch/compose.yml" > "$scratch/compose-alt.yml"
+cp "$scratch/compose-alt.yml" "$compose"
+wartung=(NS_DRY_RUN=0 NS_TEST_WARTUNG=ok)
+
+expect_error "$fixture" 'gültige CT-ID' "${wartung[@]}" NS_AKTION=update NS_CTID=
+expect_error "$fixture" 'gültige CT-ID' "${wartung[@]}" NS_AKTION=update NS_CTID=099
+expect_error "$fixture" 'nicht gefunden' "${wartung[@]}" NS_AKTION=update NS_TEST_WARTUNG=unbekannt
+expect_error "$fixture" 'muss installieren' "${wartung[@]}" NS_AKTION=andere
+expect_error "$fixture" 'NS_BACKUP_STORAGE' "${wartung[@]}" NS_AKTION=sichern NS_BACKUP_STORAGE=
+assert_lacks "$NS_TEST_LOG" 'vzdump '
+expect_error "$fixture" 'genauen CT-ID' "${wartung[@]}" NS_AKTION=entfernen NS_BESTAETIGEN=124
+assert_lacks "$NS_TEST_LOG" 'pct stop'
+assert_lacks "$NS_TEST_LOG" 'pct destroy'
+
+sed 's@pihole/pihole@nginx/nginx@' "$scratch/compose-alt.yml" > "$compose"
+for action in update sichern entfernen; do
+  expect_error "$fixture" 'passen nicht zum Nodvard-Skript' "${wartung[@]}" NS_AKTION="$action" NS_BESTAETIGEN=123 NS_BACKUP_STORAGE=backup-test
+  assert_lacks "$NS_TEST_LOG" 'pct snapshot'
+  assert_lacks "$NS_TEST_LOG" 'vzdump '
+  assert_lacks "$NS_TEST_LOG" 'pct destroy'
+done
+mv "$compose" "$scratch/compose-fremd.yml"
+expect_error "$fixture" 'compose.yml fehlt' "${wartung[@]}" NS_AKTION=update
+assert_lacks "$NS_TEST_LOG" 'pct snapshot'
+cp "$scratch/compose-alt.yml" "$compose"
+
+run_app "$fixture" "${wartung[@]}" NS_AKTION=update || fail 'Update mit Snapshot'
+assert_has "$NS_TEST_LOG" 'pct snapshot'
+assert_has "$NS_TEST_LOG" 'gast update'
+assert_has "$NS_TEST_LOG" 'docker compose'
+assert_has "$NS_TEST_LOG" 'curl -q'
+diff -u "$scratch/compose.yml" <(sed 's/ # bisher//' "$compose") || fail 'Update muss Compose-Einstellungen behalten'
+assert_has "$compose" '2026.11.0 # bisher'
+cases=$((cases + 1))
+
+cp "$scratch/compose-alt.yml" "$compose"
+run_app "$fixture" "${wartung[@]}" NS_AKTION=update NS_TEST_WARTUNG=kein_snapshot || fail 'Update auf Speicher ohne Snapshots'
+assert_has "$err" 'ohne neuen Snapshot'
+assert_has "$compose" '2026.11.0 # bisher'
+cases=$((cases + 1))
+
+cp "$scratch/compose-alt.yml" "$compose"
+expect_error "$fixture" 'Snapshot konnte nicht angelegt' "${wartung[@]}" NS_AKTION=update NS_TEST_WARTUNG=snapshot_fehler
+assert_lacks "$NS_TEST_LOG" 'gast update'
+expect_error "$fixture" 'pct rollback 123 nodvard-' "${wartung[@]}" NS_AKTION=update NS_TEST_WARTUNG=pull_fehler
+cmp "$scratch/compose-alt.yml" "$compose" || fail 'Fehler beim Pull darf die Compose-Datei nicht ändern'
+expect_error "$fixture" 'Dienst antwortet nach' "${wartung[@]}" NS_AKTION=update NS_TEST_WARTUNG=dienst_fehler
+assert_has "$err" 'pct rollback 123 nodvard-'
+
+run_app "$fixture" "${wartung[@]}" NS_AKTION=sichern NS_BACKUP_STORAGE=backup-test || fail 'Backup'
+assert_has "$NS_TEST_LOG" 'vzdump 123'
+expect_error "$fixture" 'Nodvard-Kennung' "${wartung[@]}" NS_AKTION=entfernen NS_TEST_STATUS=stopped NS_BESTAETIGEN=123
+run_app "$fixture" "${wartung[@]}" NS_AKTION=sichern NS_BACKUP_STORAGE=backup-test NS_TEST_STATUS=stopped NS_TEST_TAGS='test;nodvard-pihole' || fail 'Backup bei gestopptem CT'
+run_app "$fixture" "${wartung[@]}" NS_AKTION=entfernen NS_BESTAETIGEN=123 || fail 'Entfernen mit Bestätigung'
+[[ $(tail -n 2 "$NS_TEST_LOG") == $'pct stop\npct destroy' ]] || fail 'CT muss vor dem Löschen gestoppt werden'
+run_app "$fixture" "${wartung[@]}" NS_AKTION=entfernen NS_BESTAETIGEN=123 NS_DRY_RUN=1 || fail 'Trockenlauf für Entfernen'
+assert_lacks "$NS_TEST_LOG" 'pct destroy'
+assert_has "$out" 'pct destroy 123 --purge 1'
+cases=$((cases + 4))
 
 printf '%s Testfälle bestanden.\n' "$cases"

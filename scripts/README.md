@@ -4,10 +4,10 @@ Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens.
 
 ## Start auf dem Proxmox-Knoten
 
-Lade den Installer aus einem festen Git-Stand, lies die Datei und vergleiche ihre SHA-256-Prüfsumme mit dem [Katalog](katalog.json). Die [LXC-Bibliothek](lib/lxc.sh) lädt und prüft der Installer selbst. Die [Übersicht auf nodvard.com](https://nodvard.com/scripts/) enthält die Befehle und Prüfsummen weiterer getesteter Apps.
+Lade den Installer über die [Übersicht auf nodvard.com](https://nodvard.com/scripts/), lies die Datei und vergleiche ihre SHA-256-Prüfsumme mit dem [Katalog](katalog.json). Die [LXC-Bibliothek](lib/lxc.sh) lädt und prüft der Installer selbst.
 
 ```bash
-curl -fsSLo pihole.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/pihole.sh
+curl -fsSLo pihole.sh https://nodvard.com/scripts/ct/pihole.sh
 less pihole.sh
 sha256sum pihole.sh
 ```
@@ -50,7 +50,7 @@ python3 -B -m unittest discover -s scripts/tests -p 'test_*.py'
 
 Nach Änderungen an der Bibliothek berechne ihre SHA-256-Prüfsumme mit `sha256sum scripts/lib/lxc.sh` neu und übernimm sie in alle App-Skripte. Trage anschließend die SHA-256-Prüfsummen der Bibliothek und der App-Skripte neu im Katalog ein und veröffentliche sie zusammen mit der Bibliothek. Die Prüfsummen beziehen sich auf die Dateien mit LF-Zeilenenden.
 
-Die Downloads und Prüfsummen im Katalog beziehen sich auf feste Git-Stände. Setze bei Änderungen an einem App-Installer auch `commit` auf den veröffentlichten Git-Stand, dessen Datei zur neuen Prüfsumme passt. Der Deck-LXC-Installer ermittelt seine Image-Version zur Laufzeit. Bei den beiden Compose-Dateien beschreibt `version` den Image-Tag aus der Datei. Mit `test_version` kann die im Echttest verwendete Produktversion separat angegeben werden. Bis zum Echttest bleibt `getestet` auf `null`. Die Website zeigt Einträge mit gesetztem Testdatum. Einen Eintrag ohne Echttest kannst du mit `veroeffentlicht: true` und gesetztem `geaendert` ausdrücklich veröffentlichen.
+Der Generator verwendet einen festen Download-Commit, wenn die Datei im Commit zur aktuellen SHA-256-Prüfsumme passt. Bei lokalen Änderungen verweist er auf die veröffentlichte Skriptdatei mit der Prüfsumme im Download-Befehl des Generators. Der Deck-LXC-Installer ermittelt seine Image-Version zur Laufzeit. Bei den beiden Compose-Dateien beschreibt `version` den Image-Tag aus der Datei. Mit `test_version` kann die im Echttest verwendete Produktversion separat angegeben werden. Bis zum Echttest bleibt `getestet` auf `null`. Die Website zeigt Einträge mit gesetztem Testdatum. Einen Eintrag ohne Echttest kannst du mit `veroeffentlicht: true` und gesetztem `geaendert` ausdrücklich veröffentlichen.
 
 Im Katalog gibt `typ` die Installationsart an (`lxc`, `vm`, `docker` oder `proxmox-werkzeug`). `herkunft` steuert das Abzeichen des Eintrags (`nodvard` oder `community`). Aktualisiere `geaendert` bei inhaltlichen Änderungen und `getestet` nach einem Echttest, jeweils im Format `JJJJ-MM-TT`. Optionale `hinweise_de` und `hinweise_en` enthalten kurze Hinweise als Text oder Liste. Erzeuge die Seiten, Sitemap und RSS-Feeds mit `python -B tools/katalog_erzeugen.py` im Repository-Ordner. Dieser Aufruf verwendet die lokalen Logos und den gespeicherten App-Datenstand. Mit `python -B tools/katalog_erzeugen.py --aktualisieren` fragt der Generator zusätzlich die Veröffentlichungen und Sterne ab und holt die Logos. Bei vielen Abfragen lässt sich das GitHub-API-Limit mit `GITHUB_TOKEN` erhöhen.
 

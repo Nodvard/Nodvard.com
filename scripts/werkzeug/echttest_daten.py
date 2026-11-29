@@ -44,6 +44,12 @@ def plan_erstellen(wurzel, lauf, ids):
         port = test["port"]
         pfad = "/" if protokoll == "tcp" else test["pfad"]
         ziel = test.get("ziel", "eth0")
+        bild_pfad = test.get("bild_pfad", pfad) if protokoll != "tcp" else False
+        if bild_pfad is not False and (not isinstance(bild_pfad, str) or not re.fullmatch(r"/[A-Za-z0-9._~/-]*", bild_pfad)):
+            raise ValueError(f"{app}: Ungültiger Bildpfad im Katalog")
+        version = eintrag["version"]
+        if not re.fullmatch(r"[a-zA-Z0-9_.-]+", version):
+            raise ValueError(f"{app}: Ungültiger Image-Tag im Katalog")
         if (type(port) is not int or not 0 < port < 65536
                 or not any(p["port"] == port and p["protokoll"] == "tcp" for p in eintrag["ports"])
                 or not re.fullmatch(r"/[A-Za-z0-9._~/-]*", pfad)
@@ -54,7 +60,7 @@ def plan_erstellen(wurzel, lauf, ids):
         if any(type(wert) is not int or wert < 1 for wert in vorgaben):
             raise ValueError(f"{app}: Ungültige Ressourcenvorgaben")
         (kopien / f"{app}.sh").write_bytes(daten)
-        werte = (app, *vorgaben, port, pfad, ziel, skript_hash, lib_hash, protokoll)
+        werte = (app, *vorgaben, port, pfad, ziel, skript_hash, lib_hash, bild_pfad or "-", version, protokoll)
         zeilen.append("\t".join(map(str, werte)))
     atomar_schreiben(lauf / "plan.tsv", "\n".join(zeilen) + "\n")
 
@@ -66,10 +72,16 @@ def http_ok(code):
 def ergebnis_speichern(lauf, ct, zeile):
     pfad = lauf / "ergebnis.json"
     ergebnis = lesen(pfad) if pfad.exists() else {"schema": 1, "ctid": ct, "apps": []}
-    app, script, lib, rc, vorher, nachher, reboot, cleanup, dauer, status, protokoll = zeile
+    (app, script, lib, rc, vorher, nachher, reboot, cleanup, dauer, status, protokoll,
+     version, proxmox, ram, platte, container_anzahl, bereit, nach_neustart, bild) = zeile
+    jetzt = datetime.now(timezone.utc)
+    pve_version = re.search(r"(?:^|/)\d+\.\d+(?:\.\d+)*(?=[/\s]|$)", proxmox)
     eintrag = {
         "id": app,
-        "datum": datetime.now(timezone.utc).date().isoformat(),
+        "datum": jetzt.date().isoformat(),
+        "zeitpunkt": jetzt.isoformat(timespec="seconds"),
+        "version": version,
+        "test_proxmox": pve_version[0].lstrip("/") if pve_version else None,
         "sha256": script,
         "lib_sha256": lib,
         "install_rc": int(rc),
@@ -79,6 +91,14 @@ def ergebnis_speichern(lauf, ct, zeile):
         "dauer_sekunden": int(dauer),
         "status": status,
         "bestanden": status == "ok",
+        "ram_mib_leerlauf": int(ram) if ram.strip().isdigit() else None,
+        "platte_mib": int(platte) if platte.strip().isdigit() else None,
+        "container_anzahl": int(container_anzahl) if container_anzahl.strip().isdigit() else None,
+        "lxc_anzahl": 1 if bereit else None,
+        "sek_bis_bereit": int(bereit) if bereit else None,
+        "sek_nach_neustart": int(nach_neustart) if nach_neustart else None,
+        "bild": bild or None,
+        "bild_sha256": sha256((lauf / bild).read_bytes()) if bild else None,
     }
     if protokoll == "tcp":
         eintrag.update(tcp=vorher == "1", tcp_nach_neustart=nachher == "1")
@@ -97,7 +117,7 @@ def main():
     ergebnis = sub.add_parser("ergebnis")
     ergebnis.add_argument("lauf", type=Path)
     ergebnis.add_argument("ct", type=int)
-    ergebnis.add_argument("werte", nargs=11)
+    ergebnis.add_argument("werte", nargs=19)
     args = parser.parse_args()
     try:
         if args.befehl == "plan":

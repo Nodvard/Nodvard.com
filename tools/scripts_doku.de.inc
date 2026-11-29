@@ -69,11 +69,13 @@ NS_DRY_RUN=1 bash pihole.sh</code></pre>
     <h2 id="aufraeumen">Aufräumen bei Fehlern</h2>
     <p>Wenn das Skript nach dem erfolgreichen Anlegen eines neuen Containers fehlschlägt, fragt es im Terminal, ob dieser entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> versucht es, den Container zu stoppen und mit <code>pct destroy</code> zu löschen. Mit <code>0</code> bleibt er zur Diagnose erhalten. Schau vor einem erneuten Lauf mit <code>pct status 123</code> nach, ob die verwendete CT-ID noch belegt ist.</p>
 
-    <h2 id="updates">Eine App aktualisieren</h2>
-    <p>Prüfe die Update-Hinweise des App-Projekts und sichere die App-Daten. Öffne den Container mit <code>pct enter 123</code> und wechsle nach <code>/opt/&lt;id&gt;</code>, etwa <code>/opt/pihole</code>. Ändere den Tag im Feld <code>image:</code> der <code>compose.yml</code>. Lade das neue Image und starte die Dienste mit der geänderten Konfiguration.</p>
-    <pre tabindex="0"><code>docker compose pull &amp;&amp; docker compose up -d
-docker compose ps</code></pre>
-    <p>Prüfe die Weboberfläche und sieh bei Startproblemen mit <code>docker compose logs</code> nach.</p>
+    <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
+    <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
+    <pre tabindex="0"><code>NS_AKTION=update NS_CTID=123 bash pihole.sh
+NS_AKTION=sichern NS_CTID=123 NS_BACKUP_STORAGE=backup bash pihole.sh
+NS_AKTION=entfernen NS_CTID=123 bash pihole.sh</code></pre>
+    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
+    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
 
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
     <dl>

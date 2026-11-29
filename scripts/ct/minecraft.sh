@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ ${NS_MINECRAFT_EULA:-} != true ]]; then
+if [[ ${NS_AKTION:-installieren} == installieren && ${NS_MINECRAFT_EULA:-} != true ]]; then
   printf 'Fehler: Lies https://www.minecraft.net/eula und starte nur bei Zustimmung mit NS_MINECRAFT_EULA=true.\n' >&2
   exit 1
 fi
@@ -45,7 +45,7 @@ elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 1
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' '4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' '5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi
@@ -54,4 +54,4 @@ fi
 source "$lib"
 rm -f -- "$lib"
 trap - EXIT
-ns_install
+ns_main

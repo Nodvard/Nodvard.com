@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Smart Home","item":"https://nodvard.com/scripts/kategorie/smart-home.html"},{"@type":"ListItem","position":4,"name":"Zigbee2MQTT","item":"https://nodvard.com/scripts/zigbee2mqtt.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design1">
+<link rel="stylesheet" href="/assets/scripts.css?v=mehr1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=design1" defer></script>
-<script src="/assets/scripts.js?v=design1" defer></script>
+<script src="/scripts/index-data.js?v=mehr1" defer></script>
+<script src="/assets/scripts.js?v=mehr1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -88,7 +88,7 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#about">Über</a></li><li><a href="#install">Installieren</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Änderungen</a></li></ul></nav>
+  <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#about">Über</a></li><li><a href="#install" data-detail-tab>Installieren</a></li><li><a href="#update" data-detail-tab>Aktualisieren</a></li><li><a href="#sichern" data-detail-tab>Sichern</a></li><li><a href="#entfernen" data-detail-tab>Entfernen</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Änderungen</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <div class="prose docs scripts-detail-main">
       <section class="scripts-detail-panel" id="about">
@@ -96,7 +96,7 @@
         <p>Zigbee2MQTT verbindet einen Zigbee-Koordinator mit einem MQTT-Broker. Gekoppelte Geräte melden darüber ihren Zustand und empfangen Befehle. Für einen USB-Koordinator muss das Gerät im Container verfügbar sein.</p>
 
       </section>
-      <section class="scripts-detail-panel" id="install">
+      <section class="scripts-detail-panel" id="install" data-detail-action>
         <header class="scripts-install-head"><h2>Installieren</h2><a class="scripts-action scripts-primary" href="generator.html?skript=zigbee2mqtt"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Im Generator anpassen</a></header>
         <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
         <details class="scripts-requirements"><summary>Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul></details>
@@ -104,7 +104,7 @@
           <li><h3>Herunterladen</h3>
             <div class="cmd">
       <div class="cmd-head"><span>Datei herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Datei herunterladen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-download">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-zigbee2mqtt-download">curl -fsSL -o zigbee2mqtt.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/zigbee2mqtt.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-download">curl -fsSL -o zigbee2mqtt.sh &#x27;https://nodvard.com/scripts/ct/zigbee2mqtt.sh?sha256=3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53&#x27;</code></pre>
     </div></li>
           <li><h3>Datei lesen und prüfen</h3>
             <div class="cmd">
@@ -116,7 +116,7 @@
     </div>
             <div class="cmd">
       <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-sha">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-zigbee2mqtt-sha">8b5a520585d796798c302510e4f593fa4567dd2c17f02b069af0903a533cc543</code></pre>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-sha">3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53</code></pre>
     </div></li>
           <li><h3>Vorschau ausführen</h3><div class="cmd">
       <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-dry">Kopieren</button></div>
@@ -128,14 +128,53 @@
     </div></li>
         </ol>
       </section>
+      <section class="scripts-detail-panel" id="update" data-detail-action>
+        <header class="scripts-install-head"><h2>Aktualisieren</h2>
+          <a class="scripts-action" href="generator.html?skript=zigbee2mqtt&amp;aktion=update">Im Generator öffnen</a></header>
+        <p>Aktualisiert die Image-Tags aus diesem Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.</p>
+        <div class="cmd">
+      <div class="cmd-head"><span>Aktualisieren</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-update">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-update">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
+curl -fsSL -o zigbee2mqtt.sh &#x27;https://nodvard.com/scripts/ct/zigbee2mqtt.sh?sha256=3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53&#x27; &amp;&amp;
+printf &#x27;%s\n&#x27; &#x27;3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53  zigbee2mqtt.sh&#x27; | sha256sum --check --strict &amp;&amp;
+NS_AKTION=update NS_CTID=&quot;$ctid&quot; bash zigbee2mqtt.sh</code></pre>
+    </div>
+      </section>
+      <section class="scripts-detail-panel" id="sichern" data-detail-action>
+        <header class="scripts-install-head"><h2>Sichern</h2>
+          <a class="scripts-action" href="generator.html?skript=zigbee2mqtt&amp;aktion=sichern">Im Generator öffnen</a></header>
+        <p>Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher.</p>
+        <div class="cmd">
+      <div class="cmd-head"><span>Sichern</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Sichern" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-sichern">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-sichern">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
+read -r -p &#x27;Sicherungsspeicher &#x27; storage &amp;&amp;
+curl -fsSL -o zigbee2mqtt.sh &#x27;https://nodvard.com/scripts/ct/zigbee2mqtt.sh?sha256=3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53&#x27; &amp;&amp;
+printf &#x27;%s\n&#x27; &#x27;3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53  zigbee2mqtt.sh&#x27; | sha256sum --check --strict &amp;&amp;
+NS_AKTION=sichern NS_CTID=&quot;$ctid&quot; NS_BACKUP_STORAGE=&quot;$storage&quot; bash zigbee2mqtt.sh</code></pre>
+    </div>
+      </section>
+      <section class="scripts-detail-panel" id="entfernen" data-detail-action>
+        <header class="scripts-install-head"><h2>Entfernen</h2>
+          <a class="scripts-action" href="generator.html?skript=zigbee2mqtt&amp;aktion=entfernen">Im Generator öffnen</a></header>
+        <p>Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.</p>
+        <div class="cmd">
+      <div class="cmd-head"><span>Entfernen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-zigbee2mqtt-entfernen">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-zigbee2mqtt-entfernen">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
+curl -fsSL -o zigbee2mqtt.sh &#x27;https://nodvard.com/scripts/ct/zigbee2mqtt.sh?sha256=3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53&#x27; &amp;&amp;
+printf &#x27;%s\n&#x27; &#x27;3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53  zigbee2mqtt.sh&#x27; | sha256sum --check --strict &amp;&amp;
+NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash zigbee2mqtt.sh</code></pre>
+    </div>
+      </section>
       <section class="scripts-detail-panel"><h2>Hinweise</h2><ul><li>Richte zuerst einen MQTT-Broker ein. Falls du einen USB-Koordinator nutzt, reiche das Gerät auf Proxmox und in Docker durch.</li></ul></section>
       <section class="scripts-detail-panel scripts-outcome">
         <h2>Nach der Installation</h2><p>Dienstadresse <code>http://&lt;container-ip&gt;:8080/</code>. Wähle im Assistenten den Adaptertyp und den Ethernet-Koordinator mit tcp://IP:PORT. Trage den MQTT-Broker und seine Zugangsdaten ein.</p>
       </section>
+
       <section class="scripts-detail-panel" id="details">
         <h2>Testdetails</h2>
         <dl class="script-facts"><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Testumgebung</dt><dd>Proxmox VE</dd></div><div><dt>Ressourcenvorgaben</dt><dd>1 Kern, 1 GiB RAM, 10 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/koenkk/zigbee2mqtt:2.14.3</code></dd></div></dl>
-        <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></dd></div></dl>
+        <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div></dl>
+        <h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>2.14.3</code> <time datetime="2026-11-29">29.11.2026</time></li></ul>
         <details class="scripts-requirements"><summary>So arbeitet das Skript</summary>    <h2>So arbeitet das Skript</h2>
     <ul>
       <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
@@ -152,13 +191,14 @@
       </section>
       <section class="scripts-detail-panel scripts-changes" id="changes">
         <h2>Änderungen</h2>
-        <dl class="script-facts"><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c">0a7077bc3193 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+        <dl class="script-facts"><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+        <ol class="scripts-changelog"><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li></ol>
       </section>
       <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="mosquitto.html"><span class="script-app-logo"><img src="/assets/scripts/logos/mosquitto.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg></span><span><strong>Eclipse Mosquitto</strong><small>Proxmox-LXC</small></span></a></li><li><a href="home-assistant.html"><span class="script-app-logo"><img src="/assets/scripts/logos/home-assistant.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg></span><span><strong>Home Assistant</strong><small>Proxmox-LXC</small></span></a></li><li><a href="node-red.html"><span class="script-app-logo"><img src="/assets/scripts/logos/node-red.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg></span><span><strong>Node-RED</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
     </div>
     <aside class="scripts-detail-aside" aria-label="Skriptdaten">
       <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h2><dl class="script-facts"><div><dt>Neueste Version</dt><dd><a href="https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.3">2.14.3 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Lizenz</dt><dd>GPL-3.0</dd></div><div><dt>Webseite</dt><dd><a href="https://www.zigbee2mqtt.io/">zigbee2mqtt.io <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Doku</dt><dd><a href="https://www.zigbee2mqtt.io/guide/">Öffnen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellcode</dt><dd><a href="https://github.com/Koenkk/zigbee2mqtt">Koenkk/zigbee2mqtt <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="15,9 Tsd. GitHub Sterne"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 15,9 Tsd.</span></dd></div></dl></section>
-      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h2><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/smart-home.html">Smart Home</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a7077bc3193deba8e9dd8c8368393c84565b40c/scripts/ct/zigbee2mqtt.sh">Skript ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Prüfsumme</dt><dd><code class="scripts-checksum">8b5a520585d796798c302510e4f593fa4567dd2c17f02b069af0903a533cc543</code></dd></div></dl></section>
+      <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h2><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/smart-home.html">Smart Home</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://nodvard.com/scripts/ct/zigbee2mqtt.sh?sha256=3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53">Skript ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Prüfsumme</dt><dd><code class="scripts-checksum">3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53</code></dd></div></dl></section>
       <section><h2><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Vorgaben</h2><dl class="script-facts"><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architektur</dt><dd>amd64 (getestet), arm64 noch ungetestet</dd></div><div><dt>CPU-Kerne</dt><dd>1</dd></div><div><dt>RAM</dt><dd>1024 MiB</dd></div><div><dt>Platte</dt><dd>10 GiB</dd></div></dl></section>
     </aside>
   </div>

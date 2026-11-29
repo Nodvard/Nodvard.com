@@ -4,6 +4,7 @@ command=${0##*/}
 state=$NS_TEST_STATE
 printf '%s %s\n' "$command" "$*" >> "$state/commands"
 case "$command" in
+  pveversion) printf 'pve-manager/9.1.4/abcd (running kernel: 6.17.0)\n' ;;
   pvesh)
     [[ "$*" == 'get /cluster/nextid --vmid 198' && ! -e "$state/ct" ]]
     ;;
@@ -34,6 +35,22 @@ case "$command" in
             fi
             ;;
           curl) shift 3; curl "$@" ;;
+          cat)
+            [[ $5 == /sys/fs/cgroup/memory.current && ${NS_TEST_CASE:-} != statisch ]] || exit 1
+            printf '327155712\n'
+            ;;
+          env)
+            [[ $5 == LC_ALL=C ]] || exit 90
+            case $6 in
+              free) printf 'Mem: 1024 313 600 0 111 711\n' ;;
+              df) printf 'Used\n2070M\n' ;;
+              *) exit 90 ;;
+            esac
+            ;;
+          docker)
+            [[ $5 == compose && $6 == --project-directory && $7 == /opt/* && $8 == ps && $9 == -q ]] || exit 90
+            printf 'container-1\ncontainer-2\n'
+            ;;
           *) exit 90 ;;
         esac
         ;;
@@ -60,7 +77,7 @@ case "$command" in
   timeout)
     if [[ $1 == --kill-after=30s ]]; then
       shift 2
-      [[ $1 == bash && -r $2 && -r $NS_LXC_LIB && $NS_CTID == 198 && $NS_DRY_RUN == 0 ]] || exit 90
+      [[ $1 == bash && -r $2 && -r $NS_LXC_LIB && $NS_CTID == 198 && $NS_DRY_RUN == 0 && $NS_AKTION == installieren ]] || exit 90
       [[ $(umask) == 0022 ]] || exit 90
       if [[ ${NS_TEST_CASE:-} == statisch ]]; then
         [[ $NS_IP == 10.0.0.2/24 && $NS_GATEWAY == 10.0.0.1 && $NS_DNS == 10.0.0.53 ]] || exit 90

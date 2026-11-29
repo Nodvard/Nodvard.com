@@ -11,12 +11,19 @@ export PATH="$scratch/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
 unset NS_IP NS_GATEWAY NS_DNS NS_QBITTORRENT_WEBUI_PORT
 
-for command in pct pvesh curl timeout sleep flock; do
+for command in pct pvesh pveversion curl timeout sleep flock; do
   cp "$root/tests/echttest-attrappe.sh" "$scratch/bin/$command"
   chmod +x "$scratch/bin/$command"
 done
 cat > "$scratch/bin/python3" <<'SH'
 #!/usr/bin/env bash
+if [[ $2 == */echttest_bild.py ]]; then
+  printf 'foto %s %s %s\n' "$5" "$6" "$7" >> "$NS_TEST_STATE/commands"
+  case $3 in
+    */pihole.webp|*/qbittorrent.webp) printf 'webp-attrappe' > "$3"; exit 0 ;;
+    *) exit 1 ;;
+  esac
+fi
 exec "$NS_TEST_PYTHON" "$@"
 SH
 chmod +x "$scratch/bin/python3"
@@ -51,6 +58,7 @@ pruefen() {
   [[ $rc == "$erwartet" ]]
   python3 -B - "$ergebnis" "$fall" <<'PY'
 import json
+import hashlib
 import sys
 from pathlib import Path
 
@@ -62,15 +70,25 @@ if case == "ok":
     assert [e["id"] for e in apps] == ["pihole", "mosquitto"]
     assert [(e["http"], e["http_nach_neustart"]) for e in apps] == [(302, 401), (200, 200)]
     assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
+    assert all(e["test_proxmox"] == "9.1.4" and e["zeitpunkt"].endswith("+00:00") for e in apps)
+    assert all(e["ram_mib_leerlauf"] == 312 and e["platte_mib"] == 2070 for e in apps)
+    assert all(e["container_anzahl"] == 2 and e["lxc_anzahl"] == 1 for e in apps)
+    assert all(e["sek_bis_bereit"] >= 0 and e["sek_nach_neustart"] >= 0 for e in apps)
+    assert apps[0]["bild"] == "pihole.webp" and apps[1]["bild"] is None
+    assert apps[0]["bild_sha256"] == hashlib.sha256(b"webp-attrappe").hexdigest()
+    assert apps[0]["version"] == "2026.11.0"
 elif case == "statisch":
     assert len(apps) == 1 and apps[0]["bestanden"]
+    assert apps[0]["ram_mib_leerlauf"] == 313
 elif case == "protokolle":
     kopia, postgres = apps
     assert all(e["bestanden"] and e["neustart"] and e["aufgeraeumt"] for e in apps)
     assert kopia["protokoll"] == "https" and (kopia["http"], kopia["http_nach_neustart"]) == (401, 401)
     assert postgres["protokoll"] == "tcp" and postgres["tcp"] and postgres["tcp_nach_neustart"]
+    assert kopia["bild"] is None and postgres["bild"] is None
 elif case == "webport":
     assert len(apps) == 1 and apps[0]["bestanden"]
+    assert apps[0]["bild"] == "qbittorrent.webp"
 else:
     assert len(apps) == 1 and not apps[0]["bestanden"]
     expected = dict(belegt="ct_id_nicht_verfuegbar", fremd="aufraeumen",
@@ -84,6 +102,12 @@ else:
         assert apps[0]["tcp"] and not apps[0]["tcp_nach_neustart"]
 PY
   case "$fall" in
+    ok)
+      [[ $(grep -Ec '^foto ' "$NS_TEST_STATE/commands") == 1 ]]
+      grep -Fq 'foto 192.0.2.10 80 /admin/' "$NS_TEST_STATE/commands"
+      [[ $(grep -Ec '^sleep 120$' "$NS_TEST_STATE/commands") == 2 ]]
+      ;;
+    webport) grep -Fq 'foto 192.0.2.10 9080 /' "$NS_TEST_STATE/commands" ;;
     belegt|fremd)
       [[ $(cat "$NS_TEST_STATE/ct") == 'hostname: anderer-dienst' ]]
       ! grep -Eq '^pct (stop|destroy|reboot) ' "$NS_TEST_STATE/commands"

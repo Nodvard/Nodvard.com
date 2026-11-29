@@ -2,12 +2,14 @@
 Aufruf im Repository-Ordner: python tools/katalog_erzeugen.py
 Es erscheinen getestete und ausdrücklich veröffentlichte Einträge."""
 import argparse
+import hashlib
 import html
 import json
 import pathlib
 import posixpath
 import re
 import shlex
+import subprocess
 import unicodedata
 from datetime import date
 from urllib.parse import urlencode, urlsplit
@@ -18,6 +20,21 @@ from scripts_einreichen import einreichen
 
 R = pathlib.Path(".").resolve()
 BASE = "https://nodvard.com/"
+SCRIPT_REPO = "https://github.com/Nodvard/Nodvard.com/commit/"
+AKTIONEN = {
+    "install": ("Installieren", "Install"),
+    "update": ("Aktualisieren", "Update"),
+    "sichern": ("Sichern", "Back up"),
+    "entfernen": ("Entfernen", "Remove"),
+}
+WARTUNG = {
+    "update": ("Aktualisiert die Image-Tags aus diesem Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.",
+               "Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first."),
+    "sichern": ("Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher.",
+                "Uses vzdump to back up the CT to the selected Proxmox storage."),
+    "entfernen": ("Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.",
+                   "Stops and deletes the CT after you type its ID in the terminal."),
+}
 KATEGORIEN = {
     "netzwerk": ("Netzwerk", "Networking"), "sicherheit": ("Sicherheit", "Security"), "ueberwachung": ("Überwachung", "Monitoring"),
     "medien": ("Medien", "Media"), "smart-home": ("Smart Home", "Smart home"), "entwicklung": ("Entwicklung", "Development"),
@@ -144,6 +161,19 @@ SONDER = {
 }
 
 
+def git(*args):
+    try:
+        result = subprocess.run(["git", *args], cwd=R, capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return b""
+    return result.stdout if result.returncode == 0 else b""
+
+
+def skript_verlauf(pfad):
+    history = git("log", "-n", "12", "--format=%H%x09%as%x09%s", "--", pfad).decode("utf-8", errors="replace")
+    return [line.split("\t", 2) for line in history.splitlines() if line.count("\t") >= 2]
+
+
 def vervollstaendigen(e):
     """Ergänzt Befehl, Anforderungen und Trockenlauf je nach Art des Eintrags."""
     sid = e["id"]
@@ -155,9 +185,16 @@ def vervollstaendigen(e):
     sk = e.get("skript", "")
     if sk.startswith("/scripts/ct/"):
         e["ct"] = True
-        e["stand"] = f"https://github.com/Nodvard/Nodvard.com/commit/{e['commit']}"
-        e["ansehen"] = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{e['commit']}{sk}"
-        e["befehl"] = [f"curl -fsSL -o {sid}.sh {e['ansehen']}", f"less {sid}.sh", f"bash {sid}.sh"]
+        e["verlauf"] = skript_verlauf(sk.lstrip("/"))
+        kandidaten = [e["verlauf"][0][0]] if e["verlauf"] else []
+        kandidaten.append(e["commit"])
+        stand = next((k for k in dict.fromkeys(kandidaten)
+                      if re.fullmatch(r"[0-9a-f]{40}", k)
+                      and hashlib.sha256(git("show", f"{k}:{sk.lstrip('/')}")).hexdigest() == e["sha256"]), None)
+        e["stand"] = SCRIPT_REPO + stand if stand else None
+        e["ansehen"] = (f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{stand}{sk}" if stand
+                        else BASE.rstrip("/") + sk + "?sha256=" + e["sha256"])
+        e["befehl"] = [f"curl -fsSL -o {sid}.sh {shlex.quote(e['ansehen'])}", f"less {sid}.sh", f"bash {sid}.sh"]
         e["trockenlauf"] = "NS_DRY_RUN=1"
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
                                  "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration"]
@@ -237,7 +274,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=design1">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=mehr1">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=ux3">\n</head>', 1)
@@ -253,8 +290,8 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     feed_title = "New Nodvard Scripts" if en else "Neue Nodvard Scripts"
     head = ('<script>document.documentElement.classList.add("scripts-js")</script>\n'
             f'<link rel="alternate" type="application/rss+xml" href="{prefix}neu.xml" title="{feed_title}">\n'
-            f'<script src="{prefix}index-data.js?v=design1" defer></script>\n'
-            '<script src="/assets/scripts.js?v=design1" defer></script>\n')
+            f'<script src="{prefix}index-data.js?v=mehr1" defer></script>\n'
+            '<script src="/assets/scripts.js?v=mehr1" defer></script>\n')
     if abschnitt == "einreichen.html":
         head += '<script src="/assets/einreichen.js?v=ux3" defer></script>\n'
     s = s.replace("</head>", head + "</head>", 1)
@@ -338,6 +375,10 @@ def lokales_feld(field, en):
     return localized
 
 
+def dauer(sekunden):
+    return f"{sekunden // 60}:{sekunden % 60:02}"
+
+
 def index_eintrag(e, en):
     sid, kat = e["id"], e["kategorie"]
     name = display_name(e, en)
@@ -364,9 +405,18 @@ def index_eintrag(e, en):
     filename = shlex.split(review)[-1]
     checksum = e["sha256"]
     commands["checksum"] = checksum
-    commands["verify"] = f"printf '%s\\n' '{checksum}  {filename}' | sha256sum --check --strict"
+    commands["verify"] = pruefbefehl(checksum, filename)
     v = e.get("vorgaben") or {}
     defaults = {}
+    messung = e.get("messung")
+    compact = ram_hint = ""
+    if messung:
+        ram = messung["ram_mib_leerlauf"]
+        bereit = dauer(messung["sek_bis_bereit"])
+        compact = f"~{ram} MiB RAM · ready in {bereit}" if en else f"~{ram} MiB RAM · bereit in {bereit}"
+        if ram * 2 <= v.get("memory", 0):
+            ram_hint = (f"Measured at idle: {ram} MiB. You can allocate less RAM and leave room for load." if en else
+                        f"Gemessen im Leerlauf: {ram} MiB. Du kannst weniger RAM geben und Reserve für Last einplanen.")
     if e.get("ct"):
         v = e["vorgaben"]
         defaults = {
@@ -381,6 +431,7 @@ def index_eintrag(e, en):
                 target=target(e, en), ports=ports, resource=resource, updated=e["geaendert"],
                 ram=f'{v["memory"]} MiB' if v.get("memory") else "",
                 disk=f'{v["disk"]} GiB' if v.get("disk") else "",
+                measurement=compact, ramHint=ram_hint,
                 tested=test, testDate=datum(test, en) if test else "",
                 testStatus=datum(test, en) if test else ("Untested" if en else "Ungetestet"),
                 search=suchindex(search), nameSearch=suchindex(name), aliasSearch=alias_search,
@@ -446,6 +497,7 @@ def karte(e, en, prefix="", heading="h3"):
       </div>
       {favorit(sid, en)}
       <p class="script-description" data-card="description">{esc(data.get('description', ''))}</p>
+      <p class="script-measurement" data-card="measurement"{'' if data.get('measurement') else ' hidden'}>{esc(data.get('measurement', ''))}</p>
     </li>"""
 
 
@@ -628,6 +680,80 @@ def brotkrumen(en, items):
             f'{links}<li aria-current="page">{esc(items[-1][0])}</li></ol></nav>')
 
 
+def pruefbefehl(checksum, filename):
+    return f"printf '%s\\n' '{checksum}  {filename}' | sha256sum --check --strict"
+
+
+def wartungsabschnitte(e, en):
+    if not e.get("ct"):
+        return ""
+    sid = e["id"]
+    download, _, start = e["befehl"]
+    verify = pruefbefehl(e["sha256"], sid + ".sh")
+    prompt = "CT ID" if en else "CT-ID"
+    abschnitte = []
+    for action, description in WARTUNG.items():
+        titel = AKTIONEN[action][en]
+        aufruf = f'NS_AKTION={action} NS_CTID="$ctid"'
+        eingabe = f"read -r -p '{prompt} ' ctid"
+        if action == "sichern":
+            eingabe += " &&\n" + ("read -r -p 'Backup storage ' storage" if en else "read -r -p 'Sicherungsspeicher ' storage")
+            aufruf += ' NS_BACKUP_STORAGE="$storage"'
+        befehl = f"{eingabe} &&\n{download} &&\n{verify} &&\n{aufruf} {start}"
+        abschnitte.append(f'''<section class="scripts-detail-panel" id="{action}" data-detail-action>
+        <header class="scripts-install-head"><h2>{titel}</h2>
+          <a class="scripts-action" href="generator.html?skript={sid}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
+        <p>{description[en]}</p>
+        {command(sid, action, titel, befehl, en)}
+      </section>''')
+    return "\n      ".join(abschnitte)
+
+
+def messung_html(e, en):
+    messung = e.get("messung")
+    if not messung:
+        return ""
+    ram, disk, bereit, reboot = (messung[k] for k in ("ram_mib_leerlauf", "platte_mib", "sek_bis_bereit", "sek_nach_neustart"))
+    rows = [("Idle RAM" if en else "RAM im Leerlauf", f"{ram} MiB"),
+            ("Disk used" if en else "Belegte Platte", f"{disk} MiB"),
+            ("Time to ready" if en else "Zeit bis bereit", dauer(bereit)),
+            ("After restart" if en else "Nach Neustart", dauer(reboot)),
+            ("Containers" if en else "Container", f'{messung["lxc_anzahl"]} LXC · {messung["container_anzahl"]} Docker')]
+    pve = esc(messung["test_proxmox"])
+    hinweis = (f"Figures from our test on Proxmox VE {pve}. Your results may vary." if en else
+               f"Werte aus unserem Test auf Proxmox VE {pve}, dein Ergebnis kann abweichen.")
+    bild = ""
+    if messung.get("bild"):
+        beschriftung = "What it looks like right after installation" if en else "So sieht es direkt nach der Installation aus"
+        src = esc(messung["bild"] + "?v=" + messung["bild_sha256"][:12])
+        bild = f'''<figure class="scripts-test-image">
+          <img src="{src}" width="1280" height="800" loading="lazy" alt="{esc(display_name(e, en))}">
+          <figcaption>{beschriftung} · {zeit(messung.get("bild_datum", messung["datum"]), en)}</figcaption>
+        </figure>'''
+    return f'''<section class="scripts-detail-panel" id="measurements">
+        <h2>{'Measured in a real test' if en else 'Gemessen im Echttest'}</h2>
+        {faktliste(rows)}
+        <p>{hinweis} · {zeit(messung["datum"], en)} · <code>{esc(messung["version"])}</code></p>
+        {bild}
+      </section>'''
+
+
+def testverlauf_html(e, en):
+    verlauf = e.get("testverlauf", [])
+    version = e.get("test_version") or e.get("version")
+    if not verlauf and e.get("getestet") and version:
+        verlauf = [dict(bestanden=True, datum=e["getestet"], version=version)]
+    items = []
+    for test in verlauf:
+        passed = test["bestanden"]
+        label = ("Passed" if en else "Bestanden") if passed else ("Failed" if en else "Fehlgeschlagen")
+        items.append(f'<li data-result="{"passed" if passed else "failed"}"><strong>{label}</strong> '
+                     f'<code>{esc(test["version"])}</code> {zeit(test["datum"], en)}</li>')
+    if not items:
+        return ""
+    return f'<h3>{"Recent real tests" if en else "Letzte Echttests"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
+
+
 def detail(e, en, related, app_daten):
     sid = e["id"]
     name = display_name(e, en)
@@ -656,7 +782,7 @@ def detail(e, en, related, app_daten):
         dry = command(sid, "dry", "Show planned changes" if en else "Geplante Änderungen anzeigen", e["trockenlauf"] + " " + start, en)
     elif not is_lxc:
         dry = command(sid, "preview", "Preview the Compose configuration" if en else "Compose-Konfiguration anzeigen", "docker compose config", en)
-    stand = e["stand"].rsplit("/", 1)[-1]
+    stand = e["stand"].rsplit("/", 1)[-1] if e["stand"] else ""
     rows = [("Installation" if en else "Installationsart", esc(install_type(e, en))),
             ("Target system" if en else "Zielsystem", esc(target(e, en))),
             ("Ports", esc(ports_text(e)))]
@@ -685,7 +811,8 @@ def detail(e, en, related, app_daten):
                               else " (veröffentlichte Version, wird beim Installieren ermittelt)")
         test_rows.append(("Images" if len(image_refs) > 1 else "Image", "<br>".join(image_refs)))
     summary = faktliste(test_rows)
-    rows.append(("Download commit" if en else "Download-Commit", f'<a href="{esc(e["stand"])}"><code>{stand[:12]}</code></a>'))
+    if stand:
+        rows.append(("Download commit" if en else "Download-Commit", f'<a href="{esc(e["stand"])}"><code>{stand[:12]}</code></a>'))
     ablauf = ""
     if e.get("ct"):
         ablauf = ("""    <h2>How the script works</h2>
@@ -730,9 +857,14 @@ def detail(e, en, related, app_daten):
     label = ("Customize in the generator" if en else "Im Generator anpassen") if e.get("ct") else (
         "Open in the generator" if en else "Im Generator öffnen")
     generator_link = f'<a class="scripts-action scripts-primary" href="generator.html?skript={esc(sid)}">{ui_symbol("code")} {label}</a>'
-    anchors = (("about", "Über", "About"), ("install", "Installieren", "Install"),
-               ("details", "Details", "Details"), ("changes", "Änderungen", "Changes"))
-    tabs = "".join(f'<li><a href="#{key}">{labels[en]}</a></li>' for key, *labels in anchors)
+    actions = AKTIONEN if e.get("ct") else {"install": AKTIONEN["install"]}
+    anchors = [("about", ("Über", "About")), *actions.items(),
+               ("details", ("Details", "Details")), ("changes", ("Änderungen", "Changes"))]
+    tabs = "".join(f'<li><a href="#{key}"{" data-detail-tab" if key in actions else ""}>{labels[en]}</a></li>'
+                   for key, labels in anchors)
+    changelog = "".join(f'<li>{zeit(tag, en)} {esc(titel)} '
+                        f'<a href="{SCRIPT_REPO}{commit}"><code>{commit[:12]}</code></a></li>'
+                        for commit, tag, titel in e.get("verlauf", []))
 
     snapshot = app_daten.get(sid, {})
     license_name = esc(e["app_lizenz"])
@@ -838,7 +970,7 @@ def detail(e, en, related, app_daten):
         <p>{esc(e["beschreibung_lang_" + L])}</p>
         {note}
       </section>
-      <section class="scripts-detail-panel" id="install">
+      <section class="scripts-detail-panel" id="install" data-detail-action>
         <header class="scripts-install-head"><h2>{'Install' if en else 'Installieren'}</h2>{generator_link}</header>
         <p><strong>{where}</strong> {changes}</p>
         <details class="scripts-requirements"><summary>{'Requirements' if en else 'Voraussetzungen'}</summary><ul>{reqs}</ul></details>
@@ -852,21 +984,24 @@ def detail(e, en, related, app_daten):
           <li><h3>{'Start' if en else 'Starten'}</h3>{command(sid, "start", "Start installation" if en else "Installation starten", start, en)}</li>
         </ol>
       </section>
+      {wartungsabschnitte(e, en)}
       {hinweise_html}
       <section class="scripts-detail-panel scripts-outcome">
         {result}
       </section>
+      {messung_html(e, en)}
       <section class="scripts-detail-panel" id="details">
         <h2>{'Test details' if en else 'Testdetails'}</h2>
         {summary}
         {faktliste(rows)}
+        {testverlauf_html(e, en)}
         {f'<details class="scripts-requirements"><summary>{"How the script works" if en else "So arbeitet das Skript"}</summary>{ablauf}</details>' if ablauf else ''}
         <p><a href="{'docs/#how-it-works' if en else 'docs/#ablauf'}">{'LXC installer docs' if en else 'Doku zu den LXC-Installern'}</a></p>
       </section>
       <section class="scripts-detail-panel scripts-changes" id="changes">
         <h2>{'Changes' if en else 'Änderungen'}</h2>
-        {faktliste([("Added" if en else "Hinzugefügt", date_added), ("Last updated" if en else "Zuletzt geändert", date_changed),
-                    ("Download commit" if en else "Download-Commit", external(e["stand"], stand[:12]))])}
+        {faktliste([("Added" if en else "Hinzugefügt", date_added), ("Last updated" if en else "Zuletzt geändert", date_changed)])}
+        {f'<ol class="scripts-changelog">{changelog}</ol>' if changelog else ''}
       </section>
       {related_links}
     </div>
@@ -981,6 +1116,10 @@ def generator(eintraege, en):
         dry_label = ' data-dry-label="' + ("4 Start (dry run)" if en else "4 Starten (Trockenlauf)") + '"' if key == "start" else ""
         steps.append(f'<li data-step="{key}"{dry_label}>{command("generator", key, label[en], "", en)}{source}</li>')
     optional = ("NS_CTID", "NS_STORAGE", "NS_TEMPLATE_STORAGE")
+    aktionen = "".join(f'<button type="button" class="scripts-action" data-aktion="{key}" '
+                       f'aria-pressed="{"true" if key == "install" else "false"}">{label[en]}</button>'
+                       for key, label in AKTIONEN.items())
+    wartungstexte = "".join(f'<p data-wartung="{key}" hidden>{label[en]}</p>' for key, label in WARTUNG.items())
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-guide script-generator">
   <header class="page-head">
@@ -1025,6 +1164,7 @@ def generator(eintraege, en):
       </dl>
       <p data-standard hidden>{'This entry uses the standard commands from its guide.' if en else 'Dieser Eintrag verwendet die Standardbefehle aus der Anleitung.'}</p>
       <a data-generator-detail href="./">{'Guide and checksum' if en else 'Anleitung und Prüfsumme'}</a>
+      <div class="script-action-tabs" data-action-tabs role="group" aria-label="{'Script action' if en else 'Skriptaktion'}" hidden>{aktionen}</div>
     </section>
     <form class="script-form" id="generator-einstellungen" tabindex="-1" data-generator {messages} autocomplete="off" novalidate>
       <div class="script-form-head">
@@ -1041,6 +1181,7 @@ def generator(eintraege, en):
       <fieldset>
         <legend>{'Resources' if en else 'Ressourcen'}</legend>
 {eingabefelder(FELDER[2:5], en)}
+        <p class="note-small" data-ram-hint hidden></p>
       </fieldset>
       <fieldset data-network>
         <legend>{'Network' if en else 'Netzwerk'}</legend>
@@ -1091,6 +1232,20 @@ def generator(eintraege, en):
       <button type="button" data-panel="settings" aria-controls="generator-einstellungen" aria-pressed="true">{'Settings' if en else 'Einstellungen'}</button>
       <button type="button" data-panel="commands" aria-controls="generator-befehle" aria-pressed="false">{'Commands' if en else 'Befehle'}</button>
     </div>
+    <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
+      <h2 data-action-title></h2>
+      <p><strong>{'Run on the Proxmox node as root.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</strong></p>
+      {wartungstexte}
+      <div class="script-maintenance-fields">
+        <div class="script-field"><label for="maintenance-ctid">{'Existing CT ID' if en else 'Bestehende CT-ID'}</label>
+          <input id="maintenance-ctid" inputmode="numeric" required pattern="[1-9][0-9]{{2,8}}" aria-describedby="maintenance-ctid-help">
+          <small id="maintenance-ctid-help">{'Enter 3 to 9 digits, starting at 100.' if en else 'Gib 3 bis 9 Ziffern ein, ab 100.'}</small></div>
+        <div class="script-field" data-backup-field hidden><label for="maintenance-storage">{'Backup storage' if en else 'Sicherungsspeicher'}</label>
+          <input id="maintenance-storage" required pattern="[a-zA-Z0-9][a-zA-Z0-9_.\\-]*" aria-describedby="maintenance-storage-help">
+          <small id="maintenance-storage-help">{'Proxmox storage ID with backup content enabled.' if en else 'ID eines Proxmox-Speichers mit aktivierten Sicherungen.'}</small></div>
+      </div>
+      <div data-maintenance-command hidden>{command('generator', 'maintenance', 'Verified command' if en else 'Befehl mit Prüfsumme', '', en)}</div>
+    </section>
   </div>
   <p class="script-generator-docs"><a href="{'docs/#dry-run' if en else 'docs/#trockenlauf'}">{'Variables and dry run in the docs' if en else 'Variablen und Trockenlauf in der Doku'}</a></p>
 </div>

@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
-const { normalizeSearch, searchMatcher, validateSettings, generateCommands } = require("../../assets/scripts.js");
+const { normalizeSearch, searchMatcher, validateSettings, generateCommands, maintenanceCommand } = require("../../assets/scripts.js");
 const root = path.join(__dirname, "../..");
 const read = (filename) => fs.readFileSync(path.join(root, filename), "utf8");
 const data = runInNewContext(read("scripts/index-data.js") + "\nnodvardScripts;");
@@ -111,4 +111,19 @@ test("generator verification uses the catalog SHA-256 and local filename in both
         entry.id);
     }
   }
+});
+
+test("maintenance commands verify the script and require a valid CT and backup storage", () => {
+  const pihole = entries.get("pihole");
+  for (const ctid of ["", "99", "0123", "123\n", "123; echo test"]) {
+    assert.equal(maintenanceCommand(pihole, "update", ctid), "");
+  }
+  assert.equal(maintenanceCommand(pihole, "sichern", "123", ".invalid"), "");
+  assert.equal(maintenanceCommand(pihole, "sichern", "123"), "");
+  assert.equal(maintenanceCommand(entries.get("deck-lxc"), "update", "123"), "");
+  const prefix = pihole.commands.download + " &&\n" + pihole.commands.verify + " &&\n";
+  assert.equal(maintenanceCommand(pihole, "update", "123"), prefix + "NS_AKTION=update NS_CTID='123' bash pihole.sh");
+  assert.equal(maintenanceCommand(pihole, "sichern", "123", "pbs-1"),
+    prefix + "NS_AKTION=sichern NS_CTID='123' NS_BACKUP_STORAGE='pbs-1' bash pihole.sh");
+  assert.equal(maintenanceCommand(pihole, "entfernen", "123"), prefix + "NS_AKTION=entfernen NS_CTID='123' bash pihole.sh");
 });

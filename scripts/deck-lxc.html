@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard","item":"https://nodvard.com/scripts/kategorie/nodvard.html"},{"@type":"ListItem","position":4,"name":"Deck im Proxmox-Container","item":"https://nodvard.com/scripts/deck-lxc.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design1">
+<link rel="stylesheet" href="/assets/scripts.css?v=mehr1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=design1" defer></script>
-<script src="/assets/scripts.js?v=design1" defer></script>
+<script src="/scripts/index-data.js?v=mehr1" defer></script>
+<script src="/assets/scripts.js?v=mehr1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -88,7 +88,7 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#about">Über</a></li><li><a href="#install">Installieren</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Änderungen</a></li></ul></nav>
+  <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#about">Über</a></li><li><a href="#install" data-detail-tab>Installieren</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Änderungen</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <div class="prose docs scripts-detail-main">
       <section class="scripts-detail-panel" id="about">
@@ -96,7 +96,7 @@
         <p>Deck zeigt Server, Container und Backups in einer gemeinsamen Oberfläche. Diese Installationsart legt dafür einen Container auf deinem Proxmox-Knoten an. Nach der Einrichtung bindest du deine Server in Deck ein.</p>
 
       </section>
-      <section class="scripts-detail-panel" id="install">
+      <section class="scripts-detail-panel" id="install" data-detail-action>
         <header class="scripts-install-head"><h2>Installieren</h2><a class="scripts-action scripts-primary" href="generator.html?skript=deck-lxc"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Im Generator öffnen</a></header>
         <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
         <details class="scripts-requirements"><summary>Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt</li></ul></details>
@@ -129,19 +129,23 @@
         </ol>
       </section>
 
+
       <section class="scripts-detail-panel scripts-outcome">
         <h2>Nach der Installation</h2><p>Öffne <code>http://&lt;container-ip&gt;:8080</code>. Hole den Einrichtungscode mit <code>pct exec &lt;CTID&gt; -- sh -c 'cd /opt/nodvard-deck &amp;&amp; docker compose logs nodvard-deck'</code> und <a href="../loslegen.html#im-browser">folge dem Einrichtungsassistenten</a>.</p>
       </section>
+
       <section class="scripts-detail-panel" id="details">
         <h2>Testdetails</h2>
         <dl class="script-facts"><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Testumgebung</dt><dd>Proxmox VE</dd></div><div><dt>Getestete Produktversion</dt><dd>Deck 0.15.0</dd></div><div><dt>Ressourcenvorgaben</dt><dd>2 Kerne, 2 GiB RAM, 16 GiB Platte</dd></div><div><dt>Image</dt><dd><code>ghcr.io/nodvard/deck</code> (veröffentlichte Version, wird beim Installieren ermittelt)</dd></div></dl>
         <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/nodvard/deck/commit/a478f7546490d42a0ae8ad608190209d19605637"><code>a478f7546490</code></a></dd></div></dl>
+        <h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>Deck 0.15.0</code> <time datetime="2026-11-29">29.11.2026</time></li></ul>
 
         <p><a href="docs/#ablauf">Doku zu den LXC-Installern</a></p>
       </section>
       <section class="scripts-detail-panel scripts-changes" id="changes">
         <h2>Änderungen</h2>
-        <dl class="script-facts"><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/nodvard/deck/commit/a478f7546490d42a0ae8ad608190209d19605637">a478f7546490 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+        <dl class="script-facts"><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+
       </section>
       <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="deck-compose.html"><span class="script-app-logo"><img src="/assets/favicon.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg></span><span><strong>Deck mit Docker Compose</strong><small>Docker Compose</small></span></a></li><li><a href="dock-compose.html"><span class="script-app-logo"><img src="/assets/favicon.svg" width="28" height="28" alt="" loading="lazy" decoding="async"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg></span><span><strong>Dock allein</strong><small>Docker Compose</small></span></a></li></ul></section>
     </div>

@@ -7,6 +7,7 @@ app_cores=4
 app_memory=8192
 app_disk=40
 app_port=8080
+app_check_path=/health
 app_first_step='Lege das erste Admin-Konto an und lade ein zur RAM-Größe passendes Modell. Ollama läuft auf der CPU. GPU-Betrieb erfordert die Gerätefreigabe in Proxmox und eine passende Docker-Konfiguration.'
 app_compose=$(cat <<'COMPOSE'
 services:
@@ -41,7 +42,7 @@ elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 1
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' '4e4bdaddb3db454cb4e2174ef61dbca13cdf2e4bba3f897ed79add6aecfad66d' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' '5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi
@@ -50,4 +51,4 @@ fi
 source "$lib"
 rm -f -- "$lib"
 trap - EXIT
-ns_install
+ns_main

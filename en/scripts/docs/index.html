@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Docs","item":"https://nodvard.com/en/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design1">
+<link rel="stylesheet" href="/assets/scripts.css?v=mehr1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=design1" defer></script>
-<script src="/assets/scripts.js?v=design1" defer></script>
+<script src="/en/scripts/index-data.js?v=mehr1" defer></script>
+<script src="/assets/scripts.js?v=mehr1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -142,11 +142,13 @@ NS_DRY_RUN=1 bash pihole.sh</code></pre>
     <h2 id="cleanup">Cleanup on error</h2>
     <p>When a run fails after successfully creating a new container, the installer asks in a terminal whether to remove it. Set <code>NS_REMOVE_ON_ERROR=1</code> to have it attempt to stop and remove the container with <code>pct destroy</code>. Use <code>0</code> to keep it for troubleshooting. Before retrying, use <code>pct status 123</code> to check whether the CT ID is still in use.</p>
 
-    <h2 id="updates">Update an app</h2>
-    <p>Read the app project's update notes and back up its data. Enter the container with <code>pct enter 123</code> and go to <code>/opt/&lt;id&gt;</code>, for example <code>/opt/pihole</code>. Change the tag in the <code>image:</code> field of <code>compose.yml</code>. Pull the new image and start the services with the updated configuration.</p>
-    <pre tabindex="0"><code>docker compose pull &amp;&amp; docker compose up -d
-docker compose ps</code></pre>
-    <p>Check the web interface and inspect <code>docker compose logs</code> if the app fails to start.</p>
+    <h2 id="updates">Update, back up and remove</h2>
+    <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
+    <pre tabindex="0"><code>NS_AKTION=update NS_CTID=123 bash pihole.sh
+NS_AKTION=sichern NS_CTID=123 NS_BACKUP_STORAGE=backup bash pihole.sh
+NS_AKTION=entfernen NS_CTID=123 bash pihole.sh</code></pre>
+    <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
+    <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
 
     <h2 id="troubleshooting">Known issues and fixes</h2>
     <dl>

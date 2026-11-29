@@ -8,13 +8,18 @@ ns_fail() {
   exit 1
 }
 
-ns_check_host() {
+ns_require_proxmox() {
   (( EUID == 0 )) || ns_fail 'Starte den Installer als root in der Shell des Proxmox-Knotens.'
+  [[ -r /etc/pve/.version ]] || ns_fail 'Kein Proxmox-VE-Knoten erkannt.'
+  command -v pct >/dev/null || ns_fail 'Proxmox-Voraussetzung fehlt: pct.'
+}
+
+ns_check_host() {
+  ns_require_proxmox
   local command
-  for command in pct pvesm pveam pvesh dpkg curl; do
+  for command in pvesm pveam pvesh dpkg curl; do
     command -v "$command" >/dev/null || ns_fail "Proxmox-Voraussetzung fehlt: $command."
   done
-  [[ -r /etc/pve/.version ]] || ns_fail 'Kein Proxmox-VE-Knoten erkannt.'
   curl -q -fsSI --max-time 15 https://deb.debian.org/debian/dists/trixie/Release >/dev/null ||
     ns_fail 'Der Proxmox-Knoten erreicht den Debian-Paketserver nicht.'
 }
@@ -239,7 +244,7 @@ ns_install() {
   ns_run pct create "$NS_CTID" "$volume" --hostname "$NS_HOSTNAME" --unprivileged 1 \
     --features nesting=1,keyctl=1 --cores "$NS_CORES" --memory "$NS_MEMORY" \
     --rootfs "$NS_STORAGE:$NS_DISK" --net0 "$ns_net0" "${ns_dns_args[@]}" \
-    --onboot 1 --start 0 || ns_fail "Container $NS_CTID konnte nicht angelegt werden."
+    --tags "nodvard-$app_id" --onboot 1 --start 0 || ns_fail "Container $NS_CTID konnte nicht angelegt werden."
   if [[ $NS_DRY_RUN == 0 ]]; then
     ns_created=1
   fi
@@ -260,4 +265,157 @@ ns_install() {
     printf '%s\n' "$app_first_step"
     printf 'Container öffnen: pct enter %s\nCompose-Verzeichnis: /opt/%s\n' "$NS_CTID" "$app_id"
   fi
+}
+
+ns_wartung_compose() {
+  local command
+  command=$(cat <<'WARTUNG'
+set -euo pipefail
+[[ ! -L /opt/$1 ]] && cd "/opt/$1" 2>/dev/null && [[ -f compose.yml && ! -L compose.yml ]] || {
+  printf 'Fehler: /opt/%s/compose.yml fehlt oder ist kein reguläres Compose-Dokument.\n' "$1" >&2
+  exit 1
+}
+
+render() {
+  # Prüft die Zuordnung von Compose-Dienst und Image-Repository. Andere Zeilen bleiben erhalten.
+  awk '
+    function repo(ref) { sub(/:[^/:]+$/, "", ref); return ref }
+    /^services:[[:blank:]]*$/ { in_services = 1; if (FILENAME != "-") print; next }
+    /^[^[:blank:]#]/ { in_services = 0 }
+    in_services && /^  [a-zA-Z0-9_.-]+:[[:blank:]]*$/ {
+      service = $1; sub(/:$/, "", service)
+      if (FILENAME != "-" && !(service in target)) mismatch = 1
+    }
+    in_services && /^    image:[[:blank:]]+/ {
+      if (FILENAME == "-") { target[service] = $2; next }
+      if (!(service in target) || repo($2) != repo(target[service]) || seen[service]++) {
+        mismatch = 1
+      } else {
+        sub(/image:[[:blank:]]+[^[:blank:]]+/, "image: " target[service])
+      }
+    }
+    FILENAME != "-" { print }
+    END {
+      for (service in target) if (!seen[service]) mismatch = 1
+      if (!length(target) || mismatch) exit 1
+    }
+  ' - compose.yml <<< "$2"
+}
+
+render "$@" >/dev/null || {
+  printf 'Fehler: Dienste und Image-Repositories passen nicht zum Nodvard-Skript.\n' >&2
+  exit 1
+}
+[[ $3 == update ]] || exit 0
+
+# Die Datei liegt im Projektverzeichnis, damit relative Mounts und .env erhalten bleiben.
+tmp=$(mktemp .nodvard-compose.XXXXXXXX.yml)
+trap 'rm -f -- "$tmp"' EXIT
+render "$@" > "$tmp"
+chmod --reference=compose.yml "$tmp"
+chown --reference=compose.yml "$tmp"
+docker compose -f "$tmp" pull
+mv -f -- "$tmp" compose.yml
+docker compose -f compose.yml up -d --wait --wait-timeout 180
+
+port=$4 scheme=$5 path=$6
+if [[ $1 == qbittorrent ]]; then
+  port=$(docker compose -f compose.yml config | awk '$1 == "WEBUI_PORT:" {gsub(/"/, "", $2); print $2}')
+fi
+[[ $port =~ ^[1-9][0-9]{0,4}$ ]] && (( port <= 65535 )) || exit 1
+headers=()
+if [[ $1 == homepage ]]; then headers=(-H "Host: $(hostname):$port"); fi
+for ((attempt = 0; attempt < 30; attempt++)); do
+  if [[ $scheme == tcp ]]; then
+    if timeout 5s bash -c 'exec 3<>"/dev/tcp/$1/$2"' nodvard-tcp 127.0.0.1 "$port"; then exit 0; fi
+  else
+    tls=()
+    if [[ $scheme == https ]]; then tls=(--insecure); fi
+    code=$(curl -q --noproxy '*' "${tls[@]}" "${headers[@]}" --max-time 5 -sS -o /dev/null -w '%{http_code}' \
+      "$scheme://127.0.0.1:$port$path") || code=000
+    case $code in 2[0-9][0-9]|3[0-9][0-9]|401) exit 0 ;; esac
+  fi
+  sleep 2
+done
+printf 'Fehler: Der Dienst antwortet nach der Aktualisierung nicht.\n' >&2
+exit 1
+WARTUNG
+  )
+  local scheme=${app_check_scheme:-${app_scheme:-http}} port=${app_check_port:-$app_port} path=${app_check_path:-${app_path:-/}}
+  case $scheme in http|https) ;; *) scheme=tcp ;; esac
+  pct exec "$NS_CTID" -- bash -c "$command" nodvard-wartung "$app_id" "$app_compose" "$1" "$port" "$scheme" "$path"
+}
+
+ns_wartung() {
+  local action=$1 state config snapshot='' response confirm lock
+  [[ ${NS_CTID:-} =~ ^[1-9][0-9]{2,8}$ ]] || ns_fail 'Setze NS_CTID auf eine gültige CT-ID ab 100.'
+  ns_require_proxmox
+  exec {lock}>>"/run/nodvard-ct-$NS_CTID.lock" || ns_fail 'CT-Sperre konnte nicht geöffnet werden.'
+  flock -n "$lock" || ns_fail "Für CT $NS_CTID läuft bereits eine Nodvard-Wartung."
+  if [[ $action == entfernen ]]; then
+    confirm=${NS_BESTAETIGEN:-}
+    if [[ -t 0 ]]; then
+      read -r -p "Tippe zum Löschen die CT-ID $NS_CTID ein: " confirm || ns_fail 'Eingabe abgebrochen.'
+    fi
+    [[ $confirm == "$NS_CTID" ]] || ns_fail "Bestätige mit der genauen CT-ID $NS_CTID (ohne Terminal: NS_BESTAETIGEN=$NS_CTID)."
+  fi
+  state=$(pct status "$NS_CTID") || ns_fail "CT $NS_CTID wurde auf diesem Knoten nicht gefunden."
+  case $state in
+    'status: running') ns_wartung_compose pruefen || ns_fail "CT $NS_CTID passt nicht zu $app_id." ;;
+    'status: stopped')
+      [[ $action != update ]] || ns_fail "Starte CT $NS_CTID vor der Aktualisierung."
+      config=$(pct config "$NS_CTID") || ns_fail "CT $NS_CTID konnte nicht geprüft werden."
+      grep -Eq "^tags: ([[:alnum:]_.-]+;)*nodvard-$app_id(;[[:alnum:]_.-]+)*$" <<< "$config" ||
+        ns_fail "Starte CT $NS_CTID zur Prüfung der Installation. Die Nodvard-Kennung für $app_id fehlt."
+      ;;
+    *) ns_fail "Status von CT $NS_CTID konnte nicht ermittelt werden." ;;
+  esac
+
+  case $action in
+    update)
+      snapshot="nodvard-${EPOCHSECONDS}-${BASHPID}"
+      if [[ $NS_DRY_RUN == 1 ]]; then
+        ns_run pct snapshot "$NS_CTID" "$snapshot"
+        printf 'Würde die Image-Tags in CT %s aktualisieren, Compose starten und den Dienst prüfen.\n' "$NS_CTID"
+        return
+      fi
+      if ! response=$(LC_ALL=C pct snapshot "$NS_CTID" "$snapshot" 2>&1); then
+        case ${response,,} in
+          *'snapshot feature is not available'*|*'does not support snapshots'*)
+            printf 'Der Speicher unterstützt keine Snapshots. Die Aktualisierung läuft ohne neuen Snapshot.\n' >&2
+            snapshot=''
+            ;;
+          *) ns_fail "Snapshot konnte nicht angelegt werden: $response" ;;
+        esac
+      fi
+      if ! ns_wartung_compose update; then
+        if [[ -n $snapshot ]]; then
+          printf 'Rückweg zum Snapshot: pct rollback %s %s\n' "$NS_CTID" "$snapshot" >&2
+        else
+          printf 'Für den Rückweg kannst du eine vorhandene CT-Sicherung verwenden.\n' >&2
+        fi
+        ns_fail "Aktualisierung von $app_name fehlgeschlagen."
+      fi
+      ;;
+    sichern)
+      [[ ${NS_BACKUP_STORAGE:-} =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || ns_fail 'Setze NS_BACKUP_STORAGE auf einen Proxmox-Speicher für Sicherungen.'
+      ns_run vzdump "$NS_CTID" --storage "$NS_BACKUP_STORAGE" || ns_fail "Sicherung von CT $NS_CTID fehlgeschlagen."
+      ;;
+    entfernen)
+      if [[ $state == 'status: running' ]]; then
+        ns_run pct stop "$NS_CTID" || ns_fail "CT $NS_CTID konnte nicht gestoppt werden."
+      fi
+      ns_run pct destroy "$NS_CTID" --purge 1 || ns_fail "CT $NS_CTID konnte nicht gelöscht werden."
+      ;;
+  esac
+}
+
+ns_main() {
+  NS_DRY_RUN=${NS_DRY_RUN:-0}
+  [[ $NS_DRY_RUN =~ ^[01]$ ]] || ns_fail 'NS_DRY_RUN muss 0 oder 1 sein.'
+  case ${NS_AKTION:-installieren} in
+    installieren) ns_install ;;
+    update|sichern|entfernen) ns_wartung "$NS_AKTION" ;;
+    *) ns_fail 'NS_AKTION muss installieren, update, sichern oder entfernen sein.' ;;
+  esac
 }

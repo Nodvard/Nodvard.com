@@ -177,6 +177,7 @@ function initCatalog(data, updateStar) {
     } else {
       for (const field of node.querySelectorAll("[data-card]")) {
         field.textContent = entry[field.dataset.card];
+        if (field.dataset.card === "measurement") field.hidden = !entry.measurement;
       }
     }
     return node;
@@ -726,6 +727,36 @@ function generateCommands(entry, values) {
   return commands;
 }
 
+function maintenanceCommand(entry, action, ctid = "", storage = "") {
+  if (!entry.configurable || !["update", "sichern", "entfernen"].includes(action)
+      || !/^[1-9][0-9]{2,8}$(?![\s\S])/.test(ctid)) return "";
+  let options = "NS_AKTION=" + action + " NS_CTID=" + shellValue(ctid);
+  if (action === "sichern") {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$(?![\s\S])/.test(storage)) return "";
+    options += " NS_BACKUP_STORAGE=" + shellValue(storage);
+  }
+  const { download, verify, start } = entry.commands;
+  return download + " &&\n" + verify + " &&\n" + options + " " + start;
+}
+
+function initDetailActions() {
+  const tabs = [...document.querySelectorAll("[data-detail-tab]")];
+  if (tabs.length < 2) return;
+  const sections = [...document.querySelectorAll("[data-detail-action]")];
+  let active = "#install";
+  function activate(hash) {
+    if (tabs.some((tab) => tab.hash === hash)) active = hash;
+    for (const tab of tabs) {
+      if (tab.hash === active) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    }
+    for (const section of sections) section.hidden = "#" + section.id !== active;
+  }
+  for (const tab of tabs) tab.addEventListener("click", () => activate(tab.hash));
+  window.addEventListener("hashchange", () => activate(location.hash));
+  activate(location.hash);
+}
+
 function initGenerator(data) {
   const form = document.querySelector("[data-generator]");
   if (!form) return;
@@ -744,6 +775,11 @@ function initGenerator(data) {
   const share = layout.querySelector("[data-share]");
   const output = layout.querySelector(".script-output");
   const switcher = layout.querySelector(".script-mobile-switch");
+  const actionTabs = layout.querySelector("[data-action-tabs]");
+  const actionButtons = [...actionTabs.querySelectorAll("[data-aktion]")];
+  const maintenance = layout.querySelector("[data-maintenance]");
+  const ctid = document.getElementById("maintenance-ctid");
+  const storage = document.getElementById("maintenance-storage");
   const panels = { settings: form, commands: output };
   const panelScroll = new Map();
   const byName = compareEntries(document.documentElement.lang);
@@ -756,6 +792,30 @@ function initGenerator(data) {
   let selected = null;
   let options = [];
   let current = -1;
+  let action = "install";
+
+  function updateMaintenance() {
+    const output = maintenance.querySelector("[data-maintenance-command]");
+    const text = maintenanceCommand(selected, action, ctid.value, storage.value);
+    output.querySelector("code").textContent = text;
+    output.hidden = !text;
+  }
+
+  function selectAction(key) {
+    const active = actionButtons.find((button) => button.dataset.aktion === key && selected.configurable);
+    action = active ? key : "install";
+    const installing = action === "install";
+    for (const button of actionButtons) button.setAttribute("aria-pressed", String(button.dataset.aktion === action));
+    actionTabs.hidden = !selected.configurable;
+    form.hidden = !selected.configurable || !installing;
+    output.hidden = !installing;
+    switcher.hidden = !selected.configurable || !installing;
+    maintenance.hidden = installing;
+    maintenance.querySelector("[data-action-title]").textContent = active?.textContent || "";
+    maintenance.querySelector("[data-backup-field]").hidden = action !== "sichern";
+    for (const note of maintenance.querySelectorAll("[data-wartung]")) note.hidden = note.dataset.wartung !== action;
+    updateMaintenance();
+  }
 
   function activatePanel(key) {
     const previous = layout.dataset.panel;
@@ -959,6 +1019,7 @@ function initGenerator(data) {
     layout.querySelector('[data-selected="ports"]').textContent = ports || "—";
 
     const query = new URLSearchParams({ skript: selected.id });
+    if (action !== "install") query.set("aktion", action);
     if (selected.configurable && staticIP) query.set("netz", "static");
     for (const field of active) {
       if (field.kind !== "consent" && values[field.name] !== defaults(field) && !errors[field.name]) {
@@ -972,6 +1033,8 @@ function initGenerator(data) {
 
   function select(entry, query = new URLSearchParams(), method) {
     if (selected?.id !== entry.id) {
+      ctid.value = "";
+      storage.value = "";
       panelScroll.clear();
       layout.dataset.panel = "settings";
       for (const button of switcher.querySelectorAll("button")) {
@@ -998,8 +1061,10 @@ function initGenerator(data) {
     layout.querySelector("[data-standard]").hidden = entry.configurable;
     layout.querySelector("[data-docker]").hidden = entry.kind !== "docker";
     layout.querySelector("[data-proxmox]").hidden = entry.kind === "docker";
-    form.hidden = !entry.configurable;
-    switcher.hidden = !entry.configurable;
+    const hint = form.querySelector("[data-ram-hint]");
+    hint.textContent = entry.ramHint;
+    hint.hidden = !entry.ramHint;
+    selectAction(query.get("aktion"));
     layout.hidden = false;
     update(method);
   }
@@ -1061,6 +1126,13 @@ function initGenerator(data) {
     if (option) select(byId.get(option.dataset.id), undefined, "pushState");
   });
   form.addEventListener("input", () => update("replaceState"));
+  maintenance.addEventListener("input", updateMaintenance);
+  for (const button of actionButtons) {
+    button.addEventListener("click", () => {
+      selectAction(button.dataset.aktion);
+      update("pushState");
+    });
+  }
   form.addEventListener("submit", (event) => event.preventDefault());
   form.querySelector("[data-generator-reset]").addEventListener("click", () => {
     setDefaults();
@@ -1073,7 +1145,7 @@ function initGenerator(data) {
 
 if (typeof module !== "undefined") {
   module.exports = { normalizeSearch, searchMatcher, entryRanker, catalogResults, readCatalogState, catalogQuery,
-    validateSettings, generateCommands, readIds, writeIds, rememberScript, toggleFavorite,
+    validateSettings, generateCommands, maintenanceCommand, readIds, writeIds, rememberScript, toggleFavorite,
     exportFavorites, importFavorites, quickMatches };
 } else {
   initCatalogReturn();
@@ -1083,5 +1155,6 @@ if (typeof module !== "undefined") {
     initQuickSearch(nodvardScripts);
     initGenerator(nodvardScripts);
     initShare();
+    initDetailActions();
   }
 }

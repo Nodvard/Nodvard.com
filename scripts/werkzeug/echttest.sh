@@ -23,6 +23,7 @@ fi
 mkdir -p -- "$ziel"
 lauf=$(mktemp -d -- "$ziel/echttest.XXXXXXXX")
 python3 -B "$werkzeug/echttest_daten.py" plan "$lauf" "$@"
+proxmox=$(pveversion 2>/dev/null) || proxmox=''
 
 frei() {
   timeout 15s pvesh get /cluster/nextid --vmid "$ct" >/dev/null 2>&1
@@ -47,6 +48,11 @@ trap 'if (( aktiv )); then entfernen >>"$log" 2>&1 || printf "CT %s konnte nicht
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
+ct_ip() {
+  timeout 8s pct exec "$ct" -- ip -4 -o addr show dev eth0 scope global 2>/dev/null |
+    awk 'NR == 1 {sub(/\/.*/, "", $4); print $4}'
+}
+
 dienst_pruefen() {
   local port=$1 pfad=$2 pruefziel=$3 protokoll=$4 versuch ip code=000 antwort
   local -a befehl tls=()
@@ -60,8 +66,7 @@ dienst_pruefen() {
       ip=127.0.0.1
       befehl=(timeout 8s pct exec "$ct" --)
     else
-      ip=$(timeout 8s pct exec "$ct" -- ip -4 -o addr show dev eth0 scope global 2>/dev/null |
-        awk 'NR == 1 {sub(/\/.*/, "", $4); print $4}') || ip=''
+      ip=$(ct_ip) || ip=''
     fi
     if [[ $ip =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
       if [[ $protokoll == tcp ]]; then
@@ -85,15 +90,32 @@ dienst_pruefen() {
   return 1
 }
 
+verbrauch_messen() {
+  sleep 120
+  local bytes docker_ids
+  bytes=$(timeout 8s pct exec "$ct" -- cat /sys/fs/cgroup/memory.current) || bytes=''
+  if [[ $bytes =~ ^[0-9]{1,15}$ ]]; then
+    ram=$(((bytes + 1048575) / 1048576))
+  else
+    ram=$(timeout 8s pct exec "$ct" -- env LC_ALL=C free -m | awk '$1 == "Mem:" {print $3}') || ram=''
+  fi
+  platte=$(timeout 8s pct exec "$ct" -- env LC_ALL=C df -BM --output=used / |
+    awk 'NR == 2 {sub(/M$/, "", $1); print $1}') || platte=''
+  if docker_ids=$(timeout 15s pct exec "$ct" -- docker compose --project-directory "/opt/$app" ps -q); then
+    [[ -z $docker_ids ]] || container_anzahl=$(wc -l <<< "$docker_ids")
+  fi
+}
+
 fehler=0
 nummer=0
-while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash lib_hash protokoll; do
+while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash lib_hash bild_pfad version protokoll; do
   log="$lauf/$app.log"
   : > "$log"
   nummer=$((nummer + 1))
   hostname="ns-${lauf##*.}-$nummer"
-  start=$SECONDS
   rc=125 vorher=000 nachher=000 neustart=0 cleanup=0 status=ok
+  ram='' platte='' container_anzahl='' sek_bis_bereit='' sek_nach_neustart='' bild=''
+  start=$SECONDS
   if [[ $app == qbittorrent ]]; then
     port=${NS_QBITTORRENT_WEBUI_PORT:-$port}
   fi
@@ -101,10 +123,11 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
     status=ct_id_nicht_verfuegbar
   else
     aktiv=1
+    start=$SECONDS
     if (
       # Proxmox übernimmt die Dateimaske des Installers beim Anlegen des Gasts.
       umask 022
-      NS_DRY_RUN=0 NS_REMOVE_ON_ERROR=0 NS_CTID="$ct" NS_HOSTNAME="$hostname" \
+      NS_AKTION=installieren NS_DRY_RUN=0 NS_REMOVE_ON_ERROR=0 NS_CTID="$ct" NS_HOSTNAME="$hostname" \
         NS_CORES="$cores" NS_MEMORY="$memory" NS_DISK="$disk" \
         NS_TEMPLATE_STORAGE="${NS_TEMPLATE_STORAGE:-local}" NS_STORAGE="${NS_STORAGE:-local-lvm}" \
         NS_BRIDGE="${NS_BRIDGE:-vmbr0}" NS_LXC_LIB="$lauf/installer/lxc.sh" \
@@ -119,12 +142,27 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
       status=installation
     elif ! vorher=$(dienst_pruefen "$port" "$pfad" "$pruefziel" "$protokoll"); then
       status=$protokoll
-    elif ! timeout 120s pct reboot "$ct" --timeout 60 >>"$log" 2>&1; then
-      status=neustart
     else
-      neustart=1
-      if ! nachher=$(dienst_pruefen "$port" "$pfad" "$pruefziel" "$protokoll"); then
-        status=${protokoll}_nach_neustart
+      sek_bis_bereit=$((SECONDS - start))
+      if [[ $bild_pfad != - ]]; then
+        ip=127.0.0.1
+        if [[ $pruefziel != loopback ]]; then ip=$(ct_ip) || ip=''; fi
+        if [[ -n $ip ]] && python3 -B "$werkzeug/echttest_bild.py" "$lauf/$app.webp" \
+          "$ct" "$ip" "$port" "$bild_pfad" "$protokoll" >>"$log" 2>&1; then
+          bild="$app.webp"
+        fi
+      fi
+      verbrauch_messen >>"$log" 2>&1
+      reboot_start=$SECONDS
+      if ! timeout 120s pct reboot "$ct" --timeout 60 >>"$log" 2>&1; then
+        status=neustart
+      else
+        neustart=1
+        if nachher=$(dienst_pruefen "$port" "$pfad" "$pruefziel" "$protokoll"); then
+          sek_nach_neustart=$((SECONDS - reboot_start))
+        else
+          status=${protokoll}_nach_neustart
+        fi
       fi
     fi
     if entfernen >>"$log" 2>&1; then
@@ -135,7 +173,8 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
     aktiv=0
   fi
   python3 -B "$werkzeug/echttest_daten.py" ergebnis "$lauf" "$ct" "$app" \
-    "$script_hash" "$lib_hash" "$rc" "$vorher" "$nachher" "$neustart" "$cleanup" "$((SECONDS - start))" "$status" "$protokoll"
+    "$script_hash" "$lib_hash" "$rc" "$vorher" "$nachher" "$neustart" "$cleanup" "$((SECONDS - start))" "$status" "$protokoll" \
+    "$version" "$proxmox" "$ram" "$platte" "$container_anzahl" "$sek_bis_bereit" "$sek_nach_neustart" "$bild"
   printf '%s: %s (%s %s/%s)\n' "$app" "$status" "${protokoll^^}" "$vorher" "$nachher" >&2
   if [[ $status != ok ]]; then
     fehler=1

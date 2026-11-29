@@ -13,10 +13,27 @@ case "$command" in
       https://deb.debian.org/debian/dists/trixie/Release)
         [[ ${NS_TEST_OFFLINE:-0} == 0 ]]
         ;;
+      http://127.0.0.1:80/admin/)
+        if [[ ${NS_TEST_WARTUNG:-} == dienst_fehler ]]; then printf '503'; else printf '302'; fi
+        ;;
       *) exit 90 ;;
     esac
     ;;
   sleep) ;;
+  flock) [[ $1 == -n && $2 =~ ^[0-9]+$ ]] ;;
+  vzdump) [[ "$*" == '123 --storage backup-test' ]] ;;
+  docker)
+    [[ $1 == compose && $2 == -f ]] || exit 90
+    case "$4" in
+      pull)
+        [[ $3 == .nodvard-compose.*.yml ]] || exit 90
+        grep -Fq 'image: pihole/pihole:2026.11.0' "$3" || exit 90
+        [[ ${NS_TEST_WARTUNG:-} != pull_fehler ]]
+        ;;
+      up) [[ "$*" == 'compose -f compose.yml up -d --wait --wait-timeout 180' ]] ;;
+      *) exit 90 ;;
+    esac
+    ;;
   timeout)
     [[ $1 == 60s && $2 == bash && $3 == -c ]] || exit 90
     [[ ${NS_TEST_DNS_OFFLINE:-0} == 0 ]] || exit 124
@@ -71,7 +88,22 @@ case "$command" in
     ;;
   pct)
     case "$1" in
-      status) [[ ${NS_TEST_OCCUPIED:-0} == 1 ]] ;;
+      status)
+        if [[ -n ${NS_TEST_WARTUNG:-} ]]; then
+          [[ $2 == 123 && $NS_TEST_WARTUNG != unbekannt ]] || exit 1
+          printf 'status: %s\n' "${NS_TEST_STATUS:-running}"
+        else
+          [[ ${NS_TEST_OCCUPIED:-0} == 1 ]]
+        fi
+        ;;
+      config) printf 'tags: %s\n' "${NS_TEST_TAGS:-kein-nodvard-ct}" ;;
+      snapshot)
+        [[ "$*" =~ ^snapshot\ 123\ nodvard-[0-9]+-[0-9]+$ ]] || exit 90
+        case ${NS_TEST_WARTUNG:-} in
+          kein_snapshot) printf 'snapshot feature is not available\n' >&2; exit 1 ;;
+          snapshot_fehler) printf 'storage offline\n' >&2; exit 1 ;;
+        esac
+        ;;
       create) [[ ${NS_TEST_CREATE_FAILS:-0} == 0 ]] ;;
       start|stop|destroy) ;;
       exec)
@@ -81,6 +113,11 @@ case "$command" in
             printf '2: eth0    inet 192.0.2.10/24 scope global eth0\n'
             ;;
           bash)
+            if [[ $5 == -c && $7 == nodvard-wartung ]]; then
+              printf 'gast %s\n' "${10}" >> "$NS_TEST_LOG"
+              code=${6//'cd "/opt/$1"'/'cd "$NS_TEST_TMP/opt/$1"'}
+              exec bash -c "$code" "${@:7}"
+            fi
             [[ "$5" == -c && "$7" == nodvard-install ]] || exit 90
             printf '%s\n' "$6" > "$NS_TEST_TMP/install"
             printf '%s\n' "$8" > "$NS_TEST_TMP/app"
