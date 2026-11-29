@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Monitor Proxmox backups","item":"https://nodvard.com/en/monitor-proxmox-backups.html"}]}</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
     <h1>Monitor Proxmox backups</h1>
     <p class="lead">A backup job that fails quietly is often only noticed when you need the backup. Nodvard Deck shows all your Proxmox backups in one list and tells you when a run fails or a backup gets too old. You host Deck yourself (beta, source code viewable, free for personal use).</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
-    <div class="btns"><a class="btn btn-main" href="#cta">Install Deck in three commands</a><a class="btn btn-alt" href="#setup">Jump to the setup</a></div>
+    <div class="btns"><a class="btn btn-main" href="#cta">Install Deck</a><a class="btn btn-alt" href="#setup">Jump to the setup</a></div>
   </header>
 
   <figure class="wide">
@@ -101,10 +101,10 @@
 <section class="section cta" aria-labelledby="cta">
   <div class="wrap">
     <h2 id="cta">Try it with sample data</h2>
-    <p class="intro">Deck installs with three commands, and the sample data shows you everything before your own servers come in. Source code viewable, free for personal use.</p>
+    <p class="intro">After setup in your browser, you can explore Deck with sample data. Source code viewable, free for personal use.</p>
     <div class="cmd">
       <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-start">Copy</button></div>
-      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
 docker compose up -d</code></pre>
     </div>

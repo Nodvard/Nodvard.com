@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://nodvard.com/en/docs/"},{"@type":"ListItem","position":3,"name":"First-time setup of Nodvard Deck","item":"https://nodvard.com/en/docs/first-setup.html"}]}</script>
 </head>
 <body>
@@ -68,7 +68,7 @@ matching section.</p>
 
 <p><strong>Setting up</strong></p>
 <ol>
-<li><a href="#1-quick-start">Quick start</a>: start Nodvard Deck with three commands</li>
+<li><a href="#1-quick-start">Quick start</a>: start the container with Docker Compose</li>
 <li><a href="#2-setup-wizard-setup">Setup wizard</a>: create the account, time zone, modules</li>
 <li><a href="#3-connect-your-first-server">Connect your first server</a>: add a server, SSH access, check the connection</li>
 <li><a href="#4-enable-extensions">Enable extensions</a>: a good start, with or without <a href="#42-connect-proxmox">Proxmox</a></li>
@@ -84,12 +84,14 @@ matching section.</p>
 <h2 id="1-quick-start">1. Quick start</h2>
 <p><a id="1-start-the-container"></a></p>
 <p>Nodvard Deck runs as a Docker container. The finished image comes from the GitHub Container Registry
-(<code>ghcr.io/nodvard/deck</code>, for x86 machines and Raspberry Pi); nothing is built. On a machine with Docker and Docker
-Compose it takes three commands:</p>
-<pre><code class="language-bash">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+(<code>ghcr.io/nodvard/deck</code>, for x86 machines and Raspberry Pi). On your Docker host, create a folder, download the Compose file and start the container.</p>
+<div class="cmd">
+  <div class="cmd-head"><span>Linux, macOS, WSL or Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-quick-start">Copy</button></div>
+  <pre tabindex="0"><code id="cmd-quick-start" class="language-bash">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml &amp;&amp;
 docker compose up -d
 </code></pre>
+</div>
 <p>Then open <strong><code>http://&lt;address-of-the-machine&gt;:8080</code></strong> in your browser, e.g. <strong>http://192.168.1.10:8080</strong> (on the same
 machine <strong>http://localhost:8080</strong>). The setup wizard is waiting there (<a href="#2-setup-wizard-setup">section 2</a>).
 It first asks for a setup code from the container's log; <a href="#21-finding-the-setup-code">2.1</a> shows where to find it.</p>
@@ -102,8 +104,8 @@ It first asks for a setup code from the container's log; <a href="#21-finding-th
 <li><strong>"permission denied" on Linux:</strong> Put <code>sudo</code> in front of <code>docker</code>. If your user is in the <code>docker</code> group, it works
   without. The examples in this guide write <code>sudo docker …</code>.</li>
 <li><strong>Windows or macOS for trying it out:</strong> install and start <a href="https://docs.docker.com/desktop/">Docker Desktop</a>, then
-  enter the three commands in a terminal (Windows: PowerShell, macOS: Terminal). In PowerShell write <code>curl.exe</code> instead
-  of <code>curl</code> and run the commands one by one. For continuous use a machine that is always on is better.</li>
+  run the commands above in Terminal on macOS, or in WSL or Git Bash on Windows. See <a href="../get-started.html#powershell">Get started</a>
+  for the PowerShell commands.</li>
 <li><strong>Port 8080 already taken?</strong> (message "port is already allocated" or "address already in use"): Put a file <code>.env</code>
   with the line <code>NODVARD_DECK_PORT=8081</code> next to <code>compose.yml</code> and run <code>docker compose up -d</code> again. The address is
   then <code>…:8081</code>, also for the check above.</li>

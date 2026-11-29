@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Install Nodvard Deck: Docker Compose, Raspberry Pi, and NAS</title>
+<title>Install Nodvard Deck with Docker Compose or Proxmox</title>
 <meta name="description" content="How to install Nodvard Deck with Docker Compose, on a Raspberry Pi, with Portainer or on a NAS such as Synology, Unraid or TrueNAS.">
 <link rel="canonical" href="https://nodvard.com/en/get-started.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/loslegen.html">
@@ -12,15 +12,15 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Install Nodvard Deck: Docker Compose, Raspberry Pi, and NAS">
+<meta property="og:title" content="Install Nodvard Deck with Docker Compose or Proxmox">
 <meta property="og:description" content="How to install Nodvard Deck with Docker Compose, on a Raspberry Pi, with Portainer or on a NAS such as Synology, Unraid or TrueNAS.">
 <meta property="og:url" content="https://nodvard.com/en/get-started.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/loslegen-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Install Nodvard Deck: Docker Compose, Raspberry Pi, and NAS">
+<meta property="og:image:alt" content="Preview image: Install Nodvard Deck with Docker Compose or Proxmox">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Install Nodvard Deck: Docker Compose, Raspberry Pi, and NAS">
+<meta name="twitter:title" content="Install Nodvard Deck with Docker Compose or Proxmox">
 <meta name="twitter:description" content="How to install Nodvard Deck with Docker Compose, on a Raspberry Pi, with Portainer or on a NAS such as Synology, Unraid or TrueNAS.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/loslegen-en.jpg">
 <meta property="og:locale" content="en_US">
@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=ux3">
+<link rel="stylesheet" href="../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Get started","item":"https://nodvard.com/en/get-started.html"}]}</script>
 </head>
 <body>
@@ -48,37 +48,55 @@
 <main id="content">
 <div class="wrap">
   <header class="page-head">
-    <h1>Install Nodvard Deck: Docker Compose, Raspberry Pi, and NAS</h1>
-    <p class="lead">Nodvard Deck runs in Docker, whether on a Raspberry Pi 4 or 5 or on an x86-64 machine. You don’t build anything, the ready-made image comes from GitHub (<code>ghcr.io/nodvard/deck</code>, for arm64 and x86-64).</p>
+    <h1>Install Nodvard Deck</h1>
+    <p class="lead">Choose Docker Compose on your own machine or use the guided installer to create a Proxmox container.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
 
-  <div class="prose">
-    <h2 id="befehl">Choose your environment</h2>
-    <ul>
-      <li><strong>Docker Compose</strong> · Have Docker and the Compose plugin ready. Use your terminal on Linux or macOS. On Windows with Docker Desktop, choose WSL, Git Bash or PowerShell. <a href="#compose-start">Go to the commands</a> · <a href="#powershell">PowerShell</a></li>
-      <li><strong>Proxmox</strong> · The guided script installs Docker and Deck in a new LXC. <a href="scripts/deck-lxc.html">Install on Proxmox</a></li>
-    </ul>
-    <p class="trust">Self-hosted · Free for personal use · Source code available · <a href="license.html">License</a></p>
-  </div>
+  <section aria-labelledby="befehl">
+    <h2 id="befehl">Choose how to install</h2>
+    <div class="install-options">
+      <article>
+        <h3>Docker Compose</h3>
+        <p>For a machine with Docker and the Compose plugin (arm64 or x86-64). On Windows, you can use Docker Desktop.</p>
+        <a class="btn btn-main" href="#compose-start">Docker Compose commands</a>
+      </article>
+      <article>
+        <h3>Proxmox LXC</h3>
+        <p>For a Proxmox VE node with internet access and a root shell. The installer sets up Docker and Deck in a new LXC container.</p>
+        <a class="btn btn-alt" href="scripts/deck-lxc.html">Open the Proxmox installer</a>
+      </article>
+    </div>
+  </section>
+  <h2 class="install-steps-title">Docker Compose in three steps</h2>
   <ol class="steps" id="command">
     <li><h3 id="compose-start">Start Deck</h3>
-      <div class="cmd">
-      <div class="cmd-head"><span>Linux, macOS, WSL or Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-install">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
+      <div data-ansicht data-tab-fragment>
+        <div class="ansicht-tabs shell-tabs" role="tablist" aria-label="Choose your shell" hidden>
+          <button type="button" role="tab" id="shell-terminal" aria-controls="terminal" aria-selected="true">Terminal / WSL / Git Bash</button>
+          <button type="button" role="tab" id="shell-powershell" aria-controls="powershell" aria-selected="false" tabindex="-1">PowerShell</button>
+        </div>
+        <div id="terminal" role="tabpanel" aria-labelledby="shell-terminal">
+          <div class="cmd">
+              <div class="cmd-head"><span>Linux, macOS, WSL or Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-install">Copy</button></div>
+            <pre tabindex="0"><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml &amp;&amp; docker compose up -d</code></pre>
-    </div>
-      <div id="powershell"><div class="cmd">
-      <div class="cmd-head"><span>PowerShell</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-powershell">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
+          </div>
+        </div>
+        <div id="powershell" role="tabpanel" aria-labelledby="shell-powershell">
+          <div class="cmd">
+              <div class="cmd-head"><span>PowerShell</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-powershell">Copy</button></div>
+            <pre tabindex="0"><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
 Set-Location "$HOME/nodvard-deck"
 curl.exe -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml
 if ($LASTEXITCODE -eq 0) { docker compose up -d }</code></pre>
-    </div></div>
+          </div>
+        </div>
+      </div>
       <details class="compose">
       <summary>What is in compose.yml?</summary>
       <p>One container, one port, one volume for the data. The container itself needs no Docker socket and no special privileges; Deck connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/deck/blob/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">on GitHub</a>.</p>
-      <pre><code>name: nodvard-deck
+      <pre tabindex="0"><code>name: nodvard-deck
 services:
   nodvard-deck:
     image: ghcr.io/nodvard/deck:latest
@@ -99,7 +117,7 @@ volumes:
       <p>Find the code in the logs on the line that starts with “Einrichtungscode” (setup code).</p>
       <div class="cmd">
       <div class="cmd-head"><span>In the folder containing compose.yml</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-logs">Copy</button></div>
-      <pre><code id="cmd-logs">docker compose logs nodvard-deck</code></pre>
+      <pre tabindex="0"><code id="cmd-logs">docker compose logs nodvard-deck</code></pre>
     </div>
     </li>
     <li><h3 id="in-your-browser">Set up in your browser</h3>
@@ -138,5 +156,6 @@ volumes:
   </div>
 </footer>
 <script src="../assets/copy.js" defer></script>
+<script src="../assets/ansicht.js?v=seite3" defer></script>
 </body>
 </html>

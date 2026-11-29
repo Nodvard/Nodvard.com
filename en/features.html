@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab dashboard","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.15.0","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://nodvard.com/en/features.html"}]}</script>
 </head>
@@ -53,12 +53,24 @@
     <p class="lead">Nodvard Deck is a self-hosted homelab dashboard (beta, source code viewable, free for personal use). Here is everything it does today. Modules marked Beta are newer and haven’t been tested as long as the rest.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
-  <nav aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
+  <nav class="feature-nav" aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
+  <details class="feature-jump">
+    <summary>Jump to a feature</summary>
+    <nav aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
+  </details>
 
-  <section class="feature" id="server" aria-labelledby="h-server">
+  <section class="feature feature-summary" id="server" aria-labelledby="h-server">
     <div class="body">
       <h2 id="h-server">Servers and Proxmox</h2>
-      <p>Every server gets its own page with status, load and actions. You add new servers in the interface over SSH, also with just a username and password.</p>
+      <p>Open a server to see its load, services and SSH tools. Add hosts over SSH from the server list.</p>
+    </div>
+    <figure>
+      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-server-handy.jpg" width="780" height="1160"><img src="../assets/img/0150-server.jpg" width="1440" height="610" decoding="async" alt="Sample NAS details with its server address, SSH access and tools."></picture>
+      <figcaption>Sample NAS in the server view, with access and tools. <a href="../assets/img/0150-server.jpg">Open screenshot</a></figcaption>
+    </figure>
+    <details class="compose feature-details">
+      <summary>How it works<span class="sr"> – Servers and Proxmox</span></summary>
+      <div class="body">
       <ul class="points">
         <li>Live CPU, RAM, disks and uptime</li>
         <li>Operating system, failed services and pending updates over SSH</li>
@@ -70,77 +82,108 @@
       <figure class="clip-box"><video controls muted playsinline preload="none" poster="../assets/clips/ram-verkleinern.webp" width="540" height="960" aria-label="A Proxmox VM has 16 GB of RAM reserved and uses 1.2 GB. In Deck it is cut down to 2 cores and 4 GB and restarted, and two more guests follow."><source src="../assets/clips/ram-verkleinern.webm" type="video/webm"><source src="../assets/clips/ram-verkleinern.mp4" type="video/mp4"></video><figcaption>Shrinking guests that reserve too much RAM: 33-second clip, no sound. The clip shows the German interface with sample data.</figcaption></figure>
       <p>You don’t need Proxmox. Deck is just as happy with a Raspberry Pi, a NAS or a few Docker hosts. <a href="proxmox-docker-dashboard.html">Proxmox and Docker in one dashboard</a>.</p>
       <p><strong>What ends up on your servers:</strong> No agent and no service of its own. Deck comes in over SSH. For tasks that need root, the setup puts a few small helper scripts into <code>/usr/local/lib/nodvard-deck</code>. Deck calls them via sudo. Each one can only run its fixed commands and checks what it gets by itself. <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#f-root-rights-without-a-password-and-the-docker-group">What each helper script may do</a>.</p>
-    </div>
-    <figure>
-      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-server-handy.jpg" width="780" height="1160"><img src="../assets/img/0150-server.jpg" width="1440" height="610" loading="lazy" decoding="async" alt="Sample NAS details with its server address, SSH access and tools."></picture>
-      <figcaption>Sample NAS in the server view, with access and tools.</figcaption>
-    </figure>
+      </div>
+    </details>
   </section>
 
-  <section class="feature" id="docker" aria-labelledby="h-docker">
+  <section class="feature feature-docker text-only" id="docker" aria-labelledby="h-docker">
     <div class="body">
       <h2 id="h-docker">Docker</h2>
-      <p>Here you see the containers of all your servers together, with status, logs and console. You handle stacks from Compose files as a whole.</p>
-      <h3>Edit stacks</h3>
-      <p>Open Stacks and edit the Compose file as text or in the form.</p>
-      <ul>
-        <li>Edit Compose files as text or in a form. Before saving, Docker Compose checks the file on the server.</li>
+      <p>Only want to manage containers? You can get the Docker part on its own as <a href="dock.html">Nodvard Dock (with a move from Portainer)</a>.</p>
+    </div>
+    <article class="task">
+      <div>
+        <h3>Edit stacks</h3>
+        <p>Open a stack to view its Compose file and edit it as text or in a form. Docker Compose checks the file before you save it.</p>
+        <details class="compose task-details">
+          <summary>Details<span class="sr"> – Edit stacks</span></summary>
+          <ul>
         <li>Create new stacks, also from templates for Uptime Kuma, Vaultwarden, Nginx Proxy Manager and Gitea</li>
         <li>Move simple stacks from Portainer. Deck takes the Compose file and variables along, and your volumes stay where they are.</li>
         <li>Save your own Compose files as templates. Deck refuses fixed passwords and tokens in them.</li>
         <li>When you stop a stack, you choose whether the containers stay or are removed. The volumes stay.</li>
       </ul>
-      <h3>Check for updates</h3>
-      <p>Open Containers and check the “Image-Update” column.</p>
-      <ul>
+        </details>
+      </div>
+      <figure class="feature-shot"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-stacks-handy.jpg" width="524" height="581"><img src="../assets/img/0150-stacks.jpg" width="1184" height="430" decoding="async" alt="Compose projects and the Portainer stack in the stack list."></picture><figcaption><a href="../assets/img/0150-stacks.jpg">Open screenshot</a></figcaption></figure>
+    </article>
+    <article class="task">
+      <div>
+        <h3>Check for updates</h3>
+        <p>The Image Update column shows which containers have a newer image available.</p>
+        <details class="compose task-details">
+          <summary>Details<span class="sr"> – Check for updates</span></summary>
+          <ul>
         <li>Start, stop, restart, logs with search, console and details</li>
         <li>Find and apply image updates. Deck keeps the old image as a backup. If the new container doesn’t start, Deck goes back on its own. It only skips that for databases.</li>
         <li>The Ereignisse (events) tab shows what Docker last did on a server, such as started, ended with an error, stopped because memory was full, unhealthy, image pulled or network connected. You filter by period, kind, name and “problems only”. The tab only reads</li>
         <li>In a container’s details you change the restart policy (never, always, unless stopped manually, on failure). This goes through the approval. For containers from a stack, the policy from the file applies again as soon as Compose recreates the container</li>
       </ul>
-      <h3>Roll back a version</h3>
-      <p>After an update, open “Protokoll und Rückweg” (log and rollback) to restore the previous image.</p>
-      <ul>
+        </details>
+      </div>
+      <figure class="feature-shot"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0150-docker.jpg" width="1440" height="590" decoding="async" alt="The Image Update column shows which containers have an update."></picture><figcaption><a href="../assets/img/0150-docker.jpg">Open screenshot</a></figcaption></figure>
+    </article>
+    <article class="task">
+      <div>
+        <h3>Roll back a version</h3>
+        <p>After an update, the update and rollback log shows the result and the image kept for rollback.</p>
+        <details class="compose task-details">
+          <summary>Details<span class="sr"> – Roll back a version</span></summary>
+          <ul>
         <li>Update whole stacks and go back to the previous version (rollback), with a backup of the volumes first if you like</li>
         <li>Pull stacks straight from a Git repository. Before that, Deck shows you which files are new or would change. The volumes can be backed up first, and “Zurück zum Stand davor” (back to the previous state) takes you back to the old state. Credentials for private repositories are stored in the vault. If you like, Deck checks on a schedule whether there is a new state and sends a message.</li>
       </ul>
-      <h3>Manage containers and resources</h3>
-      <p>Switch to the relevant tab for containers, images, volumes or networks.</p>
-      <ul>
+        </details>
+      </div>
+      <figure class="feature-shot"><picture><img src="../assets/img/0150-protokoll-rueckweg.jpg" width="664" height="445" decoding="async" alt="The update log shows the result and the image kept for rollback."></picture><figcaption><a href="../assets/img/0150-protokoll-rueckweg.jpg">Open screenshot</a></figcaption></figure>
+    </article>
+    <article class="task">
+      <div>
+        <h3>Manage containers and resources</h3>
+        <p>Switch between containers, images, volumes and networks. The container list shows status and resource use.</p>
+        <details class="compose task-details">
+          <summary>Details<span class="sr"> – Manage containers and resources</span></summary>
+          <ul>
         <li>Create networks, optionally internal only, and connect or disconnect containers</li>
         <li>Pull images by name and tag, private ones with the login under Registries</li>
         <li>Sort containers by state, name, CPU or RAM</li>
         <li>The Images tab shows the total size of all images and, after a confirmation and approval, removes unused images without a name. Afterwards it says how many are gone and how much space was freed.</li>
         <li>Clean up volumes and networks</li>
       </ul>
-      <p>Only want to manage containers? You can get the Docker part on its own as <a href="dock.html">Nodvard Dock (with a move from Portainer)</a>.</p>
-    </div>
-    <figure>
-      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0150-docker.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Docker with sample data: container status, image updates and tabs for stacks, registries and events."></picture>
-      <figcaption>Sample containers with status and image updates. Open “Stacks” to manage Compose projects.</figcaption>
-    </figure>
+        </details>
+      </div>
+    </article>
   </section>
 
-  <section class="feature" id="shield" aria-labelledby="h-shield">
+  <section class="feature feature-summary" id="shield" aria-labelledby="h-shield">
     <div class="body">
       <h2 id="h-shield">Nodvard Shield</h2>
+      <p>Open Shield to see pending updates, scan findings and unusual SSH logins by server.</p>
+    </div>
+    <figure>
+      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-shield-handy.jpg" width="780" height="1120"><img src="../assets/img/0150-shield.jpg" width="1440" height="680" decoding="async" alt="Shield with sample data: tabs for scans, quarantine, hardening and updates."></picture>
+      <figcaption>Shield with its overview, scans, quarantine and updates tabs. <a href="../assets/img/0150-shield.jpg">Open screenshot</a></figcaption>
+    </figure>
+    <details class="compose feature-details">
+      <summary>How it works<span class="sr"> – Nodvard Shield</span></summary>
+      <div class="body">
       <p>Shield keeps an eye on your Linux servers and tells you what it finds. By default, a finding stays open: you get a message and move it to quarantine yourself. If you like, Shield locks findings away right away, and that can be undone. Where Shield already checked before 0.15, the previous setting stays.</p>
       <h3>Update Linux packages and Proxmox guests</h3>
-      <p>Open Updates and select a server or a reachable Proxmox guest.</p>
+      <p>Updates lists pending packages by server and shows which Proxmox guests can be updated with a snapshot.</p>
       <ul>
         <li>CVE matching per server. Installed packages are matched locally against public security data from Debian, Ubuntu and Red Hat, Fedora through Bodhi. You see severity and the fixed version, and a link leads to the update center. The matching installs no updates, and a failed or unsupported check does not mean nothing is open. Package names and versions do not go to the data sources</li>
         <li>For a Proxmox guest with its own SSH access, you choose “Mit Snapshot aktualisieren” (update with snapshot), and Shield takes a snapshot before the update. If something goes wrong, you roll the guest back with one click and an approval of its own, or discard the snapshot</li>
         <li>Update center with the pending security updates for each server</li>
       </ul>
       <h3>Review scans and quarantine</h3>
-      <p>Open Scans or Quarantine and review the open findings.</p>
+      <p>Scans and Quarantine show open findings and files already moved.</p>
       <ul>
         <li>Virus scans with ClamAV as a quick scan, deep scan or on a schedule, with quarantine. Shield checks new files in typical folders such as <code>/tmp</code> or <code>/home</code> every 10 minutes by default. Real-time scanning (<code>clamonacc</code>) needs about 1 GB of RAM on the server.</li>
         <li>If 10 or more open findings sit in the same folder, the Quarantäne (quarantine) tab offers to exclude the folder from scans and close the findings in it. The exclusion applies to all servers and you confirm it separately. System folders cannot be excluded this way.</li>
         <li>Weekly report with twelve weeks of history per server (updates, virus scan, Fail2ban bans and Lynis score), plus a short summary over your notification channels</li>
       </ul>
       <h3>Review SSH events and the weekly report</h3>
-      <p>Check SSH alerts under intrusion protection and open the weekly report for history.</p>
+      <p>Intrusion protection shows SSH events. The weekly report shows each server’s history.</p>
       <ul>
         <li>Hardening check with Lynis</li>
         <li>SSH hardening with a button. A server is switched to key-only sign-in, password sign-in is off afterwards. If the confirmation does not arrive, the server undoes the change by itself after 60 seconds, and Deck warns if it would lock itself out. For this Deck must sign in with an SSH key. The action goes through the approval at high risk and is written to the log</li>
@@ -151,17 +194,22 @@
       </ul>
       <p>ClamAV, Lynis or Fail2ban not installed yet? Shield installs them with a button once you approve. With the helper script or sudo rights on the server, Shield sees the most.</p>
       <p><a href="linux-antivirus.html">Antivirus for Linux servers</a></p>
-    </div>
-    <figure>
-      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-shield-handy.jpg" width="780" height="1120"><img src="../assets/img/0150-shield.jpg" width="1440" height="680" loading="lazy" decoding="async" alt="Shield with sample data: tabs for scans, quarantine, hardening and updates."></picture>
-      <figcaption>Shield with its overview, scans, quarantine and updates tabs.</figcaption>
-    </figure>
+      </div>
+    </details>
   </section>
 
-  <section class="feature" id="backups" aria-labelledby="h-backups">
+  <section class="feature feature-summary" id="backups" aria-labelledby="h-backups">
     <div class="body">
       <h2 id="h-backups">Backups</h2>
-      <p>Deck checks whether your backups really run. And it backs itself up, too.</p>
+      <p>See guests without a backup job and failed runs in the Proxmox backup list. Deck also has its own backup feature.</p>
+    </div>
+    <figure>
+      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-backups-handy.jpg" width="780" height="1360"><img src="../assets/img/0150-backups.jpg" width="1440" height="600" decoding="async" alt="Proxmox backups with sample data: scheduled jobs for the sample web server, status and history."></picture>
+      <figcaption>Proxmox backups: guests without a job and failed runs are at the top. <a href="../assets/img/0150-backups.jpg">Open screenshot</a></figcaption>
+    </figure>
+    <details class="compose feature-details">
+      <summary>How it works<span class="sr"> – Backups</span></summary>
+      <div class="body">
       <ul class="points">
         <li>All Proxmox backups in one list, with a warning when one is missing or failed</li>
         <li>Create and edit backup jobs</li>
@@ -169,27 +217,29 @@
         <li>Back up the Docker volumes before a stack update if you like</li>
         <li>Before every update that changes the database, Deck makes a copy of it, plus a backup to download and restore</li>
       </ul>
-    </div>
-    <figure>
-      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-backups-handy.jpg" width="780" height="1360"><img src="../assets/img/0150-backups.jpg" width="1440" height="600" loading="lazy" decoding="async" alt="Proxmox backups with sample data: scheduled jobs for the sample web server, status and history."></picture>
-      <figcaption>Proxmox backups: guests without a job and failed runs are at the top.</figcaption>
-    </figure>
+      </div>
+    </details>
   </section>
 
-  <section class="feature" id="apps" aria-labelledby="h-apps">
+  <section class="feature feature-summary" id="apps" aria-labelledby="h-apps">
     <div class="body">
       <h2 id="h-apps">Apps</h2>
-      <p>A start page for the services in your network. Every app gets a tile with an address and an icon, and you sort the tiles into folders.</p>
+      <p>Open your web services from tiles and organise them in folders. Each tile shows the app name and icon.</p>
+    </div>
+    <figure>
+      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-apps-handy.jpg" width="780" height="1015"><img src="../assets/img/0150-apps.jpg" width="1440" height="590" decoding="async" alt="Sample app tiles for a router, Pi-hole and a NAS in two folders."></picture>
+      <figcaption>Apps: every web interface in your network as a tile, in folders. <a href="../assets/img/0150-apps.jpg">Open screenshot</a></figcaption>
+    </figure>
+    <details class="compose feature-details">
+      <summary>How it works<span class="sr"> – Apps</span></summary>
+      <div class="body">
       <ul class="points">
         <li>Deck finds containers with a web interface on your Docker servers on its own</li>
         <li>Add your own apps with an address and an icon</li>
         <li>Change the order by dragging or through the tile’s menu</li>
       </ul>
-    </div>
-    <figure>
-      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-apps-handy.jpg" width="780" height="1015"><img src="../assets/img/0150-apps.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Sample app tiles for a router, Pi-hole and a NAS in two folders."></picture>
-      <figcaption>Apps: every web interface in your network as a tile, in folders.</figcaption>
-    </figure>
+      </div>
+    </details>
   </section>
 
   <section class="feature text-only" id="integrationen" aria-labelledby="h-integrationen">
@@ -252,21 +302,26 @@
   </section>
   </div>
 
-  <section class="feature" id="meldungen" aria-labelledby="h-meldungen">
+  <section class="feature feature-summary" id="meldungen" aria-labelledby="h-meldungen">
     <div class="body">
       <h2 id="h-meldungen">Notifications</h2>
-      <p>The notifications collect everything you should look at, such as a full disk, a failed backup, pending updates or a finding from Shield.</p>
+      <p>Open Notifications to see failed backups, low storage and available updates.</p>
+    </div>
+    <figure>
+      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-meldungen-handy.jpg" width="780" height="1180"><img src="../assets/img/0150-meldungen.jpg" width="1440" height="565" decoding="async" alt="Sample notifications about a failed backup, low storage on the sample NAS and available updates."></picture>
+      <figcaption>Notifications: critical, warning or info, with source and time. <a href="../assets/img/0150-meldungen.jpg">Open screenshot</a></figcaption>
+    </figure>
+    <details class="compose feature-details">
+      <summary>How it works<span class="sr"> – Notifications</span></summary>
+      <div class="body">
       <ul class="points">
         <li>Push to your phone via ntfy, Telegram, Discord, Gotify, Pushover, Matrix, Slack, Mattermost or your own Apprise API</li>
         <li>A minimum level for each channel</li>
         <li>Deck can be added to your phone’s home screen as an app</li>
         <li>on your phone, lists show up as cards instead of cut-off tables</li>
       </ul>
-    </div>
-    <figure>
-      <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-meldungen-handy.jpg" width="780" height="1180"><img src="../assets/img/0150-meldungen.jpg" width="1440" height="565" loading="lazy" decoding="async" alt="Sample notifications about a failed backup, low storage on the sample NAS and available updates."></picture>
-      <figcaption>Notifications: critical, warning or info, with source and time.</figcaption>
-    </figure>
+      </div>
+    </details>
   </section>
 
 </div>
@@ -295,7 +350,7 @@
 <section class="section cta" aria-labelledby="cta">
   <div class="wrap">
     <h2 id="cta">Try it with sample data</h2>
-    <p class="intro">Three commands and Deck is running. With the sample data you can look around first, before you add your own servers. The pictures on this page come from there, too.</p>
+    <p class="intro">When you finish setup in your browser, you can load the sample data shown in these screenshots.</p>
     <div class="btns"><a class="btn btn-main" href="get-started.html">Get started</a><a class="btn btn-alt" href="faq.html">FAQ</a></div>
   </div>
 </section>
