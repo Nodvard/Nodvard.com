@@ -428,3 +428,17 @@ h1, h2, h3 { font-weight: 850; letter-spacing: -0.03em; }
 .script-card ul { margin: 0; padding-left: 1.2em; }
 .script-card .cmd { margin: 4px 0; }
 .script-tested, .script-links { margin: 4px 0 0; font-size: 0.9375rem; }
+
+/* Nodvard Scripts: Suche, Kategorien, Karten mit Detailseite */
+.script-tools { display: flex; flex-direction: column; gap: 12px; margin: 24px 0 8px; }
+.script-tools[hidden], .script-card[hidden], #skripte-leer[hidden] { display: none; }
+.script-tools input[type="search"] { width: 100%; max-width: 32rem; min-height: 44px; padding: 8px 14px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.script-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.script-chips button { font: inherit; font-size: 0.9375rem; font-weight: 600; min-height: 40px; padding: 0 14px; color: var(--soft); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; }
+.script-chips button[aria-pressed="true"] { color: #04121f; background: var(--accent); border-color: var(--accent); }
+#skripte-zahl { margin: 0; color: var(--soft); font-size: 0.9375rem; }
+.script-kat { margin: 0; color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.script-card h2 { margin: 0; font-size: 1.25rem; }
+.script-card h2 a { color: var(--text); text-decoration: none; }
+.script-card h2 a:hover { text-decoration: underline; }
+.script-meta { margin: 0; color: var(--soft); font-size: 0.9375rem; }
