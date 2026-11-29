@@ -38,7 +38,12 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Katalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Doku</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Skripte</summary><ul><li><a href="../scripts/">Katalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Doku</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="../scripts/">Skripte</a>
+    <details class="mobile-menu">
+      <summary>Menü</summary>
+      <nav aria-label="Hauptmenü"><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../warum-nodvard-deck.html">Warum Deck</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../scripts/generator.html">Skriptgenerator</a></li><li><a href="../scripts/docs/">Skript-Doku</a></li><li><a class="lang" href="../en/scripts/uptime-kuma.html" hreflang="en" lang="en" title="Read the English start page">English</a></li></ul></nav>
+    </details>
     <a class="lang" href="../en/scripts/uptime-kuma.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="../loslegen.html">Installieren</a>
   </div>
 </header>
@@ -46,35 +51,69 @@
 <div class="wrap script-detail">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Katalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Doku</a></li></ul></nav>
   <header class="page-head">
-    <p class="script-kat">Überwachung</p>
+    <p><a href="./">Alle Skripte</a></p>
     <h1>Uptime Kuma</h1>
     <p class="lead">Uptime Kuma überwacht die Erreichbarkeit von Diensten und meldet Ausfälle.</p>
     <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
   </header>
   <div class="prose docs">
-    <h2>Anforderungen</h2>
+    <h2>Vor dem Start</h2>
+    <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong> Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
     <ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP</li></ul>
-    <h2>Befehl</h2>
-    <p>Lies die heruntergeladene Datei und vergleiche ihre SHA-256-Prüfsumme, bevor du fortfährst.</p>
-    <div class="cmd">
-      <div class="cmd-head"><span>Im Terminal</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-uptime-kuma">curl -fsSL -o uptime-kuma.sh https://nodvard.com/scripts/ct/uptime-kuma.sh &amp;&amp;
-less uptime-kuma.sh &amp;&amp;
-bash uptime-kuma.sh</code></pre>
-    </div>
-    <p>Setze <code>NS_DRY_RUN=1</code> vor den letzten Befehl, um die geplanten Änderungen anzuzeigen.</p>
-    <ul class="script-doc-links"><li><a href="ct/uptime-kuma.sh">Skript ansehen</a></li><li><a href="generator.html?skript=uptime-kuma">Befehl anpassen</a></li></ul>
-    <h2 id="script-facts">Auf einen Blick</h2>
-    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody><tr><th scope="row">Kategorie</th><td>Überwachung</td></tr><tr><th scope="row">Ports</th><td>Web 3001 (TCP)</td></tr><tr><th scope="row">Vorgaben</th><td>1 Kern, 1 GiB RAM, 10 GiB Platte</td></tr><tr><th scope="row">Image</th><td><code>louislam/uptime-kuma:2.5.12</code></td></tr><tr><th scope="row">Quelle</th><td><a href="https://github.com/louislam/uptime-kuma/wiki/Docker-Tags">Dokumentation des Projekts</a></td></tr><tr><th scope="row">SHA-256 der Datei</th><td><code>c03dea9cbb880f683987b028da8e09b33ce703252fd7a0de13bb25250cc67535</code></td></tr><tr><th scope="row">Zuletzt geändert</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr><tr><th scope="row">Letzter Echttest</th><td><time datetime="2026-11-29">29.11.2026</time></td></tr></tbody></table></div>
+    <p><a href="generator.html?skript=uptime-kuma">Befehl anpassen</a></p>
+    <div class="script-actions">
 
+      <div class="cmd">
+      <div class="cmd-head"><span>Herunterladen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Herunterladen" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-download">Kopieren</button></div>
+      <pre><code id="cmd-uptime-kuma-download">curl -fsSL -o uptime-kuma.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/uptime-kuma.sh</code></pre>
+    </div>
+      <h3>Datei prüfen</h3>
+      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/uptime-kuma.sh">Skript ansehen</a></p>
+      <div class="cmd">
+      <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-review">Kopieren</button></div>
+      <pre><code id="cmd-uptime-kuma-review">less uptime-kuma.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-verify">Kopieren</button></div>
+      <pre><code id="cmd-uptime-kuma-verify">sha256sum uptime-kuma.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-sha">Kopieren</button></div>
+      <pre><code id="cmd-uptime-kuma-sha">c03dea9cbb880f683987b028da8e09b33ce703252fd7a0de13bb25250cc67535</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Geplante Änderungen anzeigen</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Geplante Änderungen anzeigen" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-dry">Kopieren</button></div>
+      <pre><code id="cmd-uptime-kuma-dry">NS_DRY_RUN=1 bash uptime-kuma.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span><button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-start">Kopieren</button></div>
+      <pre><code id="cmd-uptime-kuma-start">bash uptime-kuma.sh</code></pre>
+    </div>
+    </div>
+    <h2>Auf einen Blick</h2>
+    <dl class="script-facts"><div><dt>Installationsart</dt><dd>Proxmox-LXC</dd></div><div><dt>Zielsystem</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 3001 (TCP)</dd></div><div><dt>Vorgaben</dt><dd>1 Kern, 1 GiB RAM, 10 GiB Platte</dd></div><div><dt>Image</dt><dd><code>louislam/uptime-kuma:2.5.12</code></dd></div><div><dt>Download-Commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/ed47e77732c523e1780c66177af3533e7c125fab"><code>ed47e77732c5</code></a></dd></div><div><dt>Letzter Echttest</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div></dl>
+    <p><a href="https://github.com/louislam/uptime-kuma/wiki/Docker-Tags">Dokumentation</a></p>
+
+    <h2>So arbeitet das Skript</h2>
+    <ul>
+      <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
+      <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
+      <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
+      <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
+      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/uptime-kuma/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
+      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
+    </ul>
+    <h2>Nach der Installation</h2><p>Nutze die Adresse und den ersten Schritt, die der Installer ausgibt. Weitere Schritte stehen in der oben verlinkten App-Dokumentation.</p>
     <p><a href="docs/#ablauf">Doku zu den LXC-Installern lesen</a></p>
+    <p><a href="./">Alle Skripte</a></p>
   </div>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../docs/">Anleitungen</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../faq.html">Häufige Fragen</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="../docs/">Anleitungen</a></li><li><a href="../faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

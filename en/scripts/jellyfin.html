@@ -37,6 +37,11 @@
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
     <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="../scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../scripts/generator.html">Script generator</a></li><li><a href="../scripts/docs/">Script docs</a></li><li><a class="lang" href="../../scripts/jellyfin.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
+    </details>
     <a class="lang" href="../../scripts/jellyfin.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
   </div>
 </header>
@@ -44,35 +49,69 @@
 <div class="wrap script-detail">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
   <header class="page-head">
-    <p class="script-kat">Media</p>
+    <p><a href="./">All scripts</a></p>
     <h1>Jellyfin</h1>
     <p class="lead">Jellyfin organizes and streams your movies, shows, and music.</p>
     <p class="script-badges"><span class="script-badge">LXC</span> <span class="script-badge script-badge-community">Community</span></p>
   </header>
   <div class="prose docs">
-    <h2>Requirements</h2>
+    <h2>Before you start</h2>
+    <p><strong>Run as root in the shell of the Proxmox node.</strong> Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
     <ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP</li></ul>
-    <h2>Command</h2>
-    <p>Read the downloaded file and compare its SHA-256 checksum before you continue.</p>
-    <div class="cmd">
-      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-jellyfin">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-jellyfin">curl -fsSL -o jellyfin.sh https://nodvard.com/scripts/ct/jellyfin.sh &amp;&amp;
-less jellyfin.sh &amp;&amp;
-bash jellyfin.sh</code></pre>
-    </div>
-    <p>To preview the planned changes, put <code>NS_DRY_RUN=1</code> before the final command.</p>
-    <ul class="script-doc-links"><li><a href="../../scripts/ct/jellyfin.sh">View script</a></li><li><a href="generator.html?skript=jellyfin">Customize the command</a></li></ul>
-    <h2 id="script-facts">At a glance</h2>
-    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody><tr><th scope="row">Category</th><td>Media</td></tr><tr><th scope="row">Ports</th><td>Web 8096 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>2 cores, 4 GiB RAM, 32 GiB disk</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/jellyfin/jellyfin:12.4</code></td></tr><tr><th scope="row">Source</th><td><a href="https://jellyfin.org/docs/general/installation/container/">Project documentation</a></td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>b1121042bdc5dbe666330e7b72e2c370082b6a25f6823f2613312053a6bc4c11</code></td></tr><tr><th scope="row">Last updated</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></tbody></table></div>
+    <p><a href="generator.html?skript=jellyfin">Customize the command</a></p>
+    <div class="script-actions">
 
+      <div class="cmd">
+      <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-jellyfin-download">Copy</button></div>
+      <pre><code id="cmd-jellyfin-download">curl -fsSL -o jellyfin.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/jellyfin.sh</code></pre>
+    </div>
+      <h3>Check the file</h3>
+      <p><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/ed47e77732c523e1780c66177af3533e7c125fab/scripts/ct/jellyfin.sh">View script</a></p>
+      <div class="cmd">
+      <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-jellyfin-review">Copy</button></div>
+      <pre><code id="cmd-jellyfin-review">less jellyfin.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-jellyfin-verify">Copy</button></div>
+      <pre><code id="cmd-jellyfin-verify">sha256sum jellyfin.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-jellyfin-sha">Copy</button></div>
+      <pre><code id="cmd-jellyfin-sha">b1121042bdc5dbe666330e7b72e2c370082b6a25f6823f2613312053a6bc4c11</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-jellyfin-dry">Copy</button></div>
+      <pre><code id="cmd-jellyfin-dry">NS_DRY_RUN=1 bash jellyfin.sh</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-jellyfin-start">Copy</button></div>
+      <pre><code id="cmd-jellyfin-start">bash jellyfin.sh</code></pre>
+    </div>
+    </div>
+    <h2>At a glance</h2>
+    <dl class="script-facts"><div><dt>Installation</dt><dd>Proxmox LXC</dd></div><div><dt>Target system</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Ports</dt><dd>Web 8096 (TCP)</dd></div><div><dt>Defaults</dt><dd>2 cores, 4 GiB RAM, 32 GiB disk</dd></div><div><dt>Image</dt><dd><code>ghcr.io/jellyfin/jellyfin:12.4</code></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/ed47e77732c523e1780c66177af3533e7c125fab"><code>ed47e77732c5</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+    <p><a href="https://jellyfin.org/docs/general/installation/container/">Documentation</a></p>
+
+    <h2>How the script works</h2>
+    <ul>
+      <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
+      <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
+      <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
+      <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
+      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/jellyfin/compose.yml</code> with the official image in a fixed version and starts it.</li>
+      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
+    </ul>
+    <h2>After installation</h2><p>Use the address and first step printed by the installer. For more details, follow the application documentation linked above.</p>
     <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
+    <p><a href="./">All scripts</a></p>
   </div>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../docs/">Guides</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

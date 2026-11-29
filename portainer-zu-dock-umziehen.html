@@ -38,7 +38,12 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
-    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="scripts/">Katalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Doku</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><details class="nav-scripts"><summary>Skripte</summary><ul><li><a href="scripts/">Katalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Doku</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="scripts/">Skripte</a>
+    <details class="mobile-menu">
+      <summary>Menü</summary>
+      <nav aria-label="Hauptmenü"><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Skriptgenerator</a></li><li><a href="scripts/docs/">Skript-Doku</a></li><li><a class="lang" href="en/move-from-portainer-to-dock.html" hreflang="en" lang="en" title="Read the English start page">English</a></li></ul></nav>
+    </details>
     <a class="lang" href="en/move-from-portainer-to-dock.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="loslegen.html">Installieren</a>
   </div>
 </header>
@@ -48,14 +53,27 @@
     <h1>Stacks von Portainer zu Nodvard Dock umziehen</h1>
     <p class="lead">Nodvard Dock übernimmt einfache Stacks aus Portainer per Knopf: Compose-Datei und Variablen kommen mit, die Volumes mit deinen Daten bleiben, wo sie sind. Hier steht, wie das abläuft, wo die Grenzen sind und was du während des Umzugs in Portainer nicht anfassen solltest.</p>
   </header>
-  <figure class="clip-box">
-    <video controls muted playsinline preload="none" poster="assets/clips/dock-umzug.webp" width="540" height="960" aria-label="Clip ohne Ton: Ein Stack zieht von Portainer zu Nodvard Dock um, die Volumes bleiben."><source src="assets/clips/dock-umzug.mp4" type="video/mp4"></video>
-    <figcaption>Der Umzug als Clip, 33 Sekunden, ohne Ton. Er zeigt die deutsche Oberfläche mit Beispieldaten.</figcaption>
-  </figure>
+
   <div class="prose">
     <h2>Musst du überhaupt umziehen?</h2>
     <p>Nein. Portainer ist ein verbreitetes Werkzeug, und wer zufrieden ist, kann bleiben. Portainer hat im September 2026 angekündigt, dass Portainer 3.0 ohne Community Edition (CE) erscheint. CE bleibt auf 2.x und bekommt dort weiter Patches und Updates, die Änderungen aus 3.x bekommt sie nicht. Am 6. November hat Portainer ergänzt, dass Portainer 3 Kubernetes-first, aber nicht Kubernetes-only ist und keine Docker- oder Podman-Funktionen entfernt werden. Laut Blog bleibt 3.x bis zu „3 Nodes Free“ kostenlos (<a href="https://www.portainer.io/blog/portainer-3-0-is-coming">Portainer-Blog</a>). Ziehst du um, dann weil du etwas anderes ausprobieren willst, nicht weil du musst.</p>
 
+    <div class="split migration-ready">
+      <div>
+    <h2>Voraussetzungen für den Umzug</h2>
+    <ul>
+      <li>Dock braucht per SSH Zugriff auf denselben Docker-Server, auf dem Portainer den Stack angelegt hat.</li>
+      <li>Die automatische Übernahme eignet sich für Stacks mit einer Compose-Datei. Stacks aus Git oder mit mehreren Dateien richtest du in Dock manuell ein.</li>
+      <li>Sichere die Compose-Datei und die Volumes vor dem Umzug. Wenn Portainer parallel läuft, lass den übernommenen Stack dort unverändert.</li>
+    </ul>
+      </div>
+      <figure class="walkthrough-shot"><img src="assets/img/0150-portainer-uebernehmen.jpg" width="492" height="160" loading="lazy" decoding="async" alt="„Von Portainer übernehmen“ in der Stack-Karte eines Beispielprojekts."><figcaption>„Von Portainer übernehmen“ in der Stack-Karte eines Beispielprojekts.</figcaption></figure>
+    </div>
+    <figure class="clip-box">
+    <video controls muted playsinline preload="none" poster="assets/clips/dock-umzug.webp" width="540" height="960" aria-label="Clip ohne Ton: Ein Stack zieht von Portainer zu Nodvard Dock um, die Volumes bleiben."><source src="assets/clips/dock-umzug.mp4" type="video/mp4"></video>
+    <figcaption>Der Umzug als Clip, 33 Sekunden, ohne Ton. Er zeigt die deutsche Oberfläche mit Beispieldaten.</figcaption>
+  </figure>
+    <p><a href="dock.html#vergleich">Dock, Portainer CE 2.x und Dockge im Vergleich</a></p>
     <h2>Was beim Umzug passiert</h2>
     <p>Im Reiter Stacks hat jeder Stack, den Portainer angelegt hat, den Knopf „Von Portainer übernehmen“. Dock holt sich Compose-Datei und Variablen aus dem Speicher von Portainer, legt sie in einen eigenen Ordner auf dem Server und startet den Stack dort unter demselben Namen neu. Die Volumes mit deinen Daten bleiben.</p>
     <p>Passt etwas nicht, zum Beispiel weil in der gespeicherten Datei andere Images stehen als in den laufenden Containern, lässt Dock den Stack in Ruhe und sagt dir, warum. Das Ziel des Umzugs speichert Dock, bevor es ausrollt. Bleibt ein Umzug unterwegs stehen, setzt du ihn über „Herunterfahren“ und „Anwenden“ fort, auch nach einer fehlgeschlagenen Zustandsabfrage.</p>
@@ -92,23 +110,16 @@
 </div>
 <section class="section cta" aria-labelledby="cta">
   <div class="wrap">
-    <h2 id="cta">Probier es mit Beispieldaten aus</h2>
-    <p class="intro">Installiert ist Deck in drei Befehlen, und die Beispieldaten zeigen dir alles, bevor deine eigenen Server dazukommen. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
-    <div class="cmd">
-      <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
-      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
-docker compose up -d</code></pre>
-    </div>
-    <p class="intro">Danach öffnest du <code>http://&lt;dein-server&gt;:8080</code> im Browser. Den Einrichtungscode zeigt <code>docker compose logs nodvard-deck</code>.</p>
-    <div class="btns"><a class="btn btn-main" href="loslegen.html">Alle Wege zur Installation</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Fragen auf Discord</a></div>
+    <h2 id="cta">Nodvard Dock installieren</h2>
+    <p class="intro">Starte Dock mit Docker Compose und verbinde anschließend deinen Docker-Server per SSH.</p>
+    <div class="btns"><a class="btn btn-main" href="dock.html#installieren">Zur Dock-Installation</a><a class="btn btn-alt" href="loslegen.html">Deck installieren</a></div>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div><p class="foot-h">Wissen</p><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="docs/">Anleitungen</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="faq.html">Häufige Fragen</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Anleitungen</p><ul><li><a href="docs/">Anleitungen</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul><details><summary>Alle Anleitungen</summary><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

@@ -37,6 +37,11 @@
   <div class="wrap">
     <a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
     <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html" aria-current="page">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="scripts/">Catalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Docs</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="features.html">Features</a></li><li><a href="dock.html" aria-current="page">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Script generator</a></li><li><a href="scripts/docs/">Script docs</a></li><li><a class="lang" href="../dock.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
+    </details>
     <a class="lang" href="../dock.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="#install">Install</a>
   </div>
 </header>
@@ -46,14 +51,14 @@
     <p class="kicker"><span class="beta">Beta</span> Nodvard Dock</p>
     <h1>The Portainer alternative for your homelab</h1>
     <p class="lead">Nodvard Dock manages containers and Compose stacks on your servers. You bring simple stacks over from Portainer with a button, and the volumes with your data stay where they are. You host Dock yourself, and it costs nothing for personal use.</p>
-    <div class="btns"><a class="btn btn-main" href="#install">Install</a><a class="btn btn-alt" href="https://github.com/nodvard/dock">View on GitHub</a></div>
+    <div class="btns"><a class="btn btn-main" href="#install">Install Dock</a><a class="btn btn-alt" href="https://github.com/nodvard/dock">View on GitHub</a></div>
     <p class="trust">Source code viewable, free for personal use (PolyForm Noncommercial 1.0.0). No agent, just SSH. Compose files live in a folder on the server.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
 
   <figure class="wide">
-    <picture><img src="../assets/img/stacks-1040.webp" srcset="../assets/img/stacks-1040.webp 1040w, ../assets/img/stacks.webp 2080w" sizes="(min-width: 1152px) 1120px, 100vw" width="2080" height="1072" fetchpriority="high" alt="The Stacks tab with sample data: two Compose stacks already imported from Portainer, with status, path /opt/stacks and buttons to edit, apply and update."></picture>
-    <figcaption>The Stacks tab with sample data.</figcaption>
+    <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-stacks-handy.jpg" width="524" height="581"><img src="../assets/img/0150-stacks.jpg" width="1184" height="430" fetchpriority="high" alt="Docker module from 0.15.0 in Dock mode with sample data. The Stacks tab shows a Compose project and a stack with the “Von Portainer übernehmen” (import from Portainer) action."></picture>
+    <figcaption>Compose projects and the Portainer import action in the Stacks tab, using sample data.</figcaption>
   </figure>
 
   <div class="split umzug">
@@ -61,6 +66,7 @@
       <h2 id="migration">Move Portainer stacks with a button</h2>
       <p>In the Stacks tab, every stack created by Portainer has the button “Von Portainer übernehmen” (move over from Portainer). Dock grabs the Compose file and variables from Portainer’s storage, puts them in a folder of their own and starts the stack there again under the same name. The volumes with your data stay.</p>
       <p>The move works for stacks that Portainer keeps as a single Compose file. As long as Portainer is still running in parallel, leave the stack untouched there. Steps, limits and questions are in the guide <a href="move-from-portainer-to-dock.html">Move stacks from Portainer to Dock</a>.</p>
+      <p><a href="#features">Features</a> · <a href="#install">Install Dock</a></p>
     </div>
     <figure class="clip-box"><video controls muted playsinline preload="none" poster="../assets/clips/dock-umzug.webp" width="540" height="960" aria-label="Clip without sound: a stack moves from Portainer to Nodvard Dock, the volumes stay."><source src="../assets/clips/dock-umzug.mp4" type="video/mp4"></video><figcaption>33-second clip of moving a stack from Portainer. The clip is in German, no sound.</figcaption></figure>
   </div>
@@ -69,33 +75,14 @@
 
 
   <div class="prose">
-    <h2 id="features">What Dock does</h2>
-    <h3>Containers and stacks day to day</h3>
-    <ul>
-      <li><strong>Containers</strong> of all servers on one page: status, start, stop, restart, delete stopped containers, console, details and sorting by state, name, CPU or RAM.</li>
-      <li><strong>Logs</strong> with a time range, search and download.</li>
-      <li><strong>Stacks:</strong> Edit them as text or in a form. Before saving, Docker Compose checks the file on the server, and recent versions stay in the history. You create new stacks in a folder on each server, also from templates for Uptime Kuma, Vaultwarden, Nginx Proxy Manager and Gitea.</li>
-      <li><strong>Stacks from Git:</strong> Pull a version from a Git repository, see what changes first, and go back with “Zurück zum Stand davor” (back to the previous state). If you like, Dock checks the repository for updates on a schedule and sends you a message. Applying it still takes a click.</li>
-      <li><strong>Your own templates:</strong> Save a Compose file as a template for new stacks. Environment variables are never included, and Dock refuses hard-coded passwords or tokens when saving, as far as it can spot them.</li>
-      <li><strong>On your phone:</strong> Stacks, images, volumes and networks show up as cards instead of cut-off tables. Since 0.14, stack cards show only the main buttons and a “Mehr” (More) menu.</li>
-    </ul>
-    <h3>Updates, Git and backups</h3>
-    <ul>
-      <li><strong>Updates with a way back (rollback):</strong> The old image stays as a backup. If the new container does not start, it goes back on its own, except for databases. Whole stacks also get a “Zurück zur vorigen Version” (back to the previous version) button after an update.</li>
-      <li><strong>Volume backups:</strong> Before an update, Dock backs up the volumes if you like and checks that there is enough space. You restore them in the Stacks tab.</li>
-      <li><strong>Private registries</strong> such as ghcr.io go into the settings, and the password or token is stored in the vault.</li>
-      <li><strong>Pull an image:</strong> Download an image by name and tag, private ones with the login under Registries. If it fails, you see why.</li>
-    </ul>
-    <h3>Cleanup and control</h3>
-    <ul>
-      <li><strong>Networks:</strong> Create networks, internal only if you like, and connect or disconnect containers. The confirmation warns you if a container would be left without a network.</li>
-      <li><strong>Clean up images (new in 0.14):</strong> The Images tab shows the total size of all images and, after a confirmation and approval, cleans up unused images without a name. Afterwards it says how many are gone and how much space was freed.</li>
-      <li><strong>Stopping a stack (new in 0.14):</strong> When you stop a stack, you choose whether the containers stay or are removed. The volumes stay.</li>
-      <li><strong>Events (new in 0.15):</strong> The tab shows what Docker last did on a server, such as started, ended with an error, stopped because memory was full, unhealthy, image pulled or network connected. You filter by period, kind, name and “problems only”. The tab only reads.</li>
-      <li><strong>Restart policy (new in 0.15):</strong> In a container’s details you change the policy (never, always, unless stopped manually, on failure) through the approval. For containers from a stack, the policy from the file applies again as soon as Compose recreates the container.</li>
-      <li><strong>Volumes and networks:</strong> List and clean them up.</li>
-      <li><strong>Approval and log:</strong> Before Dock changes anything, it asks. As the owner, you decide which actions may go through without asking, and the log shows everything afterwards.</li>
-    </ul>
+    <h2 id="features">What Dock can do</h2>
+    <h3>Edit stacks</h3>
+    <p>Open Stacks and edit Compose as text or in the form. Dock checks the file on the server. You can also pull a revision from Git, review the changes and return to an earlier revision.</p>
+    <h3>Check containers and updates</h3>
+    <p>Open Containers to check status, logs and available image updates. Events shows recent Docker activity per server. Approve an update and use the rollback option when you need the previous image. <a href="docker-updates-with-rollback.html">Updates and rollback</a></p>
+    <h3>Manage images, volumes and networks</h3>
+    <p>Use the corresponding tabs to pull images, inspect volumes or connect containers to networks. On a phone, actions are available in cards and the More menu.</p>
+    <p><a href="features.html#h-docker">Detailed Docker features</a></p>
 
     <h2 id="agentless">Several servers, no agent</h2>
     <p>Dock talks to your Docker servers over SSH. You don’t have to install an agent there. Don’t want to give the account full Docker rights? Use the “Nur bedienen” (operate only) mode. With it, Dock may only call one fixed helper script via sudo, and that script checks every call itself. <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#f-root-rights-without-a-password-and-the-docker-group">What the helper script may do</a>.</p>
@@ -107,27 +94,27 @@
     <h2 id="comparison">Dock, Portainer CE and Dockge compared</h2>
     <p>All three manage containers with Compose. What differs is mostly how more servers are added and where the Compose files live.</p>
     <div class="table-wrap"><table class="vergleich">
-      <thead><tr><th scope="col"></th><th scope="col">Nodvard Dock</th><th scope="col">Portainer CE</th><th scope="col">Dockge</th></tr></thead>
+      <thead><tr><th scope="col"></th><th scope="col">Nodvard Dock</th><th scope="col">Portainer CE 2.x</th><th scope="col">Dockge</th></tr></thead>
       <tbody><tr><th scope="row">Further servers</th><td data-label="Nodvard Dock">over SSH, no agent</td><td data-label="Portainer CE">usually Portainer Agent or Edge Agent</td><td data-label="Dockge">usually a Dockge agent</td></tr><tr><th scope="row">Compose files</th><td data-label="Nodvard Dock">in a folder on the server (default <code>/opt/stacks</code>)</td><td data-label="Portainer CE">in Portainer’s data storage</td><td data-label="Dockge">in a folder on the server (default <code>/opt/stacks</code>)</td></tr><tr><th scope="row">Swarm and Kubernetes</th><td data-label="Nodvard Dock">no</td><td data-label="Portainer CE">yes</td><td data-label="Dockge">no</td></tr><tr><th scope="row">Moving from Portainer</th><td data-label="Nodvard Dock">one button per stack (for single Compose files)</td><td data-label="Portainer CE">not applicable</td><td data-label="Dockge">move the file into the folder by hand</td></tr><tr><th scope="row">License</th><td data-label="Nodvard Dock">PolyForm Noncommercial (source code viewable, free for personal use)</td><td data-label="Portainer CE">zlib</td><td data-label="Dockge">MIT</td></tr></tbody>
     </table></div>
-    <p class="note-small">The table reflects the state of October 2026, based on the documentation of <a href="https://docs.portainer.io/">Portainer</a> and <a href="https://github.com/louislam/dockge">Dockge</a>. If you need Swarm or Kubernetes, Portainer is the better fit.</p>
+    <p class="note-small">As of 29 November 2026. The Portainer column covers CE 2.x. See Portainer’s announcement above for version 3. <a href="https://docs.portainer.io/">Portainer</a> · <a href="https://github.com/louislam/dockge">Dockge</a></p>
 
     <h2 id="limitations">What Dock does not do</h2>
     <p>Dock is meant for Docker and Docker Compose on individual servers. It can’t do Swarm or Kubernetes. The interface is only in German so far. And Dock is still in beta, so let me know if something’s off, quickest on <a href="https://discord.gg/gTTs7qMabt">Discord</a>.</p>
   </div>
 
   <section class="install" id="install" aria-labelledby="h-install">
-    <h2 id="h-install">Install in three commands</h2>
+    <h2 id="h-install">Install Nodvard Dock</h2>
     <p class="intro">You need a machine with Docker and Docker Compose, for example a Raspberry Pi 4 or 5 with a 64-bit system or an x86-64 machine.</p>
     <div class="cmd">
       <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-dock">Copy</button></div>
       <pre><code id="cmd-dock">mkdir ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/main/compose.yml
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml
 docker compose up -d</code></pre>
     </div>
     <details class="compose">
       <summary>What is in compose.yml?</summary>
-      <p>One container, one port, one volume for the data. No Docker socket, no special privileges; Dock connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/dock/blob/main/compose.yml">on GitHub</a>.</p>
+      <p>One container, one port, one volume for the data. No Docker socket, no special privileges; Dock connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/dock/blob/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">on GitHub</a>.</p>
       <pre><code>name: nodvard-dock
 services:
   nodvard-dock:
@@ -158,7 +145,7 @@ volumes:
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="docs/">Guides</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="faq.html">FAQ</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="docs/">Guides</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

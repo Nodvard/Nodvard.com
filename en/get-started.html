@@ -37,7 +37,12 @@
   <div class="wrap">
     <a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
     <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html" aria-current="page">Get started</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="scripts/">Catalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Docs</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
-    <a class="lang" href="../loslegen.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="#command">Install</a>
+    <a class="mobile-scripts" href="scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html" aria-current="page">Get started</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Script generator</a></li><li><a href="scripts/docs/">Script docs</a></li><li><a class="lang" href="../loslegen.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
+    </details>
+    <a class="lang" href="../loslegen.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="#befehl">Install</a>
   </div>
 </header>
 <main id="content">
@@ -48,18 +53,31 @@
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
 
+  <div class="prose">
+    <h2 id="befehl">Choose your environment</h2>
+    <ul>
+      <li><strong>Docker Compose</strong> · Have Docker and the Compose plugin ready. Use your terminal on Linux or macOS. On Windows with Docker Desktop, choose WSL, Git Bash or PowerShell. <a href="#compose-start">Go to the commands</a> · <a href="#powershell">PowerShell</a></li>
+      <li><strong>Proxmox</strong> · The guided script installs Docker and Deck in a new LXC. <a href="scripts/deck-lxc.html">Install on Proxmox</a></li>
+    </ul>
+    <p class="trust">Self-hosted · Free for personal use · Source code available · <a href="license.html">License</a></p>
+  </div>
   <ol class="steps" id="command">
-    <li><strong>Have Docker and Docker Compose ready.</strong> A Raspberry Pi needs a 64-bit system.</li>
-    <li><strong>Get Deck and start it.</strong>
+    <li><h3 id="compose-start">Start Deck</h3>
       <div class="cmd">
-        <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-install">Copy</button></div>
-        <pre><code id="cmd-install">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
-docker compose up -d</code></pre>
-      </div>
+      <div class="cmd-head"><span>Linux, macOS, WSL or Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-install">Copy</button></div>
+      <pre><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml &amp;&amp; docker compose up -d</code></pre>
+    </div>
+      <div id="powershell"><div class="cmd">
+      <div class="cmd-head"><span>PowerShell</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-powershell">Copy</button></div>
+      <pre><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
+Set-Location "$HOME/nodvard-deck"
+curl.exe -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml
+if ($LASTEXITCODE -eq 0) { docker compose up -d }</code></pre>
+    </div></div>
       <details class="compose">
       <summary>What is in compose.yml?</summary>
-      <p>One container, one port, one volume for the data. The container itself needs no Docker socket and no special privileges; Deck connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/deck/blob/main/deploy/compose.standalone.yml">on GitHub</a>.</p>
+      <p>One container, one port, one volume for the data. The container itself needs no Docker socket and no special privileges; Deck connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/deck/blob/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">on GitHub</a>.</p>
       <pre><code>name: nodvard-deck
 services:
   nodvard-deck:
@@ -76,15 +94,18 @@ volumes:
   nodvard_deck_data:
     name: nodvard-deck-data</code></pre>
     </details>
-      <p>On Windows, these commands are for WSL or Git Bash. In PowerShell, write <code>curl.exe</code> instead of <code>curl</code> and run the commands one by one.</p>
     </li>
-    <li><strong>Open it in your browser:</strong> <code>http://&lt;your-server&gt;:8080</code>. Deck asks for a setup code. <code>docker compose logs nodvard-deck</code> in the same folder shows it, the line starts with “Einrichtungscode”.
+    <li><h3>Get the setup code</h3>
+      <p>Find the code in the logs on the line that starts with “Einrichtungscode” (setup code).</p>
       <div class="cmd">
-        <div class="cmd-head"><span>In a terminal, in the folder with compose.yml</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-logs">Copy</button></div>
-        <pre><code id="cmd-logs">docker compose logs nodvard-deck</code></pre>
-      </div>
-      <p>Is something already using port 8080 on that machine? Then <a href="#port">change the port</a>.</p></li>
-    <li><strong>Follow the assistant.</strong> It guides you through your account and the first server. You add your servers with SSH access, also with just a username and password. Proxmox is connected directly in the interface. If you only want to have a look, take the sample data and throw it out later.</li>
+      <div class="cmd-head"><span>In the folder containing compose.yml</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-logs">Copy</button></div>
+      <pre><code id="cmd-logs">docker compose logs nodvard-deck</code></pre>
+    </div>
+    </li>
+    <li><h3 id="in-your-browser">Set up in your browser</h3>
+      <p>Open <code>http://&lt;your-server&gt;:8080</code>. <a href="#port">Port 8080 already in use?</a></p>
+      <p>Enter the setup code and create your account in your own Deck installation. In the wizard, load sample data or connect your first server. <a href="docs/first-setup.html">First setup step by step</a></p>
+    </li>
   </ol>
 
   <div class="prose">
@@ -113,7 +134,7 @@ volumes:
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="docs/">Guides</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="faq.html">FAQ</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="docs/">Guides</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 <script src="../assets/copy.js" defer></script>

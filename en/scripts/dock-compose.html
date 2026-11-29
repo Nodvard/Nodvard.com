@@ -37,6 +37,11 @@
   <div class="wrap">
     <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
     <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts nav-scripts-active"><summary>Scripts</summary><ul><li><a href="../scripts/">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="../scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../scripts/generator.html">Script generator</a></li><li><a href="../scripts/docs/">Script docs</a></li><li><a class="lang" href="../../scripts/dock-compose.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
+    </details>
     <a class="lang" href="../../scripts/dock-compose.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="../get-started.html">Install</a>
   </div>
 </header>
@@ -44,36 +49,63 @@
 <div class="wrap script-detail">
   <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="./">Catalog</a></li><li><a href="./generator.html">Generator</a></li><li><a href="./docs/">Docs</a></li></ul></nav>
   <header class="page-head">
-    <p class="script-kat">Nodvard</p>
+    <p><a href="./">All scripts</a></p>
     <h1>Dock with Docker Compose</h1>
     <p class="lead">Runs Nodvard Dock with Docker Compose for managing containers across multiple servers.</p>
     <p class="script-badges"><span class="script-badge">Docker</span> <span class="script-badge script-badge-nodvard">Verified by Nodvard</span></p>
-    <p class="lang-note">The Nodvard app interface is currently in German.</p>
+    <p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>
   </header>
   <div class="prose docs">
-    <h2>Requirements</h2>
+    <h2>Before you start</h2>
+    <p><strong>Run on the Docker host in a shell with access to Docker Compose.</strong> Downloads a Compose file and starts the container with a persistent data volume.</p>
     <ul><li>Docker with Docker Compose</li><li>Architecture: x86-64 or arm64</li><li>Port 8080 free</li></ul>
-    <h2>Command</h2>
-    <p>Read the downloaded file and compare its SHA-256 checksum before you continue.</p>
-    <div class="cmd">
-      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-dock-compose">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml &amp;&amp;
-docker compose up -d</code></pre>
+
+    <div class="script-actions">
+      <div class="cmd">
+      <div class="cmd-head"><span>Create and open the folder</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Create and open the folder" data-done="Copied" hidden data-copy="cmd-dock-compose-prepare">Copy</button></div>
+      <pre><code id="cmd-dock-compose-prepare">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock</code></pre>
     </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Download</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-dock-compose-download">Copy</button></div>
+      <pre><code id="cmd-dock-compose-download">curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml</code></pre>
+    </div>
+      <h3>Check the file</h3>
+      <p><a href="https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">View Compose file</a></p>
+      <div class="cmd">
+      <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-dock-compose-review">Copy</button></div>
+      <pre><code id="cmd-dock-compose-review">less compose.yml</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-dock-compose-verify">Copy</button></div>
+      <pre><code id="cmd-dock-compose-verify">sha256sum compose.yml</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-dock-compose-sha">Copy</button></div>
+      <pre><code id="cmd-dock-compose-sha">befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Preview the Compose configuration</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Preview the Compose configuration" data-done="Copied" hidden data-copy="cmd-dock-compose-preview">Copy</button></div>
+      <pre><code id="cmd-dock-compose-preview">docker compose config</code></pre>
+    </div>
+      <div class="cmd">
+      <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span><button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-dock-compose-start">Copy</button></div>
+      <pre><code id="cmd-dock-compose-start">docker compose up -d</code></pre>
+    </div>
+    </div>
+    <h2>At a glance</h2>
+    <dl class="script-facts"><div><dt>Installation</dt><dd>Docker Compose</dd></div><div><dt>Target system</dt><dd>Docker host</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Image</dt><dd><code>ghcr.io/nodvard/dock:latest</code></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/nodvard/dock/commit/e1e8339ae8a8112ace67122b65e0347198210b56"><code>e1e8339ae8a8</code></a></dd></div><div><dt>Last real test</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
+    <p><a href="../dock.html">Documentation</a></p>
 
-    <ul class="script-doc-links"><li><a href="https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">View Compose file</a></li><li><a href="generator.html">LXC command generator</a> for installers in the shared library</li></ul>
-    <h2 id="script-facts">At a glance</h2>
-    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody><tr><th scope="row">Category</th><td>Nodvard</td></tr><tr><th scope="row">Ports</th><td>Web 8080 (TCP)</td></tr><tr><th scope="row">Defaults</th><td>Resources of the Docker host</td></tr><tr><th scope="row">Image</th><td><code>ghcr.io/nodvard/dock:latest</code></td></tr><tr><th scope="row">Source</th><td><a href="../dock.html">Project documentation</a></td></tr><tr><th scope="row">SHA-256 of the file</th><td><code>befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></td></tr><tr><th scope="row">Last updated</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr><tr><th scope="row">Last real test</th><td><time datetime="2026-11-29">29 November 2026</time></td></tr></tbody></table></div>
-
+    <h2>After installation</h2><p>Open <code>http://&lt;your-server&gt;:8080</code> and get the setup code with <code>docker compose logs nodvard-dock</code>. <a href="../dock.html#install">Dock setup</a></p>
     <p><a href="docs/#how-it-works">Read the LXC installer docs</a></p>
+    <p><a href="./">All scripts</a></p>
   </div>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div><p class="foot-h">Learn</p><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../docs/">Guides</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

@@ -9,3 +9,5 @@ Dort stellen wir **Nodvard Deck** (ein Cockpit für dein Homelab) und **Nodvard 
 - Fragen und Ideen: im Discord, der Link steht auf der Webseite
 
 Fehler auf der Webseite gefunden? Schreib uns an kontakt@nodvard.com.
+
+Mit `python tools/pruefe.py` prüfst du lokale Links, Sprungziele, Bildtexte, Kopierziele und die Sitemap.

@@ -83,15 +83,15 @@ def bereichsnav(en, abschnitt):
 # Befehle und Anforderungen der Nodvard-Einträge, die nicht über scripts/ct/ laufen
 SONDER = {
     "deck-lxc": dict(
-        befehl=["curl -fsSL -o install-deck-lxc.sh {skript} &&", "less install-deck-lxc.sh &&", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
+        befehl=["curl -fsSL -o install-deck-lxc.sh {skript}", "less install-deck-lxc.sh", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
         anforderungen_de=["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens", "Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt"],
         anforderungen_en=["Proxmox VE, as root in the shell of the node", "Internet access of the node", "Architecture: that of the node, the Debian template is chosen to match"]),
     "deck-compose": dict(
-        befehl=["mkdir -p ~/nodvard-deck && cd ~/nodvard-deck &&", "curl -fsSL -o compose.yml {skript} &&", "docker compose up -d"],
+        befehl=["mkdir -p ~/nodvard-deck && cd ~/nodvard-deck", "curl -fsSL -o compose.yml {skript}", "less compose.yml", "docker compose up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64 (Raspberry Pi 4 or 5 with a 64-bit system)", "Port 8080 free"]),
     "dock-compose": dict(
-        befehl=["mkdir -p ~/nodvard-dock && cd ~/nodvard-dock &&", "curl -fsSL -o compose.yml {skript} &&", "docker compose up -d"],
+        befehl=["mkdir -p ~/nodvard-dock && cd ~/nodvard-dock", "curl -fsSL -o compose.yml {skript}", "less compose.yml", "docker compose up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64", "Port 8080 free"]),
 }
@@ -106,8 +106,9 @@ def vervollstaendigen(e):
     sk = e.get("skript", "")
     if sk.startswith("/scripts/ct/"):
         e["ct"] = True
-        e["befehl"] = [f"curl -fsSL -o {sid}.sh https://nodvard.com{sk} &&", f"less {sid}.sh &&", f"bash {sid}.sh"]
-        e["ansehen"] = sk
+        e["stand"] = f"https://github.com/Nodvard/Nodvard.com/commit/{e['commit']}"
+        e["ansehen"] = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{e['commit']}{sk}"
+        e["befehl"] = [f"curl -fsSL -o {sid}.sh {e['ansehen']}", f"less {sid}.sh", f"bash {sid}.sh"]
         e["trockenlauf"] = "NS_DRY_RUN=1"
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
                                  "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP"]
@@ -116,6 +117,8 @@ def vervollstaendigen(e):
     else:
         so = SONDER[sid]
         e["ansehen"] = sk
+        _, _, _, owner, repo, commit, _ = sk.split("/", 6)
+        e["stand"] = f"https://github.com/{owner}/{repo}/commit/{commit}"
         e["befehl"] = [z.replace("{skript}", sk) for z in so["befehl"]]
         e["anforderungen_de"], e["anforderungen_en"] = so["anforderungen_de"], so["anforderungen_en"]
         if "trockenlauf" in so:
@@ -205,29 +208,59 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, skript=None, 
     wr(dst, s)
 
 
+def install_type(e, en):
+    return {
+        "lxc": ("Proxmox-LXC", "Proxmox LXC"),
+        "docker": ("Docker Compose", "Docker Compose"),
+    }.get(e["typ"], TYPEN[e["typ"]])[en]
+
+
+def target(e, en):
+    if e["typ"] == "lxc":
+        return "Debian 13 (Proxmox VE)"
+    return "Docker host" if en else "Docker-Host"
+
+
 def display_name(e, en):
     return e.get("name_en", e["name"]) if en else e["name"]
 
 
+def product(e):
+    return {"deck-lxc": "Nodvard Deck", "deck-compose": "Nodvard Deck",
+            "dock-compose": "Nodvard Dock"}.get(e["id"], e["name"])
+
+
+def faktliste(rows):
+    return '<dl class="script-facts">' + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
+
+
 def karte(e, en):
-    sid, name = e["id"], display_name(e, en)
+    sid = e["id"]
+    name = display_name(e, en)
     beschr = e["beschreibung_en" if en else "beschreibung_de"]
-    kat = KATEGORIEN[e["kategorie"]][en]
-    typ = TYPEN[e["typ"]][en]
+    kat = KATEGORIEN[e["kategorie"]][1 if en else 0]
     ports = ports_text(e)
-    meta = " · ".join(filter(None, (ports, vorgaben_text(e, en))))
-    suche = " ".join([sid, name, beschr, kat, typ, e.get("image", ""), ports])
-    return f"""    <li class="script-card" data-kat="{esc(e['kategorie'])}" data-typ="{esc(e['typ'])}" data-name="{esc(name)}"
-        data-geaendert="{esc(e['geaendert'])}" data-getestet="{esc(e['getestet'])}" data-suche="{esc(suche)}">
+    medium = install_type(e, en)
+    system = target(e, en)
+    vt = vorgaben_text(e, en)
+    suche = " ".join([name, beschr, kat, medium, system, product(e), e.get("image", ""), ports]).lower()
+    rows = [("Product" if en else "Produkt", esc(product(e))),
+            ("Installation" if en else "Installationsart", esc(medium)),
+            ("Target system" if en else "Zielsystem", esc(system)),
+            ("Ports", esc(ports))]
+    if vt:
+        rows.append(("Resource defaults" if en else "Vorgaben für Ressourcen", esc(vt)))
+    rows.append(("Last real test" if en else "Letzter Echttest",
+                 f'<time datetime="{e["getestet"]}">{datum(e["getestet"], en)}</time>'))
+    rows.append(("Last updated" if en else "Zuletzt geändert", zeit(e["geaendert"], en)))
+    facts = faktliste(rows)
+    return f"""    <li class="script-card" data-kat="{esc(e['kategorie'])}" data-typ="{e['typ']}" data-suche="{esc(suche)}" data-name="{esc(name)}" data-geaendert="{esc(e['geaendert'])}" data-getestet="{esc(e['getestet'])}">
       <p class="script-kat">{esc(kat)}</p>
-      <h2><a href="{esc(sid)}.html">{esc(name)}</a></h2>
+      <h2><a href="{sid}.html">{esc(name)}</a></h2>
       <p class="script-badges">{abzeichen(e, en)}</p>
       <p>{esc(beschr)}</p>
-      <p class="script-meta">{esc(meta)}</p>
-      <dl class="script-dates">
-        <div><dt>{'Updated' if en else 'Geändert'}</dt><dd>{zeit(e['geaendert'], en)}</dd></div>
-        <div><dt>{'Tested' if en else 'Getestet'}</dt><dd>{zeit(e['getestet'], en)}</dd></div>
-      </dl>
+      {facts}
+      <p class="script-links"><a href="{sid}.html" aria-label="{'Open guide' if en else 'Anleitung öffnen'} – {esc(name)}">{'Open guide' if en else 'Anleitung öffnen'}</a></p>
     </li>"""
 
 
@@ -292,89 +325,170 @@ def uebersicht(eintraege, en):
 def detail(e, en):
     sid = e["id"]
     name = display_name(e, en)
-    sprache = "en" if en else "de"
-    beschreibung = e["beschreibung_" + sprache]
-    kategorie = KATEGORIEN[e["kategorie"]][en]
-    reqs = "".join(f"<li>{esc(req)}</li>" for req in e["anforderungen_" + sprache])
-    rows = [(("Category" if en else "Kategorie"), esc(kategorie))]
-    if e.get("ports"):
-        rows.append(("Ports", esc(ports_text(e))))
-    vorgaben = vorgaben_text(e, en) or ("Resources of the Docker host" if en else "Ressourcen des Docker-Hosts")
-    rows.append((("Defaults" if en else "Vorgaben"), esc(vorgaben)))
-    if e.get("image"):
-        image = e["image"] + (":" + e["version"] if e.get("version") else "")
-        version = ""
-        if sid == "deck-lxc":
-            version = (" Published version selected during installation." if en else " Die veröffentlichte Version wird bei der Installation ermittelt.")
-        rows.append(("Image", f"<code>{esc(image)}</code>{version}"))
-    if e.get("quelle"):
-        quelle = {"deck-compose": "../get-started.html" if en else "../loslegen.html",
-                  "dock-compose": "../dock.html"}.get(sid, e["quelle"])
-        rows.append((("Source" if en else "Quelle"), f'<a href="{esc(quelle)}">{"Project documentation" if en else "Dokumentation des Projekts"}</a>'))
-    rows.extend([
-        (("SHA-256 of the file" if en else "SHA-256 der Datei"), f"<code>{esc(e['sha256'])}</code>"),
-        (("Last updated" if en else "Zuletzt geändert"), zeit(e["geaendert"], en)),
-        (("Last real test" if en else "Letzter Echttest"), zeit(e["getestet"], en)),
-    ])
-    tabelle = "".join(f'<tr><th scope="row">{label}</th><td>{value}</td></tr>' for label, value in rows)
-    befehl = esc("\n".join(e["befehl"]))
-    tipp = ""
+    L = "en" if en else "de"
+    beschr = e["beschreibung_" + L]
+    reqs = "".join(f"<li>{esc(r)}</li>" for r in e["anforderungen_" + L])
+    is_lxc = e["typ"] == "lxc"
+    if is_lxc:
+        where = "Run as root in the shell of the Proxmox node." if en else "Auf dem Proxmox-Knoten als root ausführen."
+        changes = ("Creates an unprivileged Debian 13 container, installs Docker and starts the app in it."
+                   if en else "Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.")
+        preparation = ""
+        download, read, start = e["befehl"]
+        filename = download.split()[3]
+    else:
+        where = ("Run on the Docker host in a shell with access to Docker Compose."
+                 if en else "Auf dem Docker-Host in einer Shell mit Zugriff auf Docker Compose ausführen.")
+        changes = ("Downloads a Compose file and starts the container with a persistent data volume."
+                   if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
+        prepare, download, read, start = e["befehl"]
+        filename = "compose.yml"
+        preparation = command(sid, "prepare", "Create and open the folder" if en else "Ordner anlegen und öffnen", prepare, en)
+    review = command(sid, "review", "Read the downloaded file" if en else "Heruntergeladene Datei lesen", read, en)
+    verify = command(sid, "verify", "Calculate SHA-256" if en else "SHA-256 berechnen", f"sha256sum {filename}", en)
+    dry = ""
     if e.get("trockenlauf"):
-        dry = f"<code>{esc(e['trockenlauf'])}</code>"
-        tipp = (f"<p>To preview the planned changes, put {dry} before the final command.</p>" if en
-                else f"<p>Setze {dry} vor den letzten Befehl, um die geplanten Änderungen anzuzeigen.</p>")
-    hinweise = e.get("hinweise_" + sprache)
+        dry = command(sid, "dry", "Show planned changes" if en else "Geplante Änderungen anzeigen", e["trockenlauf"] + " " + start, en)
+    elif not is_lxc:
+        dry = command(sid, "preview", "Preview the Compose configuration" if en else "Compose-Konfiguration anzeigen", "docker compose config", en)
+    stand = e["stand"].rsplit("/", 1)[-1]
+    rows = [("Installation" if en else "Installationsart", esc(install_type(e, en))),
+            ("Target system" if en else "Zielsystem", esc(target(e, en))),
+            ("Ports", esc(ports_text(e)))]
+    vt = vorgaben_text(e, en)
+    if vt:
+        rows.append(("Defaults" if en else "Vorgaben", esc(vt)))
+    image = e.get("image")
+    if image:
+        version = ":" + e["version"] if e.get("version") else ""
+        rows.append(("Image", f"<code>{esc(image + version)}</code>"))
+    rows.append(("Download commit" if en else "Download-Commit", f'<a href="{esc(e["stand"])}"><code>{stand[:12]}</code></a>'))
+    rows.append(("Last real test" if en else "Letzter Echttest", f'<time datetime="{e["getestet"]}">{datum(e["getestet"], en)}</time>'))
+    for key, labels in (("test_version", ("Getestete Produktversion", "Tested product version")),
+                        ("test_proxmox", ("Getestetes Proxmox VE", "Tested Proxmox VE")),
+                        ("test_arch", ("Getestete Architektur", "Tested architecture"))):
+        if e.get(key):
+            rows.append((labels[en], esc(e[key])))
+    rows.append(("Last updated" if en else "Zuletzt geändert", zeit(e["geaendert"], en)))
+    facts = faktliste(rows)
+    ablauf = ""
+    if e.get("ct"):
+        ablauf = ("""    <h2>How the script works</h2>
+    <ul>
+      <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
+      <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
+      <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
+      <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
+      <li>In the container it installs Docker and Docker Compose from the Debian packages, writes <code>/opt/%s/compose.yml</code> with the official image in a fixed version and starts it.</li>
+      <li>At the end it shows the web address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
+    </ul>
+""" if en else """    <h2>So arbeitet das Skript</h2>
+    <ul>
+      <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
+      <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>
+      <li>Im Terminal fragt es Container-ID, Hostname, Speicher für die Vorlage und für den Container, Kerne, Arbeitsspeicher, Platte und Netzwerkbrücke ab, und Enter übernimmt den angezeigten Wert. Ohne Terminal musst du <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> und <code>NS_BRIDGE</code> setzen.</li>
+      <li>Es wählt die Debian-13-Vorlage passend zur Architektur des Knotens, lädt sie bei Bedarf herunter und legt einen unprivilegierten Container an, der nach einem Neustart des Knotens wieder startet.</li>
+      <li>Im Container installiert es Docker und Docker Compose aus den Debian-Paketen, schreibt <code>/opt/%s/compose.yml</code> mit dem offiziellen Image in fester Version und startet es.</li>
+      <li>Am Ende zeigt es Webadresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
+      <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
+    </ul>
+""") % sid
+    back = f'<p><a href="./">{"All scripts" if en else "Alle Skripte"}</a></p>'
+    note = '    <p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>\n' if en and not e.get("ct") else ""
+    result = outcome(e, en)
+    file_label = ("View script" if is_lxc else "View Compose file") if en else ("Skript ansehen" if is_lxc else "Compose-Datei ansehen")
+    source = e.get("quelle")
+    if sid == "deck-compose":
+        source = "../get-started.html" if en else "../loslegen.html"
+    if sid == "dock-compose":
+        source = "../dock.html"
+    hinweise = e.get("hinweise_" + L)
     if isinstance(hinweise, str):
         hinweise = [hinweise]
     hinweise_html = ""
     if hinweise:
         items = "".join(f"<li>{esc(hinweis)}</li>" for hinweis in hinweise)
         hinweise_html = f"<h2>{'Known notes' if en else 'Bekannte Hinweise'}</h2><ul>{items}</ul>"
+    generator_link = ""
     if e.get("ct"):
-        generator_link = f'<a href="generator.html?skript={esc(sid)}">{"Customize the command" if en else "Befehl anpassen"}</a>'
-        script_url = "../../scripts/ct/" + sid + ".sh" if en else "ct/" + sid + ".sh"
-    else:
-        generator_link = ('<a href="generator.html">LXC command generator</a> for installers in the shared library'
-                          if en else '<a href="generator.html">LXC-Befehlsgenerator</a> für Installer mit der gemeinsamen Bibliothek')
-        script_url = e["ansehen"]
-    script_label = (("View Compose file" if en else "Compose-Datei ansehen") if e["typ"] == "docker"
-                    else ("View script" if en else "Skript ansehen"))
-    note = '    <p class="lang-note">The Nodvard app interface is currently in German.</p>\n' if en and e["herkunft"] == "nodvard" else ""
+        label = "Customize the command" if en else "Befehl anpassen"
+        generator_link = f'<p><a href="generator.html?skript={esc(sid)}">{label}</a></p>'
+    source_link = f'<p><a href="{esc(source)}">{"Documentation" if en else "Dokumentation"}</a></p>' if source else ""
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-detail">
   {bereichsnav(en, None)}
   <header class="page-head">
-    <p class="script-kat">{esc(kategorie)}</p>
+    {back}
     <h1>{esc(name)}</h1>
-    <p class="lead">{esc(beschreibung)}</p>
+    <p class="lead">{esc(beschr)}</p>
     <p class="script-badges">{abzeichen(e, en)}</p>
 {note}  </header>
   <div class="prose docs">
-    <h2>{'Requirements' if en else 'Anforderungen'}</h2>
+    <h2>{'Before you start' if en else 'Vor dem Start'}</h2>
+    <p><strong>{where}</strong> {changes}</p>
     <ul>{reqs}</ul>
-    <h2>{'Command' if en else 'Befehl'}</h2>
-    <p>{'Read the downloaded file and compare its SHA-256 checksum before you continue.' if en else 'Lies die heruntergeladene Datei und vergleiche ihre SHA-256-Prüfsumme, bevor du fortfährst.'}</p>
-    <div class="cmd">
-      <div class="cmd-head"><span>{'In a terminal' if en else 'Im Terminal'}</span><span class="sr" role="status"></span><button type="button" data-done="{'Copied' if en else 'Kopiert'}" hidden data-copy="cmd-{sid}">{'Copy' if en else 'Kopieren'}</button></div>
-      <pre tabindex="0"><code id="cmd-{sid}">{befehl}</code></pre>
+    {generator_link}
+    <div class="script-actions">
+      {preparation}
+      {command(sid, "download", "Download" if en else "Herunterladen", download, en)}
+      <h3>{'Check the file' if en else 'Datei prüfen'}</h3>
+      <p><a href="{esc(e['ansehen'])}">{file_label}</a></p>
+      {review}
+      {verify}
+      {command(sid, "sha", "Expected SHA-256" if en else "Erwartete SHA-256-Prüfsumme", e["sha256"], en)}
+      {dry}
+      {command(sid, "start", "Start installation" if en else "Installation starten", start, en)}
     </div>
-    {tipp}
-    <ul class="script-doc-links"><li><a href="{esc(script_url)}">{script_label}</a></li><li>{generator_link}</li></ul>
-    <h2 id="script-facts">{'At a glance' if en else 'Auf einen Blick'}</h2>
-    <div class="tablewrap"><table aria-labelledby="script-facts"><tbody>{tabelle}</tbody></table></div>
+    <h2>{'At a glance' if en else 'Auf einen Blick'}</h2>
+    {facts}
+    {source_link}
     {hinweise_html}
+{ablauf}    {result}
     <p><a href="{'docs/#how-it-works' if en else 'docs/#ablauf'}">{'Read the LXC installer docs' if en else 'Doku zu den LXC-Installern lesen'}</a></p>
+    {back}
   </div>
 </div>
 </main>"""
 
 
+def command(sid, key, heading, value, en):
+    cid = f"cmd-{sid}-{key}"
+    copy, done = ("Copy", "Copied") if en else ("Kopieren", "Kopiert")
+    return f"""<div class="cmd">
+      <div class="cmd-head"><span>{heading}</span><span class="sr" role="status"></span><button type="button" aria-label="{copy} – {heading}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
+      <pre><code id="{cid}">{esc(value)}</code></pre>
+    </div>"""
+
+
+def outcome(e, en):
+    heading = "<h2>After installation</h2>" if en else "<h2>Nach der Installation</h2>"
+    sid = e["id"]
+    host = "&lt;your-server&gt;" if en else "&lt;dein-server&gt;"
+    if sid.startswith("deck-"):
+        logs = "docker compose logs nodvard-deck"
+        if sid == "deck-lxc":
+            logs = "pct exec &lt;CTID&gt; -- sh -c 'cd /opt/nodvard-deck &amp;&amp; docker compose logs nodvard-deck'"
+            host = "&lt;container-ip&gt;"
+        link = "../get-started.html#in-your-browser" if en else "../loslegen.html#im-browser"
+        result = (f'Open <code>http://{host}:8080</code>. Get the setup code with <code>{logs}</code>, then <a href="{link}">follow the setup wizard</a>.' if en
+                  else f'Öffne <code>http://{host}:8080</code>. Hole den Einrichtungscode mit <code>{logs}</code> und <a href="{link}">folge dem Einrichtungsassistenten</a>.')
+    elif sid == "dock-compose":
+        link = "../dock.html#install" if en else "../dock.html#installieren"
+        result = (f'Open <code>http://{host}:8080</code> and get the setup code with <code>docker compose logs nodvard-dock</code>. <a href="{link}">Dock setup</a>' if en
+                  else f'Öffne <code>http://{host}:8080</code> und hole den Einrichtungscode mit <code>docker compose logs nodvard-dock</code>. <a href="{link}">Dock einrichten</a>')
+    else:
+        result = ("Use the address and first step printed by the installer. For more details, follow the application documentation linked above."
+                  if en else "Nutze die Adresse und den ersten Schritt, die der Installer ausgibt. Weitere Schritte stehen in der oben verlinkten App-Dokumentation.")
+    return f"{heading}<p>{result}</p>"
+
+
 def generator(eintraege, en):
     optionen = []
-    for e in sorted(eintraege, key=lambda e: display_name(e, en).casefold()):
+    for e in sorted(eintraege, key=lambda e: e["name"].casefold()):
         if not e.get("ct"):
             continue
-        quelle = esc(BASE.rstrip("/") + e["skript"])
+        quelle = esc(e["ansehen"])
         v = e["vorgaben"]
         optionen.append(f'<option value="{esc(e["id"])}" data-url="{quelle}" data-cores="{v["cores"]}" '
                         f'data-memory="{v["memory"]}" data-disk="{v["disk"]}">{esc(e["name"])}</option>')
