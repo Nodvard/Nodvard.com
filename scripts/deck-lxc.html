@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=mehr2" defer></script>
-<script src="/assets/scripts.js?v=mehr2" defer></script>
+<script src="/scripts/index-data.js?v=starter1" defer></script>
+<script src="/assets/scripts.js?v=starter1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -100,13 +100,17 @@
         <p>Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
         <ul class="scripts-install-requirements" aria-label="Voraussetzungen"><li>Auf dem Proxmox-Knoten als root ausführen</li><li>Debian 13 im Container</li><li>amd64 getestet</li><li>2 Kerne, 2 GiB RAM, 16 GiB Platte</li><li>Web 8080 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt</li></ul></details>
+        <p role="status">Signierter Start nicht verfügbar. Für diesen Eintrag fehlt ein Release mit gültiger Signatur und freigegebenem Schlüssel.</p>
+        <details class="scripts-requirements">
+          <summary>Ohne Starter (Fortgeschrittene)</summary>
+          <p>Vergleiche die Prüfsumme vor der Ausführung mit einer separat bezogenen Kopie. Prüfe Freigabesignatur und Ablaufzeit separat.</p>
         <ol class="scripts-install-steps" role="list">
           <li><h3>Herunterladen</h3>
             <div class="cmd">
       <div class="cmd-head"><span>Datei herunterladen</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
         <button type="button" aria-label="Kopieren – Datei herunterladen" data-done="Kopiert" hidden data-copy="cmd-deck-lxc-download">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-lxc-download">curl -fsSL -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-deck-lxc-download">curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh</code></pre>
     </div></li>
           <li><h3>Datei lesen und prüfen</h3>
             <div class="cmd">
@@ -115,10 +119,10 @@
         <button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-deck-lxc-review">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-deck-lxc-review">less install-deck-lxc.sh</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>SHA-256 berechnen</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>SHA-256 prüfen</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – SHA-256 berechnen" data-done="Kopiert" hidden data-copy="cmd-deck-lxc-verify">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-lxc-verify">sha256sum install-deck-lxc.sh</code></pre>
+        <button type="button" aria-label="Kopieren – SHA-256 prüfen" data-done="Kopiert" hidden data-copy="cmd-deck-lxc-verify">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-deck-lxc-verify">printf &#x27;%s\n&#x27; &#x27;a862075e7023821db358ebef2b43451756512eb08016f0e02a4ec050ac781fd2  install-deck-lxc.sh&#x27; | sha256sum --check --strict</code></pre>
     </div>
             <div class="cmd">
       <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span>
@@ -139,6 +143,7 @@
       <pre tabindex="0"><code id="cmd-deck-lxc-start">bash install-deck-lxc.sh</code></pre>
     </div></li>
         </ol>
+        </details>
       </section>
 
 

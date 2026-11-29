@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+@SETTINGS@
+app_compose=$(cat <<'NODVARD_COMPOSE'
+@COMPOSE@
+NODVARD_COMPOSE
+)
+
+lib=$(mktemp /tmp/nodvard-lxc.XXXXXXXX)
+trap 'rm -f -- "$lib"' EXIT
+if [[ -n ${NS_LXC_LIB:-} ]]; then
+  cp -- "$NS_LXC_LIB" "$lib"
+else
+  curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --connect-timeout 10 --max-time 30 \
+    -o "$lib" https://nodvard.com/scripts/lib/lxc.sh
+fi
+printf '%s  %s\n' '@LIB_SHA256@' "$lib" | sha256sum --check --status || {
+  printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
+  exit 1
+}
+
+source "$lib"
+rm -f -- "$lib"
+trap - EXIT
+ns_main

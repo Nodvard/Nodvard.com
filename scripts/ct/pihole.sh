@@ -12,7 +12,7 @@ app_first_step='Setze das Webpasswort im Container mit docker compose exec pihol
 app_compose=$(cat <<'COMPOSE'
 services:
   pihole:
-    image: pihole/pihole:2026.11.0
+    image: pihole/pihole:2026.11.0@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778
     restart: unless-stopped
     ports:
       - "53:53/tcp"
@@ -29,12 +29,12 @@ lib=$(mktemp /tmp/nodvard-lxc.XXXXXXXX)
 trap 'rm -f -- "$lib"' EXIT
 if [[ -n ${NS_LXC_LIB:-} ]]; then
   cp -- "$NS_LXC_LIB" "$lib" || exit 1
-elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 \
+elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --connect-timeout 10 --max-time 30 \
   -o "$lib" https://nodvard.com/scripts/lib/lxc.sh; then
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' '5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' 'bf9e82e75a58cb620e3adbff2ed13e3099daa1cd3c9f2fc8293610cbc0c0708e' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi

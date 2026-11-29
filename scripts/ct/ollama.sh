@@ -12,12 +12,12 @@ app_first_step='Lege das erste Admin-Konto an und lade ein zur RAM-Größe passe
 app_compose=$(cat <<'COMPOSE'
 services:
   ollama:
-    image: ollama/ollama:0.40.19
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
     restart: unless-stopped
     volumes:
       - models:/root/.ollama
   open-webui:
-    image: ghcr.io/open-webui/open-webui:v0.13.5-slim
+    image: ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f
     restart: unless-stopped
     depends_on:
       - ollama
@@ -37,12 +37,12 @@ lib=$(mktemp /tmp/nodvard-lxc.XXXXXXXX)
 trap 'rm -f -- "$lib"' EXIT
 if [[ -n ${NS_LXC_LIB:-} ]]; then
   cp -- "$NS_LXC_LIB" "$lib" || exit 1
-elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 \
+elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --connect-timeout 10 --max-time 30 \
   -o "$lib" https://nodvard.com/scripts/lib/lxc.sh; then
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' '5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' 'bf9e82e75a58cb620e3adbff2ed13e3099daa1cd3c9f2fc8293610cbc0c0708e' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi

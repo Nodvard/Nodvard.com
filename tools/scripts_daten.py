@@ -6,6 +6,23 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 
+APP_FELDER = {
+    "minecraft": {"NS_MINECRAFT_EULA"},
+    "qbittorrent": {"NS_QBITTORRENT_WEBUI_PORT"},
+}
+
+
+def generator_felder(eintrag):
+    sid = eintrag["id"]
+    felder = eintrag.get("generator_felder", [])
+    if not isinstance(felder, list) or any(not isinstance(feld, dict) for feld in felder):
+        raise ValueError(f"{sid}: generator_felder muss eine Liste von Feldern sein.")
+    namen = [feld.get("name") for feld in felder]
+    if (any(not isinstance(name, str) or name not in APP_FELDER.get(sid, ()) for name in namen)
+            or len(namen) != len(set(namen))):
+        raise ValueError(f"{sid}: Unbekannte oder doppelte NS_-Variable im Generator.")
+
+
 def validiere(entries):
     ids = set()
     for entry in entries:
@@ -13,6 +30,9 @@ def validiere(entries):
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", sid) or sid in ids:
             raise ValueError(f"{sid}: Ungültige oder doppelte ID.")
         ids.add(sid)
+        generator_felder(entry)
+        if not isinstance(entry.get("sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]):
+            raise ValueError(f"{sid}: Ungültige SHA-256-Prüfsumme.")
         for field in ("app_lizenz", "beschreibung_lang_de", "beschreibung_lang_en"):
             if not isinstance(entry.get(field), str) or not entry[field].strip():
                 raise ValueError(f"{sid}: {field} fehlt.")

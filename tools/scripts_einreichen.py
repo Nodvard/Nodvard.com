@@ -58,8 +58,8 @@ def einreichen(en, kategorien):
   <header class="page-head">
     <h1>{t("Skript wünschen oder einreichen", "Request or submit a script")}</h1>
     <p class="lead">{t(
-        "Schlage eine App vor oder reiche ein getestetes LXC-Skript ein.",
-        "Suggest an app or submit a tested LXC script.")}</p>
+        "Schlage eine App vor oder reiche getestete Compose-Daten für einen LXC-Installer ein.",
+        "Suggest an app or submit tested Compose data for an LXC installer.")}</p>
     <p>{t(
         "Echttests für den Katalog laufen für LXC auf einem echten Proxmox-Knoten und für Docker Compose auf einem echten Docker-Host.",
         "Catalog tests run on a real Proxmox node for LXC and a real Docker host for Docker Compose.")}</p>
@@ -101,7 +101,8 @@ def einreichen(en, kategorien):
         </fieldset>
         {feld("einreichung", "erster-schritt", t("Erster Schritt nach der Installation", "First step after installation"), 'rows="3" maxlength="350"')}
         {feld("einreichung", "compose", t("Compose-Inhalt", "Compose contents"), 'rows="8" maxlength="12000" spellcheck="false"',
-              t("Füge den Inhalt deiner Compose-Datei ein.", "Paste the contents of your Compose file."))}
+              t("Dienste mit Image-Digest, Ports und Volumes unter /opt/<id>. Optionale Variablennamen stehen als Liste in x-nodvard-env.",
+                "Use service image digests, ports and volumes under /opt/<id>. List optional variable names in x-nodvard-env."))}
         {feld("einreichung", "quelle", t("Quelle (Link)", "Source (link)"), 'type="url" maxlength="300"')}
         <fieldset class="submission-confirmations">
           <legend>{t("Lizenz und Echttest", "License and real-world test")}</legend>

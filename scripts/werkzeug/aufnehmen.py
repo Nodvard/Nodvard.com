@@ -83,6 +83,8 @@ def aktualisieren(wurzel, ergebnis, lauf=None, freigaben=()):
         datum = date.fromisoformat(test["datum"]).isoformat()
         if ok and datum > (eintrag.get("getestet") or ""):
             eintrag["getestet"] = datum
+        if ok and datum >= (eintrag.get("getestet") or ""):
+            eintrag.pop("echttest_stand", None)
         if zeitpunkt:
             zeit = datetime.fromisoformat(zeitpunkt)
             if zeit.utcoffset() is None or zeit.utcoffset().total_seconds() != 0 or zeit.date().isoformat() != datum:

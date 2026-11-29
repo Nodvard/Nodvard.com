@@ -21,8 +21,8 @@ body:
   - type: input
     id: image
     attributes:
-      label: Image mit fester Version / Image with a fixed version
-      placeholder: 'redis:7.4.1'
+      label: Image mit Versions-Tag und SHA-256-Digest / Image with version tag and SHA-256 digest
+      placeholder: 'redis:7.4.1@sha256:…'
     validations:
       required: true
   - type: input
@@ -60,6 +60,7 @@ body:
     id: compose
     attributes:
       label: Compose-Inhalt / Compose contents
+      description: 'Image-Digests, Ports, Volumes unter /opt/<id> und optionale Variablennamen in x-nodvard-env. / Image digests, ports, volumes under /opt/<id> and optional variable names in x-nodvard-env.'
       render: yaml
     validations:
       required: true

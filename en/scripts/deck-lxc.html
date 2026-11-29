@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=mehr2" defer></script>
-<script src="/assets/scripts.js?v=mehr2" defer></script>
+<script src="/en/scripts/index-data.js?v=starter1" defer></script>
+<script src="/assets/scripts.js?v=starter1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -100,13 +100,17 @@
         <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>amd64 tested</li><li>2 cores, 2 GiB RAM, 16 GiB disk</li><li>Web 8080 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Architecture: that of the node, the Debian template is chosen to match</li></ul></details>
+        <p role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+        <details class="scripts-requirements">
+          <summary>Without the starter (advanced)</summary>
+          <p>Compare the checksum against an independently obtained copy before running the download. Check the release signature and expiry separately.</p>
         <ol class="scripts-install-steps" role="list">
           <li><h3>Download</h3>
             <div class="cmd">
       <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
         <button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-deck-lxc-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-deck-lxc-download">curl -fsSL -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-deck-lxc-download">curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o install-deck-lxc.sh https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh</code></pre>
     </div></li>
           <li><h3>Review and verify</h3>
             <div class="cmd">
@@ -115,10 +119,10 @@
         <button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-deck-lxc-review">Copy</button></div>
       <pre tabindex="0"><code id="cmd-deck-lxc-review">less install-deck-lxc.sh</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>Check SHA-256</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-deck-lxc-verify">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-deck-lxc-verify">sha256sum install-deck-lxc.sh</code></pre>
+        <button type="button" aria-label="Copy – Check SHA-256" data-done="Copied" hidden data-copy="cmd-deck-lxc-verify">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-deck-lxc-verify">printf &#x27;%s\n&#x27; &#x27;a862075e7023821db358ebef2b43451756512eb08016f0e02a4ec050ac781fd2  install-deck-lxc.sh&#x27; | sha256sum --check --strict</code></pre>
     </div>
             <div class="cmd">
       <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span>
@@ -139,6 +143,7 @@
       <pre tabindex="0"><code id="cmd-deck-lxc-start">bash install-deck-lxc.sh</code></pre>
     </div></li>
         </ol>
+        </details>
       </section>
 
 

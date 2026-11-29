@@ -23,6 +23,9 @@ case "$command" in
   flock) [[ $1 == -n && $2 =~ ^[0-9]+$ ]] ;;
   vzdump) [[ "$*" == '123 --storage backup-test' ]] ;;
   docker)
+    [[ $1 == compose && $2 == --env-file && $4 == --project-directory && $5 == "$PWD" ]] || exit 90
+    shift 5
+    set -- compose "$@"
     [[ $1 == compose && $2 == -f ]] || exit 90
     case "$4" in
       pull)

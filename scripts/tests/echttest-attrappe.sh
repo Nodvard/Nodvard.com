@@ -63,16 +63,18 @@ case "$command" in
             printf 'foto %s\n' "${11}" >> "$state/commands"
             ;;
           env)
+            if [[ $5 == -u && $6 == COMPOSE_FILE ]]; then
+              [[ $7 == docker && $8 == compose && $9 == --project-directory && ${10} == /opt/* \
+                && ${11} == -f && ${12} == "${10}/compose.yml" && ${13} == ps && ${14} == -q ]] || exit 90
+              printf 'container-1\ncontainer-2\n'
+              exit 0
+            fi
             [[ $5 == LC_ALL=C ]] || exit 90
             case $6 in
               free) printf 'Mem: 1024 313 600 0 111 711\n' ;;
               df) printf 'Used\n2070M\n' ;;
               *) exit 90 ;;
             esac
-            ;;
-          docker)
-            [[ $5 == compose && $6 == --project-directory && $7 == /opt/* && $8 == ps && $9 == -q ]] || exit 90
-            printf 'container-1\ncontainer-2\n'
             ;;
           *) exit 90 ;;
         esac

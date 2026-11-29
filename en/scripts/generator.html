@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=mehr2" defer></script>
-<script src="/assets/scripts.js?v=mehr2" defer></script>
+<script src="/en/scripts/index-data.js?v=starter1" defer></script>
+<script src="/assets/scripts.js?v=starter1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -117,7 +117,7 @@
         <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
       </dl>
       <p data-standard hidden>This entry uses the standard commands from its guide.</p>
-      <a data-generator-detail href="./">Guide and checksum</a>
+      <a data-generator-detail href="./">Guide and advanced steps</a>
       <dl class="scripts-proof"><div><dt>Real-world test</dt><dd data-proof="date"></dd></div><div><dt>Test environment</dt><dd data-proof="environment"></dd></div><div><dt>Architecture</dt><dd data-proof="architecture"></dd></div><div><dt>Image</dt><dd data-proof="image"><code></code></dd></div><div><dt>Script revision</dt><dd data-proof="commit"><a href="./"><code></code></a></dd></div></dl>
       <div class="script-action-tabs" data-action-tabs role="group" aria-label="Script action" hidden><button type="button" class="scripts-action" data-aktion="install" aria-pressed="true">Install</button><button type="button" class="scripts-action" data-aktion="update" aria-pressed="false">Update</button><button type="button" class="scripts-action" data-aktion="sichern" aria-pressed="false">Back up</button><button type="button" class="scripts-action" data-aktion="entfernen" aria-pressed="false">Remove</button></div>
     </section>
@@ -128,27 +128,19 @@
     <div class="script-output" id="generator-befehle" tabindex="-1">
       <h2>Command preview</h2>
       <p data-proxmox><strong>Run on the Proxmox node as root.</strong></p>
-      <p data-docker hidden><strong>Run on the Docker host in a shell with Docker Compose access.</strong></p>
+      <p data-docker hidden><strong>Run as root on the Docker host.</strong></p>
       <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
-      <ol class="script-command-list"><li data-step="download"><div class="cmd">
-      <div class="cmd-head"><span>1 Download</span><span class="sr" role="status"></span>
+      <p data-release-unavailable role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+      <p data-release-ready hidden>Save start.sh from the independently approved source in the current directory. Run these commands as root on the target host.</p>
+      <ol class="script-command-list"><li data-step="dry"><div class="cmd">
+      <div class="cmd-head"><span>Dry run</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – 1 Download" data-done="Copied" hidden data-copy="cmd-generator-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-generator-download" data-live-command></code></pre>
-    </div></li><li data-step="verify"><div class="cmd">
-      <div class="cmd-head"><span>2 Verify</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – 2 Verify" data-done="Copied" hidden data-copy="cmd-generator-verify">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-generator-verify" data-live-command></code></pre>
-    </div><p class="script-expected-checksum">SHA-256 <code data-expected-checksum></code></p><p><a data-generator-source href="./">View source file</a></p></li><li data-step="dry"><div class="cmd">
-      <div class="cmd-head"><span>3 Dry run</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – 3 Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
+        <button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-dry" data-live-command></code></pre>
-    </div></li><li data-step="start" data-dry-label="4 Start (dry run)"><div class="cmd">
-      <div class="cmd-head"><span>4 Start</span><span class="sr" role="status"></span>
+    </div></li><li data-step="start"><div class="cmd">
+      <div class="cmd-head"><span>Install</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – 4 Start" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
+        <button type="button" aria-label="Copy – Install" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
     </div></li></ol>
       <p class="script-share"><a data-share href="./">Link to these settings</a>
@@ -281,6 +273,7 @@
     </form>
     </details>
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
+      <p data-maintenance-unavailable role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
       <h2 data-action-title></h2>
       <p><strong>Run on the Proxmox node as root.</strong></p>
       <p data-wartung="update" hidden>Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first.</p><p data-wartung="sichern" hidden>Uses vzdump to back up the CT to the selected Proxmox storage.</p><p data-wartung="entfernen" hidden>Stops and deletes the CT after you type its ID in the terminal.</p>
@@ -293,9 +286,9 @@
           <small id="maintenance-storage-help">Proxmox storage ID with backup content enabled.</small></div>
       </div>
       <div data-maintenance-command hidden><div class="cmd">
-      <div class="cmd-head"><span>Verified command</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>Start command</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Verified command" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
+        <button type="button" aria-label="Copy – Start command" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-maintenance" data-live-command></code></pre>
     </div></div>
     </section>

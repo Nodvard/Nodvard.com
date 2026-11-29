@@ -69,19 +69,25 @@ test("app variables come from the generated catalog and use installer constraint
   }
 });
 
-test("commands retain the download and review steps and quote the configuration", () => {
-  const entry = entries.get("pihole");
+const commit = "a".repeat(40);
+const signed = (id) => ({ ...entries.get(id), releaseCommit: commit });
+
+test("generator uses the starter and limits shell assignments to supported variables", () => {
+  const entry = signed("pihole");
   const values = { ...defaults, ...ip, NS_REMOVE_ON_ERROR: "0", NS_CTID: "" };
-  const commands = generateCommands(entry, values);
-  assert.equal(commands.download, entry.commands.download);
-  assert.equal(commands.review, "less pihole.sh");
+  const commands = generateCommands(entry, { ...values, "NS_DUMMY; echo": "bad", NS_LXC_LIB: "/tmp/lib",
+    NS_RELEASE_COMMIT: "bad", NS_MINECRAFT_EULA: "true" });
+  assert.deepEqual(commands, generateCommands(entry, values));
+  assert.equal(generateCommands({ ...entry, id: "invalid; command" }, values).start, "");
+  assert.equal(generateCommands({ ...entry, releaseCommit: commit + "\n" }, values).start, "");
   assert.doesNotMatch(commands.start, /NS_CTID=/);
   assert.match(commands.start, /NS_IP='192\.0\.2\.10\/24'/);
-  assert.match(commands.start, /NS_REMOVE_ON_ERROR='0' bash pihole\.sh$/);
+  assert.ok(commands.start.endsWith("NS_REMOVE_ON_ERROR='0' NS_RELEASE_COMMIT=" + commit + " bash start.sh pihole"));
   assert.equal(commands.dry, "NS_DRY_RUN=1 " + commands.start);
   assert.equal(generateCommands(entry, { ...values, NS_DRY_RUN: "1" }).start, commands.dry);
-  assert.equal(generateCommands(entries.get("deck-lxc"), {}).dry, "DECK_DRY_RUN=1 bash install-deck-lxc.sh");
-  assert.equal(generateCommands(entries.get("deck-compose"), {}).dry, "docker compose config");
+  assert.equal(generateCommands(signed("deck-compose"), {}).dry,
+    "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash start.sh deck-compose");
+  assert.match(generateCommands(signed("minecraft"), { NS_MINECRAFT_EULA: "true" }).start, /^NS_MINECRAFT_EULA='true' /);
 });
 
 test("search tolerates casing, diacritics, hyphens, partial words and ports", () => {
@@ -96,34 +102,30 @@ test("search tolerates casing, diacritics, hyphens, partial words and ports", ()
   assert.equal(matches("pihole", "jellyfin"), false);
 });
 
-test("generator verification uses the catalog SHA-256 and local filename in both languages", () => {
-  const catalog = JSON.parse(read("scripts/katalog.json"));
-  const checksums = new Map(catalog.skripte.map(entry => [entry.id, entry.sha256]));
+test("missing release is visible and detail pages retain their advanced verification steps", () => {
   const english = runInNewContext(read("en/scripts/index-data.js") + "\nnodvardScripts;");
-  for (const { entries } of [data, english]) {
-    for (const entry of entries) {
-      const checksum = checksums.get(entry.id);
-      const filename = entry.commands.review.split(" ").at(-1);
-      assert.match(checksum, /^[a-f0-9]{64}$/, entry.id);
-      assert.equal(entry.commands.checksum, checksum, entry.id);
-      assert.equal(entry.commands.verify,
-        "printf '%s\\n' '" + checksum + "  " + filename + "' | sha256sum --check --strict",
-        entry.id);
+  for (const [prefix, catalog] of [["", data], ["en/", english]]) {
+    assert.match(read(prefix + "scripts/generator.html"), /data-release-unavailable/);
+    for (const entry of catalog.entries) {
+      const page = read(prefix + "scripts/" + entry.id + ".html");
+      assert.match(page, /<summary>(Ohne Starter \(Fortgeschrittene\)|Without the starter \(advanced\))<\/summary>/);
+      assert.match(page, /sha256sum --check --strict/);
+      assert.deepEqual(generateCommands({ ...entry, releaseCommit: null }, {}), { start: "", dry: "" });
     }
   }
 });
 
-test("maintenance commands verify the script and require a valid CT and backup storage", () => {
-  const pihole = entries.get("pihole");
+test("maintenance uses the starter and requires a valid CT and backup storage", () => {
+  const pihole = signed("pihole");
   for (const ctid of ["", "99", "0123", "123\n", "123; echo test"]) {
     assert.equal(maintenanceCommand(pihole, "update", ctid), "");
   }
   assert.equal(maintenanceCommand(pihole, "sichern", "123", ".invalid"), "");
   assert.equal(maintenanceCommand(pihole, "sichern", "123"), "");
-  assert.equal(maintenanceCommand(entries.get("deck-lxc"), "update", "123"), "");
-  const prefix = pihole.commands.download + " &&\n" + pihole.commands.verify + " &&\n";
-  assert.equal(maintenanceCommand(pihole, "update", "123"), prefix + "NS_AKTION=update NS_CTID='123' bash pihole.sh");
+  assert.equal(maintenanceCommand(signed("deck-lxc"), "update", "123"), "");
+  const starter = " NS_RELEASE_COMMIT=" + commit + " bash start.sh pihole ";
+  assert.equal(maintenanceCommand(pihole, "update", "123"), "NS_CTID='123'" + starter + "update");
   assert.equal(maintenanceCommand(pihole, "sichern", "123", "pbs-1"),
-    prefix + "NS_AKTION=sichern NS_CTID='123' NS_BACKUP_STORAGE='pbs-1' bash pihole.sh");
-  assert.equal(maintenanceCommand(pihole, "entfernen", "123"), prefix + "NS_AKTION=entfernen NS_CTID='123' bash pihole.sh");
+    "NS_CTID='123' NS_BACKUP_STORAGE='pbs-1'" + starter + "sichern");
+  assert.equal(maintenanceCommand(pihole, "entfernen", "123"), "NS_CTID='123'" + starter + "entfernen");
 });

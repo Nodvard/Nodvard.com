@@ -36,8 +36,8 @@
 <link rel="stylesheet" href="/assets/einreichen.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=mehr2" defer></script>
-<script src="/assets/scripts.js?v=mehr2" defer></script>
+<script src="/scripts/index-data.js?v=starter1" defer></script>
+<script src="/assets/scripts.js?v=starter1" defer></script>
 <script src="/assets/einreichen.js?v=ux3" defer></script>
 </head>
 <body class="scripts-app">
@@ -75,7 +75,7 @@
 <div class="wrap script-guide submission">
   <header class="page-head">
     <h1>Skript wünschen oder einreichen</h1>
-    <p class="lead">Schlage eine App vor oder reiche ein getestetes LXC-Skript ein.</p>
+    <p class="lead">Schlage eine App vor oder reiche getestete Compose-Daten für einen LXC-Installer ein.</p>
     <p>Echttests für den Katalog laufen für LXC auf einem echten Proxmox-Knoten und für Docker Compose auf einem echten Docker-Host.</p>
     <p><a href="https://github.com/Nodvard/Nodvard.com/issues?q=is%3Aissue+is%3Aopen+label%3Askript-wunsch">Offene Skriptwünsche ansehen</a></p>
   </header>
@@ -136,7 +136,7 @@
           <div><label for="einreichung-platte">Platte (GiB)</label><input id="einreichung-platte" name="platte" required inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
         </fieldset>
         <div><label for="einreichung-erster-schritt">Erster Schritt nach der Installation</label><textarea id="einreichung-erster-schritt" name="erster-schritt" required rows="3" maxlength="350"></textarea></div>
-        <div><label for="einreichung-compose">Compose-Inhalt</label><textarea id="einreichung-compose" name="compose" required aria-describedby="einreichung-compose-hilfe" rows="8" maxlength="12000" spellcheck="false"></textarea><small id="einreichung-compose-hilfe">Füge den Inhalt deiner Compose-Datei ein.</small></div>
+        <div><label for="einreichung-compose">Compose-Inhalt</label><textarea id="einreichung-compose" name="compose" required aria-describedby="einreichung-compose-hilfe" rows="8" maxlength="12000" spellcheck="false"></textarea><small id="einreichung-compose-hilfe">Dienste mit Image-Digest, Ports und Volumes unter /opt/&lt;id&gt;. Optionale Variablennamen stehen als Liste in x-nodvard-env.</small></div>
         <div><label for="einreichung-quelle">Quelle (Link)</label><input id="einreichung-quelle" name="quelle" required type="url" maxlength="300"></div>
         <fieldset class="submission-confirmations">
           <legend>Lizenz und Echttest</legend>

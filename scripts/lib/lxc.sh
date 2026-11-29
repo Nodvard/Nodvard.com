@@ -211,11 +211,17 @@ if [[ -n $3 ]]; then
   export -f ns_secret
   bash -euo pipefail -c "$3" nodvard-setup "$4" "$5"
 fi
-docker compose up -d --wait --wait-timeout 180
+if [[ -n $6 ]]; then
+  (umask 077; set -o noclobber; printf '%s\n' "$6" > .nodvard.env)
+fi
+unset COMPOSE_FILE COMPOSE_ENV_FILES COMPOSE_PROFILES
+env_file=/dev/null
+[[ ! -f .env ]] || env_file="$PWD/.env"
+docker compose --env-file "$env_file" --project-directory "$PWD" -f "$PWD/compose.yml" up -d --wait --wait-timeout 180
 INSTALL
   )
   ns_run pct exec "$NS_CTID" -- bash -c "$command" nodvard-install "$app_id" "$app_compose" \
-    "${app_init:-}" "$1" "$NS_HOSTNAME"
+    "${app_init:-}" "$1" "$NS_HOSTNAME" "${app_env:-}"
 }
 
 ns_install() {
@@ -279,7 +285,7 @@ set -euo pipefail
 render() {
   # Prüft die Zuordnung von Compose-Dienst und Image-Repository. Andere Zeilen bleiben erhalten.
   awk '
-    function repo(ref) { sub(/:[^/:]+$/, "", ref); return ref }
+    function repo(ref) { sub(/@sha256:[0-9a-f]+$/, "", ref); sub(/:[^/:]+$/, "", ref); return ref }
     /^services:[[:blank:]]*$/ { in_services = 1; if (FILENAME != "-") print; next }
     /^[^[:blank:]#]/ { in_services = 0 }
     in_services && /^  [a-zA-Z0-9_.-]+:[[:blank:]]*$/ {
@@ -314,13 +320,17 @@ trap 'rm -f -- "$tmp"' EXIT
 render "$@" > "$tmp"
 chmod --reference=compose.yml "$tmp"
 chown --reference=compose.yml "$tmp"
-docker compose -f "$tmp" pull
+unset COMPOSE_FILE COMPOSE_ENV_FILES COMPOSE_PROFILES
+env_file=/dev/null
+[[ ! -f .env ]] || env_file="$PWD/.env"
+compose() { docker compose --env-file "$env_file" --project-directory "$PWD" "$@"; }
+compose -f "$tmp" pull
 mv -f -- "$tmp" compose.yml
-docker compose -f compose.yml up -d --wait --wait-timeout 180
+compose -f compose.yml up -d --wait --wait-timeout 180
 
 port=$4 scheme=$5 path=$6
 if [[ $1 == qbittorrent ]]; then
-  port=$(docker compose -f compose.yml config | awk '$1 == "WEBUI_PORT:" {gsub(/"/, "", $2); print $2}')
+  port=$(compose -f compose.yml config | awk '$1 == "WEBUI_PORT:" {gsub(/"/, "", $2); print $2}')
 fi
 [[ $port =~ ^[1-9][0-9]{0,4}$ ]] && (( port <= 65535 )) || exit 1
 headers=()

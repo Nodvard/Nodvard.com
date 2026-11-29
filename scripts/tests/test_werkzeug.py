@@ -60,7 +60,7 @@ class KatalogTests(unittest.TestCase):
                 self.assertIn("    restart: unless-stopped\n", text)
                 self.assertEqual(
                     set(re.findall(r"(?m)^    image: (\S+)$", text)),
-                    {f'{e["image"]}:{e["version"]}' for e in [eintrag, *eintrag.get("nebenimages", [])]},
+                    {f'{e["image"]}:{e["version"]}@{e["digest"]}' for e in [eintrag, *eintrag.get("nebenimages", [])]},
                 )
                 self.assertTrue(all(
                     versionen.VERSION.fullmatch(e["version"])
@@ -151,12 +151,16 @@ class WerkzeugeTests(unittest.TestCase):
                for e in [e, *e.get("nebenimages", [])] if versionen.referenz(e["image"]) == (registry, repo)]
         return {tag for tag in akt if tag}
 
+    @staticmethod
+    def fake_digest(registry, repo, tag):
+        return "sha256:" + sha256(f"{registry}/{repo}:{tag}".encode())
+
     def test_patch_ist_anwendbar_und_aktualisiert_beide_images(self):
         self.katalog["paperless-ngx"]["getestet"] = "2026-11-29"
         catalog = {"beliebte_einstiege": ["pihole"], "skripte": list(self.katalog.values())}
         self.katalog_pfad.write_text(katalog_text(catalog), encoding="utf-8", newline="\n")
         before = self.katalog_pfad.read_bytes()
-        bericht, diff, fehler = versionen.pruefen(self.wurzel, self.fake_tags)
+        bericht, diff, fehler = versionen.pruefen(self.wurzel, self.fake_tags, self.fake_digest)
         self.assertFalse(fehler, bericht)
         self.assertIn("Außerhalb der Serie 18: 19.0", bericht)
         self.assertIn("1.2.3 · externer Installer", bericht)
@@ -170,8 +174,10 @@ class WerkzeugeTests(unittest.TestCase):
         self.assertEqual(eintrag["version"], "3.6.0")
         self.assertEqual(eintrag["nebenimages"][0]["version"], "18.8")
         body = (self.wurzel / installer(eintrag)).read_bytes()
-        self.assertIn(b"paperless-ngx:3.6.0", body)
-        self.assertIn(b"postgres:18.8", body)
+        for info in [eintrag, *eintrag["nebenimages"]]:
+            self.assertIn(f'{info["image"]}:{info["version"]}@{info["digest"]}'.encode(), body)
+        for info in (eintrag, eintrag["nebenimages"][0]):
+            self.assertEqual(info["digest"], self.fake_digest(*versionen.referenz(info["image"]), info["version"]))
         self.assertEqual(eintrag["sha256"], sha256(body))
         self.assertIsNone(eintrag["getestet"])
         self.assertEqual(neu["deck-lxc"], self.katalog["deck-lxc"])
@@ -185,7 +191,7 @@ class WerkzeugeTests(unittest.TestCase):
                 raise OSError("Fixture: kein Zugriff")
             return self.fake_tags(registry, repo)
 
-        bericht, diff, fehler = versionen.pruefen(self.wurzel, abruf)
+        bericht, diff, fehler = versionen.pruefen(self.wurzel, abruf, self.fake_digest)
         self.assertTrue(fehler)
         self.assertEqual(aufrufe.count(("ghcr.io", "nodvard/deck")), 1)
         self.assertEqual(bericht.count("Fixture: kein Zugriff"), 2)
@@ -193,7 +199,7 @@ class WerkzeugeTests(unittest.TestCase):
 
     def test_patch_weist_veraenderten_installer_ab(self):
         (self.scripts / "ct/paperless-ngx.sh").write_text("anderer Inhalt", encoding="utf-8")
-        bericht, diff, fehler = versionen.pruefen(self.wurzel, self.fake_tags)
+        bericht, diff, fehler = versionen.pruefen(self.wurzel, self.fake_tags, self.fake_digest)
         self.assertTrue(fehler)
         self.assertIn("SHA-256 passt nicht", bericht)
         self.assertEqual(diff, "")

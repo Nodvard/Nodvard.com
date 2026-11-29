@@ -35,10 +35,11 @@ class CatalogDataTests(unittest.TestCase):
         self.assertEqual(proof["environment"], "Proxmox VE 9.1.1")
         self.assertEqual(proof["architecture"], "amd64")
         self.assertEqual(proof["image"], f'{entry["image"]}:{entry["version"]}')
-        self.assertEqual(proof["stand"], entry["stand"])
+        self.assertEqual(proof["stand"], entry.get("test_stand", entry["stand"]))
         commit = proof["stand"].rsplit("/", 1)[-1]
         self.assertEqual(proof["commit"], commit[:12])
-        self.assertEqual(sha256(git("show", f'{commit}:{entry["skript"].lstrip("/")}')).hexdigest(), entry["sha256"])
+        test_hash = entry.get("echttest_stand", entry)["sha256"]
+        self.assertEqual(sha256(git("show", f'{commit}:{entry["skript"].lstrip("/")}')).hexdigest(), test_hash)
         untested = testnachweis({**documented, "getestet": None}, True)
         self.assertEqual((untested["date"], untested["image"]), ("Untested", ""))
 

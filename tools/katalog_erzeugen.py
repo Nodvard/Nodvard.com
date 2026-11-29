@@ -15,7 +15,8 @@ from datetime import date
 from urllib.parse import urlencode, urlsplit
 from app_daten_holen import aktualisieren as app_daten_holen, read_json
 from logos_holen import aktualisieren as logos_holen
-from scripts_daten import rss, validiere
+from scripts_daten import generator_felder, rss, validiere
+from scripts_freigabe import freigaben
 from scripts_einreichen import einreichen
 
 R = pathlib.Path(".").resolve()
@@ -144,18 +145,48 @@ def bereichsnav(en, abschnitt, alt_pfad):
 </dialog>"""
 
 
+CURL = "curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2"
+COMPOSE = 'env -u COMPOSE_FILE -u COMPOSE_ENV_FILES docker compose --project-directory "$PWD" -f "$PWD/compose.yml"'
+EXTERN = re.compile(
+    r"https://raw\.githubusercontent\.com/nodvard/(?:deck|dock)/[0-9a-f]{40}/"
+    r"(?:deploy/install-proxmox-lxc\.sh|deploy/compose\.standalone\.yml|compose\.yml)"
+)
+
+
+def starter_befehl(e, action="", trocken=False):
+    commit = e.get("release_commit")
+    if not commit:
+        return ""
+    optionen = "NS_DRY_RUN=1 " if trocken else ""
+    return f"{optionen}NS_RELEASE_COMMIT={commit} bash start.sh {e['id']}" + (f" {action}" if action else "")
+
+
+def starter_hinweis(en):
+    return ("Save start.sh from the independently approved source in the current directory. "
+            "Run these commands as root on the target host." if en else
+            "Speichere start.sh aus der separat freigegebenen Quelle im aktuellen Verzeichnis. "
+            "Führe diese Befehle als root auf dem Zielhost aus.")
+
+
+def freigabe_fehlt(en):
+    return ("Signed start unavailable. A release with a valid signature and an approved key is required "
+            "for this entry." if en else
+            "Signierter Start nicht verfügbar. Für diesen Eintrag fehlt ein Release mit gültiger Signatur "
+            "und freigegebenem Schlüssel.")
+
+
 # Befehle und Anforderungen der Nodvard-Einträge, die nicht über scripts/ct/ laufen
 SONDER = {
     "deck-lxc": dict(
-        befehl=["curl -fsSL -o install-deck-lxc.sh {skript}", "less install-deck-lxc.sh", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
+        befehl=[CURL + " -o install-deck-lxc.sh {skript}", "less install-deck-lxc.sh", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
         anforderungen_de=["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens", "Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt"],
         anforderungen_en=["Proxmox VE, as root in the shell of the node", "Internet access of the node", "Architecture: that of the node, the Debian template is chosen to match"]),
     "deck-compose": dict(
-        befehl=["mkdir -p ~/nodvard-deck && cd ~/nodvard-deck", "curl -fsSL -o compose.yml {skript}", "less compose.yml", "docker compose up -d"],
+        befehl=["mkdir -p ~/nodvard-deck && cd ~/nodvard-deck", CURL + " -o compose.yml {skript}", "less compose.yml", COMPOSE + " up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64 (Raspberry Pi 4 or 5 with a 64-bit system)", "Port 8080 free"]),
     "dock-compose": dict(
-        befehl=["mkdir -p ~/nodvard-dock && cd ~/nodvard-dock", "curl -fsSL -o compose.yml {skript}", "less compose.yml", "docker compose up -d"],
+        befehl=["mkdir -p ~/nodvard-dock && cd ~/nodvard-dock", CURL + " -o compose.yml {skript}", "less compose.yml", COMPOSE + " up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64", "Port 8080 free"]),
 }
@@ -183,6 +214,8 @@ def vervollstaendigen(e):
     if not e["geaendert"]:
         raise ValueError(f"{sid}: Ein veröffentlichter Eintrag braucht ein Änderungsdatum.")
     sk = e.get("skript", "")
+    if sk != f"/scripts/ct/{sid}.sh" and (sid not in SONDER or not EXTERN.fullmatch(sk)):
+        raise ValueError(f"{sid}: Ungültige Installationsquelle.")
     if sk.startswith("/scripts/ct/"):
         e["ct"] = True
         e["verlauf"] = skript_verlauf(sk.lstrip("/"))
@@ -192,9 +225,15 @@ def vervollstaendigen(e):
                       if re.fullmatch(r"[0-9a-f]{40}", k)
                       and hashlib.sha256(git("show", f"{k}:{sk.lstrip('/')}")).hexdigest() == e["sha256"]), None)
         e["stand"] = SCRIPT_REPO + stand if stand else None
+        if nachweis := e.get("echttest_stand"):
+            commit, checksum = nachweis["commit"], nachweis["sha256"]
+            if (not re.fullmatch(r"[a-f0-9]{40}", commit) or not re.fullmatch(r"[a-f0-9]{64}", checksum)
+                    or hashlib.sha256(git("show", f"{commit}:{sk.lstrip('/')}")).hexdigest() != checksum):
+                raise ValueError(f"{sid}: Echttest-Stand passt nicht zur Prüfsumme.")
+            e["test_stand"] = SCRIPT_REPO + commit
         e["ansehen"] = (f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{stand}{sk}" if stand
                         else BASE.rstrip("/") + sk + "?sha256=" + e["sha256"])
-        e["befehl"] = [f"curl -fsSL -o {sid}.sh {shlex.quote(e['ansehen'])}", f"less {sid}.sh", f"bash {sid}.sh"]
+        e["befehl"] = [f"{CURL} -o {sid}.sh {shlex.quote(e['ansehen'])}", f"less {sid}.sh", f"bash {sid}.sh"]
         e["trockenlauf"] = "NS_DRY_RUN=1"
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
                                  "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration"]
@@ -290,8 +329,8 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     feed_title = "New Nodvard Scripts" if en else "Neue Nodvard Scripts"
     head = ('<script>document.documentElement.classList.add("scripts-js")</script>\n'
             f'<link rel="alternate" type="application/rss+xml" href="{prefix}neu.xml" title="{feed_title}">\n'
-            f'<script src="{prefix}index-data.js?v=mehr2" defer></script>\n'
-            '<script src="/assets/scripts.js?v=mehr2" defer></script>\n')
+            f'<script src="{prefix}index-data.js?v=starter1" defer></script>\n'
+            '<script src="/assets/scripts.js?v=starter1" defer></script>\n')
     if abschnitt == "einreichen.html":
         head += '<script src="/assets/einreichen.js?v=ux3" defer></script>\n'
     s = s.replace("</head>", head + "</head>", 1)
@@ -348,7 +387,7 @@ PAGE_SIZE = 24
 def testnachweis(e, en):
     unavailable = "Not recorded" if en else "Nicht erfasst"
     tested = e.get("getestet")
-    stand = e["stand"] or ""
+    stand = e.get("test_stand") or e["stand"] or ""
     refs = [info["image"] + (":" + info["version"] if info.get("version") else "") for info in images(e)]
     if e.get("test_version"):
         refs.append(e["test_version"])
@@ -433,18 +472,6 @@ def index_eintrag(e, en):
     port_numbers = sorted({p if isinstance(p, int) else p["port"] for p in e.get("ports", [])})
     test = e.get("getestet")
     resource = vorgaben_text(e, en)
-    if e["typ"] == "docker":
-        prepare, download, review, start = e["befehl"]
-        dry = "docker compose config"
-    else:
-        download, review, start = e["befehl"]
-        prepare = ""
-        dry = f'{e["trockenlauf"]} {start}' if e.get("trockenlauf") else ""
-    commands = dict(prepare=prepare, download=download, review=review, dry=dry, start=start)
-    filename = shlex.split(review)[-1]
-    checksum = e["sha256"]
-    commands["checksum"] = checksum
-    commands["verify"] = pruefbefehl(checksum, filename)
     v = e.get("vorgaben") or {}
     defaults = {}
     messung = e.get("messung")
@@ -480,8 +507,7 @@ def index_eintrag(e, en):
                 configurable=bool(e.get("ct")), defaults=defaults,
                 fields=[lokales_feld(field, en)
                         for field in e.get("generator_felder", [])],
-                source=e["ansehen"],
-                commands=commands)
+                releaseCommit=e.get("release_commit"))
 
 
 def seiten_index(eintraege, en, pre, beliebt):
@@ -745,23 +771,23 @@ def wartungsabschnitte(e, en):
     if not e.get("ct"):
         return ""
     sid = e["id"]
-    download, _, start = e["befehl"]
-    verify = pruefbefehl(e["sha256"], sid + ".sh")
     prompt = "CT ID" if en else "CT-ID"
     abschnitte = []
     for action, description in WARTUNG.items():
         titel = AKTIONEN[action][en]
-        aufruf = f'NS_AKTION={action} NS_CTID="$ctid"'
+        aufruf = 'NS_CTID="$ctid"'
         eingabe = f"read -r -p '{prompt} ' ctid"
         if action == "sichern":
             eingabe += " &&\n" + ("read -r -p 'Backup storage ' storage" if en else "read -r -p 'Sicherungsspeicher ' storage")
             aufruf += ' NS_BACKUP_STORAGE="$storage"'
-        befehl = f"{eingabe} &&\n{download} &&\n{verify} &&\n{aufruf} {start}"
+        start = starter_befehl(e, action)
+        befehl = f"{eingabe} &&\n{aufruf} {start}" if start else ""
+        start_html = command(sid, action, titel, befehl, en) if befehl else f"<p>{freigabe_fehlt(en)}</p>"
         abschnitte.append(f'''<section class="scripts-detail-panel" id="{action}" data-detail-action>
         <header class="scripts-install-head"><h2>{titel}</h2>
           <a class="scripts-action" href="generator.html?skript={sid}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
         <p>{description[en]}</p>
-        {command(sid, action, titel, befehl, en)}
+        {start_html}
       </section>''')
     return "\n      ".join(abschnitte)
 
@@ -825,7 +851,8 @@ def detail(e, en, related, app_daten):
                    if en else "Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.")
         preparation = ""
         download, read, start = e["befehl"]
-        filename = download.split()[3]
+        teile = shlex.split(download)
+        filename = teile[teile.index("-o") + 1]
     else:
         where = ("Run on the Docker host in a shell with access to Docker Compose."
                  if en else "Auf dem Docker-Host in einer Shell mit Zugriff auf Docker Compose ausführen.")
@@ -835,12 +862,17 @@ def detail(e, en, related, app_daten):
         filename = "compose.yml"
         preparation = command(sid, "prepare", "Create and open the folder" if en else "Ordner anlegen und öffnen", prepare, en)
     review = command(sid, "review", "Read the downloaded file" if en else "Heruntergeladene Datei lesen", read, en)
-    verify = command(sid, "verify", "Calculate SHA-256" if en else "SHA-256 berechnen", f"sha256sum {filename}", en)
+    verify = command(sid, "verify", "Check SHA-256" if en else "SHA-256 prüfen", pruefbefehl(e["sha256"], filename), en)
     dry = ""
     if e.get("trockenlauf"):
         dry = command(sid, "dry", "Show planned changes" if en else "Geplante Änderungen anzeigen", e["trockenlauf"] + " " + start, en)
     elif not is_lxc:
-        dry = command(sid, "preview", "Preview the Compose configuration" if en else "Compose-Konfiguration anzeigen", "docker compose config", en)
+        dry = command(sid, "preview", "Preview the Compose configuration" if en else "Compose-Konfiguration anzeigen", COMPOSE + " config", en)
+    signed_start = starter_befehl(e)
+    signed = (f"<p>{starter_hinweis(en)}</p>"
+              + command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en)
+              + command(sid, "signed-dry", "Dry run" if en else "Trockenlauf", starter_befehl(e, trocken=True), en)
+              if signed_start else f'<p role="status">{freigabe_fehlt(en)}</p>')
     stand = (e["stand"] or "").rsplit("/", 1)[-1]
     vt = vorgaben_text(e, en)
     ablauf = ""
@@ -1025,6 +1057,10 @@ def detail(e, en, related, app_daten):
         <p>{changes}</p>
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
+        {signed}
+        <details class="scripts-requirements">
+          <summary>{'Without the starter (advanced)' if en else 'Ohne Starter (Fortgeschrittene)'}</summary>
+          <p>{'Compare the checksum against an independently obtained copy before running the download. Check the release signature and expiry separately.' if en else 'Vergleiche die Prüfsumme vor der Ausführung mit einer separat bezogenen Kopie. Prüfe Freigabesignatur und Ablaufzeit separat.'}</p>
         <ol class="scripts-install-steps" role="list">
           <li><h3>{'Download' if en else 'Herunterladen'}</h3>
             {preparation}{command(sid, "download", "Download the file" if en else "Datei herunterladen", download, en)}</li>
@@ -1034,6 +1070,7 @@ def detail(e, en, related, app_daten):
           <li><h3>{'Preview' if en else 'Vorschau ausführen'}</h3>{dry}</li>
           <li><h3>{'Start' if en else 'Starten'}</h3>{command(sid, "start", "Start installation" if en else "Installation starten", start, en)}</li>
         </ol>
+        </details>
       </section>
       {wartungsabschnitte(e, en)}
       {hinweise_html}
@@ -1161,19 +1198,9 @@ def generator(eintraege, en):
     }
     messages = " ".join(f'data-{key}="{label[en]}"' for key, label in network_msg.items())
     steps = []
-    step_labels = {
-        "download": ("1 Herunterladen", "1 Download"),
-        "verify": ("2 Prüfen", "2 Verify"),
-        "dry": ("3 Probelauf", "3 Dry run"),
-        "start": ("4 Starten", "4 Start"),
-    }
+    step_labels = {"dry": ("Trockenlauf", "Dry run"), "start": ("Installieren", "Install")}
     for key, label in step_labels.items():
-        source = ""
-        if key == "verify":
-            source = ('<p class="script-expected-checksum">SHA-256 <code data-expected-checksum></code></p>'
-                      f'<p><a data-generator-source href="./">{"View source file" if en else "Quelldatei ansehen"}</a></p>')
-        dry_label = ' data-dry-label="' + ("4 Start (dry run)" if en else "4 Starten (Trockenlauf)") + '"' if key == "start" else ""
-        steps.append(f'<li data-step="{key}"{dry_label}>{command("generator", key, label[en], "", en)}{source}</li>')
+        steps.append(f'<li data-step="{key}">{command("generator", key, label[en], "", en)}</li>')
     optional = ("NS_CTID", "NS_STORAGE", "NS_TEMPLATE_STORAGE")
     aktionen = "".join(f'<button type="button" class="scripts-action" data-aktion="{key}" '
                        f'aria-pressed="{"true" if key == "install" else "false"}">{label[en]}</button>'
@@ -1233,7 +1260,7 @@ def generator(eintraege, en):
         <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
       </dl>
       <p data-standard hidden>{'This entry uses the standard commands from its guide.' if en else 'Dieser Eintrag verwendet die Standardbefehle aus der Anleitung.'}</p>
-      <a data-generator-detail href="./">{'Guide and checksum' if en else 'Anleitung und Prüfsumme'}</a>
+      <a data-generator-detail href="./">{'Guide and advanced steps' if en else 'Anleitung und Einzelschritte'}</a>
       {testband(en)}
       <div class="script-action-tabs" data-action-tabs role="group" aria-label="{'Script action' if en else 'Skriptaktion'}" hidden>{aktionen}</div>
     </section>
@@ -1244,8 +1271,10 @@ def generator(eintraege, en):
     <div class="script-output" id="generator-befehle" tabindex="-1">
       <h2>{'Command preview' if en else 'Befehlsvorschau'}</h2>
       <p data-proxmox><strong>{'Run on the Proxmox node as root.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</strong></p>
-      <p data-docker hidden><strong>{'Run on the Docker host in a shell with Docker Compose access.' if en else 'Auf dem Docker-Host in einer Shell mit Docker-Compose-Zugriff ausführen.'}</strong></p>
+      <p data-docker hidden><strong>{'Run as root on the Docker host.' if en else 'Auf dem Docker-Host als root ausführen.'}</strong></p>
       <p data-invalid-command role="status" hidden>{'Correct the highlighted fields to see the dry run and start commands.' if en else 'Korrigiere die markierten Felder, um Probelauf und Startbefehl zu sehen.'}</p>
+      <p data-release-unavailable role="status">{freigabe_fehlt(en)}</p>
+      <p data-release-ready hidden>{starter_hinweis(en)}</p>
       <ol class="script-command-list">{''.join(steps)}</ol>
       <p class="script-share"><a data-share href="./">{'Link to these settings' if en else 'Link zu diesen Einstellungen'}</a>
       <span>{'The address contains these settings. Share it only if the values can be public.' if en else 'Die Adresse enthält diese Einstellungen. Teile sie nur, wenn die Werte öffentlich sein dürfen.'}</span></p>
@@ -1316,6 +1345,7 @@ def generator(eintraege, en):
     </form>
     </details>
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
+      <p data-maintenance-unavailable role="status">{freigabe_fehlt(en)}</p>
       <h2 data-action-title></h2>
       <p><strong>{'Run on the Proxmox node as root.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</strong></p>
       {wartungstexte}
@@ -1327,7 +1357,7 @@ def generator(eintraege, en):
           <input id="maintenance-storage" required pattern="[a-zA-Z0-9][a-zA-Z0-9_.\\-]*" aria-describedby="maintenance-storage-help">
           <small id="maintenance-storage-help">{'Proxmox storage ID with backup content enabled.' if en else 'ID eines Proxmox-Speichers mit aktivierten Sicherungen.'}</small></div>
       </div>
-      <div data-maintenance-command hidden>{command('generator', 'maintenance', 'Verified command' if en else 'Befehl mit Prüfsumme', '', en)}</div>
+      <div data-maintenance-command hidden>{command('generator', 'maintenance', 'Start command' if en else 'Startbefehl', '', en)}</div>
     </section>
   </div>
   <p class="script-generator-docs"><a href="{'docs/#dry-run' if en else 'docs/#trockenlauf'}">{'Variables and dry run in the docs' if en else 'Variablen und Trockenlauf in der Doku'}</a></p>
@@ -1360,8 +1390,19 @@ def main(refresh=False, app_data_file=None):
         logos_ok = apps_ok = True
     katalog = json.loads(rd("scripts/katalog.json"))
     skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
-    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
+    for eintrag in skripte:
+        generator_felder(eintrag)
+    eintraege = [e for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
     validiere(eintraege)
+    release_commit, release_entries = freigaben(R, git)
+    for eintrag in eintraege:
+        vervollstaendigen(eintrag)
+        release = release_entries.get(eintrag["id"], {})
+        if (eintrag.get("ct") and release.get("kind") == "lxc"
+                and release.get("sha256") == eintrag["sha256"]):
+            eintrag["release_commit"] = release_commit
+        elif not eintrag.get("ct") and release.get("kind") == "compose" and eintrag["typ"] == "docker":
+            eintrag["release_commit"] = release_commit
     beliebt = katalog.get("beliebte_einstiege", []) if isinstance(katalog, dict) else []
     cache = app_data_file or R / "scripts/app-daten.json"
     app_daten = read_json(cache, {"apps": {}})["apps"]

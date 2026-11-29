@@ -108,7 +108,8 @@ verbrauch_messen() {
   fi
   platte=$(timeout 8s pct exec "$ct" -- env LC_ALL=C df -BM --output=used / |
     awk 'NR == 2 {sub(/M$/, "", $1); print $1}') || platte=''
-  if docker_ids=$(timeout 15s pct exec "$ct" -- docker compose --project-directory "/opt/$app" ps -q); then
+  if docker_ids=$(timeout 15s pct exec "$ct" -- env -u COMPOSE_FILE docker compose \
+    --project-directory "/opt/$app" -f "/opt/$app/compose.yml" ps -q); then
     [[ -z $docker_ids ]] || container_anzahl=$(wc -l <<< "$docker_ids")
   fi
 }

@@ -738,28 +738,42 @@ function shellValue(value) {
   return "'" + value.replaceAll("'", "'\\''") + "'";
 }
 
+const generatorVariables = new Set([
+  "NS_CTID", "NS_HOSTNAME", "NS_CORES", "NS_MEMORY", "NS_DISK", "NS_BRIDGE",
+  "NS_STORAGE", "NS_TEMPLATE_STORAGE", "NS_IP", "NS_GATEWAY", "NS_DNS", "NS_REMOVE_ON_ERROR",
+]);
+const appVariables = new Map([
+  ["minecraft", "NS_MINECRAFT_EULA"], ["qbittorrent", "NS_QBITTORRENT_WEBUI_PORT"],
+]);
+
+function starterCommand(entry) {
+  if (!/^[a-f0-9]{40}$(?![\s\S])/.test(entry.releaseCommit)
+      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\s\S])/.test(entry.id)) return "";
+  return "NS_RELEASE_COMMIT=" + entry.releaseCommit + " bash start.sh " + entry.id;
+}
+
 function generateCommands(entry, values) {
-  const commands = { ...entry.commands };
-  if (!entry.configurable) return commands;
-  const assignments = Object.entries(values)
-    .filter(([name, value]) => value && name !== "NS_DRY_RUN")
+  const starter = starterCommand(entry);
+  if (!starter) return { start: "", dry: "" };
+  const assignments = Object.entries(entry.configurable ? values : {})
+    .filter(([name, value]) => typeof value === "string" && value
+      && (generatorVariables.has(name) || appVariables.get(entry.id) === name))
     .map(([name, value]) => name + "=" + shellValue(value));
-  const start = [...assignments, commands.start].join(" ");
-  commands.dry = "NS_DRY_RUN=1 " + start;
-  commands.start = values.NS_DRY_RUN ? commands.dry : start;
-  return commands;
+  const start = [...assignments, starter].join(" ");
+  const dry = "NS_DRY_RUN=1 " + start;
+  return { start: values.NS_DRY_RUN === "1" ? dry : start, dry };
 }
 
 function maintenanceCommand(entry, action, ctid = "", storage = "") {
-  if (!entry.configurable || !["update", "sichern", "entfernen"].includes(action)
+  const starter = starterCommand(entry);
+  if (!starter || !entry.configurable || !["update", "sichern", "entfernen"].includes(action)
       || !/^[1-9][0-9]{2,8}$(?![\s\S])/.test(ctid)) return "";
-  let options = "NS_AKTION=" + action + " NS_CTID=" + shellValue(ctid);
+  let options = "NS_CTID=" + shellValue(ctid);
   if (action === "sichern") {
     if (!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$(?![\s\S])/.test(storage)) return "";
     options += " NS_BACKUP_STORAGE=" + shellValue(storage);
   }
-  const { download, verify, start } = entry.commands;
-  return download + " &&\n" + verify + " &&\n" + options + " " + start;
+  return options + " " + starter + " " + action;
 }
 
 function initDetailActions() {
@@ -1009,18 +1023,13 @@ function initGenerator(data) {
     }
     const hasErrors = Object.keys(errors).length > 0;
     const commands = generateCommands(selected, values);
-    if (commands.prepare) commands.download = commands.prepare + " &&\n" + commands.download;
     for (const item of steps) {
       const step = item.dataset.step;
       const text = hasErrors && (step === "start" || step === "dry") ? "" : commands[step] || "";
       item.hidden = !text;
       const code = item.querySelector("code");
       if (code.textContent !== text) code.textContent = text;
-      if (step === "start") {
-        const title = item.querySelector(".cmd-head > span");
-        const regular = item.dataset.startLabel;
-        title.textContent = values.NS_DRY_RUN ? item.dataset.dryLabel : regular;
-      }
+      if (step === "start" && values.NS_DRY_RUN === "1") item.hidden = true;
     }
     layout.querySelector("[data-invalid-command]").hidden = !hasErrors;
     let ports = selected.ports;
@@ -1073,7 +1082,8 @@ function initGenerator(data) {
     populateCategory();
     categoryEntry.value = entry.id;
     appContainer.replaceChildren();
-    fields = [...baseFields, ...entry.fields.map(appField)];
+    const allowed = entry.fields.filter((field) => appVariables.get(entry.id) === field.name);
+    fields = [...baseFields, ...allowed.slice(0, 1).map(appField)];
     setDefaults(query);
     setEntryLogo(layout, entry);
     for (const field of layout.querySelectorAll("[data-selected]")) {
@@ -1081,8 +1091,10 @@ function initGenerator(data) {
       field.textContent = (key === "category" ? data.categories[entry.category] : entry[key]) || "—";
     }
     layout.querySelector("[data-generator-detail]").href = entry.id + ".html";
-    layout.querySelector("[data-generator-source]").href = entry.source;
-    layout.querySelector("[data-expected-checksum]").textContent = entry.commands.checksum;
+    const hasRelease = Boolean(starterCommand(entry));
+    layout.querySelector("[data-release-unavailable]").hidden = hasRelease;
+    layout.querySelector("[data-release-ready]").hidden = !hasRelease;
+    layout.querySelector("[data-maintenance-unavailable]").hidden = hasRelease;
     layout.querySelector("[data-standard]").hidden = entry.configurable;
     for (const field of layout.querySelectorAll("[data-proof]")) {
       const key = field.dataset.proof;
@@ -1093,7 +1105,7 @@ function initGenerator(data) {
     }
     layout.querySelector("[data-docker]").hidden = entry.kind !== "docker";
     layout.querySelector("[data-proxmox]").hidden = entry.kind === "docker";
-    form.querySelector("[data-app-settings]").hidden = !entry.fields.length;
+    form.querySelector("[data-app-settings]").hidden = !allowed.length;
     settings.hidden = !entry.configurable;
     switcher.hidden = !entry.configurable;
     examples.hidden = true;

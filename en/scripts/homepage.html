@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=mehr2" defer></script>
-<script src="/assets/scripts.js?v=mehr2" defer></script>
+<script src="/en/scripts/index-data.js?v=starter1" defer></script>
+<script src="/assets/scripts.js?v=starter1" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -87,7 +87,7 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <dl class="scripts-proof"><div><dt>Real-world test</dt><dd data-proof="date"><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Architecture</dt><dd data-proof="architecture">amd64</dd></div><div><dt>Image</dt><dd data-proof="image"><code>ghcr.io/gethomepage/homepage:v2.8.0</code></dd></div><div><dt>Script revision</dt><dd data-proof="commit"><a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></dd></div></dl>
+  <dl class="scripts-proof"><div><dt>Real-world test</dt><dd data-proof="date"><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Architecture</dt><dd data-proof="architecture">amd64</dd></div><div><dt>Image</dt><dd data-proof="image"><code>ghcr.io/gethomepage/homepage:v2.8.0</code></dd></div><div><dt>Script revision</dt><dd data-proof="commit"><a href="https://github.com/Nodvard/Nodvard.com/commit/e7fc990bc5407ac05319e4cafa36c346026eb17e"><code>e7fc990bc540</code></a></dd></div></dl>
   <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#install" data-detail-tab>Install</a></li><li><a href="#update" data-detail-tab>Update</a></li><li><a href="#sichern" data-detail-tab>Back up</a></li><li><a href="#entfernen" data-detail-tab>Remove</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Script revision</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <div class="prose docs scripts-detail-main">
@@ -100,13 +100,17 @@
         <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>amd64 tested</li><li>1 core, 0.5 GiB RAM, 8 GiB disk</li><li>Web 3000 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
+        <p role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+        <details class="scripts-requirements">
+          <summary>Without the starter (advanced)</summary>
+          <p>Compare the checksum against an independently obtained copy before running the download. Check the release signature and expiry separately.</p>
         <ol class="scripts-install-steps" role="list">
           <li><h3>Download</h3>
             <div class="cmd">
       <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
         <button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-homepage-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-homepage-download">curl -fsSL -o homepage.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/homepage.sh</code></pre>
+      <pre tabindex="0"><code id="cmd-homepage-download">curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o homepage.sh &#x27;https://nodvard.com/scripts/ct/homepage.sh?sha256=a6b3ed27f2da76b474252ab7eecc09dbbf13232fd40c0c3c57cae330dcdacc96&#x27;</code></pre>
     </div></li>
           <li><h3>Review and verify</h3>
             <div class="cmd">
@@ -115,16 +119,16 @@
         <button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-homepage-review">Copy</button></div>
       <pre tabindex="0"><code id="cmd-homepage-review">less homepage.sh</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>Calculate SHA-256</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>Check SHA-256</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Calculate SHA-256" data-done="Copied" hidden data-copy="cmd-homepage-verify">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-homepage-verify">sha256sum homepage.sh</code></pre>
+        <button type="button" aria-label="Copy – Check SHA-256" data-done="Copied" hidden data-copy="cmd-homepage-verify">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-homepage-verify">printf &#x27;%s\n&#x27; &#x27;a6b3ed27f2da76b474252ab7eecc09dbbf13232fd40c0c3c57cae330dcdacc96  homepage.sh&#x27; | sha256sum --check --strict</code></pre>
     </div>
             <div class="cmd">
       <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
         <button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-homepage-sha">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-homepage-sha">df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312</code></pre>
+      <pre tabindex="0"><code id="cmd-homepage-sha">a6b3ed27f2da76b474252ab7eecc09dbbf13232fd40c0c3c57cae330dcdacc96</code></pre>
     </div></li>
           <li><h3>Preview</h3><div class="cmd">
       <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span>
@@ -139,49 +143,25 @@
       <pre tabindex="0"><code id="cmd-homepage-start">bash homepage.sh</code></pre>
     </div></li>
         </ol>
+        </details>
       </section>
       <section class="scripts-detail-panel" id="update" data-detail-action>
         <header class="scripts-install-head"><h2>Update</h2>
           <a class="scripts-action" href="generator.html?skript=homepage&amp;aktion=update">Open in generator</a></header>
         <p>Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
-        <div class="cmd">
-      <div class="cmd-head"><span>Update</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-homepage-update">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-homepage-update">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
-curl -fsSL -o homepage.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/homepage.sh &amp;&amp;
-printf &#x27;%s\n&#x27; &#x27;df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312  homepage.sh&#x27; | sha256sum --check --strict &amp;&amp;
-NS_AKTION=update NS_CTID=&quot;$ctid&quot; bash homepage.sh</code></pre>
-    </div>
+        <p>Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
       </section>
       <section class="scripts-detail-panel" id="sichern" data-detail-action>
         <header class="scripts-install-head"><h2>Back up</h2>
           <a class="scripts-action" href="generator.html?skript=homepage&amp;aktion=sichern">Open in generator</a></header>
         <p>Uses vzdump to back up the CT to the selected Proxmox storage.</p>
-        <div class="cmd">
-      <div class="cmd-head"><span>Back up</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Back up" data-done="Copied" hidden data-copy="cmd-homepage-sichern">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-homepage-sichern">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
-read -r -p &#x27;Backup storage &#x27; storage &amp;&amp;
-curl -fsSL -o homepage.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/homepage.sh &amp;&amp;
-printf &#x27;%s\n&#x27; &#x27;df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312  homepage.sh&#x27; | sha256sum --check --strict &amp;&amp;
-NS_AKTION=sichern NS_CTID=&quot;$ctid&quot; NS_BACKUP_STORAGE=&quot;$storage&quot; bash homepage.sh</code></pre>
-    </div>
+        <p>Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
       </section>
       <section class="scripts-detail-panel" id="entfernen" data-detail-action>
         <header class="scripts-install-head"><h2>Remove</h2>
           <a class="scripts-action" href="generator.html?skript=homepage&amp;aktion=entfernen">Open in generator</a></header>
         <p>Stops and deletes the CT after you type its ID in the terminal.</p>
-        <div class="cmd">
-      <div class="cmd-head"><span>Remove</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-homepage-entfernen">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-homepage-entfernen">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
-curl -fsSL -o homepage.sh https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/homepage.sh &amp;&amp;
-printf &#x27;%s\n&#x27; &#x27;df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312  homepage.sh&#x27; | sha256sum --check --strict &amp;&amp;
-NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash homepage.sh</code></pre>
-    </div>
+        <p>Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
       </section>
 
       <section class="scripts-detail-panel scripts-outcome">
@@ -191,7 +171,7 @@ NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash homepage.sh</code></pre>
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Latest version from the project</dt><dd><a href="https://github.com/gethomepage/homepage/releases/tag/v2.8.0">v2.8.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Website</dt><dd><a href="https://gethomepage.dev/">gethomepage.dev <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://gethomepage.dev/configs/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/gethomepage/homepage">gethomepage/homepage <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="33.9k GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 33.9k</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/dashboards.html">Dashboards</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/b2df1e188d4f3120e69062e323feaf2bf75a1e32/scripts/ct/homepage.sh">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/dashboards.html">Dashboards</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://nodvard.com/scripts/ct/homepage.sh?sha256=a6b3ed27f2da76b474252ab7eecc09dbbf13232fd40c0c3c57cae330dcdacc96">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">a6b3ed27f2da76b474252ab7eecc09dbbf13232fd40c0c3c57cae330dcdacc96</code></dd></div></dl></section>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h3><dl class="script-facts"><div><dt>Ports</dt><dd>Web 3000 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div><div><dt>CPU cores</dt><dd>1</dd></div><div><dt>RAM</dt><dd>512 MiB</dd></div><div><dt>Disk</dt><dd>8 GiB</dd></div></dl></section>
       <section><h3>Recent real tests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Passed</strong> <code>v2.8.0</code> <time datetime="2026-11-29">29 November 2026</time></li></ul></section>
       <details class="scripts-requirements"><summary>How the script works</summary>    <h2>How the script works</h2>
@@ -212,7 +192,7 @@ NS_AKTION=entfernen NS_CTID=&quot;$ctid&quot; bash homepage.sh</code></pre>
 
       <section class="scripts-detail-panel scripts-changes" id="changes">
         <h2>Script revision</h2>
-        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32">b2df1e188d4f <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
         <h3>Script history</h3><ol class="scripts-changelog"><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Messwerte und Bilder aus dem Echttest, Aktualisieren, Sichern und Entfernen, Änderungs- und Testverlauf <a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li></ol>
       </section>
       <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="grafana.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GR</span><img src="/assets/scripts/logos/grafana.svg" width="28" height="28" alt=""></span><span><strong>Grafana</strong><small>Proxmox LXC</small></span></a></li></ul></section>
