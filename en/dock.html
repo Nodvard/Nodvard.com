@@ -93,7 +93,7 @@
       <li><strong>Clean up images (new in 0.14):</strong> The Images tab shows the total size of all images and, after a confirmation and approval, cleans up unused images without a name. Afterwards it says how many are gone and how much space was freed.</li>
       <li><strong>Stopping a stack (new in 0.14):</strong> When you stop a stack, you choose whether the containers stay or are removed. The volumes stay.</li>
       <li><strong>Events (new in 0.15):</strong> The tab shows what Docker last did on a server, such as started, ended with an error, stopped because memory was full, unhealthy, image pulled or network connected. You filter by period, kind, name and “problems only”. The tab only reads.</li>
-      <li><strong>Restart policy (new in 0.15):</strong> In a container’s details you change the policy (never, always, unless stopped manually, on failure) through the approval. For containers from a stack, Compose takes the policy from the file again the next time you apply.</li>
+      <li><strong>Restart policy (new in 0.15):</strong> In a container’s details you change the policy (never, always, unless stopped manually, on failure) through the approval. For containers from a stack, the policy from the file applies again as soon as Compose recreates the container.</li>
       <li><strong>Volumes and networks:</strong> List and clean them up.</li>
       <li><strong>Approval and log:</strong> Before Dock changes anything, it asks. As the owner, you decide which actions may go through without asking, and the log shows everything afterwards.</li>
     </ul>

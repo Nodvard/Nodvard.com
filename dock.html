@@ -92,7 +92,7 @@
       <li><strong>Images aufräumen (neu in 0.14):</strong> Der Reiter Images zeigt die Gesamtgröße aller Images und räumt nach Rückfrage und Freigabe ungenutzte Images ohne Namen auf. Danach steht da, wie viele weg sind und wie viel Platz frei wurde.</li>
       <li><strong>Stack stoppen (neu in 0.14):</strong> Beim Stoppen wählst du, ob die Container bleiben oder entfernt werden. Die Volumes bleiben.</li>
       <li><strong>Ereignisse (neu in 0.15):</strong> Der Reiter zeigt, was Docker auf einem Server zuletzt getan hat, etwa gestartet, mit Fehler beendet, wegen vollem Speicher abgebrochen, ungesund, Image geholt oder Netz verbunden. Du filterst nach Zeitraum, Art, Name und „nur Probleme“. Der Reiter liest nur.</li>
-      <li><strong>Neustart-Regel (neu in 0.15):</strong> In den Details eines Containers änderst du die Regel (nie, immer, außer manuell gestoppt, bei Fehler) über die Freigabe. Bei Containern aus einem Stack nimmt Compose beim nächsten Anwenden wieder die Regel aus der Datei.</li>
+      <li><strong>Neustart-Regel (neu in 0.15):</strong> In den Details eines Containers änderst du die Regel (nie, immer, außer manuell gestoppt, bei Fehler) über die Freigabe. Bei Containern aus einem Stack gilt die Regel aus der Datei wieder, sobald Compose den Container neu erstellt.</li>
       <li><strong>Volumes und Netze</strong> auflisten und aufräumen.</li>
       <li><strong>Freigabe und Protokoll:</strong> Bevor Dock etwas ändert, fragt es nach. Welche Aktionen ohne Rückfrage durchlaufen dürfen, stellst du als Inhaber selbst ein, und im Protokoll steht hinterher alles.</li>
     </ul>
