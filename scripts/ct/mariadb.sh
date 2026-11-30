@@ -51,7 +51,7 @@ elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --connect
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' 'bf9e82e75a58cb620e3adbff2ed13e3099daa1cd3c9f2fc8293610cbc0c0708e' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' 'faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi

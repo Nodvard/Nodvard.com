@@ -749,7 +749,7 @@ const appVariables = new Map([
 function starterCommand(entry) {
   if (!/^[a-f0-9]{40}$(?![\s\S])/.test(entry.releaseCommit)
       || !/^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\s\S])/.test(entry.id)) return "";
-  return "NS_RELEASE_COMMIT=" + entry.releaseCommit + " bash start.sh " + entry.id;
+  return "NS_RELEASE_COMMIT=" + entry.releaseCommit + " bash ./start.sh " + entry.id;
 }
 
 function generateCommands(entry, values) {
@@ -969,7 +969,7 @@ function initGenerator(data) {
     error.setAttribute("aria-live", "polite");
     input.setAttribute("aria-describedby", help.id + " " + error.id);
     help.textContent = field.help;
-    if (field.url) {
+    if (field.name === "NS_MINECRAFT_EULA" && field.url === "https://www.minecraft.net/eula") {
       const link = document.createElement("a");
       link.href = field.url;
       link.textContent = field.link;

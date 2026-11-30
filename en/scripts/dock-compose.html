@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=starter1" defer></script>
-<script src="/assets/scripts.js?v=starter1" defer></script>
+<script src="/en/scripts/index-data.js?v=bc0f272f4b84" defer></script>
+<script src="/assets/scripts.js?v=b78eb86c5bd6" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -100,55 +100,29 @@
         <p>Downloads a Compose file and starts the container with a persistent data volume.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run on the Docker host in a shell with access to Docker Compose</li><li>x86-64 / ARM64</li><li>Web 8080 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Docker with Docker Compose</li><li>Architecture: x86-64 or arm64</li><li>Port 8080 free</li></ul></details>
-        <p role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
-        <details class="scripts-requirements">
-          <summary>Without the starter (advanced)</summary>
-          <p>Compare the checksum against an independently obtained copy before running the download. Check the release signature and expiry separately.</p>
-        <ol class="scripts-install-steps" role="list">
-          <li><h3>Download</h3>
-            <div class="cmd">
-      <div class="cmd-head"><span>Create and open the folder</span><span class="sr" role="status"></span>
+        <p role="status">Starter not yet approved for this entry.</p>
+        <details class="scripts-requirements"><summary>Without the starter (advanced)</summary><p>Downloads point to a fixed Git commit. SHA-256 compares the file with the value displayed here.</p><div class="cmd">
+      <div class="cmd-head"><span>Download and check SHA-256</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Create and open the folder" data-done="Copied" hidden data-copy="cmd-dock-compose-prepare">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-prepare">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock</code></pre>
+        <button type="button" aria-label="Copy – Download and check SHA-256" data-done="Copied" hidden data-copy="cmd-dock-compose-download">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-dock-compose-download">(umask 077
+  ordner=$(mktemp -d) &amp;&amp; cd -- &quot;$ordner&quot; &amp;&amp;
+  curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o compose.yml -- https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml &amp;&amp;
+  printf &#x27;%s\n&#x27; &#x27;befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689  compose.yml&#x27; | sha256sum --check --strict &amp;&amp;
+  printf &quot;%s\n&quot; &quot;$ordner&quot;
+)</code></pre>
+    </div><p>Open the printed download directory before previewing the Compose configuration.</p><div class="cmd">
+      <div class="cmd-head"><span>Preview Compose</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
+        <button type="button" aria-label="Copy – Preview Compose" data-done="Copied" hidden data-copy="cmd-dock-compose-preview">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-dock-compose-preview">printf &#x27;%s\n&#x27; &#x27;befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689  compose.yml&#x27; | sha256sum --check --strict &amp;&amp;
+env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env -u COMPOSE_FILE -u COMPOSE_ENV_FILES -u COMPOSE_PROFILES docker compose --env-file /dev/null --project-directory &quot;$PWD&quot; -f &quot;$PWD/compose.yml&quot; config</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>Checksum from this page</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-dock-compose-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-download">curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml</code></pre>
-    </div></li>
-          <li><h3>Review and verify</h3>
-            <div class="cmd">
-      <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-dock-compose-review">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-review">less compose.yml</code></pre>
-    </div><div class="cmd">
-      <div class="cmd-head"><span>Check SHA-256</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Check SHA-256" data-done="Copied" hidden data-copy="cmd-dock-compose-verify">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-verify">printf &#x27;%s\n&#x27; &#x27;befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689  compose.yml&#x27; | sha256sum --check --strict</code></pre>
-    </div>
-            <div class="cmd">
-      <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-dock-compose-sha">Copy</button></div>
+        <button type="button" aria-label="Copy – Checksum from this page" data-done="Copied" hidden data-copy="cmd-dock-compose-sha">Copy</button></div>
       <pre tabindex="0"><code id="cmd-dock-compose-sha">befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></pre>
-    </div></li>
-          <li><h3>Preview</h3><div class="cmd">
-      <div class="cmd-head"><span>Preview the Compose configuration</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Preview the Compose configuration" data-done="Copied" hidden data-copy="cmd-dock-compose-preview">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-preview">env -u COMPOSE_FILE -u COMPOSE_ENV_FILES docker compose --project-directory &quot;$PWD&quot; -f &quot;$PWD/compose.yml&quot; config</code></pre>
-    </div></li>
-          <li><h3>Start</h3><div class="cmd">
-      <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-dock-compose-start">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-start">env -u COMPOSE_FILE -u COMPOSE_ENV_FILES docker compose --project-directory &quot;$PWD&quot; -f &quot;$PWD/compose.yml&quot; up -d</code></pre>
-    </div></li>
-        </ol>
-        </details>
+    </div></details>
       </section>
 
 
@@ -159,7 +133,7 @@
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Image tag</dt><dd><code>latest</code></dd></div><div><dt>License</dt><dd>PolyForm-Noncommercial-1.0.0</dd></div><div><dt>Website</dt><dd><a href="https://nodvard.com/en/dock.html">nodvard.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://github.com/Nodvard/Dock/blob/main/README.en.md">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/nodvard/dock">nodvard/dock <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="1 GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 1</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/nodvard.html">Nodvard</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">View Compose file <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/nodvard.html">Nodvard</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">View Compose file <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">befcd6a874ea5406ef4f6fc66b5abf11e6db8a35b05e6b79b11c402c154b9689</code></dd></div></dl></section>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h3><dl class="script-facts"><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>System</dt><dd>Docker host</dd></div><div><dt>Architecture</dt><dd>x86-64 / ARM64</dd></div><div><dt>CPU cores</dt><dd>None</dd></div><div><dt>RAM</dt><dd>—</dd></div><div><dt>Disk</dt><dd>—</dd></div></dl></section>
       <section><h3>Recent real tests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Passed</strong> <code>latest</code> <time datetime="2026-11-29">29 November 2026</time></li></ul></section>
 

@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
-import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/werkzeug"))
+from freigabe_format import manifest_lesen
 
 
 COMMIT = re.compile(r"[a-f0-9]{40}")
@@ -43,10 +46,7 @@ def freigaben(wurzel, git):
     try:
         roh = git("show", f"{commit}:scripts/manifest.json")
         signatur_pruefen(roh, git("show", f"{commit}:scripts/manifest.json.sig"), pub[1] + b"\n")
-        manifest = json.loads(roh)
-        minimum = int(re.search(rb"^minimum_release=([0-9]+)$", starter, re.M)[1])
-        if manifest["schema"] != 1 or manifest["expires"] <= time.time() or manifest["release"] < minimum:
-            return None, {}
+        manifest = manifest_lesen(roh)
         return commit, manifest["entries"]
     except (OSError, ValueError, KeyError, TypeError):
         return None, {}

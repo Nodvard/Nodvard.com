@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import ssl
@@ -17,6 +18,7 @@ import unittest
 STARTER = Path(__file__).resolve().parents[1] / "start.sh"
 ORIGIN = "https://raw.githubusercontent.com/Nodvard/Nodvard.com"
 COMMIT = "a" * 40
+PIN = "redis:7.4.1@sha256:" + "a" * 64
 BASH = shutil.which("bash")
 GIT_WERKZEUGE = ()
 if os.name == "nt":
@@ -78,22 +80,38 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         path.write_text("#!/usr/bin/env bash\n" + body, encoding="utf-8", newline="\n")
         path.chmod(0o700)
 
-    def publish(self, release=2, expires=None):
+    def publish(self, release=2, expires=None, issued=None, kind="lxc"):
+        artefakt = self.installer
+        if kind == "compose":
+            artefakt = self.repo / "release/test.yml"
+            artefakt.parent.mkdir(exist_ok=True)
+            artefakt.write_bytes(f"services:\n  redis:\n    image: {PIN}\n".encode("ascii"))
         manifest = {
-            "schema": 1,
+            "schema": 2,
             "release": release,
+            "issued": (int(time.time()) if expires is None else expires - 3600) if issued is None else issued,
             "expires": int(time.time()) + 3600 if expires is None else expires,
             "lxc_sha256": hashlib.sha256(self.lib.read_bytes()).hexdigest(),
-            "entries": {"test": {"kind": "lxc", "sha256": hashlib.sha256(self.installer.read_bytes()).hexdigest()}},
+            "entries": {"test": {"kind": kind, "sha256": hashlib.sha256(artefakt.read_bytes()).hexdigest(),
+                                 "images": {"redis": PIN}}},
+            "image_nachweise": {PIN: {"ausnahme": "Testprüfung REF-1"}},
         }
         path = self.repo / "manifest.json"
         path.write_text(json.dumps(manifest), encoding="utf-8")
         self.ssl("pkeyutl", "-sign", "-inkey", self.key, "-rawin", "-in", path,
                  "-out", self.repo / "manifest.json.sig")
 
-    def run_starter(self, action="install", origin=ORIGIN, **extra):
+    def run_starter(self, action="install", origin=ORIGIN, minimum=1, **extra):
         script = STARTER.read_text(encoding="utf-8")
-        script = script.replace("NODVARD_SCRIPTS_PUB", self.pub)
+        script = re.sub(r"(?ms)^public_key='.*?^-----END PUBLIC KEY-----'$", f"public_key='{self.pub}'", script)
+        script = script.replace('project="/opt/$id"', 'project="./project"')
+        policy = self.tmp / "minimum-release"
+        policy.write_text(str(minimum) + "\n", encoding="utf-8")
+        script = script.replace("policy=/etc/nodvard-scripts/minimum-release",
+                                "policy=" + shlex.quote(policy.as_posix()))
+        script = script.replace("[[ $owner == 0 && $mode", '[[ $owner == "$EUID" && $mode')
+        if os.name == "nt":
+            script = re.sub(r'(?ms)^for path in .*?^done\n', '', script)
         werkzeuge = ":".join(bash_path(pfad) for pfad in (self.bin, *GIT_WERKZEUGE))
         script = script.replace("export PATH=/usr/sbin:/usr/bin:/sbin:/bin",
                                 f"export PATH={shlex.quote(werkzeuge)}:$PATH")
@@ -110,7 +128,7 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         target.write_text(script, encoding="utf-8", newline="\n")
         env = dict(os.environ, NS_RELEASE_COMMIT=COMMIT, MARKER=self.marker.as_posix(), **extra)
         return subprocess.run([BASH, "--noprofile", "--norc", target.as_posix(), "test", action],
-                              env=env, capture_output=True, timeout=30, encoding="utf-8", errors="replace")
+                              env=env, capture_output=True, timeout=60, encoding="utf-8", errors="replace")
 
     def abbruch(self, meldung):
         ergebnis = self.run_starter()
@@ -126,6 +144,49 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         self.marker.unlink()
         self.publish(release=1)
         self.abbruch("Älterer Release-Stand")
+
+    def test_neuer_host_verlangt_unabhaengigen_mindeststand(self):
+        self.publish(release=2)
+        result = self.run_starter(minimum=3)
+        self.assertNotEqual(result.returncode, 0, result)
+        self.assertIn("zu alte Release-Nummer", result.stderr)
+        self.assertFalse(self.marker.exists())
+
+    def test_historische_oder_zu_weit_vordatierte_freigaben_sind_ungueltig(self):
+        jetzt = int(time.time())
+        for issued, expires in ((jetzt, jetzt + 30 * 86400 + 1),
+                                (jetzt + 86600, jetzt + 90000), (jetzt, jetzt)):
+            with self.subTest(issued=issued, expires=expires):
+                self.publish(issued=issued, expires=expires)
+                self.abbruch("Ungültiger Freigabezeitraum")
+
+    def test_start_toleriert_bis_zu_einem_tag_uhrabweichung(self):
+        jetzt = int(time.time())
+        self.publish(issued=jetzt + 86300, expires=jetzt + 90000)
+        result = self.run_starter()
+        self.assertEqual(result.returncode, 0, result)
+
+    def test_compose_vergleicht_images_und_isoliert_umgebung(self):
+        self.publish(kind="compose")
+        marker = shlex.quote(self.marker.as_posix())
+        for pin in ("anderes-image", PIN):
+            self.tool("docker", f"""set -eu
+[[ -z ${{COMPOSE_PROFILES:-}} && -z ${{TEST_LOCAL_VARIABLE:-}} ]]
+[[ $1 == compose && $2 == --env-file && $3 == /dev/null ]]
+case " $* " in
+  *' config --images ') printf '%s\\n' {pin} ;;
+  *' up -d ') touch {marker} ;;
+  *) exit 9 ;;
+esac
+""")
+            result = self.run_starter(COMPOSE_PROFILES="ignored", TEST_LOCAL_VARIABLE="ignored")
+            if pin == PIN:
+                self.assertEqual(result.returncode, 0, result)
+                self.assertTrue(self.marker.exists())
+            else:
+                self.assertNotEqual(result.returncode, 0, result)
+                self.assertIn("entsprechen nicht dem Release", result.stderr)
+                self.assertFalse(self.marker.exists())
 
     def test_falsche_signatur(self):
         self.publish()

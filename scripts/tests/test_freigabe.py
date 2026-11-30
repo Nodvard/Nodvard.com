@@ -1,4 +1,5 @@
 from pathlib import Path
+import tempfile
 import sys
 import time
 import unittest
@@ -9,9 +10,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/werkzeug"))
 
 from compose_daten import einreichung_compose, lade_compose, laufzeit_images
-from einreichung_pruefen import installer_erzeugen
+from einreichung_pruefen import installer_erzeugen, kandidaten_pruefen
 import live_waechter
-from manifest_daten import manifest
+from manifest_daten import manifest, manifest_text
+from image_herkunft import image_nachweise
+from signieren import signieren
+from veroeffentlichung_pruefen import einreichungspfade, web_vergleichen
 
 
 PIN = "redis:7.4.1@sha256:" + "a" * 64
@@ -58,10 +62,93 @@ class ComposeTests(unittest.TestCase):
 
 class ReleaseTests(unittest.TestCase):
     def test_manifest_bindet_lokale_installer_und_alle_images(self):
-        daten = manifest(ROOT, 12, int(time.time()) + 3600)
+        _, _, inventar = kandidaten_pruefen(ROOT)
+        pins = {pin for images in inventar.values() for pin in images.values()}
+        herkunft = {"ausnahmen": {pin: "Prüfattrappe REF-1" for pin in pins}}
+        daten = manifest(ROOT, 12, int(time.time()) + 3600, herkunft=herkunft)
+        self.assertLessEqual(daten["issued"], time.time())
+        self.assertEqual(set(daten["image_nachweise"]), pins)
         self.assertEqual(daten["release"], 12)
         self.assertGreater(len(daten["entries"]), 20)
         self.assertEqual(set(daten["entries"]["paperless-ngx"]["images"]), {"paperless", "db", "redis"})
+
+    def test_externes_compose_nur_mit_normalisierter_datei_und_image_nachweis(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("manifest_daten.kandidaten_pruefen",
+                                                         return_value=({}, "a" * 64, {})):
+            wurzel = Path(tmp)
+            compose = wurzel / "scripts/release/deck-compose.yml"
+            compose.parent.mkdir(parents=True)
+            (wurzel / "scripts/katalog.json").write_text('[{"id":"deck-compose"}]', encoding="utf-8")
+            text, _ = einreichung_compose(COMPOSE, "deck-compose")
+            compose.write_bytes(text.encode("utf-8"))
+            expires = int(time.time()) + 3600
+            with self.assertRaisesRegex(ValueError, "Herausgeber"):
+                manifest(wurzel, 1, expires)
+            daten = manifest(wurzel, 1, expires, herkunft={"ausnahmen": {PIN: "Testprüfung REF-1"}})
+            self.assertEqual(daten["entries"]["deck-compose"]["images"], {"redis": PIN})
+            compose.write_bytes(COMPOSE.encode("utf-8"))
+            with self.assertRaisesRegex(ValueError, "normalisiert"):
+                manifest(wurzel, 1, expires)
+
+    def test_herkunft_bindet_digest_herausgeber_und_issuer(self):
+        info = {"identity": "build@example.org", "issuer": "https://issuer.example.org"}
+        richtlinie = {"signaturen": {"redis": info}}
+        with patch("image_herkunft.subprocess.run") as run:
+            run.return_value.returncode = 0
+            self.assertEqual(image_nachweise({PIN}, richtlinie), {PIN: info})
+            self.assertEqual(run.call_args.args[0],
+                             ["cosign", "verify", "--certificate-identity=build@example.org",
+                              "--certificate-oidc-issuer=https://issuer.example.org",
+                              "redis@sha256:" + "a" * 64])
+            run.return_value.returncode = 1
+            with self.assertRaisesRegex(ValueError, "Upstream-Signatur"):
+                image_nachweise({PIN}, richtlinie)
+        with self.assertRaisesRegex(ValueError, "Herausgeber"):
+            image_nachweise({PIN}, {})
+
+    def test_signierer_und_erzeuger_verweigern_falsche_laufzeiten(self):
+        jetzt = int(time.time())
+        for issued, expires in ((jetzt, jetzt + 30 * 86400 + 5), (jetzt + 120, jetzt + 1000),
+                                (jetzt - 6000, jetzt - 5000)):
+            with self.subTest(issued=issued), tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                manifest_pfad = folder / "manifest.json"
+                ausgabe = folder / "manifest.sig"
+                manifest_pfad.write_text(manifest_text(dict(
+                    schema=2, release=1, issued=issued, expires=expires, lxc_sha256="a" * 64,
+                    entries={"redis": {"kind": "compose", "sha256": "a" * 64, "images": {"redis": PIN}}},
+                    image_nachweise={PIN: {"ausnahme": "Testprüfung REF-1"}},
+                )), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Freigabezeitraum"):
+                    manifest(ROOT, 1, expires, issued=issued)
+                with self.assertRaisesRegex(ValueError, "Freigabezeitraum"):
+                    signieren(manifest_pfad, folder / "kein-schluessel.pem", ausgabe)
+                self.assertFalse(ausgabe.exists())
+
+    def test_pr_erlaubt_nur_einreichungsdaten(self):
+        erlaubte = ("scripts/einreichungen/app.json", "scripts/ct/app.sh", "scripts/katalog.json")
+        self.assertEqual(einreichungspfade(("\0".join(erlaubte) + "\0").encode()), list(map(Path, erlaubte)))
+        for pfad in ("scripts/app.html", "en/scripts/app.html", "assets/copy.js", "scripts/start.sh",
+                     ".github/workflows/scripts-pruefen.yml", "tools/katalog_erzeugen.py", "scripts/lib/lxc.sh",
+                     "scripts/freigabe.json", "scripts/ct/unterordner/app.sh", "scripts/ct/app.sh.backup"):
+            with self.subTest(pfad=pfad), self.assertRaisesRegex(ValueError, "Veröffentlichungspfade"):
+                einreichungspfade((pfad + "\0").encode())
+
+    def test_pr_vergleicht_bytes_und_fehlende_dateien(self):
+        pfade = ("scripts/index-data.js", "en/scripts/index-data.js", "scripts/neu.xml", "en/scripts/neu.xml",
+                 "scripts/app.html", "en/scripts/app.html", "assets/scripts.js", "sitemap.xml")
+        with tempfile.TemporaryDirectory() as tmp:
+            freigabe, kandidat = (Path(tmp) / name for name in ("freigabe", "kandidat"))
+            for wurzel in (freigabe, kandidat):
+                for pfad in pfade:
+                    datei = wurzel / pfad
+                    datei.parent.mkdir(parents=True, exist_ok=True)
+                    datei.write_bytes(b"Web-Ausgabe\n")
+            web_vergleichen(freigabe, kandidat)
+            (kandidat / "scripts/app.html").write_bytes(b"Web-Ausgabe")
+            (kandidat / "assets/scripts.js").unlink()
+            with self.assertRaisesRegex(ValueError, r"assets/scripts.js.*scripts/app.html"):
+                web_vergleichen(freigabe, kandidat)
 
     def test_waechter_erkennt_veraenderte_startseite(self):
         pfade = ["scripts/generator.html", "en/scripts/generator.html", "assets/scripts.js"]

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from app_daten_holen import aktualisieren, project
-from katalog_erzeugen import BASE, app_logo, detail, display_name, git, testnachweis, uebersicht, vervollstaendigen
+from katalog_erzeugen import BASE, app_logo, detail, display_name, git, starter_befehl, testnachweis, uebersicht, vervollstaendigen
 from scripts_daten import rss, validiere
 
 ENTRIES = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))["skripte"]
@@ -71,6 +71,42 @@ class CatalogDataTests(unittest.TestCase):
             validiere([{**ENTRIES[0], "quellcode": "https://github.com/user/repo/releases"}])
         with self.assertRaisesRegex(ValueError, "doppelte ID"):
             validiere([ENTRIES[0], ENTRIES[0]])
+
+    def test_katalog_akzeptiert_keine_abgeleiteten_befehlswerte(self):
+        for feld in ("release_commit", "trockenlauf", "befehl", "download_sha256"):
+            with self.subTest(feld=feld), self.assertRaisesRegex(ValueError, "Ausgabefelder"):
+                validiere([{**ENTRIES[0], feld: "überschrieben"}])
+        self.assertEqual(starter_befehl({"id": "test"}), "")
+        for entry in ({"id": "test", "release_commit": "keine-commit-id"},
+                      {"id": "../test", "release_commit": "a" * 40}):
+            with self.assertRaisesRegex(ValueError, "Release-ID"):
+                starter_befehl(entry)
+        self.assertEqual(starter_befehl({"id": "test", "release_commit": "a" * 40}, "update", True),
+                         "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + "a" * 40 + " bash ./start.sh test update")
+
+    def test_generator_hilfelinks_werden_in_allen_sprachen_geprueft(self):
+        entry = deepcopy(next(e for e in ENTRIES if e["id"] == "minecraft"))
+        for feld in ("url", "url_de", "url_en"):
+            kaputt = deepcopy(entry)
+            kaputt["generator_felder"][0][feld] = "https://example.org/eula"
+            with self.subTest(feld=feld), self.assertRaisesRegex(ValueError, "Hilfelink"):
+                validiere([kaputt])
+        validiere([entry])
+
+    def test_ohne_freigabe_nur_fest_gepinnter_download_und_lesevorschau(self):
+        for sid in ("jellyfin", "deck-lxc", "deck-compose", "dock-compose"):
+            entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == sid)))
+            page = detail(entry, False, [], {})
+            self.assertIn("noch nicht freigegeben", page)
+            self.assertIn("Prüfsumme von dieser Seite", page)
+            self.assertIn("mktemp -d", page)
+            self.assertIn("sha256sum --check --strict", page)
+            self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
+            self.assertNotIn("bash ./start.sh", page)
+            self.assertNotIn(" up -d", page)
+            if sid.endswith("-compose"):
+                self.assertIn("env -i PATH=", page)
+                self.assertIn("-u COMPOSE_PROFILES docker compose --env-file /dev/null", page)
 
     def test_feeds_include_one_item_per_public_script_and_localize_links(self):
         for en, prefix in ((False, ""), (True, "en/")):

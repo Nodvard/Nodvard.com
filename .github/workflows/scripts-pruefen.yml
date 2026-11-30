@@ -24,13 +24,19 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: kandidat
           persist-credentials: false
+          fetch-depth: 0
       - name: YAML-Parser installieren
         working-directory: freigegeben/scripts/werkzeug
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Kandidaten mit Werkzeugen aus main prüfen
         working-directory: freigegeben
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          python3 -B scripts/werkzeug/einreichung_pruefen.py --basis "$PWD" --kandidat "$GITHUB_WORKSPACE/kandidat"
+          git -C "$GITHUB_WORKSPACE/kandidat" fetch --no-tags "$PWD" "$PR_BASE"
+          python3 -B scripts/werkzeug/veroeffentlichung_pruefen.py --basis "$PWD" \
+            --kandidat "$GITHUB_WORKSPACE/kandidat" --base "$PR_BASE" --head "$PR_HEAD"
       - name: Tests des freigegebenen Werkzeugstands
         working-directory: freigegeben
         run: |

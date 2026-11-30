@@ -82,11 +82,11 @@ test("generator uses the starter and limits shell assignments to supported varia
   assert.equal(generateCommands({ ...entry, releaseCommit: commit + "\n" }, values).start, "");
   assert.doesNotMatch(commands.start, /NS_CTID=/);
   assert.match(commands.start, /NS_IP='192\.0\.2\.10\/24'/);
-  assert.ok(commands.start.endsWith("NS_REMOVE_ON_ERROR='0' NS_RELEASE_COMMIT=" + commit + " bash start.sh pihole"));
+  assert.ok(commands.start.endsWith("NS_REMOVE_ON_ERROR='0' NS_RELEASE_COMMIT=" + commit + " bash ./start.sh pihole"));
   assert.equal(commands.dry, "NS_DRY_RUN=1 " + commands.start);
   assert.equal(generateCommands(entry, { ...values, NS_DRY_RUN: "1" }).start, commands.dry);
   assert.equal(generateCommands(signed("deck-compose"), {}).dry,
-    "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash start.sh deck-compose");
+    "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash ./start.sh deck-compose");
   assert.match(generateCommands(signed("minecraft"), { NS_MINECRAFT_EULA: "true" }).start, /^NS_MINECRAFT_EULA='true' /);
 });
 
@@ -123,7 +123,7 @@ test("maintenance uses the starter and requires a valid CT and backup storage", 
   assert.equal(maintenanceCommand(pihole, "sichern", "123", ".invalid"), "");
   assert.equal(maintenanceCommand(pihole, "sichern", "123"), "");
   assert.equal(maintenanceCommand(signed("deck-lxc"), "update", "123"), "");
-  const starter = " NS_RELEASE_COMMIT=" + commit + " bash start.sh pihole ";
+  const starter = " NS_RELEASE_COMMIT=" + commit + " bash ./start.sh pihole ";
   assert.equal(maintenanceCommand(pihole, "update", "123"), "NS_CTID='123'" + starter + "update");
   assert.equal(maintenanceCommand(pihole, "sichern", "123", "pbs-1"),
     "NS_CTID='123' NS_BACKUP_STORAGE='pbs-1'" + starter + "sichern");

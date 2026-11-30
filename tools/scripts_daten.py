@@ -10,10 +10,15 @@ APP_FELDER = {
     "minecraft": {"NS_MINECRAFT_EULA"},
     "qbittorrent": {"NS_QBITTORRENT_WEBUI_PORT"},
 }
+HILFELINKS = {("minecraft", "NS_MINECRAFT_EULA"): "https://www.minecraft.net/eula"}
+ABGELEITET = {"release_commit", "trockenlauf", "befehl", "ct", "stand", "test_stand", "ansehen",
+               "verlauf", "anforderungen_de", "anforderungen_en", "download_sha256"}
 
 
 def generator_felder(eintrag):
     sid = eintrag["id"]
+    if set(eintrag) & ABGELEITET:
+        raise ValueError(f"{sid}: Katalog enthält abgeleitete Ausgabefelder.")
     felder = eintrag.get("generator_felder", [])
     if not isinstance(felder, list) or any(not isinstance(feld, dict) for feld in felder):
         raise ValueError(f"{sid}: generator_felder muss eine Liste von Feldern sein.")
@@ -21,6 +26,12 @@ def generator_felder(eintrag):
     if (any(not isinstance(name, str) or name not in APP_FELDER.get(sid, ()) for name in namen)
             or len(namen) != len(set(namen))):
         raise ValueError(f"{sid}: Unbekannte oder doppelte NS_-Variable im Generator.")
+    for feld in felder:
+        if {"name_de", "name_en"} & feld.keys():
+            raise ValueError(f"{sid}: Generator-Variablennamen sind sprachunabhängig.")
+        for key in ("url", "url_de", "url_en"):
+            if key in feld and (not isinstance(feld[key], str) or feld[key] != HILFELINKS.get((sid, feld["name"]))):
+                raise ValueError(f"{sid}: Unzulässiger Generator-Hilfelink.")
 
 
 def validiere(entries):

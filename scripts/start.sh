@@ -4,8 +4,10 @@ umask 077
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 export LC_ALL=C
 
-public_key='NODVARD_SCRIPTS_PUB'
-minimum_release=1
+public_key='-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAf7Qlh+Dseja7mv2hr0KNZN7YP9BUet5L+Y6V+wH9tWM=
+-----END PUBLIC KEY-----'
+policy=/etc/nodvard-scripts/minimum-release
 state=/var/lib/nodvard-scripts
 origin=https://raw.githubusercontent.com/Nodvard/Nodvard.com
 
@@ -20,6 +22,15 @@ case $action in install|installieren) action=install ;; update|sichern|entfernen
 [[ ${NS_RELEASE_COMMIT:-} =~ ^[a-f0-9]{40}$ ]] || fail 'Ein vollständiger Release-Commit ist erforderlich.'
 [[ ${NS_DRY_RUN:-0} =~ ^[01]$ ]] || fail 'NS_DRY_RUN muss 0 oder 1 sein.'
 [[ $EUID == 0 ]] || fail 'Der Starter benötigt eine Root-Shell.'
+[[ -f $policy && ! -L $policy && ! -L ${policy%/*} ]] \
+  || fail 'Der unabhängig verteilte Release-Mindeststand fehlt.'
+for path in "${policy%/*}" "$policy"; do
+  read -r owner mode < <(stat -c '%u %a' -- "$path")
+  [[ $owner == 0 && $mode =~ ^[0-7]{3,4}$ ]] && (( !(8#$mode & 022) )) \
+    || fail 'Unsichere Datei für den Release-Mindeststand.'
+done
+minimum_release=$(< "$policy")
+[[ $minimum_release =~ ^[1-9][0-9]{0,8}$ ]] || fail 'Ungültiger Release-Mindeststand.'
 
 tmp=$(mktemp -d /tmp/nodvard-start.XXXXXXXX) || fail 'Temporäres Verzeichnis konnte nicht angelegt werden.'
 cleanup() { rm -rf -- "$tmp"; }
@@ -46,7 +57,7 @@ key_der=$(openssl pkey -pubin -in public.pem -outform DER 2>/dev/null | od -An -
   openssl pkeyutl -verify -pubin -inkey public.pem -rawin -in manifest.json -sigfile manifest.sig >/dev/null 2>&1 \
   || fail 'Die Ed25519-Signatur fehlt oder ist ungültig.'
 
-python3 -I - "$id" "$action" "$minimum_release" > selected <<'PY' || exit 1
+python3 -I -X utf8 - "$id" "$action" "$minimum_release" > selected <<'PY' || exit 1
 import json
 import re
 import sys
@@ -63,10 +74,15 @@ try:
     data = json.loads(Path('manifest.json').read_bytes(), object_pairs_hook=unique)
     sid, action, minimum = sys.argv[1:]
     release = data['release']
+    issued = data['issued']
     expires = data['expires']
-    if data['schema'] != 1 or type(release) is not int or not int(minimum) <= release <= 999999999:
+    if data['schema'] != 2 or type(release) is not int or not int(minimum) <= release <= 999999999:
         raise ValueError('Ungültige oder zu alte Release-Nummer.')
-    if type(expires) is not int or expires <= time.time():
+    now = time.time()
+    if (type(issued) is not int or type(expires) is not int or issued <= 0
+            or issued > now + 86400 or not 0 < expires - issued <= 30 * 86400):
+        raise ValueError('Ungültiger Freigabezeitraum.')
+    if expires <= now:
         raise ValueError('Die Freigabe ist abgelaufen.')
     entry = data['entries'][sid]
     kind = entry['kind']
@@ -76,6 +92,12 @@ try:
     library = data['lxc_sha256']
     if any(not re.fullmatch(r'[0-9a-f]{64}', value) for value in (artifact, library)):
         raise ValueError('Ungültige Prüfsumme im Manifest.')
+    if kind == 'compose':
+        images = set(entry['images'].values())
+        if not images or any(not re.fullmatch(r'[a-z0-9][a-z0-9._/-]*:[A-Za-z0-9_.-]+@sha256:[a-f0-9]{64}', pin)
+                             for pin in images):
+            raise ValueError('Ungültiges Compose-Image-Inventar im Manifest.')
+        Path('images').write_bytes(('\n'.join(sorted(images)) + '\n').encode('ascii'))
     sys.stdout.buffer.write(f'{release} {expires} {kind} {artifact} {library}\n'.encode('ascii'))
 except KeyError:
     sys.exit('Nodvard Scripts: Kein freigegebener Eintrag oder unvollständiges Manifest.')
@@ -137,7 +159,12 @@ case $kind in
     fi
     mkdir -p -- "$project"
     [[ ! -L $project ]] || fail 'Ungültiges Compose-Projektverzeichnis.'
-    unset COMPOSE_FILE COMPOSE_ENV_FILES COMPOSE_PROFILES
-    docker compose --env-file /dev/null --project-name "$id" --project-directory "$project" -f "$tmp/compose.yml" up -d
+    compose() {
+      env -i PATH="$PATH" HOME=/root docker compose --env-file /dev/null --project-name "$id" \
+        --project-directory "$project" -f "$tmp/compose.yml" "$@"
+    }
+    compose config --images | sort -u > actual-images || fail 'Die Compose-Konfiguration ist ungültig.'
+    cmp -s images actual-images || fail 'Die effektiven Images entsprechen nicht dem Release.'
+    compose up -d
     ;;
 esac

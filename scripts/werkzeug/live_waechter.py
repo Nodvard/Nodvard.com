@@ -6,11 +6,10 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import time
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request
 
-from einreichung_pruefen import eindeutig
+from freigabe_format import manifest_lesen
 from katalog_daten import WURZEL, sha256
 from manifest_daten import MANIFEST, SIGNATUR
 from versionen_pruefen import OPENER
@@ -78,9 +77,7 @@ def pruefen(wurzel, stand, schluessel=None, abruf=laden):
     signatur_pruefen(manifest, signatur, schluessel.read_bytes())
     if manifest != git(wurzel, "show", f"{release}:{MANIFEST.as_posix()}"):
         probleme.append("Ausgeliefertes Manifest weicht von der freigegebenen Datei ab.")
-    daten = json.loads(manifest, object_pairs_hook=eindeutig)
-    if daten["expires"] <= time.time():
-        probleme.append("Das ausgelieferte Release ist abgelaufen.")
+    daten = manifest_lesen(manifest)
     datei_hashes = {"scripts/lib/lxc.sh": daten["lxc_sha256"]}
     for sid, entry in daten["entries"].items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", sid):

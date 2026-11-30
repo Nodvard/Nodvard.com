@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=starter1" defer></script>
-<script src="/assets/scripts.js?v=starter1" defer></script>
+<script src="/en/scripts/index-data.js?v=bc0f272f4b84" defer></script>
+<script src="/assets/scripts.js?v=b78eb86c5bd6" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -100,68 +100,41 @@
         <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>amd64 tested</li><li>1 core, 1 GiB RAM, 10 GiB disk</li><li>HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
-        <p role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
-        <details class="scripts-requirements">
-          <summary>Without the starter (advanced)</summary>
-          <p>Compare the checksum against an independently obtained copy before running the download. Check the release signature and expiry separately.</p>
-        <ol class="scripts-install-steps" role="list">
-          <li><h3>Download</h3>
-            <div class="cmd">
-      <div class="cmd-head"><span>Download the file</span><span class="sr" role="status"></span>
+        <p role="status">Starter not yet approved for this entry.</p>
+        <details class="scripts-requirements"><summary>Without the starter (advanced)</summary><p>Downloads point to a fixed Git commit. SHA-256 compares the file with the value displayed here.</p><p>Archived file from the documented real test.</p><div class="cmd">
+      <div class="cmd-head"><span>Download and check SHA-256</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Download the file" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-download">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-download">curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o nginx-proxy-manager.sh &#x27;https://nodvard.com/scripts/ct/nginx-proxy-manager.sh?sha256=30711c18f0d3a6f9b9a840eeaf4259639022aec71e8ec9ed7fdf60eacc99f20e&#x27;</code></pre>
-    </div></li>
-          <li><h3>Review and verify</h3>
-            <div class="cmd">
-      <div class="cmd-head"><span>Read the downloaded file</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-review">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-review">less nginx-proxy-manager.sh</code></pre>
+        <button type="button" aria-label="Copy – Download and check SHA-256" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-download">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-download">(umask 077
+  ordner=$(mktemp -d) &amp;&amp; cd -- &quot;$ordner&quot; &amp;&amp;
+  curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o nginx-proxy-manager.sh -- https://raw.githubusercontent.com/Nodvard/Nodvard.com/e7fc990bc5407ac05319e4cafa36c346026eb17e/scripts/ct/nginx-proxy-manager.sh &amp;&amp;
+  printf &#x27;%s\n&#x27; &#x27;94d73927f7f05af12e648f65532fac6d5e469cb6b8b4ea9d9296bf2119647a33  nginx-proxy-manager.sh&#x27; | sha256sum --check --strict &amp;&amp;
+  printf &quot;%s\n&quot; &quot;$ordner&quot;
+)</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>Check SHA-256</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>Checksum from this page</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Check SHA-256" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-verify">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-verify">printf &#x27;%s\n&#x27; &#x27;30711c18f0d3a6f9b9a840eeaf4259639022aec71e8ec9ed7fdf60eacc99f20e  nginx-proxy-manager.sh&#x27; | sha256sum --check --strict</code></pre>
-    </div>
-            <div class="cmd">
-      <div class="cmd-head"><span>Expected SHA-256</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Expected SHA-256" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-sha">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-sha">30711c18f0d3a6f9b9a840eeaf4259639022aec71e8ec9ed7fdf60eacc99f20e</code></pre>
-    </div></li>
-          <li><h3>Preview</h3><div class="cmd">
-      <div class="cmd-head"><span>Show planned changes</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Show planned changes" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-dry">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-dry">NS_DRY_RUN=1 bash nginx-proxy-manager.sh</code></pre>
-    </div></li>
-          <li><h3>Start</h3><div class="cmd">
-      <div class="cmd-head"><span>Start installation</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
-        <button type="button" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-start">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-start">bash nginx-proxy-manager.sh</code></pre>
-    </div></li>
-        </ol>
-        </details>
+        <button type="button" aria-label="Copy – Checksum from this page" data-done="Copied" hidden data-copy="cmd-nginx-proxy-manager-sha">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-nginx-proxy-manager-sha">94d73927f7f05af12e648f65532fac6d5e469cb6b8b4ea9d9296bf2119647a33</code></pre>
+    </div></details>
       </section>
       <section class="scripts-detail-panel" id="update" data-detail-action>
         <header class="scripts-install-head"><h2>Update</h2>
           <a class="scripts-action" href="generator.html?skript=nginx-proxy-manager&amp;aktion=update">Open in generator</a></header>
-        <p>Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
-        <p>Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+        <p>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
+        <p>Starter not yet approved for this entry.</p>
       </section>
       <section class="scripts-detail-panel" id="sichern" data-detail-action>
         <header class="scripts-install-head"><h2>Back up</h2>
           <a class="scripts-action" href="generator.html?skript=nginx-proxy-manager&amp;aktion=sichern">Open in generator</a></header>
         <p>Uses vzdump to back up the CT to the selected Proxmox storage.</p>
-        <p>Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+        <p>Starter not yet approved for this entry.</p>
       </section>
       <section class="scripts-detail-panel" id="entfernen" data-detail-action>
         <header class="scripts-install-head"><h2>Remove</h2>
           <a class="scripts-action" href="generator.html?skript=nginx-proxy-manager&amp;aktion=entfernen">Open in generator</a></header>
         <p>Stops and deletes the CT after you type its ID in the terminal.</p>
-        <p>Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+        <p>Starter not yet approved for this entry.</p>
       </section>
 
       <section class="scripts-detail-panel scripts-outcome">
@@ -171,7 +144,7 @@
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Latest version from the project</dt><dd><a href="https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.17.1">v2.17.1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Website</dt><dd><a href="https://nginxproxymanager.com/">nginxproxymanager.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://nginxproxymanager.com/guide/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/NginxProxyManager/nginx-proxy-manager">NginxProxyManager/nginx-proxy-manager <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="34.9k GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 34.9k</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/proxy.html">Proxy</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://nodvard.com/scripts/ct/nginx-proxy-manager.sh?sha256=30711c18f0d3a6f9b9a840eeaf4259639022aec71e8ec9ed7fdf60eacc99f20e">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Checksum</dt><dd><code class="scripts-checksum">30711c18f0d3a6f9b9a840eeaf4259639022aec71e8ec9ed7fdf60eacc99f20e</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/proxy.html">Proxy</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/e7fc990bc5407ac05319e4cafa36c346026eb17e/scripts/ct/nginx-proxy-manager.sh">View script <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">ee636fddef4e7b1eea77c7f1307603a4badc893d62949cff8d76612e6b9b22b3</code></dd></div></dl></section>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h3><dl class="script-facts"><div><dt>Ports</dt><dd>HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div><div><dt>CPU cores</dt><dd>1</dd></div><div><dt>RAM</dt><dd>1024 MiB</dd></div><div><dt>Disk</dt><dd>10 GiB</dd></div></dl></section>
       <section><h3>Recent real tests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Passed</strong> <code>2.17.1</code> <time datetime="2026-11-29">29 November 2026</time></li></ul></section>
       <details class="scripts-requirements"><summary>How the script works</summary>    <h2>How the script works</h2>
@@ -192,8 +165,8 @@
 
       <section class="scripts-detail-panel scripts-changes" id="changes">
         <h2>Script revision</h2>
-        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div></dl>
-        <h3>Script history</h3><ol class="scripts-changelog"><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Messwerte und Bilder aus dem Echttest, Aktualisieren, Sichern und Entfernen, Änderungs- und Testverlauf <a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Grundskript und acht App-Installer (noch nicht im Katalog sichtbar) <a href="https://github.com/Nodvard/Nodvard.com/commit/6b3b6a7ee50348e0799e109a0f960c3d9755b2b2"><code>6b3b6a7ee503</code></a></li></ol>
+        <dl class="script-facts"><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Download commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/e7fc990bc5407ac05319e4cafa36c346026eb17e">e7fc990bc540 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl>
+        <h3>Script history</h3><ol class="scripts-changelog"><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li><li><time datetime="2026-11-29">29 November 2026</time> Nodvard Scripts: Grundskript und acht App-Installer (noch nicht im Katalog sichtbar) <a href="https://github.com/Nodvard/Nodvard.com/commit/6b3b6a7ee50348e0799e109a0f960c3d9755b2b2"><code>6b3b6a7ee503</code></a></li></ol>
       </section>
       <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="traefik.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">TR</span><img src="/assets/scripts/logos/traefik.svg" width="28" height="28" alt=""></span><span><strong>Traefik</strong><small>Proxmox LXC</small></span></a></li></ul></section>
     </div>

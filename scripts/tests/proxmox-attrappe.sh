@@ -23,14 +23,22 @@ case "$command" in
   flock) [[ $1 == -n && $2 =~ ^[0-9]+$ ]] ;;
   vzdump) [[ "$*" == '123 --storage backup-test' ]] ;;
   docker)
+    printf 'docker %s\n' "$*" >> "$NS_TEST_LOG"
     [[ $1 == compose && $2 == --env-file && $4 == --project-directory && $5 == "$PWD" ]] || exit 90
     shift 5
     set -- compose "$@"
     [[ $1 == compose && $2 == -f ]] || exit 90
     case "$4" in
+      config)
+        [[ $3 == .nodvard-compose.*.yml && $5 == --images ]] || exit 90
+        if [[ $NS_TEST_WARTUNG == digest_fehler ]]; then
+          printf 'anderes-image\n'
+        else
+          sed -n 's/^    image: //p' "$3"
+        fi
+        ;;
       pull)
         [[ $3 == .nodvard-compose.*.yml ]] || exit 90
-        grep -Fq 'image: pihole/pihole:2026.11.0' "$3" || exit 90
         [[ ${NS_TEST_WARTUNG:-} != pull_fehler ]]
         ;;
       up) [[ "$*" == 'compose -f compose.yml up -d --wait --wait-timeout 180' ]] ;;
@@ -119,6 +127,8 @@ case "$command" in
             if [[ $5 == -c && $7 == nodvard-wartung ]]; then
               printf 'gast %s\n' "${10}" >> "$NS_TEST_LOG"
               code=${6//'cd "/opt/$1"'/'cd "$NS_TEST_TMP/opt/$1"'}
+              # Die Docker-Attrappe benötigt die Testvariablen.
+              code=${code//'env -i PATH="$PATH" HOME=/root docker compose'/'docker compose'}
               exec bash -c "$code" "${@:7}"
             fi
             [[ "$5" == -c && "$7" == nodvard-install ]] || exit 90

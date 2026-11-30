@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=starter1" defer></script>
-<script src="/assets/scripts.js?v=starter1" defer></script>
+<script src="/scripts/index-data.js?v=a1cb678c6731" defer></script>
+<script src="/assets/scripts.js?v=b78eb86c5bd6" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -100,55 +100,29 @@
         <p>Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.</p>
         <ul class="scripts-install-requirements" aria-label="Voraussetzungen"><li>Auf dem Docker-Host in einer Shell mit Zugriff auf Docker Compose ausführen</li><li>x86-64 / ARM64</li><li>Web 8080 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Docker mit Docker Compose</li><li>Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)</li><li>Port 8080 frei</li></ul></details>
-        <p role="status">Signierter Start nicht verfügbar. Für diesen Eintrag fehlt ein Release mit gültiger Signatur und freigegebenem Schlüssel.</p>
-        <details class="scripts-requirements">
-          <summary>Ohne Starter (Fortgeschrittene)</summary>
-          <p>Vergleiche die Prüfsumme vor der Ausführung mit einer separat bezogenen Kopie. Prüfe Freigabesignatur und Ablaufzeit separat.</p>
-        <ol class="scripts-install-steps" role="list">
-          <li><h3>Herunterladen</h3>
-            <div class="cmd">
-      <div class="cmd-head"><span>Ordner anlegen und öffnen</span><span class="sr" role="status"></span>
+        <p role="status">Starter für diesen Eintrag noch nicht freigegeben.</p>
+        <details class="scripts-requirements"><summary>Ohne Starter (Fortgeschrittene)</summary><p>Downloads verweisen auf einen festen Git-Commit. SHA-256 vergleicht die Datei mit dem hier angezeigten Wert.</p><div class="cmd">
+      <div class="cmd-head"><span>Herunterladen und SHA-256 prüfen</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – Ordner anlegen und öffnen" data-done="Kopiert" hidden data-copy="cmd-deck-compose-prepare">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-compose-prepare">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck</code></pre>
+        <button type="button" aria-label="Kopieren – Herunterladen und SHA-256 prüfen" data-done="Kopiert" hidden data-copy="cmd-deck-compose-download">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-deck-compose-download">(umask 077
+  ordner=$(mktemp -d) &amp;&amp; cd -- &quot;$ordner&quot; &amp;&amp;
+  curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o compose.yml -- https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml &amp;&amp;
+  printf &#x27;%s\n&#x27; &#x27;b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8  compose.yml&#x27; | sha256sum --check --strict &amp;&amp;
+  printf &quot;%s\n&quot; &quot;$ordner&quot;
+)</code></pre>
+    </div><p>Öffne für die Compose-Vorschau zuerst das ausgegebene Download-Verzeichnis.</p><div class="cmd">
+      <div class="cmd-head"><span>Compose-Vorschau</span><span class="sr" role="status"></span>
+        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
+        <button type="button" aria-label="Kopieren – Compose-Vorschau" data-done="Kopiert" hidden data-copy="cmd-deck-compose-preview">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-deck-compose-preview">printf &#x27;%s\n&#x27; &#x27;b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8  compose.yml&#x27; | sha256sum --check --strict &amp;&amp;
+env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env -u COMPOSE_FILE -u COMPOSE_ENV_FILES -u COMPOSE_PROFILES docker compose --env-file /dev/null --project-directory &quot;$PWD&quot; -f &quot;$PWD/compose.yml&quot; config</code></pre>
     </div><div class="cmd">
-      <div class="cmd-head"><span>Datei herunterladen</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>Prüfsumme von dieser Seite</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – Datei herunterladen" data-done="Kopiert" hidden data-copy="cmd-deck-compose-download">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-compose-download">curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --tlsv1.2 -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml</code></pre>
-    </div></li>
-          <li><h3>Datei lesen und prüfen</h3>
-            <div class="cmd">
-      <div class="cmd-head"><span>Heruntergeladene Datei lesen</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – Heruntergeladene Datei lesen" data-done="Kopiert" hidden data-copy="cmd-deck-compose-review">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-compose-review">less compose.yml</code></pre>
-    </div><div class="cmd">
-      <div class="cmd-head"><span>SHA-256 prüfen</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – SHA-256 prüfen" data-done="Kopiert" hidden data-copy="cmd-deck-compose-verify">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-compose-verify">printf &#x27;%s\n&#x27; &#x27;b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8  compose.yml&#x27; | sha256sum --check --strict</code></pre>
-    </div>
-            <div class="cmd">
-      <div class="cmd-head"><span>Erwartete SHA-256-Prüfsumme</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – Erwartete SHA-256-Prüfsumme" data-done="Kopiert" hidden data-copy="cmd-deck-compose-sha">Kopieren</button></div>
+        <button type="button" aria-label="Kopieren – Prüfsumme von dieser Seite" data-done="Kopiert" hidden data-copy="cmd-deck-compose-sha">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-deck-compose-sha">b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></pre>
-    </div></li>
-          <li><h3>Vorschau ausführen</h3><div class="cmd">
-      <div class="cmd-head"><span>Compose-Konfiguration anzeigen</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – Compose-Konfiguration anzeigen" data-done="Kopiert" hidden data-copy="cmd-deck-compose-preview">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-compose-preview">env -u COMPOSE_FILE -u COMPOSE_ENV_FILES docker compose --project-directory &quot;$PWD&quot; -f &quot;$PWD/compose.yml&quot; config</code></pre>
-    </div></li>
-          <li><h3>Starten</h3><div class="cmd">
-      <div class="cmd-head"><span>Installation starten</span><span class="sr" role="status"></span>
-        <button type="button" data-wrap aria-pressed="false" data-collapse="Ohne Umbruch" hidden>Ganz anzeigen</button>
-        <button type="button" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-deck-compose-start">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-deck-compose-start">env -u COMPOSE_FILE -u COMPOSE_ENV_FILES docker compose --project-directory &quot;$PWD&quot; -f &quot;$PWD/compose.yml&quot; up -d</code></pre>
-    </div></li>
-        </ol>
-        </details>
+    </div></details>
       </section>
 
 
@@ -159,7 +133,7 @@
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Neueste Version laut Projekt</dt><dd><a href="https://github.com/Nodvard/deck/blob/main/CHANGELOG.md">0.15.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Lizenz</dt><dd>PolyForm-Noncommercial-1.0.0</dd></div><div><dt>Webseite</dt><dd><a href="https://nodvard.com/">nodvard.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Doku</dt><dd><a href="https://nodvard.com/loslegen.html">Öffnen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellcode</dt><dd><a href="https://github.com/nodvard/deck">nodvard/deck <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="19 GitHub Sterne"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 19</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h3><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/nodvard.html">Nodvard</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">Compose-Datei ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Prüfsumme</dt><dd><code class="scripts-checksum">b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h3><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/nodvard.html">Nodvard</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">Compose-Datei ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Aktueller SHA-256-Wert</dt><dd><code class="scripts-checksum">b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8</code></dd></div></dl></section>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Vorgaben</h3><dl class="script-facts"><div><dt>Ports</dt><dd>Web 8080 (TCP)</dd></div><div><dt>System</dt><dd>Docker-Host</dd></div><div><dt>Architektur</dt><dd>x86-64 / ARM64</dd></div><div><dt>CPU-Kerne</dt><dd>None</dd></div><div><dt>RAM</dt><dd>—</dd></div><div><dt>Platte</dt><dd>—</dd></div></dl></section>
       <section><h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>latest</code> <time datetime="2026-11-29">29.11.2026</time></li></ul></section>
 

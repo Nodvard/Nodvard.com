@@ -5,8 +5,11 @@ import base64
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from freigabe_format import manifest_lesen
 
 ED25519 = bytes.fromhex("302a300506032b6570032100")
 
@@ -22,6 +25,7 @@ def signieren(manifest, schluessel, ausgabe):
     roh = manifest.read_bytes()
     if not 0 < len(roh) <= 1048576:
         raise ValueError("Manifestdatei leer oder zu groß.")
+    manifest_lesen(roh)
     with tempfile.TemporaryDirectory() as verzeichnis:
         work = Path(verzeichnis)
         quelle, pub, signatur = (work / name for name in ("manifest.json", "pub.pem", "manifest.sig"))
@@ -51,8 +55,8 @@ def main():
     args = parser.parse_args()
     try:
         signieren(args.manifest, args.schluessel, args.ausgabe or args.manifest.with_suffix(".json.sig"))
-    except (OSError, subprocess.CalledProcessError, ValueError):
-        parser.exit(1, "Fehler: Manifest konnte nicht mit Ed25519 signiert werden.\n")
+    except (OSError, subprocess.CalledProcessError, TypeError, ValueError) as fehler:
+        parser.exit(1, f"Fehler: Manifest konnte nicht mit Ed25519 signiert werden. {fehler}\n")
 
 
 if __name__ == "__main__":

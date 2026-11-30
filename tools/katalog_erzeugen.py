@@ -16,10 +16,11 @@ from urllib.parse import urlencode, urlsplit
 from app_daten_holen import aktualisieren as app_daten_holen, read_json
 from logos_holen import aktualisieren as logos_holen
 from scripts_daten import generator_felder, rss, validiere
-from scripts_freigabe import freigaben
+from scripts_freigabe import COMMIT, freigaben
 from scripts_einreichen import einreichen
 
 R = pathlib.Path(".").resolve()
+GIT_WURZEL = None
 BASE = "https://nodvard.com/"
 SCRIPT_REPO = "https://github.com/Nodvard/Nodvard.com/commit/"
 AKTIONEN = {
@@ -29,8 +30,8 @@ AKTIONEN = {
     "entfernen": ("Entfernen", "Remove"),
 }
 WARTUNG = {
-    "update": ("Aktualisiert die Image-Tags aus diesem Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.",
-               "Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first."),
+    "update": ("Erneuert die Compose-Datei aus dem freigegebenen Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.",
+               "Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first."),
     "sichern": ("Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher.",
                 "Uses vzdump to back up the CT to the selected Proxmox storage."),
     "entfernen": ("Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.",
@@ -146,47 +147,56 @@ def bereichsnav(en, abschnitt, alt_pfad):
 
 
 CURL = "curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2"
-COMPOSE = 'env -u COMPOSE_FILE -u COMPOSE_ENV_FILES docker compose --project-directory "$PWD" -f "$PWD/compose.yml"'
-EXTERN = re.compile(
-    r"https://raw\.githubusercontent\.com/nodvard/(?:deck|dock)/[0-9a-f]{40}/"
-    r"(?:deploy/install-proxmox-lxc\.sh|deploy/compose\.standalone\.yml|compose\.yml)"
-)
+COMPOSE = ('env -u COMPOSE_FILE -u COMPOSE_ENV_FILES -u COMPOSE_PROFILES docker compose '
+           '--env-file /dev/null --project-directory "$PWD" -f "$PWD/compose.yml"')
+COMPOSE_SAUBER = 'env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin '
+EXTERN = {
+    "deck-lxc": ("deck", "deploy/install-proxmox-lxc.sh"),
+    "deck-compose": ("deck", "deploy/compose.standalone.yml"),
+    "dock-compose": ("dock", "compose.yml"),
+}
 
 
 def starter_befehl(e, action="", trocken=False):
     commit = e.get("release_commit")
     if not commit:
         return ""
-    optionen = "NS_DRY_RUN=1 " if trocken else ""
-    return f"{optionen}NS_RELEASE_COMMIT={commit} bash start.sh {e['id']}" + (f" {action}" if action else "")
+    sid = e["id"]
+    if not COMMIT.fullmatch(commit) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", sid):
+        raise ValueError("Ungültige Release-ID oder ungültiger Release-Commit.")
+    if action and action not in AKTIONEN:
+        raise ValueError("Ungültige Starter-Aktion.")
+    argumente = [f"NS_RELEASE_COMMIT={shlex.quote(commit)}", "bash", "./start.sh", shlex.quote(sid)]
+    if action:
+        argumente.append(shlex.quote(action))
+    if trocken:
+        argumente.insert(0, "NS_DRY_RUN=1")
+    return " ".join(argumente)
 
 
 def starter_hinweis(en):
-    return ("Save start.sh from the independently approved source in the current directory. "
+    return ("Get start.sh and the minimum release number from the independently approved source. "
+            "Save start.sh in the current directory and configure the minimum release number on the host. "
             "Run these commands as root on the target host." if en else
-            "Speichere start.sh aus der separat freigegebenen Quelle im aktuellen Verzeichnis. "
+            "Beziehe start.sh und die Mindest-Release-Nummer aus der unabhängig freigegebenen Quelle. "
+            "Speichere start.sh im aktuellen Verzeichnis und hinterlege die Mindestnummer auf dem Zielhost. "
             "Führe diese Befehle als root auf dem Zielhost aus.")
 
 
 def freigabe_fehlt(en):
-    return ("Signed start unavailable. A release with a valid signature and an approved key is required "
-            "for this entry." if en else
-            "Signierter Start nicht verfügbar. Für diesen Eintrag fehlt ein Release mit gültiger Signatur "
-            "und freigegebenem Schlüssel.")
+    return ("Starter not yet approved for this entry." if en else
+            "Starter für diesen Eintrag noch nicht freigegeben.")
 
 
 # Befehle und Anforderungen der Nodvard-Einträge, die nicht über scripts/ct/ laufen
 SONDER = {
     "deck-lxc": dict(
-        befehl=[CURL + " -o install-deck-lxc.sh {skript}", "less install-deck-lxc.sh", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
         anforderungen_de=["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens", "Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt"],
         anforderungen_en=["Proxmox VE, as root in the shell of the node", "Internet access of the node", "Architecture: that of the node, the Debian template is chosen to match"]),
     "deck-compose": dict(
-        befehl=["mkdir -p ~/nodvard-deck && cd ~/nodvard-deck", CURL + " -o compose.yml {skript}", "less compose.yml", COMPOSE + " up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64 (Raspberry Pi 4 or 5 with a 64-bit system)", "Port 8080 free"]),
     "dock-compose": dict(
-        befehl=["mkdir -p ~/nodvard-dock && cd ~/nodvard-dock", CURL + " -o compose.yml {skript}", "less compose.yml", COMPOSE + " up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64", "Port 8080 free"]),
 }
@@ -194,19 +204,19 @@ SONDER = {
 
 def git(*args):
     try:
-        result = subprocess.run(["git", *args], cwd=R, capture_output=True, timeout=10)
+        result = subprocess.run(["git", *args], cwd=GIT_WURZEL or R, capture_output=True, timeout=10)
     except (OSError, subprocess.TimeoutExpired):
         return b""
     return result.stdout if result.returncode == 0 else b""
 
 
-def skript_verlauf(pfad):
-    history = git("log", "-n", "12", "--format=%H%x09%as%x09%s", "--", pfad).decode("utf-8", errors="replace")
+def skript_verlauf(pfad, commit):
+    history = git("log", "-n", "12", "--format=%H%x09%as%x09%s", commit, "--", pfad).decode("utf-8", errors="replace")
     return [line.split("\t", 2) for line in history.splitlines() if line.count("\t") >= 2]
 
 
 def vervollstaendigen(e):
-    """Ergänzt Befehl, Anforderungen und Trockenlauf je nach Art des Eintrags."""
+    """Ergänzt Herkunft und Anforderungen je nach Art des Eintrags."""
     sid = e["id"]
     e.setdefault("typ", "docker" if sid.endswith("-compose") else "lxc")
     e.setdefault("herkunft", "nodvard")  # Community-Einträge setzen herkunft ausdrücklich
@@ -214,27 +224,33 @@ def vervollstaendigen(e):
     if not e["geaendert"]:
         raise ValueError(f"{sid}: Ein veröffentlichter Eintrag braucht ein Änderungsdatum.")
     sk = e.get("skript", "")
-    if sk != f"/scripts/ct/{sid}.sh" and (sid not in SONDER or not EXTERN.fullmatch(sk)):
+    extern = EXTERN.get(sid)
+    if sk != f"/scripts/ct/{sid}.sh" and (not extern or not re.fullmatch(
+        rf"https://raw\.githubusercontent\.com/nodvard/{extern[0]}/[0-9a-f]{{40}}/{re.escape(extern[1])}", sk
+    )):
         raise ValueError(f"{sid}: Ungültige Installationsquelle.")
+    if e["typ"] != ("docker" if extern and sid.endswith("-compose") else "lxc"):
+        raise ValueError(f"{sid}: Installationsart passt nicht zur Quelle.")
     if sk.startswith("/scripts/ct/"):
         e["ct"] = True
-        e["verlauf"] = skript_verlauf(sk.lstrip("/"))
-        kandidaten = [e["verlauf"][0][0]] if e["verlauf"] else []
-        kandidaten.append(e["commit"])
-        stand = next((k for k in dict.fromkeys(kandidaten)
-                      if re.fullmatch(r"[0-9a-f]{40}", k)
-                      and hashlib.sha256(git("show", f"{k}:{sk.lstrip('/')}")).hexdigest() == e["sha256"]), None)
-        e["stand"] = SCRIPT_REPO + stand if stand else None
+        pfad = sk.lstrip("/")
+        commit = e["commit"]
+        if not COMMIT.fullmatch(commit):
+            raise ValueError(f"{sid}: Ungültiger Installations-Commit.")
+        e["verlauf"] = skript_verlauf(pfad, commit)
+        stand = commit if hashlib.sha256(git("show", f"{commit}:{pfad}")).hexdigest() == e["sha256"] else None
+        e["download_sha256"] = e["sha256"]
         if nachweis := e.get("echttest_stand"):
             commit, checksum = nachweis["commit"], nachweis["sha256"]
-            if (not re.fullmatch(r"[a-f0-9]{40}", commit) or not re.fullmatch(r"[a-f0-9]{64}", checksum)
-                    or hashlib.sha256(git("show", f"{commit}:{sk.lstrip('/')}")).hexdigest() != checksum):
+            if (not COMMIT.fullmatch(commit) or not re.fullmatch(r"[a-f0-9]{64}", checksum)
+                    or hashlib.sha256(git("show", f"{commit}:{pfad}")).hexdigest() != checksum):
                 raise ValueError(f"{sid}: Echttest-Stand passt nicht zur Prüfsumme.")
             e["test_stand"] = SCRIPT_REPO + commit
-        e["ansehen"] = (f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{stand}{sk}" if stand
-                        else BASE.rstrip("/") + sk + "?sha256=" + e["sha256"])
-        e["befehl"] = [f"{CURL} -o {sid}.sh {shlex.quote(e['ansehen'])}", f"less {sid}.sh", f"bash {sid}.sh"]
-        e["trockenlauf"] = "NS_DRY_RUN=1"
+            if not stand:
+                stand = commit
+                e["download_sha256"] = checksum
+        e["stand"] = SCRIPT_REPO + stand if stand else None
+        e["ansehen"] = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{stand}{sk}" if stand else ""
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
                                  "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration"]
         e["anforderungen_en"] = ["Proxmox VE, as root in the shell of the node", "Internet access of the node",
@@ -247,12 +263,10 @@ def vervollstaendigen(e):
     else:
         so = SONDER[sid]
         e["ansehen"] = sk
+        e["download_sha256"] = e["sha256"]
         _, _, _, owner, repo, commit, _ = sk.split("/", 6)
         e["stand"] = f"https://github.com/{owner}/{repo}/commit/{commit}"
-        e["befehl"] = [z.replace("{skript}", sk) for z in so["befehl"]]
         e["anforderungen_de"], e["anforderungen_en"] = so["anforderungen_de"], so["anforderungen_en"]
-        if "trockenlauf" in so:
-            e["trockenlauf"] = so["trockenlauf"]
     return e
 
 
@@ -327,10 +341,12 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     s = re.sub(r'(href|src)="([^"]*)"', up, s)
     prefix = "/en/scripts/" if en else "/scripts/"
     feed_title = "New Nodvard Scripts" if en else "Neue Nodvard Scripts"
+    daten_version = hashlib.sha256((R / prefix.strip("/") / "index-data.js").read_bytes()).hexdigest()[:12]
+    skript_version = hashlib.sha256((R / "assets/scripts.js").read_bytes()).hexdigest()[:12]
     head = ('<script>document.documentElement.classList.add("scripts-js")</script>\n'
             f'<link rel="alternate" type="application/rss+xml" href="{prefix}neu.xml" title="{feed_title}">\n'
-            f'<script src="{prefix}index-data.js?v=starter1" defer></script>\n'
-            '<script src="/assets/scripts.js?v=starter1" defer></script>\n')
+            f'<script src="{prefix}index-data.js?v={daten_version}" defer></script>\n'
+            f'<script src="/assets/scripts.js?v={skript_version}" defer></script>\n')
     if abschnitt == "einreichen.html":
         head += '<script src="/assets/einreichen.js?v=ux3" defer></script>\n'
     s = s.replace("</head>", head + "</head>", 1)
@@ -479,10 +495,10 @@ def index_eintrag(e, en):
     if messung:
         ram = messung["ram_mib_leerlauf"]
         bereit = dauer(messung["sek_bis_bereit"])
-        compact = f"~{ram} MiB RAM · ready in {bereit}" if en else f"~{ram} MiB RAM · bereit in {bereit}"
+        compact = f"~{esc(ram)} MiB RAM · ready in {bereit}" if en else f"~{esc(ram)} MiB RAM · bereit in {bereit}"
         if ram * 2 <= v.get("memory", 0):
-            ram_hint = (f"Measured at idle: {ram} MiB. You can allocate less RAM and leave room for load." if en else
-                        f"Gemessen im Leerlauf: {ram} MiB. Du kannst weniger RAM geben und Reserve für Last einplanen.")
+            ram_hint = (f"Measured at idle: {esc(ram)} MiB. You can allocate less RAM and leave room for load." if en else
+                        f"Gemessen im Leerlauf: {esc(ram)} MiB. Du kannst weniger RAM geben und Reserve für Last einplanen.")
     if e.get("ct"):
         v = e["vorgaben"]
         defaults = {
@@ -496,8 +512,8 @@ def index_eintrag(e, en):
                 kindLabel=TYPEN[e["typ"]][en], categoryLabel=KATEGORIEN[kat][en],
                 logo=logo_pfad(sid), initials=logo_kuerzel(sid), added=e.get("hinzugefuegt", e["geaendert"]),
                 target=target(e, en), ports=ports, resource=resource, updated=e["geaendert"],
-                ram=f'{v["memory"]} MiB' if v.get("memory") else "",
-                disk=f'{v["disk"]} GiB' if v.get("disk") else "",
+                ram=f'{esc(v["memory"])} MiB' if v.get("memory") else "",
+                disk=f'{esc(v["disk"])} GiB' if v.get("disk") else "",
                 measurement=compact, ramHint=ram_hint,
                 tested=test, testDate=datum(test, en) if test else "",
                 testStatus=datum(test, en) if test else ("Untested" if en else "Ungetestet"),
@@ -764,7 +780,42 @@ def brotkrumen(en, items):
 
 
 def pruefbefehl(checksum, filename):
-    return f"printf '%s\\n' '{checksum}  {filename}' | sha256sum --check --strict"
+    if not re.fullmatch(r"[a-f0-9]{64}", checksum):
+        raise ValueError("Ungültige SHA-256-Prüfsumme.")
+    return f"printf '%s\\n' {shlex.quote(f'{checksum}  {filename}')} | sha256sum --check --strict"
+
+
+def ohne_starter(e, en, is_lxc):
+    sid, checksum = e["id"], e["download_sha256"]
+    titel = "Checksum from this page" if en else "Prüfsumme von dieser Seite"
+    if e["ansehen"]:
+        name = sid + ".sh" if is_lxc else "compose.yml"
+        download = (
+            '(umask 077\n'
+            '  ordner=$(mktemp -d) && cd -- "$ordner" &&\n'
+            f'  {CURL} -o {shlex.quote(name)} -- {shlex.quote(e["ansehen"])} &&\n'
+            f'  {pruefbefehl(checksum, name)} &&\n'
+            '  printf "%s\\n" "$ordner"\n)'
+        )
+        inhalt = command(sid, "download", "Download and check SHA-256" if en else "Herunterladen und SHA-256 prüfen",
+                         download, en)
+        if checksum != e["sha256"]:
+            inhalt = ("<p>Archived file from the documented real test.</p>" if en else
+                      "<p>Archivierte Datei vom dokumentierten Echttest.</p>") + inhalt
+        if not is_lxc:
+            vorschau = f'{pruefbefehl(checksum, name)} &&\n{COMPOSE_SAUBER}{COMPOSE} config'
+            hinweis = ("Open the printed download directory before previewing the Compose configuration." if en else
+                       "Öffne für die Compose-Vorschau zuerst das ausgegebene Download-Verzeichnis.")
+            inhalt += f"<p>{hinweis}</p>" + command(sid, "preview", "Preview Compose" if en else "Compose-Vorschau",
+                                                     vorschau, en)
+    else:
+        inhalt = ("<p>No published commit contains this checksum yet.</p>" if en else
+                  "<p>Für diese Prüfsumme liegt noch kein veröffentlichter Commit vor.</p>")
+    summary = "Without the starter (advanced)" if en else "Ohne Starter (Fortgeschrittene)"
+    hinweis = ("Downloads point to a fixed Git commit. SHA-256 compares the file with the value displayed here." if en else
+               "Downloads verweisen auf einen festen Git-Commit. SHA-256 vergleicht die Datei mit dem hier angezeigten Wert.")
+    checksum_html = command(sid, "sha", titel, checksum, en)
+    return f'<details class="scripts-requirements"><summary>{summary}</summary><p>{hinweis}</p>{inhalt}{checksum_html}</details>'
 
 
 def wartungsabschnitte(e, en):
@@ -797,11 +848,11 @@ def messung_html(e, en):
     if not messung:
         return ""
     ram, disk, bereit, reboot = (messung[k] for k in ("ram_mib_leerlauf", "platte_mib", "sek_bis_bereit", "sek_nach_neustart"))
-    rows = [("Idle RAM" if en else "RAM im Leerlauf", f"{ram} MiB"),
-            ("Disk used" if en else "Belegte Platte", f"{disk} MiB"),
+    rows = [("Idle RAM" if en else "RAM im Leerlauf", f"{esc(ram)} MiB"),
+            ("Disk used" if en else "Belegte Platte", f"{esc(disk)} MiB"),
             ("Time to ready" if en else "Zeit bis bereit", dauer(bereit)),
             ("After restart" if en else "Nach Neustart", dauer(reboot)),
-            ("Containers" if en else "Container", f'{messung["lxc_anzahl"]} LXC · {messung["container_anzahl"]} Docker')]
+            ("Containers" if en else "Container", f'{esc(messung["lxc_anzahl"])} LXC · {esc(messung["container_anzahl"])} Docker')]
     ram_hinweis = ("Idle RAM is memory in use excluding the file cache." if en else
                    "RAM im Leerlauf ist der belegte Arbeitsspeicher ohne Datei-Cache.")
     pve = esc(messung["test_proxmox"])
@@ -849,25 +900,11 @@ def detail(e, en, related, app_daten):
         where = "Run as root in the shell of the Proxmox node." if en else "Auf dem Proxmox-Knoten als root ausführen."
         changes = ("Creates an unprivileged Debian 13 container, installs Docker and starts the app in it."
                    if en else "Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.")
-        preparation = ""
-        download, read, start = e["befehl"]
-        teile = shlex.split(download)
-        filename = teile[teile.index("-o") + 1]
     else:
         where = ("Run on the Docker host in a shell with access to Docker Compose."
                  if en else "Auf dem Docker-Host in einer Shell mit Zugriff auf Docker Compose ausführen.")
         changes = ("Downloads a Compose file and starts the container with a persistent data volume."
                    if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
-        prepare, download, read, start = e["befehl"]
-        filename = "compose.yml"
-        preparation = command(sid, "prepare", "Create and open the folder" if en else "Ordner anlegen und öffnen", prepare, en)
-    review = command(sid, "review", "Read the downloaded file" if en else "Heruntergeladene Datei lesen", read, en)
-    verify = command(sid, "verify", "Check SHA-256" if en else "SHA-256 prüfen", pruefbefehl(e["sha256"], filename), en)
-    dry = ""
-    if e.get("trockenlauf"):
-        dry = command(sid, "dry", "Show planned changes" if en else "Geplante Änderungen anzeigen", e["trockenlauf"] + " " + start, en)
-    elif not is_lxc:
-        dry = command(sid, "preview", "Preview the Compose configuration" if en else "Compose-Konfiguration anzeigen", COMPOSE + " config", en)
     signed_start = starter_befehl(e)
     signed = (f"<p>{starter_hinweis(en)}</p>"
               + command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en)
@@ -984,8 +1021,10 @@ def detail(e, en, related, app_daten):
                     ("Origin" if en else "Herkunft", esc(HERKUNFT[e["herkunft"]][en])),
                     ("Added" if en else "Hinzugefügt", date_added),
                     ("Last updated" if en else "Zuletzt geändert", date_changed),
-                    ("File" if en else "Datei", external(e["ansehen"], file_label)),
-                    ("Checksum" if en else "Prüfsumme", f'<code class="scripts-checksum">{esc(e["sha256"])}</code>')]
+                    ("Current SHA-256" if en else "Aktueller SHA-256-Wert",
+                     f'<code class="scripts-checksum">{esc(e["sha256"])}</code>')]
+    if e["ansehen"]:
+        script_facts.insert(-1, ("File" if en else "Datei", external(e["ansehen"], file_label)))
     architecture = e.get("architektur") or ("x86-64 / ARM64" if e["typ"] == "docker" else
                                           ("Template for the node architecture" if en else "Vorlage passend zum Knoten"))
     install_requirements = [where.removesuffix(".")]
@@ -1015,8 +1054,8 @@ def detail(e, en, related, app_daten):
     defaults = [("Ports", esc(ports_text(e)) or "—"), ("System", esc(target(e, en))),
                 ("Architecture" if en else "Architektur", esc(architecture)),
                 ("CPU cores" if en else "CPU-Kerne", esc(v.get("cores", "—"))),
-                ("RAM", f'{v["memory"]} MiB' if v.get("memory") else "—"),
-                ("Disk" if en else "Platte", f'{v["disk"]} GiB' if v.get("disk") else "—")]
+                ("RAM", f'{esc(v["memory"])} MiB' if v.get("memory") else "—"),
+                ("Disk" if en else "Platte", f'{esc(v["disk"])} GiB' if v.get("disk") else "—")]
 
     issue_title = f"[Scripts] {name}"
     issue_body = (f"Script: {sid}\nGuide: {BASE}{'en/' if en else ''}scripts/{sid}.html\n\n"
@@ -1058,19 +1097,7 @@ def detail(e, en, related, app_daten):
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
         {signed}
-        <details class="scripts-requirements">
-          <summary>{'Without the starter (advanced)' if en else 'Ohne Starter (Fortgeschrittene)'}</summary>
-          <p>{'Compare the checksum against an independently obtained copy before running the download. Check the release signature and expiry separately.' if en else 'Vergleiche die Prüfsumme vor der Ausführung mit einer separat bezogenen Kopie. Prüfe Freigabesignatur und Ablaufzeit separat.'}</p>
-        <ol class="scripts-install-steps" role="list">
-          <li><h3>{'Download' if en else 'Herunterladen'}</h3>
-            {preparation}{command(sid, "download", "Download the file" if en else "Datei herunterladen", download, en)}</li>
-          <li><h3>{'Review and verify' if en else 'Datei lesen und prüfen'}</h3>
-            {review}{verify}
-            {command(sid, "sha", "Expected SHA-256" if en else "Erwartete SHA-256-Prüfsumme", e["sha256"], en)}</li>
-          <li><h3>{'Preview' if en else 'Vorschau ausführen'}</h3>{dry}</li>
-          <li><h3>{'Start' if en else 'Starten'}</h3>{command(sid, "start", "Start installation" if en else "Installation starten", start, en)}</li>
-        </ol>
-        </details>
+        {ohne_starter(e, en, is_lxc)}
       </section>
       {wartungsabschnitte(e, en)}
       {hinweise_html}
@@ -1417,9 +1444,9 @@ def main(refresh=False, app_data_file=None):
         desc = ("Install scripts for Nodvard Deck, Dock and homelab apps with a command to copy, requirements, ports and the date of the last real test."
                 if en else "Installationsskripte für Nodvard Deck, Dock und Homelab-Apps mit Befehl zum Kopieren, Anforderungen, Ports und Datum des letzten Echttests.")
         crumbs = [("Nodvard Deck", BASE + pre), ("Nodvard Scripts", url)]
+        seiten_index(eintraege, en, pre, beliebt)
         seite_rahmen(pre + "scripts/index.html", url, alt, title, desc, crumbs,
                      uebersicht(eintraege, en), en, abschnitt="")
-        seiten_index(eintraege, en, pre, beliebt)
         wr(pre + "scripts/neu.xml", rss(eintraege, en, BASE, display_name))
         for kat, entries in kategorien.items():
             ziel = f"kategorie/{kat}.html"
@@ -1486,6 +1513,8 @@ if __name__ == "__main__":
     parser.add_argument("root", nargs="?", type=pathlib.Path, default=R)
     parser.add_argument("--aktualisieren", action="store_true", help="App-Daten und Logos aus dem Netz aktualisieren")
     parser.add_argument("--app-daten", type=pathlib.Path, help="Alternativer lokaler App-Datenstand für Tests")
+    parser.add_argument("--git-basis", type=pathlib.Path, help="Git-Historie aus einem geschützten Checkout")
     args = parser.parse_args()
     R = args.root.resolve()
+    GIT_WURZEL = args.git_basis.resolve() if args.git_basis else None
     raise SystemExit(0 if main(args.aktualisieren, args.app_daten) else 1)

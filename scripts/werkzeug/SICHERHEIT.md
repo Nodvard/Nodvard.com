@@ -1,30 +1,31 @@
 # Freigaben für Nodvard Scripts
 
-## Freigabeschlüssel und Starter
+## Schlüssel und Mindeststand
 
-Chat 1 beziehungsweise Nico ersetzt den Platzhalter `NODVARD_SCRIPTS_PUB` in `scripts/start.sh` durch den öffentlichen Ed25519-Schlüssel im PEM-Format. Veröffentliche den geprüften Starter und seinen SHA-256-Wert über einen unabhängig kontrollierten Kanal. Betreiber beziehen den Starter von dort und vergleichen seine Prüfsumme vor der ersten Verwendung. Der Starter und der Web-Befehl werden in einer vertrauenswürdigen Root-Shell ausgeführt.
+Der öffentliche Ed25519-Schlüssel steht in `scripts/nodvard-scripts.pub` und in `scripts/start.sh`. Verteile den geprüften Starter, seinen SHA-256-Wert und die aktuelle Mindest-Release-Nummer über einen unabhängig von der Website kontrollierten Kanal. Betreiber vergleichen die Prüfsumme, legen den Starter in einem von root kontrollierten Ordner ab und hinterlegen die erhaltene Nummer als einzelne Dezimalzahl in `/etc/nodvard-scripts/minimum-release`. Das Verzeichnis und die Datei gehören root. Empfohlene Modi sind 0755 und 0644.
 
-Setze `minimum_release` im separat verteilten Starter bei Bedarf auf den ältesten noch zulässigen Stand. Vergib Release-Nummern zentral und aufsteigend. Pro Release-Nummer wird genau ein Manifest signiert. Der Host speichert die höchste verifizierte Nummer und den Manifest-Hash unter `/var/lib/nodvard-scripts/accepted`. Ein neuer Host verwendet den Mindeststand des Starters und seine UTC-Uhr. Prüfe beide beim Provisionieren. Bei Schlüsselwechsel verteile einen neuen Starter über denselben unabhängigen Kanal.
+Aktualisiere diese Mindestnummer im Provisioning vor der Inbetriebnahme neuer Hosts und bei der Rücknahme älterer Freigaben. Ohne diese Datei verweigert der Starter die Ausführung. Der Host speichert zusätzlich die höchste akzeptierte Nummer samt Manifest-Hash in `/var/lib/nodvard-scripts/accepted`. Verwende eine korrekt gesetzte UTC-Uhr. Bei einem Schlüsselwechsel verteile den Starter und die Prüfsumme erneut über den unabhängigen Kanal.
 
 ## Prüfung und Offline-Signatur
 
-1. Kopiere den freigegebenen Werkzeugstand aus einem separat geprüften Commit in ein eigenes Verzeichnis. Installiere dort mit `npm ci --ignore-scripts --prefix scripts/werkzeug` den festgelegten YAML-Parser. Lege den Kandidaten in ein anderes Verzeichnis. Wähle die nächste Release-Nummer und eine kurze UTC-Ablaufzeit.
-2. Prüfe aus dem Werkzeugverzeichnis den Kandidaten. Vergleiche die Image-Digests und Quellen. Prüfe verfügbare Upstream-Signaturen oder Attestierungen und halte im Release-Review fest, welche Nachweise fehlen. Freigaben für Änderungen an Bibliothek, Starter, Vorlage oder Prüfern erfolgen mit separater Codeprüfung. Der PR-Workflow verwendet ausschließlich Werkzeuge aus dem Base-Commit von `main`.
+1. Verwende einen separat freigegebenen Werkzeugstand und einen getrennten Kandidaten-Checkout. Installiere den festgelegten YAML-Parser mit `npm ci --ignore-scripts --prefix scripts/werkzeug`. Vergib aufsteigende Release-Nummern und verwende jede Nummer genau einmal. Der Erzeuger setzt `issued` auf die aktuelle UTC-Zeit. Die Höchstlaufzeit ab `issued` beträgt 30 Tage. Der Starter toleriert eine maximal um einen Tag vorausliegende Ausgabezeit.
+2. Führe die Artefaktprüfung aus. Pflege die mit `--herkunft` übergebene JSON-Datei im geprüften Release-Review außerhalb des Kandidaten-Checkouts. Unter `signaturen` steht je Image-Repository ein Objekt mit `identity` und `issuer` des Upstream-Herausgebers. Ein freigegebenes `cosign` prüft die Signatur für den gepinnten Digest und diese exakte Identität. Unter `ausnahmen` steht je vollständiger Image-Referenz inklusive Tag und Digest eine Begründung mit Review-Verweis. Verwende Ausnahmen für explizit geprüfte Fälle ohne geeigneten Upstream-Nachweis. Das Manifest bindet jeden Nachweis an das konkrete Image. Ein fehlender oder fehlgeschlagener Nachweis sperrt die Freigabe. [Sigstore-Dokumentation](https://docs.sigstore.dev/cosign/verifying/verify/)
 
    ~~~sh
    python3 -B scripts/werkzeug/einreichung_pruefen.py --basis "$PWD" --kandidat "$KANDIDAT"
    python3 -B scripts/werkzeug/manifest_daten.py --basis "$PWD" --kandidat "$KANDIDAT" \
-     --release "$RELEASE_NUMMER" --ablauf "$ABLAUF_UTC" --ausgabe "$TRANSFER/manifest.json"
+     --release "$RELEASE_NUMMER" --ablauf "$ABLAUF_UTC" --herkunft "$IMAGE_RICHTLINIE" \
+     --ausgabe "$TRANSFER/manifest.json"
    ~~~
 
-3. Übertrage genau diese Manifestdatei als Daten in die Signierumgebung. Verwende dort eine vorab freigegebene Kopie von `signieren.py`, einen vertrauenswürdigen OpenSSL-Befehl und den außerhalb der Checkouts verwahrten Schlüssel. Das Programm benötigt Manifestdatei und Schlüsselpfad. Der Kandidatenbaum bleibt außerhalb der Signierumgebung.
+3. Übertrage die geprüfte Manifestdatei in die Signierumgebung und vergleiche dort ihren SHA-256-Wert mit dem im Review festgehaltenen Wert. Verwende dort die vorab freigegebenen Kopien von `signieren.py` und `freigabe_format.py`, ein vertrauenswürdiges OpenSSL und den außerhalb der Checkouts verwahrten Schlüssel. Der Signierer prüft Manifestformat, Herkunftseinträge und Gültigkeitszeitraum vor der Signatur.
 
    ~~~sh
    cd /opt/nodvard-freigabewerkzeug
    python3 -I signieren.py /transfer/manifest.json /geschuetzt/ed25519.pem
    ~~~
 
-4. Lege `manifest.json` und die binäre Datei `manifest.json.sig` zusammen mit den geprüften Artefakten unter `scripts/` in einen Release-Commit. Kontrolliere die Dateihashes im Commit. Veröffentliche diesen Commit. Trage seine vollständige ID in einem nachfolgenden Website-Commit in `scripts/freigabe.json` ein und führe `python3 tools/katalog_erzeugen.py` aus. Die Website erzeugt Starter-Befehle mit diesem Commit. Prüfe die erzeugten Seiten vor Veröffentlichung.
+4. Lege `manifest.json` und `manifest.json.sig` mit den geprüften Artefakten unter `scripts/` in einen Release-Commit. Vergleiche seine Dateihashes mit dem Manifest und veröffentliche ihn. Verteile die neue Mindestnummer über den unabhängigen Kanal. Trage die vollständige ID des Release-Commits anschließend in `scripts/freigabe.json` ein, führe `python3 tools/katalog_erzeugen.py` aus und überprüfe die erzeugten Seiten vor der Veröffentlichung. Für den manuellen LXC-Download muss `commit` je Katalogeintrag auf den Commit mit dem aktuellen, zu `sha256` passenden Installer zeigen. Bis dahin ist der Download als archivierter Echtteststand gekennzeichnet, sofern ein solcher Stand belegt ist.
 5. Starte den Wächter aus einem freigegebenen Checkout mit der vollständigen Website-Commit-ID und dem unabhängig bezogenen öffentlichen Schlüssel.
 
    ~~~sh
@@ -32,6 +33,16 @@ Setze `minimum_release` im separat verteilten Starter bei Bedarf auf den ältest
      --schluessel /opt/nodvard-freigabewerkzeug/ed25519.pub
    ~~~
 
+## Einreichungsprüfung und Schutz von main
+
+Nico richtet den Schutz ein, sobald der geprüfte Workflow und `CODEOWNERS` auf `main` stehen. In GitHub unter **Settings → Rules → Rulesets → New ruleset → New branch ruleset** einen aktiven Regelsatz für `main` anlegen. **Require a pull request before merging**, **Require review from Code Owners**, **Dismiss stale pull request approvals when new commits are pushed** und **Require status checks to pass** aktivieren. Nach dem ersten Lauf den Job `scripts-pruefen` aus GitHub Actions als Pflichtprüfung wählen und aktuelle Branches verlangen. Codeowners brauchen Schreibzugriff. Für Änderungen von Nico einen zweiten berechtigten Codeowner eintragen, der das Review übernehmen kann. [GitHub-Dokumentation zum Branch-Schutz](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
+
+Der Einreichungscheck erlaubt nur `scripts/einreichungen/<id>.json`, `scripts/ct/<id>.sh` und `scripts/katalog.json`. Er baut die Zweisprachigkeit und Kopierlogik aus dem Basis-Commit und vergleicht die Veröffentlichungsdateien bytegenau. Eine Einreichung, die sichtbare Seiten ändern würde, braucht daher eine separate, durch Codeowners geprüfte Übernahme. Der Maintainer übernimmt die geprüften Daten, erzeugt die Seiten selbst aus dem freigegebenen Werkzeugstand und prüft den Diff vor der Veröffentlichung. Für diese Übernahme ist eine ausdrücklich eingerichtete Maintainer-Ausnahme für den Einreichungscheck nötig. Halte das Codeowner-Review für die Übernahme verbindlich und gewähre Einreichern keinen Bypass.
+
+## LXC-Aktualisierung
+
+Das Update erneuert die Compose-Datei aus dem geprüften Installer. Datenverzeichnisse und vorgesehene Zugangsdaten bleiben bestehen. Für Grafana, Homepage, Nextcloud und Paperless werden nur die für die jeweilige Vorlage vorgesehenen Schlüssel aus `.env` übernommen. qBittorrent übernimmt den vorhandenen numerischen Webport oder den explizit gesetzten Wert aus `NS_QBITTORRENT_WEBUI_PORT`. Individuelle Änderungen an der Compose-Datei gehören vor dem Update in eine Sicherung. Prüfe sie nach dem Update separat.
+
 ## Externe Deck- und Dock-Einträge
 
-Für die Compose-Einträge legst du die geprüfte und normalisierte Datei unter `scripts/release/<id>.yml` ab. Prüfe die Herkunft gegen den gepinnten Upstream-Commit und erfasse die effektiven Images als feste Referenzen mit Digest. Die Datei muss innerhalb der Compose-Positivliste allein lauffähig sein. Der Starter übergibt die geprüfte Datei und `/opt/<id>` als Projektverzeichnis an Compose. Zur Aufnahme von Deck-LXC überführe den Installationsablauf in eine geprüfte lokale Deklaration und übertrage den Katalogeintrag auf den erzeugten lokalen Installer. Bis die jeweiligen Laufzeit-Images belegt und die Artefakte geprüft sind, bleibt auf diesen Seiten der fortgeschrittene Weg.
+Prüfe die Dateien gegen den im Katalog gepinnten Upstream-Commit. Lege die geprüfte, normalisierte Compose-Datei unter `scripts/release/<id>.yml` ab. Sie muss allein lauffähig sein und alle Laufzeit-Images als gepinnte Digests enthalten. Der Starter übergibt die geprüfte Datei mit leerer Compose-Env-Datei und festem Projektverzeichnis. Zur Freigabe von Deck-LXC muss der Installationsablauf in eine geprüfte lokale Deklaration überführt werden, damit der Release-Prozess alle Laufzeit-Images erfassen kann. Bis zur Freigabe zeigen die Seiten den festen Upstream-Commit und die Prüfsumme der Seite. Die Compose-Vorschau verwendet eine bereinigte Umgebung.

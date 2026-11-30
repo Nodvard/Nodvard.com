@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=starter1" defer></script>
-<script src="/assets/scripts.js?v=starter1" defer></script>
+<script src="/en/scripts/index-data.js?v=bc0f272f4b84" defer></script>
+<script src="/assets/scripts.js?v=b78eb86c5bd6" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -130,8 +130,8 @@
       <p data-proxmox><strong>Run on the Proxmox node as root.</strong></p>
       <p data-docker hidden><strong>Run as root on the Docker host.</strong></p>
       <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
-      <p data-release-unavailable role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
-      <p data-release-ready hidden>Save start.sh from the independently approved source in the current directory. Run these commands as root on the target host.</p>
+      <p data-release-unavailable role="status">Starter not yet approved for this entry.</p>
+      <p data-release-ready hidden>Get start.sh and the minimum release number from the independently approved source. Save start.sh in the current directory and configure the minimum release number on the host. Run these commands as root on the target host.</p>
       <ol class="script-command-list"><li data-step="dry"><div class="cmd">
       <div class="cmd-head"><span>Dry run</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="Single line" hidden>Show in full</button>
@@ -273,10 +273,10 @@
     </form>
     </details>
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
-      <p data-maintenance-unavailable role="status">Signed start unavailable. A release with a valid signature and an approved key is required for this entry.</p>
+      <p data-maintenance-unavailable role="status">Starter not yet approved for this entry.</p>
       <h2 data-action-title></h2>
       <p><strong>Run on the Proxmox node as root.</strong></p>
-      <p data-wartung="update" hidden>Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first.</p><p data-wartung="sichern" hidden>Uses vzdump to back up the CT to the selected Proxmox storage.</p><p data-wartung="entfernen" hidden>Stops and deletes the CT after you type its ID in the terminal.</p>
+      <p data-wartung="update" hidden>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p><p data-wartung="sichern" hidden>Uses vzdump to back up the CT to the selected Proxmox storage.</p><p data-wartung="entfernen" hidden>Stops and deletes the CT after you type its ID in the terminal.</p>
       <div class="script-maintenance-fields">
         <div class="script-field"><label for="maintenance-ctid">Existing CT ID</label>
           <input id="maintenance-ctid" inputmode="numeric" required pattern="[1-9][0-9]{2,8}" aria-describedby="maintenance-ctid-help">
