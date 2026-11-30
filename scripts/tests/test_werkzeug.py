@@ -225,6 +225,16 @@ class WerkzeugeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Prüfsumme"):
             echttest_daten.plan_erstellen(self.wurzel, lauf, ["pihole"])
 
+    def test_uebernahme_prueft_das_katalogschema_vor_dem_schreiben(self):
+        katalog = lesen(self.katalog_pfad)
+        pihole = next(e for e in katalog if e["id"] == "pihole")
+        pihole["echttest"]["port"] = "80"
+        atomar_schreiben(self.katalog_pfad, katalog_text(katalog))
+        vorher = self.katalog_pfad.read_bytes()
+        with self.assertRaisesRegex(ValueError, r"echttest\.port"):
+            aufnehmen.aktualisieren(self.wurzel, {"schema": 1, "apps": []})
+        self.assertEqual(self.katalog_pfad.read_bytes(), vorher)
+
     def test_testdatum_nur_fuer_bestandene_aktuelle_skripte(self):
         e = self.katalog["homepage"]
         test = {"id": "homepage", "bestanden": True, "status": "ok", "install_rc": 0,

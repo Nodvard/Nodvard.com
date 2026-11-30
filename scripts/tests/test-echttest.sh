@@ -49,7 +49,66 @@ sed -e 's/(( EUID != 0 ))/(( 0 != 0 ))/' \
   "$root/werkzeug/echttest.sh" > "$scratch/scripts/werkzeug/echttest.sh"
 
 anwendung="$scratch/scripts/werkzeug/echttest.sh"
+git -C "$scratch" init -q
+git -C "$scratch" config user.name Test
+git -C "$scratch" config user.email test@example.invalid
+git -C "$scratch" config core.autocrlf false
+git -C "$scratch" add scripts
+git -C "$scratch" commit -qm Werkzeug
+basis=$(git -C "$scratch" rev-parse HEAD)
+git -C "$scratch" update-ref refs/remotes/origin/main "$basis"
+python3 -B - "$scratch/scripts" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+scripts = Path(sys.argv[1])
+katalog = json.loads((scripts / "katalog.json").read_bytes())
+lokal = [e for e in katalog["skripte"] if e["skript"].startswith("/scripts/ct/")]
+inventar = {"schema": 1, "lib_sha256": lokal[0]["lib_sha256"],
+            "installer": {e["id"]: e["sha256"] for e in lokal}}
+(scripts / "echttest-inventar.json").write_text(json.dumps(inventar), encoding="utf-8")
+PY
+git -C "$scratch" add scripts/echttest-inventar.json
+git -C "$scratch" commit -qm Inventar
+inventar=$(git -C "$scratch" rev-parse HEAD)
+git -C "$scratch" update-ref refs/remotes/origin/web/fabrik "$inventar"
+baum=$(git -C "$scratch" rev-parse "$basis^{tree}")
+nicht_freigegeben=$(git -C "$scratch" commit-tree "$baum" -p "$basis" -m "Nicht im Fabrikzweig")
+
 faelle=0
+verweigert() {
+  local meldung=$1 ausgabe
+  shift
+  : > "$NS_TEST_STATE/commands"
+  if ausgabe=$(bash "$anwendung" "$@" 2>&1); then
+    printf 'Unerwartet erlaubt: %s\n' "$ausgabe" >&2
+    exit 1
+  fi
+  if ! grep -Fq -- "$meldung" <<< "$ausgabe"; then
+    printf 'Erwartet: %s\nErhalten: %s\n' "$meldung" "$ausgabe" >&2
+    exit 1
+  fi
+  ! grep -Eq '^(pct|pvesh|curl) ' "$NS_TEST_STATE/commands"
+  faelle=$((faelle + 1))
+}
+
+verweigert 'origin/main' "$inventar" "$scratch/ergebnisse" pihole
+git -C "$scratch" checkout -q --detach "$basis"
+verweigert 'origin/web/fabrik' "$nicht_freigegeben" "$scratch/ergebnisse" pihole
+printf '# Geänderte Arbeitskopie\n' >> "$anwendung"
+verweigert 'Arbeitskopie' "$inventar" "$scratch/ergebnisse" pihole
+git -C "$scratch" restore -- scripts/werkzeug/echttest.sh
+git -C "$scratch" checkout -q --detach "$inventar"
+printf '# Andere Installer-Bytes\n' >> "$scratch/scripts/ct/pihole.sh"
+git -C "$scratch" commit -qam "Abweichende Installer-Bytes"
+abweichend=$(git -C "$scratch" rev-parse HEAD)
+git -C "$scratch" update-ref refs/remotes/origin/web/fabrik "$abweichend"
+git -C "$scratch" checkout -q --detach "$basis"
+verweigert 'passt nicht zum Echttest-Inventar' "$abweichend" "$scratch/ergebnisse" pihole
+# Die Arbeitskopie des Installers geht weder in die Hashprüfung noch in den Testlauf ein.
+printf '# Lokale Änderung\n' >> "$scratch/scripts/ct/pihole.sh"
+
 pruefen() {
   local fall=$1 erwartet=$2 rc=0 ergebnis
   shift 2
@@ -65,7 +124,7 @@ pruefen() {
     if [[ $fall == webport ]]; then
       export NS_QBITTORRENT_WEBUI_PORT=9080
     fi
-    NS_TEST_CASE="$fall" bash "$anwendung" "$scratch/ergebnisse" "$@"
+    NS_TEST_CASE="$fall" bash "$anwendung" "$inventar" "$scratch/ergebnisse" "$@"
   ) || rc=$?
   [[ $rc == "$erwartet" ]]
   python3 -B - "$ergebnis" "$fall" <<'PY'
@@ -157,7 +216,7 @@ for test in belegt fremd install http http2 reboot cleanup; do
   pruefen "$test" 1 pihole
 done
 : > "$NS_TEST_STATE/commands"
-if bash "$anwendung" "$scratch/ergebnisse" ausgedacht; then
+if bash "$anwendung" "$inventar" "$scratch/ergebnisse" ausgedacht; then
   exit 1
 fi
 ! grep -Eq '^(pct|pvesh|curl) ' "$NS_TEST_STATE/commands"

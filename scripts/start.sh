@@ -121,7 +121,7 @@ pruefe_hash() {
 pruefe_hash "$artifact" "$artifact_hash"
 pruefe_hash lxc.sh "$library_hash"
 
-# Der Lock schützt Lesen, Vergleich und atomare Aktualisierung gemeinsam.
+# Der Starter hält die Sperre von der Release-Prüfung bis zum Ende der Aktion.
 mkdir -m 0700 -- "$state" 2>/dev/null || [[ -d $state ]] || fail 'Release-Speicher nicht verfügbar.'
 [[ ! -L $state && $(stat -c '%u:%a' -- "$state") == 0:700 ]] || fail 'Unsicherer Release-Speicher.'
 [[ ! -L $state/lock ]] || fail 'Ungültige Release-Sperre.'
@@ -142,29 +142,81 @@ if ! printf '%s %s\n' "$release" "$manifest_hash" > "$file" || ! mv -fT -- "$fil
   rm -f -- "$file"
   fail 'Release-Stand konnte nicht gespeichert werden.'
 fi
-exec 9>&-
 
 case $kind in
   lxc)
     [[ $action != install ]] || action=installieren
     export NS_LXC_LIB="$tmp/lxc.sh" NS_AKTION="$action"
-    bash "$tmp/installer.sh"
+    bash "$tmp/installer.sh" 9>&-
     ;;
   compose)
-    project="/opt/$id"
+    project_root=/opt
+    project="$project_root/$id"
     if [[ ${NS_DRY_RUN:-0} == 1 ]]; then
       printf 'Würde Compose für %s unter %s starten.\n' "$id" "$project"
       cat "$tmp/compose.yml"
       exit 0
     fi
-    mkdir -p -- "$project"
-    [[ ! -L $project ]] || fail 'Ungültiges Compose-Projektverzeichnis.'
+    sicheres_verzeichnis() {
+      local owner mode
+      [[ -d $1 && ! -L $1 ]] || return 1
+      read -r owner mode < <(stat -c '%u %a' -- "$1") || return 1
+      [[ $owner == 0 && $mode =~ ^[0-7]{3,4}$ ]] && (( !(8#$mode & 022) ))
+    }
+    mkdir -m 0755 -- "$project_root" 2>/dev/null || [[ -d $project_root ]] \
+      || fail 'Compose-Projektbasis konnte nicht angelegt werden.'
+    sicheres_verzeichnis "$project_root" || fail 'Ungültige Compose-Projektbasis.'
+    mkdir -m 0700 -- "$project" 2>/dev/null || [[ -d $project ]] \
+      || fail 'Compose-Projektverzeichnis konnte nicht angelegt werden.'
+    sicheres_verzeichnis "$project" || fail 'Ungültiges Compose-Projektverzeichnis.'
     compose() {
       env -i PATH="$PATH" HOME=/root docker compose --env-file /dev/null --project-name "$id" \
-        --project-directory "$project" -f "$tmp/compose.yml" "$@"
+        --project-directory "$project" -f "$tmp/compose.yml" "$@" 9>&-
     }
-    compose config --images | sort -u > actual-images || fail 'Die Compose-Konfiguration ist ungültig.'
-    cmp -s images actual-images || fail 'Die effektiven Images entsprechen nicht dem Release.'
+    compose config --no-path-resolution --format json > effective.json \
+      || fail 'Die Compose-Konfiguration ist ungültig.'
+    python3 -I -X utf8 - "$project" "$EUID" 9>&- <<'PY' || exit 1
+import json
+from pathlib import Path
+import stat
+import sys
+
+project = Path(sys.argv[1])
+owner = int(sys.argv[2])
+
+def pruefe_bind_mount(mount):
+    source = Path(mount["source"])
+    if not source.is_absolute():
+        source = project / source
+    teile = source.relative_to(project).parts
+    if not teile or ".." in teile or mount["type"] != "bind":
+        raise ValueError("Unzulässige Bind-Mount-Quelle.")
+    pfad = project
+    for index, teil in enumerate(teile):
+        pfad /= teil
+        try:
+            info = pfad.lstat()
+        except FileNotFoundError:
+            break
+        if index == len(teile) - 1 and (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)):
+            continue
+        if stat.S_ISDIR(info.st_mode) and info.st_uid == owner and not info.st_mode & 0o022:
+            continue
+        raise ValueError(f"Unsicherer Pfadbestandteil: {pfad}")
+    if source.resolve(strict=False) != source:
+        raise ValueError("Bind-Mount-Quelle liegt außerhalb des geprüften Pfads.")
+
+try:
+    dienste = json.loads(Path("effective.json").read_bytes())["services"].values()
+    soll = set(Path("images").read_text(encoding="ascii").splitlines())
+    if {dienst["image"] for dienst in dienste} != soll:
+        sys.exit("Nodvard Scripts: Die effektiven Images entsprechen nicht dem Release.")
+    for dienst in dienste:
+        for mount in dienst.get("volumes", []):
+            pruefe_bind_mount(mount)
+except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
+    sys.exit(f"Nodvard Scripts: Ungültige Compose-Konfiguration oder Bind-Mount-Quelle. {error}")
+PY
     compose up -d
     ;;
 esac

@@ -4,7 +4,7 @@ Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens.
 
 ## Start auf dem Proxmox-Knoten
 
-Beziehe `start.sh` aus der separat freigegebenen Quelle. Der [Befehlsgenerator](https://nodvard.com/scripts/generator.html) zeigt die Befehle und die vollständige Commit-ID eines signierten Releases an. Die Detailseiten enthalten die Einzelschritte unter „Ohne Starter (Fortgeschrittene)“. Der [Freigabeablauf](werkzeug/SICHERHEIT.md) beschreibt die Schlüssel- und Release-Verteilung.
+Beziehe `start.sh` aus der separat freigegebenen Quelle. Der [Befehlsgenerator](https://nodvard.com/scripts/generator.html) zeigt die Befehle und die vollständige Commit-ID eines signierten Releases an. Auf den Detailseiten steht der Quelltext unter „Details“. Der [Freigabeablauf](werkzeug/SICHERHEIT.md) beschreibt die Schlüssel- und Release-Verteilung.
 
 Bei interaktiver Eingabe übernimmt Enter den angezeigten Wert. Für einen unbeaufsichtigten Trockenlauf gib alle abgefragten Werte mit. Passe die CT-ID, Speicher und Netzwerkbrücke an deinen Knoten an.
 

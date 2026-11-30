@@ -13,6 +13,7 @@ APP_FELDER = {
 HILFELINKS = {("minecraft", "NS_MINECRAFT_EULA"): "https://www.minecraft.net/eula"}
 ABGELEITET = {"release_commit", "trockenlauf", "befehl", "ct", "stand", "test_stand", "ansehen",
                "verlauf", "anforderungen_de", "anforderungen_en", "download_sha256"}
+RESERVIERTE_IDS = {"index", "kategorien", "generator", "einreichen"}
 
 
 def generator_felder(eintrag):
@@ -34,14 +35,28 @@ def generator_felder(eintrag):
                 raise ValueError(f"{sid}: Unzulässiger Generator-Hilfelink.")
 
 
-def validiere(entries):
+def katalogschema(entries):
     ids = set()
     for entry in entries:
         sid = entry["id"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", sid) or sid in ids:
             raise ValueError(f"{sid}: Ungültige oder doppelte ID.")
+        if sid in RESERVIERTE_IDS:
+            raise ValueError(f"{sid}: Die ID ist für eine Katalogseite reserviert.")
         ids.add(sid)
         generator_felder(entry)
+        if "echttest" in entry:
+            test = entry["echttest"]
+            port = test.get("port") if isinstance(test, dict) else None
+            if type(port) is not int or not 1 <= port <= 65535:
+                raise ValueError(f"{sid}: echttest.port muss eine Ganzzahl von 1 bis 65535 sein.")
+
+
+def validiere(entries):
+    entries = list(entries)
+    katalogschema(entries)
+    for entry in entries:
+        sid = entry["id"]
         if not isinstance(entry.get("sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]):
             raise ValueError(f"{sid}: Ungültige SHA-256-Prüfsumme.")
         for field in ("app_lizenz", "beschreibung_lang_de", "beschreibung_lang_en"):

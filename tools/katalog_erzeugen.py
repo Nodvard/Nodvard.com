@@ -15,7 +15,7 @@ from datetime import date
 from urllib.parse import urlencode, urlsplit
 from app_daten_holen import aktualisieren as app_daten_holen, read_json
 from logos_holen import aktualisieren as logos_holen
-from scripts_daten import generator_felder, rss, validiere
+from scripts_daten import katalogschema, rss, validiere
 from scripts_freigabe import COMMIT, freigaben
 from scripts_einreichen import einreichen
 
@@ -146,10 +146,6 @@ def bereichsnav(en, abschnitt, alt_pfad):
 </dialog>"""
 
 
-CURL = "curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2"
-COMPOSE = ('env -u COMPOSE_FILE -u COMPOSE_ENV_FILES -u COMPOSE_PROFILES docker compose '
-           '--env-file /dev/null --project-directory "$PWD" -f "$PWD/compose.yml"')
-COMPOSE_SAUBER = 'env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin '
 EXTERN = {
     "deck-lxc": ("deck", "deploy/install-proxmox-lxc.sh"),
     "deck-compose": ("deck", "deploy/compose.standalone.yml"),
@@ -309,20 +305,24 @@ def vorgaben_text(e, en):
 def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=None):
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
     s = rd(src)
-    s = re.sub(r"<title>[^<]*</title>", f"<title>{esc(title)}</title>", s, count=1)
+    s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', s)
     s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*"', lambda m: m.group(1) + ("Preview image: " if en else "Vorschaubild: ") + esc(title) + '"', s)
-    s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: f'<link rel="canonical" href="{esc(url)}">', s)
     s = s.replace('<meta property="og:site_name" content="Nodvard Deck">', '<meta property="og:site_name" content="Nodvard Scripts">')
-    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', lambda _: f'<meta property="og:url" content="{esc(url)}">', s)
     de_url, en_url = (alt_url, url) if en else (url, alt_url)
-    alternate = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{page}">'
+    alternate = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{esc(page)}">'
                           for lang, page in (("de", de_url), ("en", en_url), ("x-default", de_url)))
-    s = re.sub(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n)+', alternate + "\n", s, count=1)
+    s = re.sub(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n)+', lambda _: alternate + "\n", s, count=1)
     items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
-    s = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>", s, count=1, flags=re.S)
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).translate(
+        str.maketrans({"<": r"\u003c", ">": r"\u003e", "&": r"\u0026"})
+    )
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>',
+               lambda _: f'<script type="application/ld+json">{ld_json}</script>', s, count=1, flags=re.S)
     if abschnitt in ("docs/", "kategorien.html"):
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -394,7 +394,7 @@ def images(e):
 
 
 def faktliste(rows):
-    return '<dl class="script-facts">' + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
+    return '<dl class="script-facts">' + "".join(f"<div><dt>{esc(label)}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
 
 
 PAGE_SIZE = 24
@@ -538,7 +538,7 @@ def seiten_index(eintraege, en, pre, beliebt):
 
 def symbol(kat=None):
     href = f'/assets/script-icons.svg#{kat}' if kat else ""
-    return f'<svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{href}"></use></svg>'
+    return f'<svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{esc(href)}"></use></svg>'
 
 
 def logo_pfad(sid):
@@ -558,9 +558,9 @@ def logo_kuerzel(sid):
 
 def app_logo(sid, size=40):
     path = logo_pfad(sid)
-    img = f'<img src="{esc(path)}" width="{size}" height="{size}" alt="">' if path else ""
+    img = f'<img src="{esc(path)}" width="{esc(size)}" height="{esc(size)}" alt="">' if path else ""
     return (f'<span class="script-app-logo" aria-hidden="true">'
-            f'<span class="script-logo-initials">{logo_kuerzel(sid)}</span>{img}</span>')
+            f'<span class="script-logo-initials">{esc(logo_kuerzel(sid))}</span>{img}</span>')
 
 
 def ui_symbol(key):
@@ -580,7 +580,7 @@ def karte(e, en, prefix="", heading="h3"):
     return f"""<li class="script-card">
       {app_logo(sid)}
       <div class="script-card-copy">
-        <{heading}><a href="{prefix + sid + '.html' if sid else ''}" data-entry="{sid}" data-card="name">{esc(data.get('name', ''))}</a></{heading}>
+        <{heading}><a href="{esc(prefix + sid + '.html') if sid else ''}" data-entry="{esc(sid)}" data-card="name">{esc(data.get('name', ''))}</a></{heading}>
         <div class="script-card-meta"><span data-card="categoryLabel">{esc(data.get('categoryLabel', ''))}</span>
           <span class="script-badge" data-card="kindLabel">{esc(data.get('kindLabel', ''))}</span></div>
       </div>
@@ -597,7 +597,7 @@ def highlights(entries, heading, en):
     for e in entries:
         links.append(f'<li><a href="{esc(e["id"])}.html">{app_logo(e["id"], 28)}'
                      f'<span><strong>{esc(display_name(e, en))}</strong><small>{esc(install_type(e, en))}</small></span></a></li>')
-    return f'<section class="script-highlight"><h2>{heading}</h2><ul>{"".join(links)}</ul></section>'
+    return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{"".join(links)}</ul></section>'
 
 
 def kategorie_links(eintraege, en):
@@ -779,45 +779,6 @@ def brotkrumen(en, items):
             f'{links}<li aria-current="page">{esc(items[-1][0])}</li></ol></nav>')
 
 
-def pruefbefehl(checksum, filename):
-    if not re.fullmatch(r"[a-f0-9]{64}", checksum):
-        raise ValueError("Ungültige SHA-256-Prüfsumme.")
-    return f"printf '%s\\n' {shlex.quote(f'{checksum}  {filename}')} | sha256sum --check --strict"
-
-
-def ohne_starter(e, en, is_lxc):
-    sid, checksum = e["id"], e["download_sha256"]
-    titel = "Checksum from this page" if en else "Prüfsumme von dieser Seite"
-    if e["ansehen"]:
-        name = sid + ".sh" if is_lxc else "compose.yml"
-        download = (
-            '(umask 077\n'
-            '  ordner=$(mktemp -d) && cd -- "$ordner" &&\n'
-            f'  {CURL} -o {shlex.quote(name)} -- {shlex.quote(e["ansehen"])} &&\n'
-            f'  {pruefbefehl(checksum, name)} &&\n'
-            '  printf "%s\\n" "$ordner"\n)'
-        )
-        inhalt = command(sid, "download", "Download and check SHA-256" if en else "Herunterladen und SHA-256 prüfen",
-                         download, en)
-        if checksum != e["sha256"]:
-            inhalt = ("<p>Archived file from the documented real test.</p>" if en else
-                      "<p>Archivierte Datei vom dokumentierten Echttest.</p>") + inhalt
-        if not is_lxc:
-            vorschau = f'{pruefbefehl(checksum, name)} &&\n{COMPOSE_SAUBER}{COMPOSE} config'
-            hinweis = ("Open the printed download directory before previewing the Compose configuration." if en else
-                       "Öffne für die Compose-Vorschau zuerst das ausgegebene Download-Verzeichnis.")
-            inhalt += f"<p>{hinweis}</p>" + command(sid, "preview", "Preview Compose" if en else "Compose-Vorschau",
-                                                     vorschau, en)
-    else:
-        inhalt = ("<p>No published commit contains this checksum yet.</p>" if en else
-                  "<p>Für diese Prüfsumme liegt noch kein veröffentlichter Commit vor.</p>")
-    summary = "Without the starter (advanced)" if en else "Ohne Starter (Fortgeschrittene)"
-    hinweis = ("Downloads point to a fixed Git commit. SHA-256 compares the file with the value displayed here." if en else
-               "Downloads verweisen auf einen festen Git-Commit. SHA-256 vergleicht die Datei mit dem hier angezeigten Wert.")
-    checksum_html = command(sid, "sha", titel, checksum, en)
-    return f'<details class="scripts-requirements"><summary>{summary}</summary><p>{hinweis}</p>{inhalt}{checksum_html}</details>'
-
-
 def wartungsabschnitte(e, en):
     if not e.get("ct"):
         return ""
@@ -836,7 +797,7 @@ def wartungsabschnitte(e, en):
         start_html = command(sid, action, titel, befehl, en) if befehl else f"<p>{freigabe_fehlt(en)}</p>"
         abschnitte.append(f'''<section class="scripts-detail-panel" id="{action}" data-detail-action>
         <header class="scripts-install-head"><h2>{titel}</h2>
-          <a class="scripts-action" href="generator.html?skript={sid}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
+          <a class="scripts-action" href="generator.html?skript={esc(sid)}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
         <p>{description[en]}</p>
         {start_html}
       </section>''')
@@ -936,7 +897,7 @@ def detail(e, en, related, app_daten):
       <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
-""") % sid
+""") % esc(sid)
     kat = e["kategorie"]
     crumbs = brotkrumen(en, [("Nodvard Scripts", "./"), (KATEGORIEN[kat][en], f"kategorie/{kat}.html"), (name, "")])
     related_links = ""
@@ -945,7 +906,10 @@ def detail(e, en, related, app_daten):
     crumbs = crumbs.replace('href="./"', 'href="./" data-catalog-back', 1)
     note = '<p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>' if en and not e.get("ct") else ""
     result = outcome(e, en)
-    file_label = ("View script" if en else "Skript ansehen") if is_lxc else ("View Compose file" if en else "Compose-Datei ansehen")
+    file_label = "View source" if en else "Quelltext ansehen"
+    archiv = e["download_sha256"] != e["sha256"]
+    if archiv:
+        file_label += " (archive)" if en else " (Archiv)"
     hinweise = e.get("hinweise_" + L)
     if isinstance(hinweise, str):
         hinweise = [hinweise]
@@ -1017,7 +981,7 @@ def detail(e, en, related, app_daten):
 
     date_added = zeit(e["hinzugefuegt"], en)
     date_changed = zeit(e["geaendert"], en)
-    script_facts = [("Category" if en else "Kategorie", f'<a href="kategorie/{kat}.html">{KATEGORIEN[kat][en]}</a>'),
+    script_facts = [("Category" if en else "Kategorie", f'<a href="kategorie/{esc(kat)}.html">{esc(KATEGORIEN[kat][en])}</a>'),
                     ("Origin" if en else "Herkunft", esc(HERKUNFT[e["herkunft"]][en])),
                     ("Added" if en else "Hinzugefügt", date_added),
                     ("Last updated" if en else "Zuletzt geändert", date_changed),
@@ -1025,6 +989,9 @@ def detail(e, en, related, app_daten):
                      f'<code class="scripts-checksum">{esc(e["sha256"])}</code>')]
     if e["ansehen"]:
         script_facts.insert(-1, ("File" if en else "Datei", external(e["ansehen"], file_label)))
+    if archiv:
+        script_facts.append(("Archive SHA-256" if en else "SHA-256 des Archivs",
+                             f'<code class="scripts-checksum">{esc(e["download_sha256"])}</code>'))
     architecture = e.get("architektur") or ("x86-64 / ARM64" if e["typ"] == "docker" else
                                           ("Template for the node architecture" if en else "Vorlage passend zum Knoten"))
     install_requirements = [where.removesuffix(".")]
@@ -1041,7 +1008,7 @@ def detail(e, en, related, app_daten):
     testverlauf = testverlauf_html(e, en)
     notes = "".join(f'<li>{zeit(item["datum"], en)} <span>{esc(item[L])}</span></li>' for item in changes_list)
     commits = "".join(f'<li>{zeit(tag, en)} {esc(titel)} '
-                      f'<a href="{SCRIPT_REPO}{commit}"><code>{commit[:12]}</code></a></li>'
+                      f'<a href="{SCRIPT_REPO}{esc(commit)}"><code>{esc(commit[:12])}</code></a></li>'
                       for commit, tag, titel in e.get("verlauf", []))
     history_html = f'<ul class="scripts-changelog">{notes}</ul>' if notes else ""
     if commits:
@@ -1049,7 +1016,7 @@ def detail(e, en, related, app_daten):
     changes_facts = [("Added" if en else "Hinzugefügt", date_added),
                      ("Last updated" if en else "Zuletzt geändert", date_changed)]
     if stand:
-        changes_facts.append(("Download commit" if en else "Download-Commit", external(e["stand"], stand[:12])))
+        changes_facts.append(("Source commit" if en else "Quellstand", external(e["stand"], stand[:12])))
     v = e.get("vorgaben") or {}
     defaults = [("Ports", esc(ports_text(e)) or "—"), ("System", esc(target(e, en))),
                 ("Architecture" if en else "Architektur", esc(architecture)),
@@ -1097,7 +1064,6 @@ def detail(e, en, related, app_daten):
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
         {signed}
-        {ohne_starter(e, en, is_lxc)}
       </section>
       {wartungsabschnitte(e, en)}
       {hinweise_html}
@@ -1129,12 +1095,12 @@ def detail(e, en, related, app_daten):
 
 
 def command(sid, key, heading, value, en):
-    cid = f"cmd-{sid}-{key}"
+    cid = esc(f"cmd-{sid}-{key}")
     copy, done = ("Copy", "Copied") if en else ("Kopieren", "Kopiert")
     return f"""<div class="cmd">
-      <div class="cmd-head"><span>{heading}</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span>{esc(heading)}</span><span class="sr" role="status"></span>
         <button type="button" data-wrap aria-pressed="false" data-collapse="{'Single line' if en else 'Ohne Umbruch'}" hidden>{'Show in full' if en else 'Ganz anzeigen'}</button>
-        <button type="button" aria-label="{copy} – {heading}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
+        <button type="button" aria-label="{copy} – {esc(heading)}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
       <pre tabindex="0"><code id="{cid}"{" data-live-command" if sid == "generator" else ""}>{esc(value)}</code></pre>
     </div>"""
 
@@ -1166,7 +1132,7 @@ def outcome(e, en):
     else:
         info = e.get("echttest") or {}
         if info:
-            port = info["port"]
+            port = esc(info["port"])
             proto = info.get("protokoll", "http")
             if info.get("ziel") == "loopback":
                 host = "127.0.0.1"
@@ -1403,10 +1369,10 @@ def doku(en):
 
 
 def sitemap_eintrag(sm, url):
-    loc = f"<loc>{url}</loc>"
+    loc = f"<loc>{esc(url)}</loc>"
     if loc in sm:
         return sm
-    return sm.replace("</urlset>", f"  <url>\n    {loc}\n    <lastmod>{date.today().isoformat()}</lastmod>\n  </url>\n</urlset>")
+    return sm.replace("</urlset>", f"  <url>\n    {loc}\n  </url>\n</urlset>")
 
 
 def main(refresh=False, app_data_file=None):
@@ -1417,8 +1383,7 @@ def main(refresh=False, app_data_file=None):
         logos_ok = apps_ok = True
     katalog = json.loads(rd("scripts/katalog.json"))
     skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
-    for eintrag in skripte:
-        generator_felder(eintrag)
+    katalogschema(skripte)
     eintraege = [e for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
     validiere(eintraege)
     release_commit, release_entries = freigaben(R, git)

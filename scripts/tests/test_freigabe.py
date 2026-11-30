@@ -125,10 +125,12 @@ class ReleaseTests(unittest.TestCase):
                     signieren(manifest_pfad, folder / "kein-schluessel.pem", ausgabe)
                 self.assertFalse(ausgabe.exists())
 
-    def test_pr_erlaubt_nur_einreichungsdaten(self):
-        erlaubte = ("scripts/einreichungen/app.json", "scripts/ct/app.sh", "scripts/katalog.json")
+    def test_pr_erlaubt_einreichungsdaten_und_erzeugte_veroeffentlichungspfade(self):
+        erlaubte = ("scripts/einreichungen/app.json", "scripts/ct/app.sh", "scripts/katalog.json",
+                    "scripts/app.html", "en/scripts/app.html", "scripts/kategorie/medien.html",
+                    "en/scripts/index-data.js", "scripts/neu.xml", "sitemap.xml")
         self.assertEqual(einreichungspfade(("\0".join(erlaubte) + "\0").encode()), list(map(Path, erlaubte)))
-        for pfad in ("scripts/app.html", "en/scripts/app.html", "assets/copy.js", "scripts/start.sh",
+        for pfad in ("scripts/docs/app.html", "en/scripts/anders/app.html", "assets/copy.js", "scripts/start.sh",
                      ".github/workflows/scripts-pruefen.yml", "tools/katalog_erzeugen.py", "scripts/lib/lxc.sh",
                      "scripts/freigabe.json", "scripts/ct/unterordner/app.sh", "scripts/ct/app.sh.backup"):
             with self.subTest(pfad=pfad), self.assertRaisesRegex(ValueError, "Veröffentlichungspfade"):

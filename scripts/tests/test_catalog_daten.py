@@ -4,6 +4,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -14,8 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from app_daten_holen import aktualisieren, project
-from katalog_erzeugen import BASE, app_logo, detail, display_name, git, starter_befehl, testnachweis, uebersicht, vervollstaendigen
-from scripts_daten import rss, validiere
+from katalog_erzeugen import (BASE, app_logo, detail, display_name, git, seite_rahmen,
+                              starter_befehl, testnachweis, uebersicht, vervollstaendigen)
+from scripts_daten import katalogschema, rss, validiere
 
 ENTRIES = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))["skripte"]
 VISIBLE = [entry for entry in ENTRIES if entry.get("getestet") or entry.get("veroeffentlicht") is True]
@@ -71,6 +73,8 @@ class CatalogDataTests(unittest.TestCase):
             validiere([{**ENTRIES[0], "quellcode": "https://github.com/user/repo/releases"}])
         with self.assertRaisesRegex(ValueError, "doppelte ID"):
             validiere([ENTRIES[0], ENTRIES[0]])
+        with self.assertRaisesRegex(ValueError, "reserviert"):
+            validiere([{**ENTRIES[0], "id": "generator"}])
 
     def test_katalog_akzeptiert_keine_abgeleiteten_befehlswerte(self):
         for feld in ("release_commit", "trockenlauf", "befehl", "download_sha256"):
@@ -93,20 +97,40 @@ class CatalogDataTests(unittest.TestCase):
                 validiere([kaputt])
         validiere([entry])
 
-    def test_ohne_freigabe_nur_fest_gepinnter_download_und_lesevorschau(self):
+    def test_echttest_port_ist_eine_ganzzahl_im_portbereich(self):
+        entry = next(e for e in ENTRIES if e["id"] == "jellyfin")
+        for port in ("8096", True, 8096.0, 0, 65536):
+            with self.subTest(port=port), self.assertRaisesRegex(ValueError, r"echttest\.port"):
+                validiere([{**entry, "echttest": {**entry["echttest"], "port": port}}])
+        for port in (1, 65535):
+            validiere([{**entry, "echttest": {**entry["echttest"], "port": port}}])
+        katalogschema([{"id": "entwurf", "echttest": {"port": 8096}}])
+
+    def test_json_ld_bewahrt_text_und_haelt_html_blockgrenze_ein(self):
+        name = "App </script> & \\ Zubehör"
+        url = BASE + "scripts/test.html"
+        original = (ROOT / "scripts/jellyfin.html").read_text(encoding="utf-8")
+        with patch("katalog_erzeugen.wr") as schreiben:
+            seite_rahmen("scripts/test.html", url, url, name, "Beschreibung",
+                         [(name, url)], "<main></main>", False, abschnitt="")
+        page = schreiben.call_args.args[1]
+        block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1]
+        self.assertEqual(json.loads(block)["itemListElement"][0]["name"], name)
+        self.assertNotRegex(block, r"[<>&]")
+        self.assertEqual(page.count("</script>"), original.count("</script>"))
+
+    def test_ohne_freigabe_nur_gepinnte_rohdatei_als_quelltext(self):
         for sid in ("jellyfin", "deck-lxc", "deck-compose", "dock-compose"):
             entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == sid)))
             page = detail(entry, False, [], {})
             self.assertIn("noch nicht freigegeben", page)
-            self.assertIn("Prüfsumme von dieser Seite", page)
-            self.assertIn("mktemp -d", page)
-            self.assertIn("sha256sum --check --strict", page)
+            self.assertIn("Quelltext ansehen", page)
             self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
             self.assertNotIn("bash ./start.sh", page)
             self.assertNotIn(" up -d", page)
-            if sid.endswith("-compose"):
-                self.assertIn("env -i PATH=", page)
-                self.assertIn("-u COMPOSE_PROFILES docker compose --env-file /dev/null", page)
+            self.assertNotIn("mktemp -d", page)
+            self.assertNotIn("sha256sum --check --strict", page)
+            self.assertNotIn("docker compose --env-file", page)
 
     def test_feeds_include_one_item_per_public_script_and_localize_links(self):
         for en, prefix in ((False, ""), (True, "en/")):

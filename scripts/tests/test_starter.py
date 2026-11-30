@@ -105,6 +105,9 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         script = STARTER.read_text(encoding="utf-8")
         script = re.sub(r"(?ms)^public_key='.*?^-----END PUBLIC KEY-----'$", f"public_key='{self.pub}'", script)
         script = script.replace('project="/opt/$id"', 'project="./project"')
+        script = script.replace("project_root=/opt",
+                                "project_root=" + shlex.quote(self.tmp.as_posix()))
+        script = script.replace('project="$project_root/$id"', 'project="$project_root/project"')
         policy = self.tmp / "minimum-release"
         policy.write_text(str(minimum) + "\n", encoding="utf-8")
         script = script.replace("policy=/etc/nodvard-scripts/minimum-release",
@@ -112,6 +115,7 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         script = script.replace("[[ $owner == 0 && $mode", '[[ $owner == "$EUID" && $mode')
         if os.name == "nt":
             script = re.sub(r'(?ms)^for path in .*?^done\n', '', script)
+            script = re.sub(r'(?ms)^    sicheres_verzeichnis\(\) \{.*?^    \}', '    sicheres_verzeichnis() { [[ -d $1 ]]; }', script)
         werkzeuge = ":".join(bash_path(pfad) for pfad in (self.bin, *GIT_WERKZEUGE))
         script = script.replace("export PATH=/usr/sbin:/usr/bin:/sbin:/bin",
                                 f"export PATH={shlex.quote(werkzeuge)}:$PATH")
@@ -170,11 +174,14 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         self.publish(kind="compose")
         marker = shlex.quote(self.marker.as_posix())
         for pin in ("anderes-image", PIN):
+            mount = {"type": "bind", "source": "./neu/daten", "target": "/data"}
+            config = shlex.quote(json.dumps({"services": {"redis": {"image": pin, "volumes": [mount]}}}))
             self.tool("docker", f"""set -eu
 [[ -z ${{COMPOSE_PROFILES:-}} && -z ${{TEST_LOCAL_VARIABLE:-}} ]]
 [[ $1 == compose && $2 == --env-file && $3 == /dev/null ]]
+if (true >&9) 2>/dev/null; then exit 8; fi
 case " $* " in
-  *' config --images ') printf '%s\\n' {pin} ;;
+  *' config --no-path-resolution --format json ') printf '%s\\n' {config} ;;
   *' up -d ') touch {marker} ;;
   *) exit 9 ;;
 esac
@@ -187,6 +194,51 @@ esac
                 self.assertNotEqual(result.returncode, 0, result)
                 self.assertIn("entsprechen nicht dem Release", result.stderr)
                 self.assertFalse(self.marker.exists())
+
+    def test_installer_laeuft_unter_sperre_ohne_sperrdeskriptor(self):
+        sperre = shlex.quote((self.tmp / "state/lock").as_posix())
+        sperrpruefung = ('[[ -e /proc/$PPID/fd/9 ]]' if os.name == "nt"
+                         else f'if flock -n {sperre} true; then exit 42; fi')
+        self.installer.write_text(f'''set -eu
+if (true >&9) 2>/dev/null; then exit 41; fi
+{sperrpruefung}
+printf '%s\\n' "$NS_AKTION" >> "$MARKER"
+''', encoding="utf-8")
+        self.publish()
+        result = self.run_starter()
+        self.assertEqual(result.returncode, 0, result)
+        self.assertTrue(self.marker.exists())
+        if os.name != "nt":
+            subprocess.run(["flock", "-n", str(self.tmp / "state/lock"), "true"], check=True)
+
+    def test_compose_weist_symlink_in_bind_quelle_ab(self):
+        project = self.tmp / "project"
+        project.mkdir()
+        anderer_ordner = self.tmp / "anderer-ordner"
+        anderer_ordner.mkdir()
+        link = project / "zwischen"
+        if os.name == "nt":
+            result = subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(anderer_ordner)],
+                                    capture_output=True)
+            if result.returncode:
+                self.skipTest("Windows-Verzeichnisverknüpfungen sind hier nicht verfügbar.")
+        else:
+            link.symlink_to(anderer_ordner, target_is_directory=True)
+        self.publish(kind="compose")
+        marker = shlex.quote(self.marker.as_posix())
+        mount = {"type": "bind", "source": "./zwischen/daten", "target": "/data"}
+        config = shlex.quote(json.dumps({"services": {"redis": {"image": PIN, "volumes": [mount]}}}))
+        self.tool("docker", f"""case " $* " in
+  *' config --images ') printf '%s\\n' {PIN} ;;
+  *' config --no-path-resolution --format json ') printf '%s\\n' {config} ;;
+  *' up -d ') touch {marker} ;;
+  *) exit 9 ;;
+esac
+""")
+        result = self.run_starter()
+        self.assertNotEqual(result.returncode, 0, result)
+        self.assertIn("Bind-Mount", result.stderr)
+        self.assertFalse(self.marker.exists())
 
     def test_falsche_signatur(self):
         self.publish()

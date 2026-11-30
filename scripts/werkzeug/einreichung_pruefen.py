@@ -11,7 +11,7 @@ from compose_daten import einreichung_compose, lade_compose, laufzeit_images
 from katalog_daten import WURZEL, atomar_schreiben, installer, sha256, skripte
 
 sys.path.insert(0, str(WURZEL / "tools"))
-from scripts_daten import generator_felder
+from scripts_daten import katalogschema
 
 
 VORLAGE = Path(__file__).with_name("installer.sh.in")
@@ -78,13 +78,10 @@ def installer_compose(inhalt):
 def katalog_installer(wurzel):
     daten = lesen(repo_datei(wurzel, KATALOG))
     eintraege = {}
-    ids = set()
-    for entry in skripte(daten):
+    katalog = skripte(daten)
+    katalogschema(katalog)
+    for entry in katalog:
         sid = entry["id"]
-        if not ID.fullmatch(sid) or sid in ids:
-            raise ValueError(f"Ungültige oder doppelte ID: {sid}")
-        generator_felder(entry)
-        ids.add(sid)
         if (pfad := installer(entry)) is not None:
             if pfad != Path(f"scripts/ct/{sid}.sh"):
                 raise ValueError(f"{sid}: Falscher Installer-Pfad.")

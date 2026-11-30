@@ -10,6 +10,8 @@ Nodvard Scripts sind Installer für Apps auf Proxmox. Über das [Formular](https
 2. Lege `scripts/einreichungen/<id>.json` mit `name`, `cores`, `memory` (MiB), `disk` (GiB), `port` (Host-Port oder 0), `first_step` und `compose` (YAML-Text) an.
 3. Installiere die Prüferabhängigkeit mit `npm ci --ignore-scripts --prefix scripts/werkzeug` und erzeuge den Installer mit `python3 scripts/werkzeug/einreichung_pruefen.py --erzeugen <id>`. Ergänze den Katalogeintrag mit den SHA-256-Werten von Installer und Bibliothek und prüfe mit `python3 scripts/werkzeug/einreichung_pruefen.py`.
 
+4. Erzeuge für sichtbare Änderungen die Web-Dateien mit dem [geschützten Basisstand](werkzeug/SICHERHEIT.md#einreichungsprüfung-und-schutz-von-main). Füge die erzeugten Änderungen zum selben Pull Request hinzu.
+
 ## Regeln
 
 - **Echttest vor der Aufnahme:** Nodvard probiert jedes Skript auf einem echten Proxmox-Knoten aus, bevor es in der Liste steht. Das Datum des Tests steht im Katalog. Ohne Echttest erscheint kein Skript auf der Webseite.
@@ -28,6 +30,8 @@ Nodvard Scripts are installers for apps on Proxmox. Use the [form](https://nodva
 1. Open a pull request in the repository of this website (`Nodvard/Nodvard.com`). One script per pull request.
 2. Add `scripts/einreichungen/<id>.json` with `name`, `cores`, `memory` (MiB), `disk` (GiB), `port` (host port or 0), `first_step` and `compose` (YAML text).
 3. Install the validation dependency with `npm ci --ignore-scripts --prefix scripts/werkzeug` and generate the installer with `python3 scripts/werkzeug/einreichung_pruefen.py --erzeugen <id>`. Add the catalog entry with the SHA-256 hashes of the installer and library, then run `python3 scripts/werkzeug/einreichung_pruefen.py`.
+
+4. For visible changes, regenerate the web files with the [protected base revision](werkzeug/SICHERHEIT.md#einreichungsprüfung-und-schutz-von-main). Include the generated changes in the same pull request.
 
 ## Rules
 

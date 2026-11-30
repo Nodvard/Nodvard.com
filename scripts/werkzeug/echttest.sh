@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if (( $# == 0 )); then
-  printf 'Aufruf: bash %s ERGEBNISVERZEICHNIS [APP ...]\n' "$0" >&2
+if (( $# < 2 )); then
+  printf 'Aufruf: bash %s INVENTAR_COMMIT ERGEBNISVERZEICHNIS [APP ...]\n' "$0" >&2
   exit 2
 fi
 if (( EUID != 0 )) || [[ ! -r /etc/pve/.version ]]; then
@@ -12,9 +12,29 @@ fi
 
 ct=198
 umask 077
-werkzeug=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-ziel=$1
-shift
+export GIT_NO_REPLACE_OBJECTS=1
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+unset PYTHONPATH PYTHONHOME
+datei=$(realpath -e -- "${BASH_SOURCE[0]}")
+repo=$(git -C "$(dirname -- "$datei")" rev-parse --show-toplevel)
+stand=$(git -C "$repo" rev-parse HEAD)
+if ! git -C "$repo" merge-base --is-ancestor "$stand" refs/remotes/origin/main; then
+  printf 'Der Echttest-Werkzeugstand muss von origin/main erreichbar sein.\n' >&2
+  exit 1
+fi
+if [[ ! "$repo/scripts/werkzeug/echttest.sh" -ef "$datei" ]] ||
+    ! git -C "$repo" show "$stand:scripts/werkzeug/echttest.sh" | cmp -s -- "$datei" -; then
+  printf 'Die Arbeitskopie des Echttest-Runners weicht vom Werkzeugstand ab.\n' >&2
+  exit 1
+fi
+inventar=$1
+if [[ ! $inventar =~ ^[a-f0-9]{40}$ ]] ||
+    ! git -C "$repo" merge-base --is-ancestor "$inventar" refs/remotes/origin/web/fabrik; then
+  printf 'Der vollständige Inventar-Commit muss von origin/web/fabrik erreichbar sein.\n' >&2
+  exit 1
+fi
+ziel=$2
+shift 2
 exec 9>/run/lock/nodvard-echttest-198.lock
 if ! flock -n 9; then
   printf 'Ein Echttest für CT %s läuft bereits auf diesem Knoten.\n' "$ct" >&2
@@ -22,7 +42,10 @@ if ! flock -n 9; then
 fi
 mkdir -p -- "$ziel"
 lauf=$(mktemp -d -- "$ziel/echttest.XXXXXXXX")
-python3 -B "$werkzeug/echttest_daten.py" plan "$lauf" "$@"
+werkzeug="$lauf/scripts/werkzeug"
+git -C "$repo" archive "$stand" -- scripts/werkzeug/echttest_daten.py scripts/werkzeug/katalog_daten.py \
+  scripts/werkzeug/echttest_bild.sh scripts/werkzeug/echttest_bild.py | tar -xf - -C "$lauf"
+python3 -B -E "$werkzeug/echttest_daten.py" plan "$repo" "$inventar" "$lauf" "$@"
 proxmox=$(pveversion 2>/dev/null) || proxmox=''
 
 frei() {
@@ -139,7 +162,7 @@ while IFS=$'\t' read -r app cores memory disk port pfad pruefziel script_hash li
         NS_CORES="$cores" NS_MEMORY="$memory" NS_DISK="$disk" \
         NS_TEMPLATE_STORAGE="${NS_TEMPLATE_STORAGE:-local}" NS_STORAGE="${NS_STORAGE:-local-lvm}" \
         NS_BRIDGE="${NS_BRIDGE:-vmbr0}" NS_LXC_LIB="$lauf/installer/lxc.sh" \
-        timeout --kill-after=30s 1500s bash "$lauf/installer/$app.sh"
+        timeout --kill-after=30s 1500s bash "$lauf/installer/$app.sh" 9>&-
     ) </dev/null >>"$log" 2>&1; then
       rc=0
     else

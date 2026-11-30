@@ -14,6 +14,9 @@ from einreichung_pruefen import kandidaten_pruefen, repo_datei
 COMMIT = re.compile(r"[a-f0-9]{40}")
 EINREICHUNG = re.compile(r"scripts/(?:einreichungen/[a-z0-9]+(?:-[a-z0-9]+)*\.json|"
                          r"ct/[a-z0-9]+(?:-[a-z0-9]+)*\.sh|katalog\.json)")
+WEB_AUSGABE = re.compile(r"sitemap\.xml|(?:en/)?scripts/(?:"
+                         r"(?:kategorie/)?[a-z0-9]+(?:-[a-z0-9]+)*\.html|"
+                         r"docs/index\.html|index-data\.js|neu\.xml)")
 
 
 def git(wurzel, *args):
@@ -22,7 +25,8 @@ def git(wurzel, *args):
 
 def einreichungspfade(diff):
     pfade = diff.decode("utf-8").split("\0")[:-1]
-    unerlaubt = [pfad for pfad in pfade if not EINREICHUNG.fullmatch(pfad)]
+    unerlaubt = [pfad for pfad in pfade
+                 if not EINREICHUNG.fullmatch(pfad) and not WEB_AUSGABE.fullmatch(pfad)]
     if unerlaubt:
         raise ValueError(f"Geschützte Veröffentlichungspfade geändert: {unerlaubt!r}")
     return list(map(Path, pfade))
@@ -60,6 +64,12 @@ def pruefen(basis, kandidat, base, head):
     if git(kandidat, "merge-base", base, head).strip().decode() != base:
         raise ValueError("Die Einreichung muss auf dem aktuellen main-Commit basieren.")
     pfade = einreichungspfade(git(kandidat, "diff", "--no-renames", "--name-only", "-z", f"{base}...{head}"))
+    datenpfade = [pfad for pfad in pfade if EINREICHUNG.fullmatch(pfad.as_posix())]
+    webpfade = [pfad.as_posix() for pfad in pfade if WEB_AUSGABE.fullmatch(pfad.as_posix())]
+    if webpfade:
+        baum = git(kandidat, "ls-tree", "-z", head, "--", *webpfade)
+        if any(not zeile.startswith(b"100644 blob ") for zeile in baum.split(b"\0") if zeile):
+            raise ValueError("Erzeugte Web-Dateien müssen reguläre Dateien ohne Ausführungsrecht sein.")
     kandidaten_pruefen(kandidat, basis)
     with tempfile.TemporaryDirectory() as tmp:
         wurzel = Path(tmp) / "web"
@@ -68,7 +78,7 @@ def pruefen(basis, kandidat, base, head):
                        cwd=basis, check=True, timeout=60)
         with tarfile.open(archiv) as paket:
             paket.extractall(wurzel, filter="data")
-        for pfad in pfade:
+        for pfad in datenpfade:
             datei = repo_datei(kandidat, pfad)
             ziel = repo_datei(wurzel, pfad)
             if not datei.exists():

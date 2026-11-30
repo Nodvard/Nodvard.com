@@ -102,14 +102,14 @@ test("search tolerates casing, diacritics, hyphens, partial words and ports", ()
   assert.equal(matches("pihole", "jellyfin"), false);
 });
 
-test("missing release is visible and detail pages retain their advanced verification steps", () => {
+test("unsigned detail pages offer plain source and keep start commands disabled", () => {
   const english = runInNewContext(read("en/scripts/index-data.js") + "\nnodvardScripts;");
   for (const [prefix, catalog] of [["", data], ["en/", english]]) {
     assert.match(read(prefix + "scripts/generator.html"), /data-release-unavailable/);
     for (const entry of catalog.entries) {
       const page = read(prefix + "scripts/" + entry.id + ".html");
-      assert.match(page, /<summary>(Ohne Starter \(Fortgeschrittene\)|Without the starter \(advanced\))<\/summary>/);
-      assert.match(page, /sha256sum --check --strict/);
+      assert.match(page, /Quelltext ansehen|View source/);
+      assert.doesNotMatch(page, /sha256sum --check --strict|docker compose --env-file/);
       assert.deepEqual(generateCommands({ ...entry, releaseCommit: null }, {}), { start: "", dry: "" });
     }
   }
