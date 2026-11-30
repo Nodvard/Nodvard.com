@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"},{"@type":"ListItem","position":4,"name":"Sicherheit","item":"https://nodvard.com/scripts/docs/sicherheit.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design3">
+<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=08991af140a5" defer></script>
-<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
+<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -73,6 +73,8 @@
 <div class="wrap script-guide">
   <header class="page-head"><h1>Sicherheit</h1></header>
   <article class="prose docs">
+    <h2>Einmal-Einrichtung</h2>
+    <p>Öffne auf der Detailseite unter Installieren „Einmal einrichten (nur beim ersten Mal)“. Führe den Block als root in der Proxmox-Shell aus. Er lädt den Starter vom festen GitHub-Release-Commit, prüft seinen SHA-256-Fingerabdruck und legt ihn unter <code>/usr/local/lib/nodvard-scripts/start.sh</code> ab. Er legt <code>/etc/nodvard-scripts/minimum-release</code> an oder hebt die Nummer auf den signierten Release-Stand an.</p>
     <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
     <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
     <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>

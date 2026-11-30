@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Docs","item":"https://nodvard.com/en/scripts/docs/"},{"@type":"ListItem","position":4,"name":"Security","item":"https://nodvard.com/en/scripts/docs/sicherheit.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design3">
+<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
-<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
+<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -73,6 +73,8 @@
 <div class="wrap script-guide">
   <header class="page-head"><h1>Security</h1></header>
   <article class="prose docs">
+    <h2>One-time setup</h2>
+    <p>Open “One-time setup (first use only)” under Install on the detail page. Run the block as root in the Proxmox shell. It downloads the starter from the fixed GitHub release commit, checks its SHA-256 fingerprint and installs it at <code>/usr/local/lib/nodvard-scripts/start.sh</code>. It creates <code>/etc/nodvard-scripts/minimum-release</code> or raises it to the signed release number.</p>
     <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
     <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running, so a changed command could already run any code as root the moment you paste it. Whoever controls the website can also point the download link and the comparison value to a different repository.</p>
     <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge. Whoever controls the accepted repository state can change installers and their checksums together, and the test runs the installer as root on the Proxmox host before the test container exists.</p>

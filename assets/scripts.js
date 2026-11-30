@@ -768,7 +768,7 @@ const appVariables = new Map([
 function starterCommand(entry) {
   if (!/^[a-f0-9]{40}$(?![\s\S])/.test(entry.releaseCommit)
       || !/^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\s\S])/.test(entry.id)) return "";
-  return "NS_RELEASE_COMMIT=" + entry.releaseCommit + " bash ./start.sh " + entry.id;
+  return "NS_RELEASE_COMMIT=" + entry.releaseCommit + " bash /usr/local/lib/nodvard-scripts/start.sh " + entry.id;
 }
 
 function generateCommands(entry, values) {
@@ -1122,6 +1122,7 @@ function initGenerator(data) {
       field.textContent = (key === "category" ? data.categories[entry.category] : entry[key]) || "—";
     }
     layout.querySelector("[data-generator-detail]").href = entry.id + ".html";
+    layout.querySelector("[data-generator-setup]").href = entry.id + ".html#starter-einrichten";
     layout.querySelector("[data-generator-starter-check]").href = entry.id + ".html#starter-pruefen";
     layout.querySelector("[data-generator-source]").href = entry.id + ".html#details";
     for (const prompt of output.querySelectorAll(".scripts-prompt")) {

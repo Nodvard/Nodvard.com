@@ -46,7 +46,6 @@ def freigaben(wurzel, git):
     try:
         roh = git("show", f"{commit}:scripts/manifest.json")
         signatur_pruefen(roh, git("show", f"{commit}:scripts/manifest.json.sig"), pub[1] + b"\n")
-        manifest = manifest_lesen(roh)
-        return commit, manifest["entries"]
+        return commit, manifest_lesen(roh)
     except (OSError, ValueError, KeyError, TypeError):
         return None, {}

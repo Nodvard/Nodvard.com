@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from app_daten_holen import aktualisieren, project
-from katalog_erzeugen import (BASE, app_logo, detail, display_name, doku, git, seite_rahmen, sicherheitsseite,
+from katalog_erzeugen import (BASE, STARTER_PATH, app_logo, detail, display_name, doku, git, seite_rahmen, sicherheitsseite,
                               starter_befehl, testnachweis, uebersicht, vervollstaendigen)
 from scripts_daten import katalogschema, rss, validiere
 
@@ -87,7 +87,7 @@ class CatalogDataTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Release-ID"):
                 starter_befehl(entry)
         self.assertEqual(starter_befehl({"id": "test", "release_commit": "a" * 40}, "update", True),
-                         "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + "a" * 40 + " bash ./start.sh test update")
+                         "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + "a" * 40 + f" bash {STARTER_PATH} test update")
 
     def test_generator_hilfelinks_werden_in_allen_sprachen_geprueft(self):
         entry = deepcopy(next(e for e in ENTRIES if e["id"] == "minecraft"))
@@ -127,7 +127,7 @@ class CatalogDataTests(unittest.TestCase):
             self.assertIn("noch nicht freigegeben", page)
             self.assertIn("Quelltext ansehen", page)
             self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
-            self.assertNotIn("bash ./start.sh", page)
+            self.assertNotIn(f"bash {STARTER_PATH}", page)
             self.assertNotIn(" up -d", page)
             self.assertNotIn("mktemp -d", page)
             self.assertNotIn("sha256sum --check --strict", page)
@@ -153,9 +153,9 @@ class CatalogDataTests(unittest.TestCase):
                     self.assertIn("<code>sha256sum start.sh</code>", section)
                     self.assertIn(f'<code class="scripts-checksum">{STARTER_SHA256}</code>', section)
                 unsigned = detail(entry, en, [], {}, STARTER_SHA256)
-                self.assertNotIn("<code>bash start.sh pihole</code>", unsigned)
+                self.assertNotIn(f"<code>bash {STARTER_PATH} pihole</code>", unsigned)
                 signed = detail({**entry, "release_commit": "a" * 40}, en, [], {}, STARTER_SHA256)
-                self.assertIn("<code>bash start.sh pihole</code>", signed)
+                self.assertIn(f"<code>bash {STARTER_PATH} pihole</code>", signed)
                 self.assertIn("NS_RELEASE_COMMIT", signed)
 
     def test_feeds_include_one_item_per_public_script_and_localize_links(self):

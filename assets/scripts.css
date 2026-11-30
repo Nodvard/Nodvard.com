@@ -665,6 +665,14 @@
 .scripts-detail-aside dd a:hover { text-decoration: underline; }
 .scripts-detail-aside dd .scripts-ui-icon, .scripts-changes dd .scripts-ui-icon { width: 13px; height: 13px; }
 .scripts-starter-check code { overflow-wrap: anywhere; }
+.scripts-starter-setup {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.scripts-starter-setup > h3 { margin-top: 0; }
+.scripts-starter-setup .scripts-terminal pre { max-height: 14rem; overflow-y: auto; }
 .scripts-detail-aside .script-facts > div:has(.scripts-checksum) { grid-template-columns: 1fr; gap: 4px; }
 .scripts-detail-aside .script-facts > div:has(.scripts-checksum) dd { text-align: start; }
 .scripts-detail-aside .scripts-checksum { padding: 0; border: 0; background: transparent; font-size: .75rem; }

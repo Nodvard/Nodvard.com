@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard","item":"https://nodvard.com/en/scripts/kategorie/nodvard.html"},{"@type":"ListItem","position":4,"name":"Deck with Docker Compose","item":"https://nodvard.com/en/scripts/deck-compose.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design3">
+<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
-<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
+<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -116,6 +116,62 @@
             <li>Open the <a href="https://github.com/Nodvard/Nodvard.com#starter-fingerabdruck">GitHub README</a> or the release notes directly on GitHub. Compare the full fingerprint with the value for your download. Only continue if it matches.<br>Fingerprint for this version of the starter<br><code class="scripts-checksum">0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87</code></li>
           </ol>
         </details>
+        <div class="scripts-starter-setup" id="starter-einrichten"><h3>One-time setup (first use only)</h3>
+<p>Run this block as root in the Proxmox node’s shell.</p><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Proxmox shell</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Proxmox shell" data-done="Copied" hidden data-copy="cmd-deck-compose-setup">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-deck-compose-setup">bash &lt;&lt;&#x27;NODVARD_SETUP&#x27;
+set -euo pipefail
+umask 022
+[[ $EUID == 0 ]] || { printf &#x27;%s\n&#x27; &#x27;Run this block as root.&#x27; &gt;&amp;2; exit 1; }
+starter=/usr/local/lib/nodvard-scripts/start.sh
+config=/etc/nodvard-scripts
+policy=&quot;$config/minimum-release&quot;
+minimum=1
+
+fail() { printf &#x27;%s\n&#x27; &#x27;Unsafe directory or minimum release file.&#x27; &gt;&amp;2; exit 1; }
+for dir in &quot;${starter%/*}&quot; &quot;$config&quot;; do
+  mkdir -m 0755 -- &quot;$dir&quot; 2&gt;/dev/null || [[ -d $dir ]] || fail
+  [[ ! -L $dir ]] || fail
+  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$dir&quot;) || fail
+  [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
+  chown root:root -- &quot;$dir&quot;
+  chmod 0755 -- &quot;$dir&quot;
+done
+
+trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; EXIT
+trap &#x27;exit 1&#x27; HUP INT TERM
+download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
+curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/0656278ecc4548fc7ad6a355c8bd64a24118650b/scripts/start.sh&#x27;
+printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
+  | sha256sum --check --strict &gt;/dev/null
+
+exec 9&lt;&quot;$config&quot;
+flock -x 9
+[[ ! -L $policy ]] || fail
+current=0
+if [[ -e $policy ]]; then
+  [[ -f $policy ]] || fail
+  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$policy&quot;) || fail
+  [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
+  current=$(&lt; &quot;$policy&quot;)
+  [[ $current =~ ^(0|[1-9][0-9]{0,8})$ ]] || fail
+fi
+if (( current &lt; minimum )); then
+  policy_tmp=$(mktemp &quot;$policy.XXXXXXXX&quot;)
+  printf &#x27;%s\n&#x27; &quot;$minimum&quot; &gt; &quot;$policy_tmp&quot;
+  chown root:root -- &quot;$policy_tmp&quot;
+  chmod 0644 -- &quot;$policy_tmp&quot;
+  mv -fT -- &quot;$policy_tmp&quot; &quot;$policy&quot;
+fi
+chown root:root -- &quot;$download&quot;
+chmod 0644 -- &quot;$download&quot;
+mv -fT -- &quot;$download&quot; &quot;$starter&quot;
+printf &#x27;%s\n&#x27; &#x27;Starter configured&#x27;
+NODVARD_SETUP</code></pre>
+    </div></div>
         <p role="status">Starter not yet approved for this entry.</p>
       </section>
 

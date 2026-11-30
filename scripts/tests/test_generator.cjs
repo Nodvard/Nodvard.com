@@ -84,11 +84,11 @@ test("generator uses the starter and limits shell assignments to supported varia
   assert.equal(generateCommands({ ...entry, releaseCommit: commit + "\n" }, values).start, "");
   assert.doesNotMatch(commands.start, /NS_CTID=/);
   assert.match(commands.start, /NS_IP='192\.0\.2\.10\/24'/);
-  assert.ok(commands.start.endsWith("NS_REMOVE_ON_ERROR='0' NS_RELEASE_COMMIT=" + commit + " bash ./start.sh pihole"));
+  assert.ok(commands.start.endsWith("NS_REMOVE_ON_ERROR='0' NS_RELEASE_COMMIT=" + commit + " bash /usr/local/lib/nodvard-scripts/start.sh pihole"));
   assert.equal(commands.dry, "NS_DRY_RUN=1 " + commands.start);
   assert.equal(generateCommands(entry, { ...values, NS_DRY_RUN: "1" }).start, commands.dry);
   assert.equal(generateCommands(signed("deck-compose"), {}).dry,
-    "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash ./start.sh deck-compose");
+    "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash /usr/local/lib/nodvard-scripts/start.sh deck-compose");
   assert.match(generateCommands(signed("minecraft"), { NS_MINECRAFT_EULA: "true" }).start, /^NS_MINECRAFT_EULA='true' /);
 });
 
@@ -109,7 +109,7 @@ test("copied terminal commands preserve starter arguments and shell values", () 
       assert.ifError(result.error);
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(result.stdout.split(/\r?\n/), [
-        commit, "./start.sh", id, entry.configurable ? hostname : "", dry ? "1" : "", "",
+        commit, "/usr/local/lib/nodvard-scripts/start.sh", id, entry.configurable ? hostname : "", dry ? "1" : "", "",
       ]);
     }
   }
@@ -134,7 +134,8 @@ test("unsigned detail pages offer plain source and keep start commands disabled"
     for (const entry of catalog.entries) {
       const page = read(prefix + "scripts/" + entry.id + ".html");
       assert.match(page, /Quelltext ansehen|View source/);
-      assert.doesNotMatch(page, /sha256sum --check --strict|docker compose --env-file/);
+      assert.doesNotMatch(page.replace(/<code id="cmd-[\w-]+-setup">[\s\S]*?<\/code>/, ""),
+        /sha256sum --check --strict|docker compose --env-file/);
       assert.deepEqual(generateCommands({ ...entry, releaseCommit: null }, {}), { start: "", dry: "" });
     }
   }
@@ -148,7 +149,7 @@ test("maintenance uses the starter and requires a valid CT and backup storage", 
   assert.equal(maintenanceCommand(pihole, "sichern", "123", ".invalid"), "");
   assert.equal(maintenanceCommand(pihole, "sichern", "123"), "");
   assert.equal(maintenanceCommand(signed("deck-lxc"), "update", "123"), "");
-  const starter = " NS_RELEASE_COMMIT=" + commit + " bash ./start.sh pihole ";
+  const starter = " NS_RELEASE_COMMIT=" + commit + " bash /usr/local/lib/nodvard-scripts/start.sh pihole ";
   assert.equal(maintenanceCommand(pihole, "update", "123"), "NS_CTID='123'" + starter + "update");
   assert.equal(maintenanceCommand(pihole, "sichern", "123", "pbs-1"),
     "NS_CTID='123' NS_BACKUP_STORAGE='pbs-1'" + starter + "sichern");

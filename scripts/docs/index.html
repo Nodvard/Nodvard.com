@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design3">
+<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=08991af140a5" defer></script>
-<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
+<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -202,7 +202,7 @@
   NS_TEMPLATE_STORAGE=local \
   NS_DRY_RUN=1 \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh pihole</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole</code></pre>
     </div>
 
     <h2 id="aufraeumen">Aufräumen bei Fehlern</h2>
@@ -216,7 +216,7 @@
         <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-docs-update">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh pihole update</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
     </div>
 <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Sichern</span><span class="sr" role="status"></span>
@@ -225,7 +225,7 @@
       <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
   NS_BACKUP_STORAGE=backup \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh pihole sichern</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
     </div>
 <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Entfernen</span><span class="sr" role="status"></span>
@@ -233,7 +233,7 @@
         <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-docs-entfernen">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh pihole entfernen</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
     </div>
     <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>

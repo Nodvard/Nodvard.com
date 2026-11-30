@@ -4,14 +4,16 @@ Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens.
 
 ## Start auf dem Proxmox-Knoten
 
-Beziehe `start.sh` aus der separat freigegebenen Quelle. Der [Befehlsgenerator](https://nodvard.com/scripts/generator.html) zeigt die Befehle und die vollständige Commit-ID eines signierten Releases an. Auf den Detailseiten steht der Quelltext unter „Details“. Der [Freigabeablauf](werkzeug/SICHERHEIT.md) beschreibt die Schlüssel- und Release-Verteilung.
+Führe beim ersten Mal auf jedem Proxmox-Knoten den Block „Einmal einrichten (nur beim ersten Mal)“ im Reiter „Installieren“ der Detailseite als root aus. Der Block lädt `start.sh` vom festen GitHub-Release-Commit, prüft SHA-256 und legt die Datei unter `/usr/local/lib/nodvard-scripts/start.sh` ab. Er legt `/etc/nodvard-scripts/minimum-release` an oder hebt einen niedrigeren Wert auf die Nummer des signierten Releases an. Sobald „Starter eingerichtet“ erscheint, kannst du den Startbefehl kopieren.
+
+Der [Befehlsgenerator](https://nodvard.com/scripts/generator.html) zeigt die Befehle und die vollständige Commit-ID eines signierten Releases an. Auf den Detailseiten steht der Quelltext unter „Details“. Der [Freigabeablauf](werkzeug/SICHERHEIT.md) beschreibt die Schlüssel- und Release-Verteilung.
 
 Bei interaktiver Eingabe übernimmt Enter den angezeigten Wert. Für einen unbeaufsichtigten Trockenlauf gib alle abgefragten Werte mit. Passe die CT-ID, Speicher und Netzwerkbrücke an deinen Knoten an.
 
 ```bash
 NS_CTID=123 NS_HOSTNAME=pihole NS_TEMPLATE_STORAGE=local NS_STORAGE=local-lvm \
 NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 NS_BRIDGE=vmbr0 NS_DRY_RUN=1 \
-NS_REMOVE_ON_ERROR=0 NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash start.sh pihole
+NS_REMOVE_ON_ERROR=0 NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash /usr/local/lib/nodvard-scripts/start.sh pihole
 ```
 
 Der Trockenlauf nutzt den vorhandenen Proxmox-Vorlagenkatalog und zeigt die geplanten Änderungen an. Mit `NS_DRY_RUN=0` führst du die Installation aus. Nach einem Fehler löscht `NS_REMOVE_ON_ERROR=1` den in diesem Lauf angelegten Container. Ohne Einstellung fragt der Installer im Terminal nach. Ohne Terminal oder mit `NS_REMOVE_ON_ERROR=0` bleibt der Container für die Fehlersuche erhalten.
@@ -20,7 +22,7 @@ Ohne Netzwerkinformationen nutzt der Installer DHCP. Für eine feste Adresse set
 
 ```bash
 NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 \
-NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash start.sh pihole
+NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash /usr/local/lib/nodvard-scripts/start.sh pihole
 ```
 
 ## Was wir nicht verhindern können

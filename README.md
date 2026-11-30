@@ -14,6 +14,8 @@ Mit `python tools/pruefe.py` prüfst du lokale Links, Sprungziele, Bildtexte, Ko
 
 ## Starter-Fingerabdruck
 
+Die [Sicherheitsseite](scripts/docs/sicherheit.html) beschreibt die Einmal-Einrichtung auf dem Proxmox-Knoten. Den kopierbaren Block findest du im Reiter „Installieren“ der jeweiligen Skript-Detailseite.
+
 Der Fingerabdruck gehört zur Datei [`scripts/start.sh`](scripts/start.sh) in diesem Stand. Berechne den Wert deiner heruntergeladenen Datei mit `sha256sum start.sh`. Für einen früheren Stand nutze die zugehörigen [Release-Notizen](https://github.com/Nodvard/Nodvard.com/releases). README, Webseite und Release-Notizen liegen im selben Repository; gegen eine Übernahme des Repositorys selbst schützt dieser Vergleich nicht. Hebe einen geprüften `start.sh` auf und vergleiche neue Versionen zusätzlich mit dem Fingerabdruck, den wir zu jedem Release auf X (@Nodvard) veröffentlichen.
 
 <!-- starter-sha256 -->

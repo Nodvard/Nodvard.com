@@ -48,8 +48,8 @@ def einreichen(en, kategorien):
           <button class="btn btn-alt" type="submit" value="discord">{discord}</button>
         </div>
         <p class="submission-action-note">{t(
-            "GitHub öffnet ein vorausgefülltes Formular. Für Discord kopierst du den Text und fügst ihn dort in deine Nachricht ein.",
-            "GitHub opens a prefilled form. For Discord, copy the text and paste it into your message.")}</p>"""
+            "GitHub öffnet ein vorausgefülltes Formular. Beim Öffnen werden die vorausgefüllten Angaben an GitHub übertragen, und das Issue ist nach dem Absenden öffentlich. Für Discord kopierst du den Text und fügst ihn dort in deine Nachricht ein.",
+            "GitHub opens a prefilled form. Opening it sends the prefilled details to GitHub, and the issue is public once you submit it. For Discord, copy the text and paste it into your message.")}</p>"""
 
     zahlen = 'inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"'
     return f"""<main id="{t("inhalt", "content")}">

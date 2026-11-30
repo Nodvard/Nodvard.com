@@ -26,6 +26,7 @@ GITHUB_REPO = "https://github.com/Nodvard/Nodvard.com"
 SCRIPT_REPO = GITHUB_REPO + "/commit/"
 STARTER_README = GITHUB_REPO + "#starter-fingerabdruck"
 STARTER_RELEASES = GITHUB_REPO + "/releases"
+STARTER_PATH = "/usr/local/lib/nodvard-scripts/start.sh"
 AKTIONEN = {
     "install": ("Installieren", "Install"),
     "update": ("Aktualisieren", "Update"),
@@ -165,7 +166,7 @@ def starter_befehl(e, action="", trocken=False):
         raise ValueError("Ungültige Release-ID oder ungültiger Release-Commit.")
     if action and action not in AKTIONEN:
         raise ValueError("Ungültige Starter-Aktion.")
-    argumente = [f"NS_RELEASE_COMMIT={shlex.quote(commit)}", "bash", "./start.sh", shlex.quote(sid)]
+    argumente = [f"NS_RELEASE_COMMIT={shlex.quote(commit)}", "bash", STARTER_PATH, shlex.quote(sid)]
     if action:
         argumente.append(shlex.quote(action))
     if trocken:
@@ -174,12 +175,72 @@ def starter_befehl(e, action="", trocken=False):
 
 
 def starter_hinweis(en):
-    return ("Get start.sh and the minimum release number from the independently approved source. "
-            "Save start.sh in the current directory and configure the minimum release number on the host. "
-            "Run these commands as root on the target host." if en else
-            "Beziehe start.sh und die Mindest-Release-Nummer aus der unabhängig freigegebenen Quelle. "
-            "Speichere start.sh im aktuellen Verzeichnis und hinterlege die Mindestnummer auf dem Zielhost. "
-            "Führe diese Befehle als root auf dem Zielhost aus.")
+    setup = ('<a data-generator-setup href="./">one-time setup</a>' if en else
+             '<a data-generator-setup href="./">Einmal-Einrichtung</a>')
+    return (f"On a new host, run the {setup} first. Run the commands as root on the target host." if en else
+            f"Führe auf einem neuen Host zuerst die {setup} aus. Führe die Befehle als root auf dem Zielhost aus.")
+
+
+def starter_einrichten(sid, en, commit, fingerabdruck, minimum):
+    url = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{commit}/scripts/start.sh"
+    root = "Run this block as root." if en else "Führe diesen Block als root aus."
+    fehler = "Unsafe directory or minimum release file." if en else "Unsicheres Verzeichnis oder ungültige Mindestnummer."
+    fertig = "Starter configured" if en else "Starter eingerichtet"
+    befehl = rf"""bash <<'NODVARD_SETUP'
+set -euo pipefail
+umask 022
+[[ $EUID == 0 ]] || {{ printf '%s\n' {shlex.quote(root)} >&2; exit 1; }}
+starter={STARTER_PATH}
+config=/etc/nodvard-scripts
+policy="$config/minimum-release"
+minimum={minimum}
+
+fail() {{ printf '%s\n' {shlex.quote(fehler)} >&2; exit 1; }}
+for dir in "${{starter%/*}}" "$config"; do
+  mkdir -m 0755 -- "$dir" 2>/dev/null || [[ -d $dir ]] || fail
+  [[ ! -L $dir ]] || fail
+  read -r owner mode < <(stat -c '%u %a' -- "$dir") || fail
+  [[ $owner == 0 && $mode =~ ^[0-7]{{3,4}}$ ]] && (( !(8#$mode & 022) )) || fail
+  chown root:root -- "$dir"
+  chmod 0755 -- "$dir"
+done
+
+trap 'rm -f -- "${{download:-}}" "${{policy_tmp:-}}"' EXIT
+trap 'exit 1' HUP INT TERM
+download=$(mktemp "$starter.XXXXXXXX")
+curl -q -fsSL --proto '=https' --proto-redir '=https' --output "$download" \
+  '{url}'
+printf '%s  %s\n' '{fingerabdruck}' "$download" \
+  | sha256sum --check --strict >/dev/null
+
+exec 9<"$config"
+flock -x 9
+[[ ! -L $policy ]] || fail
+current=0
+if [[ -e $policy ]]; then
+  [[ -f $policy ]] || fail
+  read -r owner mode < <(stat -c '%u %a' -- "$policy") || fail
+  [[ $owner == 0 && $mode =~ ^[0-7]{{3,4}}$ ]] && (( !(8#$mode & 022) )) || fail
+  current=$(< "$policy")
+  [[ $current =~ ^(0|[1-9][0-9]{{0,8}})$ ]] || fail
+fi
+if (( current < minimum )); then
+  policy_tmp=$(mktemp "$policy.XXXXXXXX")
+  printf '%s\n' "$minimum" > "$policy_tmp"
+  chown root:root -- "$policy_tmp"
+  chmod 0644 -- "$policy_tmp"
+  mv -fT -- "$policy_tmp" "$policy"
+fi
+chown root:root -- "$download"
+chmod 0644 -- "$download"
+mv -fT -- "$download" "$starter"
+printf '%s\n' {shlex.quote(fertig)}
+NODVARD_SETUP"""
+    titel = "One-time setup (first use only)" if en else "Einmal einrichten (nur beim ersten Mal)"
+    hinweis = ("Run this block as root in the Proxmox node’s shell." if en else
+               "Führe diesen Block als root in der Shell des Proxmox-Knotens aus.")
+    return (f'<div class="scripts-starter-setup" id="starter-einrichten"><h3>{titel}</h3>\n'
+            f'<p>{hinweis}</p>{command(sid, "setup", "Proxmox shell" if en else "Proxmox-Shell", befehl, en)}</div>')
 
 
 def freigabe_fehlt(en):
@@ -194,17 +255,18 @@ def starter_pruefen(e, en, fingerabdruck):
         compare = (f'Open the <a href="{STARTER_README}">GitHub README</a> or the release notes directly on GitHub. '
                    'Compare the full fingerprint with the value for your download. Only continue if it matches.')
         label = "Fingerprint for this version of the starter"
-        start = ('On the target host, configure the minimum release number and set <code>NS_RELEASE_COMMIT</code> '
-                 'to the full commit ID from the GitHub release notes. In the directory with the verified file, type')
+        start = (f'On the target host, place the verified file at <code>{STARTER_PATH}</code>, configure the minimum release '
+                 'number and set <code>NS_RELEASE_COMMIT</code> to the full commit ID from the GitHub release notes. Then run')
     else:
         title = "Starter selbst prüfen"
         download = f'Lade <code>start.sh</code> einmal aus dem passenden <a href="{STARTER_RELEASES}">GitHub-Release</a> herunter.'
         compare = (f'Öffne das <a href="{STARTER_README}">GitHub-README</a> oder die Release-Notizen direkt auf GitHub. '
                    'Vergleiche den vollständigen Fingerabdruck mit dem Wert für deinen Download. Fahre nur fort, wenn er übereinstimmt.')
         label = "Fingerabdruck für diesen Stand des Starters"
-        start = ('Hinterlege auf dem Zielhost die Mindest-Release-Nummer und setze <code>NS_RELEASE_COMMIT</code> '
-                 'auf die vollständige Commit-ID aus den GitHub-Release-Notizen. Tippe im Ordner mit der geprüften Datei')
-    letzter_schritt = (f'            <li>{start} <code>bash start.sh {esc(e["id"])}</code>.</li>\n'
+        start = (f'Lege die geprüfte Datei auf dem Zielhost unter <code>{STARTER_PATH}</code> ab. Hinterlege die '
+                 'Mindest-Release-Nummer und setze <code>NS_RELEASE_COMMIT</code> auf die vollständige Commit-ID '
+                 'aus den GitHub-Release-Notizen. Führe dann den folgenden Befehl aus')
+    letzter_schritt = (f'            <li>{start} <code>bash {STARTER_PATH} {esc(e["id"])}</code>.</li>\n'
                        if e.get("release_commit") else "")
     return f"""<details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>{title}</summary>
@@ -216,7 +278,7 @@ def starter_pruefen(e, en, fingerabdruck):
         </details>"""
 
 
-def starter_publikationen(fingerabdruck, release_commit):
+def starter_publikationen(fingerabdruck, release_commit, release_sha256):
     readme = "README.md"
     zeile = f"SHA-256 (`scripts/start.sh`): `{fingerabdruck}`"
     markierung = r"(<!-- starter-sha256 -->\n).*?(\n<!-- /starter-sha256 -->)"
@@ -225,9 +287,10 @@ def starter_publikationen(fingerabdruck, release_commit):
         raise ValueError("Im README muss genau ein Abschnitt für den Starter-Fingerabdruck stehen.")
     wr(readme, inhalt)
     commit = f"\nRelease-Commit (`NS_RELEASE_COMMIT`): `{release_commit}`\n" if release_commit else ""
+    release_zeile = f"SHA-256 (`scripts/start.sh`): `{release_sha256}`"
     wr("scripts/RELEASE-NOTES.md", f"""# Nodvard Scripts
 
-{zeile}
+{release_zeile}
 {commit}
 - Die Detailseiten erklären, wie du `start.sh` vor dem Ausführen prüfst.
 - The detail pages explain how to check `start.sh` before running it.
@@ -379,7 +442,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=design3"')
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=design3">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=design3">\n</head>', 1)
@@ -938,7 +1001,7 @@ def testverlauf_html(e, en):
     return f'<h3>{"Recent real tests" if en else "Letzte Echttests"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
 
 
-def detail(e, en, related, app_daten, starter_sha256):
+def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     sid = e["id"]
     name = display_name(e, en)
     L = "en" if en else "de"
@@ -955,12 +1018,16 @@ def detail(e, en, related, app_daten, starter_sha256):
                    if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
     signed_start = starter_befehl(e)
     signed = f'<p role="status">{freigabe_fehlt(en)}</p>'
+    setup = ""
+    if starter_release:
+        release_commit, minimum = starter_release
+        setup = starter_einrichten(sid, en, release_commit, starter_sha256, minimum)
     if signed_start:
         quick = command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en, primary=True)
         dry = command(sid, "signed-dry", "Dry run" if en else "Trockenlauf", starter_befehl(e, trocken=True), en)
         source = (f'<p><a href="#details">{"Source and checksums" if en else "Quelltext und Prüfsummen"}</a></p>'
                   if e["ansehen"] else "")
-        signed = f"<p>{starter_hinweis(en)}</p>" + install_views(quick, source + dry, en)
+        signed = install_views(quick, source + dry, en)
     stand = (e["stand"] or "").rsplit("/", 1)[-1]
     vt = vorgaben_text(e, en)
     ablauf = ""
@@ -1162,6 +1229,7 @@ def detail(e, en, related, app_daten, starter_sha256):
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
         {starter_pruefen(e, en, starter_sha256)}
+        {setup}
         {signed}
       </section>
       {wartungsabschnitte(e, en)}
@@ -1190,7 +1258,7 @@ def command(sid, key, heading, value, en, *, primary=False):
         rf"({assignment}) ", lambda part: part[1] + " \\\n  ", m[0]), value)
     return f"""<div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">{esc(heading)}</span><span class="sr" role="status"></span>
-        <span class="scripts-prompt" aria-hidden="true">{'root@docker:~#' if sid.endswith('-compose') else 'root@pve:~#'}</span>
+        <span class="scripts-prompt" aria-hidden="true">{'root@docker:~#' if key != 'setup' and sid.endswith('-compose') else 'root@pve:~#'}</span>
         <button type="button"{' class="scripts-primary"' if primary else ''} aria-label="{copy} – {esc(heading)}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
       <pre tabindex="0"><code id="{cid}"{" data-live-command" if sid == "generator" else ""}>{esc(value)}</code></pre>
     </div>"""
@@ -1465,10 +1533,20 @@ def restrisiken(en):
 
 
 def sicherheitsseite(en):
+    einrichtung = ("Open “One-time setup (first use only)” under Install on the detail page. Run the block as root in "
+                   "the Proxmox shell. It downloads the starter from the fixed GitHub release commit, checks its SHA-256 "
+                   f"fingerprint and installs it at <code>{STARTER_PATH}</code>. It creates "
+                   "<code>/etc/nodvard-scripts/minimum-release</code> or raises it to the signed release number." if en else
+                   "Öffne auf der Detailseite unter Installieren „Einmal einrichten (nur beim ersten Mal)“. Führe den Block "
+                   "als root in der Proxmox-Shell aus. Er lädt den Starter vom festen GitHub-Release-Commit, prüft seinen "
+                   f"SHA-256-Fingerabdruck und legt ihn unter <code>{STARTER_PATH}</code> ab. "
+                   "Er legt <code>/etc/nodvard-scripts/minimum-release</code> an oder hebt die Nummer auf den signierten Release-Stand an.")
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-guide">
   <header class="page-head"><h1>{'Security' if en else 'Sicherheit'}</h1></header>
   <article class="prose docs">
+    <h2>{'One-time setup' if en else 'Einmal-Einrichtung'}</h2>
+    <p>{einrichtung}</p>
 {restrisiken(en)}
     <p>{'On each detail page, open “Verify the starter yourself” under Install to check the downloaded file.' if en else 'Öffne auf der Detailseite unter Installieren „Starter selbst prüfen“, um die heruntergeladene Datei zu prüfen.'}</p>
   </article>
@@ -1531,9 +1609,17 @@ def main(refresh=False, app_data_file=None):
     katalogschema(skripte)
     eintraege = [e for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
     validiere(eintraege)
-    release_commit, release_entries = freigaben(R, git)
+    release_commit, manifest = freigaben(R, git)
     starter_sha256 = hashlib.sha256((R / "scripts/start.sh").read_bytes()).hexdigest()
-    starter_publikationen(starter_sha256, release_commit)
+    release_sha256, starter_release = starter_sha256, None
+    if release_commit:
+        release_starter = git("show", f"{release_commit}:scripts/start.sh")
+        if not release_starter:
+            raise ValueError("Der Starter fehlt im Release-Commit.")
+        release_sha256 = hashlib.sha256(release_starter).hexdigest()
+        starter_release = release_commit, manifest["release"]
+    release_entries = manifest.get("entries", {})
+    starter_publikationen(starter_sha256, release_commit, release_sha256)
     for eintrag in eintraege:
         vervollstaendigen(eintrag)
         release = release_entries.get(eintrag["id"], {})
@@ -1620,7 +1706,7 @@ def main(refresh=False, app_data_file=None):
                              key=lambda other: display_name(other, en).casefold())[:4]
             seite_rahmen(f"{pre}scripts/{e['id']}.html", durl, dalt, dtitle, ddesc,
                          crumbs + [(KATEGORIEN[kat][en], f"{url}kategorie/{kat}.html"), (name, durl)],
-                         detail(e, en, related, app_daten, starter_sha256), en, abschnitt="")
+                         detail(e, en, related, app_daten, release_sha256, starter_release), en, abschnitt="")
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
     wr("sitemap.xml", sm)

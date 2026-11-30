@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Dateien","item":"https://nodvard.com/scripts/kategorie/dateien.html"},{"@type":"ListItem","position":4,"name":"Nextcloud","item":"https://nodvard.com/scripts/nextcloud.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=design3">
+<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=08991af140a5" defer></script>
-<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
+<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -114,10 +114,66 @@
             <li>Lade <code>start.sh</code> einmal aus dem passenden <a href="https://github.com/Nodvard/Nodvard.com/releases">GitHub-Release</a> herunter.</li>
             <li>Berechne den SHA-256-Fingerabdruck mit <code>sha256sum start.sh</code>.</li>
             <li>Öffne das <a href="https://github.com/Nodvard/Nodvard.com#starter-fingerabdruck">GitHub-README</a> oder die Release-Notizen direkt auf GitHub. Vergleiche den vollständigen Fingerabdruck mit dem Wert für deinen Download. Fahre nur fort, wenn er übereinstimmt.<br>Fingerabdruck für diesen Stand des Starters<br><code class="scripts-checksum">0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87</code></li>
-            <li>Hinterlege auf dem Zielhost die Mindest-Release-Nummer und setze <code>NS_RELEASE_COMMIT</code> auf die vollständige Commit-ID aus den GitHub-Release-Notizen. Tippe im Ordner mit der geprüften Datei <code>bash start.sh nextcloud</code>.</li>
+            <li>Lege die geprüfte Datei auf dem Zielhost unter <code>/usr/local/lib/nodvard-scripts/start.sh</code> ab. Hinterlege die Mindest-Release-Nummer und setze <code>NS_RELEASE_COMMIT</code> auf die vollständige Commit-ID aus den GitHub-Release-Notizen. Führe dann den folgenden Befehl aus <code>bash /usr/local/lib/nodvard-scripts/start.sh nextcloud</code>.</li>
           </ol>
         </details>
-        <p>Beziehe start.sh und die Mindest-Release-Nummer aus der unabhängig freigegebenen Quelle. Speichere start.sh im aktuellen Verzeichnis und hinterlege die Mindestnummer auf dem Zielhost. Führe diese Befehle als root auf dem Zielhost aus.</p><fieldset class="scripts-install-views">
+        <div class="scripts-starter-setup" id="starter-einrichten"><h3>Einmal einrichten (nur beim ersten Mal)</h3>
+<p>Führe diesen Block als root in der Shell des Proxmox-Knotens aus.</p><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Proxmox-Shell</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Proxmox-Shell" data-done="Kopiert" hidden data-copy="cmd-nextcloud-setup">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-nextcloud-setup">bash &lt;&lt;&#x27;NODVARD_SETUP&#x27;
+set -euo pipefail
+umask 022
+[[ $EUID == 0 ]] || { printf &#x27;%s\n&#x27; &#x27;Führe diesen Block als root aus.&#x27; &gt;&amp;2; exit 1; }
+starter=/usr/local/lib/nodvard-scripts/start.sh
+config=/etc/nodvard-scripts
+policy=&quot;$config/minimum-release&quot;
+minimum=1
+
+fail() { printf &#x27;%s\n&#x27; &#x27;Unsicheres Verzeichnis oder ungültige Mindestnummer.&#x27; &gt;&amp;2; exit 1; }
+for dir in &quot;${starter%/*}&quot; &quot;$config&quot;; do
+  mkdir -m 0755 -- &quot;$dir&quot; 2&gt;/dev/null || [[ -d $dir ]] || fail
+  [[ ! -L $dir ]] || fail
+  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$dir&quot;) || fail
+  [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
+  chown root:root -- &quot;$dir&quot;
+  chmod 0755 -- &quot;$dir&quot;
+done
+
+trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; EXIT
+trap &#x27;exit 1&#x27; HUP INT TERM
+download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
+curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/0656278ecc4548fc7ad6a355c8bd64a24118650b/scripts/start.sh&#x27;
+printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
+  | sha256sum --check --strict &gt;/dev/null
+
+exec 9&lt;&quot;$config&quot;
+flock -x 9
+[[ ! -L $policy ]] || fail
+current=0
+if [[ -e $policy ]]; then
+  [[ -f $policy ]] || fail
+  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$policy&quot;) || fail
+  [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
+  current=$(&lt; &quot;$policy&quot;)
+  [[ $current =~ ^(0|[1-9][0-9]{0,8})$ ]] || fail
+fi
+if (( current &lt; minimum )); then
+  policy_tmp=$(mktemp &quot;$policy.XXXXXXXX&quot;)
+  printf &#x27;%s\n&#x27; &quot;$minimum&quot; &gt; &quot;$policy_tmp&quot;
+  chown root:root -- &quot;$policy_tmp&quot;
+  chmod 0644 -- &quot;$policy_tmp&quot;
+  mv -fT -- &quot;$policy_tmp&quot; &quot;$policy&quot;
+fi
+chown root:root -- &quot;$download&quot;
+chmod 0644 -- &quot;$download&quot;
+mv -fT -- &quot;$download&quot; &quot;$starter&quot;
+printf &#x27;%s\n&#x27; &#x27;Starter eingerichtet&#x27;
+NODVARD_SETUP</code></pre>
+    </div></div>
+        <fieldset class="scripts-install-views">
           <legend class="sr">Installationsanleitung</legend>
           <input class="sr" type="radio" name="install-view" id="install-quick" aria-controls="install-quick-panel" checked>
           <label for="install-quick">Schnellstart</label>
@@ -128,7 +184,7 @@
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="scripts-primary" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-nextcloud-signed">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-nextcloud-signed">NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh nextcloud</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh nextcloud</code></pre>
     </div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a href="#details">Quelltext und Prüfsummen</a></p><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Trockenlauf</span><span class="sr" role="status"></span>
@@ -136,7 +192,7 @@
         <button type="button" aria-label="Kopieren – Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-nextcloud-signed-dry">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-nextcloud-signed-dry">NS_DRY_RUN=1 \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh nextcloud</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh nextcloud</code></pre>
     </div></div>
         </fieldset>
       </section>
@@ -151,7 +207,7 @@
       <pre tabindex="0"><code id="cmd-nextcloud-update">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh nextcloud update</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh nextcloud update</code></pre>
     </div>
       </section>
       <section class="scripts-detail-panel" id="sichern" data-detail-action>
@@ -167,7 +223,7 @@ read -r -p &#x27;Sicherungsspeicher &#x27; storage &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_BACKUP_STORAGE=&quot;$storage&quot; \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh nextcloud sichern</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh nextcloud sichern</code></pre>
     </div>
       </section>
       <section class="scripts-detail-panel" id="entfernen" data-detail-action>
@@ -181,7 +237,7 @@ NS_CTID=&quot;$ctid&quot; \
       <pre tabindex="0"><code id="cmd-nextcloud-entfernen">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash ./start.sh nextcloud entfernen</code></pre>
+  bash /usr/local/lib/nodvard-scripts/start.sh nextcloud entfernen</code></pre>
     </div>
       </section>
 
