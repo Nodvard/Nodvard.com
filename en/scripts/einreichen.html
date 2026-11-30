@@ -28,17 +28,17 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Community","item":"https://nodvard.com/en/scripts/einreichen.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
-<link rel="stylesheet" href="/assets/einreichen.css?v=mehr2">
+<link rel="stylesheet" href="/assets/scripts.css?v=design3">
+<link rel="stylesheet" href="/assets/einreichen.css?v=design3">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=bc0f272f4b84" defer></script>
-<script src="/assets/scripts.js?v=b78eb86c5bd6" defer></script>
-<script src="/assets/einreichen.js?v=ux3" defer></script>
+<script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
+<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
+<script src="/assets/einreichen.js?v=design3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -50,7 +50,7 @@
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../scripts/einreichen.html" lang="de" hreflang="de"
-         aria-label="Deutsch">DE</a>
+         aria-label="Deutsch">Deutsch</a>
       <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
     </div>
   </div>
@@ -106,11 +106,10 @@
         <div><label for="wunsch-zweck">What would you use the app for?</label><textarea id="wunsch-zweck" name="zweck" required rows="4" maxlength="500"></textarea></div>
 
         <div class="submission-actions">
-            <div><button class="btn btn-main" type="submit" value="discord">Prepare for Discord</button>
-              <p>Creates a block of text to copy. Discord receives it when you submit it there.</p></div>
-            <div><button class="btn btn-alt" type="submit" value="github">Prepare a GitHub issue</button>
-              <p>Opening the form sends the prefilled details to GitHub. The issue is public once you submit it.</p></div>
+          <button class="btn btn-main" type="submit" value="github">Open GitHub issue</button>
+          <button class="btn btn-alt" type="submit" value="discord">Copy text for Discord</button>
         </div>
+        <p class="submission-action-note">GitHub opens a prefilled form. For Discord, copy the text and paste it into your message.</p>
       </form>
     </div>
     <div id="panel-einreichung" role="tabpanel" aria-labelledby="tab-einreichung" hidden>
@@ -146,15 +145,14 @@
         </fieldset>
 
         <div class="submission-actions">
-            <div><button class="btn btn-main" type="submit" value="discord">Prepare for Discord</button>
-              <p>Creates a block of text to copy. Discord receives it when you submit it there.</p></div>
-            <div><button class="btn btn-alt" type="submit" value="github">Prepare a GitHub issue</button>
-              <p>Opening the form sends the prefilled details to GitHub. The issue is public once you submit it.</p></div>
+          <button class="btn btn-main" type="submit" value="github">Open GitHub issue</button>
+          <button class="btn btn-alt" type="submit" value="discord">Copy text for Discord</button>
         </div>
+        <p class="submission-action-note">GitHub opens a prefilled form. For Discord, copy the text and paste it into your message.</p>
       </form>
     </div>
     <section class="submission-result" id="discord-result" aria-labelledby="discord-heading" hidden>
-      <h2 id="discord-heading" tabindex="-1">Prepare for Discord</h2>
+      <h2 id="discord-heading" tabindex="-1">Copy text for Discord</h2>
       <p data-discord-limit hidden>The block exceeds Discord’s 4,000-character limit. Shorten your entries or use GitHub.</p>
       <div data-discord-instructions>
         <p>Your block is ready. Submit it in the Discord form.</p>
@@ -169,7 +167,7 @@
       </div>
     </section>
     <section class="submission-result" id="github-result" aria-labelledby="github-heading" hidden>
-      <h2 id="github-heading" tabindex="-1">Prepare a GitHub issue</h2>
+      <h2 id="github-heading" tabindex="-1">Open GitHub issue</h2>
       <p data-github-truncated hidden>The link contains only an excerpt of Compose. Replace it in the GitHub form with the full contents below.</p>
       <p data-github-manual hidden>The details exceed GitHub’s link limit. Copy the fields below into the GitHub template.</p>
       <p data-github-checkboxes>Confirm the license and test in the GitHub form.</p>
@@ -187,11 +185,11 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
     <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
-<script src="../../assets/copy.js" defer></script>
+<script src="../../assets/copy.js?v=design3" defer></script>
 </body>
 </html>

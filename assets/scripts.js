@@ -131,6 +131,8 @@ function initCatalog(data, updateStar) {
   const filterLabel = filterToggle.querySelector("[data-filter-label]");
   const sort = document.getElementById("skripte-sort");
   const viewSelect = document.getElementById("skripte-ansicht");
+  const categorySelect = document.getElementById("skripte-kategorie");
+  const categoryDefault = [...categorySelect.options].find((option) => option.defaultSelected) || categorySelect.options[0];
   const tested = document.getElementById("skripte-test");
   const count = document.getElementById("skripte-zahl");
   const facets = [...tools.querySelectorAll("input[name]")].map((input) => {
@@ -141,6 +143,8 @@ function initCatalog(data, updateStar) {
   const chips = active.querySelector("[data-chips]");
   const reset = active.querySelector("[data-reset]");
   const groups = catalog.querySelector("[data-groups]");
+  const groupPreview = groups.querySelector("[data-group-preview]");
+  const previewSize = Number(groups.dataset.previewSize);
   const groupSections = [...groups.querySelectorAll("[data-category-group]")];
   const resultsHeading = catalog.querySelector("[data-results-heading]");
   const empty = catalog.querySelector(".script-empty");
@@ -175,15 +179,16 @@ function initCatalog(data, updateStar) {
     setEntryLogo(node, entry);
     if (compact) {
       node.querySelector("[data-row-category]").textContent = entry.categoryLabel;
+      node.querySelector("[data-row-specs]").textContent = entry.cardSpecs;
       for (const cell of node.querySelectorAll("[data-cell]")) {
         cell.querySelector("[data-value]").textContent = entry[cell.dataset.cell] || "—";
       }
     } else {
       for (const field of node.querySelectorAll("[data-card]")) {
         field.textContent = entry[field.dataset.card];
-        if (field.dataset.card === "measurement") field.hidden = !entry.measurement;
       }
     }
+    node.toggleAttribute("data-nodvard", entry.category === "nodvard");
     return node;
   }
 
@@ -200,6 +205,7 @@ function initCatalog(data, updateStar) {
       input.checked = state[key].includes(input.value);
       const amount = result[key].get(input.value) ?? 0;
       counter.textContent = "(" + amount + ")";
+      input.disabled = amount === 0 && !input.checked;
       if (input.checked) selected.push({ label, amount, input });
     }
     tested.checked = state.tested;
@@ -239,13 +245,20 @@ function initCatalog(data, updateStar) {
     if (grouped) {
       const byCategory = new Map(groupSections.map((section) => [section.dataset.categoryGroup, []]));
       for (const entry of result.results) byCategory.get(entry.category)?.push(entry);
-      let remaining = shown;
+      shown = 0;
+      let truncated = false;
       for (const section of groupSections) {
-        const groupItems = byCategory.get(section.dataset.categoryGroup).slice(0, remaining);
+        const matches = byCategory.get(section.dataset.categoryGroup);
+        const groupItems = matches.slice(0, previewSize);
+        const all = section.querySelector("[data-group-more]");
+        all.hidden = matches.length <= groupItems.length;
+        all.firstElementChild.textContent = groups.dataset.all + " " + matches.length;
+        truncated ||= !all.hidden;
         section.hidden = !groupItems.length;
         section.querySelector("ul").replaceChildren(...groupItems.map((entry) => listItem(entry, false)));
-        remaining -= groupItems.length;
+        shown += groupItems.length;
       }
+      groupPreview.hidden = !truncated;
     } else {
       items = result.results.slice(0, shown).map((entry) => listItem(entry, compact));
     }
@@ -256,11 +269,12 @@ function initCatalog(data, updateStar) {
         .replace("{n}", total).replace("{shown}", shown);
     if (count.textContent !== countText) count.textContent = countText;
     empty.hidden = total !== 0;
-    more.hidden = shown >= total;
+    more.hidden = grouped || shown >= total;
   }
 
   function readUrl() {
     const saved = history.state;
+    categorySelect.value = categoryDefault.value;
     state = readCatalogState(new URLSearchParams(location.search), location.hash.slice(1), options);
     if (options.category) state.categories = [options.category];
     if (tested.parentElement.hidden) state.tested = false;
@@ -320,6 +334,7 @@ function initCatalog(data, updateStar) {
     if (event.target.matches("#skripte-test, input[name]")) changeFilter(event.target);
   });
   sort.addEventListener("change", () => change({ sort: sort.value }));
+  categorySelect.addEventListener("change", () => { location.href = categorySelect.value; });
   search.addEventListener("input", () => {
     change({ query: search.value }, editingSearch ? "replaceState" : "pushState");
     editingSearch = true;
@@ -585,10 +600,14 @@ function initLibrary(data) {
   function renderLibrary() {
     if (!library) return;
     const lists = { recent: recent.filter((id) => index.has(id)), favorites: favorites.filter((id) => index.has(id)) };
+    if (active === "recent" && !lists.recent.length) active = "";
     for (const button of library.querySelectorAll("[data-library-tab]")) {
       const key = button.dataset.libraryTab;
+      button.hidden = key === "recent" && !lists.recent.length;
       button.setAttribute("aria-pressed", String(key === active));
-      button.querySelector("[data-library-count]").textContent = lists[key].length;
+      const count = button.querySelector("[data-library-count]");
+      count.hidden = !lists[key].length;
+      count.textContent = lists[key].length;
     }
     const panel = library.querySelector("#scripts-library-panel");
     panel.hidden = !active;
@@ -764,6 +783,14 @@ function generateCommands(entry, values) {
   return { start: values.NS_DRY_RUN === "1" ? dry : start, dry };
 }
 
+function terminalCommand(text) {
+  const continuation = " \\\n  ";
+  return text.replace(/^(curl -fsSL -o \S+) /gm, "$1 \\\n")
+    .replace(/^(?:(?:NS|DECK)_[A-Z0-9_]+=(?:'[^'\n]*'(?:\\''[^'\n]*')*|"[^"\n]*"|[^ '"\n]+) )+/gm,
+      (assignments) => assignments.replace(/((?:NS|DECK)_[A-Z0-9_]+=(?:'[^'\n]*'(?:\\''[^'\n]*')*|"[^"\n]*"|[^ '"\n]+)) /g,
+        "$1" + continuation));
+}
+
 function maintenanceCommand(entry, action, ctid = "", storage = "") {
   const starter = starterCommand(entry);
   if (!starter || !entry.configurable || !["update", "sichern", "entfernen"].includes(action)
@@ -834,7 +861,7 @@ function initGenerator(data) {
   function updateMaintenance() {
     const command = maintenance.querySelector("[data-maintenance-command]");
     const text = maintenanceCommand(selected, action, ctid.value, storage.value);
-    command.querySelector("code").textContent = text;
+    command.querySelector("code").textContent = terminalCommand(text);
     command.hidden = !text;
   }
 
@@ -868,6 +895,10 @@ function initGenerator(data) {
   switcher.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-panel]");
     if (button) activatePanel(button.dataset.panel);
+  });
+  form.querySelector("[data-to-commands]").addEventListener("click", () => {
+    activatePanel("commands");
+    output.focus();
   });
 
   function closeSuggestions() {
@@ -1025,11 +1056,10 @@ function initGenerator(data) {
     const commands = generateCommands(selected, values);
     for (const item of steps) {
       const step = item.dataset.step;
-      const text = hasErrors && (step === "start" || step === "dry") ? "" : commands[step] || "";
+      const text = hasErrors && (step === "start" || step === "dry") ? "" : terminalCommand(commands[step] || "");
       item.hidden = !text;
-      const code = item.querySelector("code");
+      const code = document.getElementById("cmd-generator-" + step);
       if (code.textContent !== text) code.textContent = text;
-      if (step === "start" && values.NS_DRY_RUN === "1") item.hidden = true;
     }
     layout.querySelector("[data-invalid-command]").hidden = !hasErrors;
     let ports = selected.ports;
@@ -1072,7 +1102,8 @@ function initGenerator(data) {
       ctid.value = "";
       storage.value = "";
       activatePanel("commands");
-      settings.open = false;
+      settings.open = true;
+      document.getElementById("install-quick").checked = true;
       for (const part of settings.querySelectorAll("details")) part.open = false;
     }
     selected = entry;
@@ -1091,17 +1122,25 @@ function initGenerator(data) {
       field.textContent = (key === "category" ? data.categories[entry.category] : entry[key]) || "—";
     }
     layout.querySelector("[data-generator-detail]").href = entry.id + ".html";
+    layout.querySelector("[data-generator-starter-check]").href = entry.id + ".html#starter-pruefen";
+    layout.querySelector("[data-generator-source]").href = entry.id + ".html#details";
+    for (const prompt of output.querySelectorAll(".scripts-prompt")) {
+      prompt.textContent = entry.kind === "docker" ? "$" : "root@pve:~#";
+    }
     const hasRelease = Boolean(starterCommand(entry));
     layout.querySelector("[data-release-unavailable]").hidden = hasRelease;
     layout.querySelector("[data-release-ready]").hidden = !hasRelease;
+    layout.querySelector("[data-release-commands]").hidden = !hasRelease;
     layout.querySelector("[data-maintenance-unavailable]").hidden = hasRelease;
     layout.querySelector("[data-standard]").hidden = entry.configurable;
     for (const field of layout.querySelectorAll("[data-proof]")) {
       const key = field.dataset.proof;
-      const target = field.querySelector("code") || field;
-      target.textContent = entry.proof[key];
-      field.parentElement.hidden = !entry.proof[key];
-      if (key === "commit") field.querySelector("a").href = entry.proof.stand;
+      field.textContent = entry.proof[key];
+      field.closest("dd").parentElement.hidden = !entry.proof[key];
+      if (key === "status") field.dataset.tested = String(entry.proof.tested);
+    }
+    for (const prompt of output.querySelectorAll(".scripts-prompt")) {
+      prompt.textContent = entry.kind === "docker" ? "root@docker:~#" : "root@pve:~#";
     }
     layout.querySelector("[data-docker]").hidden = entry.kind !== "docker";
     layout.querySelector("[data-proxmox]").hidden = entry.kind === "docker";
@@ -1134,8 +1173,6 @@ function initGenerator(data) {
     }
   }
 
-  const startStep = steps.find((step) => step.dataset.step === "start");
-  startStep.dataset.startLabel = startStep.querySelector(".cmd-head > span").textContent;
   for (const [key, label] of Object.entries(data.categories)) category.add(new Option(label, key));
   category.addEventListener("change", populateCategory);
   categoryEntry.addEventListener("change", () => {
@@ -1199,31 +1236,6 @@ function initGenerator(data) {
   picker.hidden = false;
 }
 
-function initCommandWrapping() {
-  const commands = [...document.querySelectorAll(".cmd:has([data-wrap])")];
-  if (!commands.length) return;
-  for (const cmd of commands) {
-    const button = cmd.querySelector("[data-wrap]");
-    const pre = cmd.querySelector("pre");
-    const code = pre.querySelector("code");
-    const expand = button.textContent;
-    const refresh = () => {
-      button.hidden = !cmd.classList.contains("cmd-wrap") && pre.scrollWidth <= pre.clientWidth;
-    };
-    button.addEventListener("click", () => {
-      const wrapped = cmd.classList.toggle("cmd-wrap");
-      button.setAttribute("aria-pressed", String(wrapped));
-      button.textContent = wrapped ? button.dataset.collapse : expand;
-      refresh();
-    });
-    new ResizeObserver(refresh).observe(pre);
-    if (code.hasAttribute("data-live-command")) {
-      new MutationObserver(refresh).observe(code, { childList: true, subtree: true });
-    }
-    refresh();
-  }
-}
-
 function initDocs() {
   const links = [...document.querySelectorAll(".scripts-doc-toc a[href^='#']")];
   if (!links.length) return;
@@ -1257,7 +1269,7 @@ function initDocs() {
 
 if (typeof module !== "undefined") {
   module.exports = { normalizeSearch, searchMatcher, entryRanker, catalogResults, readCatalogState, catalogQuery, catalogView,
-    validateSettings, generateCommands, maintenanceCommand, readIds, writeIds, rememberScript, toggleFavorite,
+    validateSettings, generateCommands, terminalCommand, maintenanceCommand, readIds, writeIds, rememberScript, toggleFavorite,
     exportFavorites, importFavorites, quickMatches };
 } else {
   document.addEventListener("error", (event) => {
@@ -1275,6 +1287,5 @@ if (typeof module !== "undefined") {
     initShare();
     initDetailActions();
   }
-  initCommandWrapping();
   initDocs();
 }

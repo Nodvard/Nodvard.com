@@ -97,8 +97,10 @@
     discord.querySelector('[data-discord-limit]').hidden = fits;
     discord.querySelector('[data-discord-instructions]').hidden = !fits;
     discord.querySelector('[data-discord-choice]').textContent = art === 'wunsch' ? 'Wunsch' : 'Einreichung';
-    document.getElementById('discord-block').value = fits ? block : '';
+    const field = document.getElementById('discord-block');
+    field.value = fits ? block : '';
     showResult(discord);
+    if (fits) copyField(field);
   }
 
   function issueLink(art, fields, form) {
@@ -217,19 +219,21 @@
     });
   }
 
+  async function copyField(field) {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = t('Kopiert.', 'Copied.');
+    } catch {
+      if (field.closest('.submission-result').hidden) return;
+      field.focus();
+      field.select();
+      status.textContent = t('Text markiert. Kopiere ihn über das Kontextmenü oder die Tastatur.',
+        'Text selected. Copy it using the context menu or keyboard.');
+    }
+  }
+
   for (const button of ui.querySelectorAll('[data-copy-field]')) {
-    button.addEventListener('click', async () => {
-      const field = document.getElementById(button.dataset.copyField);
-      try {
-        await navigator.clipboard.writeText(field.value);
-        status.textContent = t('Kopiert.', 'Copied.');
-      } catch {
-        field.focus();
-        field.select();
-        status.textContent = t('Text markiert. Kopiere ihn über das Kontextmenü oder die Tastatur.',
-          'Text selected. Copy it using the context menu or keyboard.');
-      }
-    });
+    button.addEventListener('click', () => copyField(document.getElementById(button.dataset.copyField)));
   }
 
   ui.hidden = false;

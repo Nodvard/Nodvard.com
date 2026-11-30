@@ -148,7 +148,7 @@ class CatalogDataTests(unittest.TestCase):
                 for sid in (item["id"] for item in VISIBLE):
                     rendered = (ROOT / prefix / f"scripts/{sid}.html").read_text(encoding="utf-8")
                     section = re.search(r'<section[^>]+id="install".*?</section>', rendered, re.S)[0]
-                    self.assertIn(f'<details class="scripts-requirements scripts-starter-check">', section)
+                    self.assertIn('<details class="scripts-requirements scripts-starter-check" id="starter-pruefen">', section)
                     self.assertIn(f"<summary>{label}</summary>", section)
                     self.assertIn("<code>sha256sum start.sh</code>", section)
                     self.assertIn(f'<code class="scripts-checksum">{STARTER_SHA256}</code>', section)

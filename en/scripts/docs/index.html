@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../../../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Docs","item":"https://nodvard.com/en/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=mehr2">
+<link rel="stylesheet" href="/assets/scripts.css?v=design3">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=bc0f272f4b84" defer></script>
-<script src="/assets/scripts.js?v=b78eb86c5bd6" defer></script>
+<script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
+<script src="/assets/scripts.js?v=f796031d5e76" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -48,7 +48,7 @@
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../../scripts/docs/" lang="de" hreflang="de"
-         aria-label="Deutsch">DE</a>
+         aria-label="Deutsch">Deutsch</a>
       <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
     </div>
   </div>
@@ -118,7 +118,7 @@
     </ol>
 
     <h2 id="variables">Variables</h2>
-    <p>Set the variables before <code>bash</code>. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
+    <p>Set the variables before the starter command. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_CTID">
         <summary><code>NS_CTID</code><span>Next unused ID reported by Proxmox</span></summary>
@@ -187,15 +187,54 @@
     </div>
 
     <h2 id="dry-run">Dry run</h2>
-    <p>Download the installer from the <a href="../">catalog</a> and read it. Set <code>NS_DRY_RUN=1</code> before the <code>bash</code> command. The installer downloads and verifies the library, runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>
-    <p>The detail page shows when Pi-hole is approved for the starter. Use the generator to select a dry run for that release.</p>
+    <p>Verify the starter as described on the detail page in the <a href="../">catalog</a>. Set <code>NS_DRY_RUN=1</code> before the starter command or select a dry run in the generator. The installer runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Pi-hole dry run</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Pi-hole dry run" data-done="Copied" hidden data-copy="cmd-docs-dry">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-docs-dry">NS_CTID=123 \
+  NS_HOSTNAME=pihole \
+  NS_CORES=1 \
+  NS_MEMORY=1024 \
+  NS_DISK=8 \
+  NS_BRIDGE=vmbr0 \
+  NS_STORAGE=local-lvm \
+  NS_TEMPLATE_STORAGE=local \
+  NS_DRY_RUN=1 \
+  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
+  bash ./start.sh pihole</code></pre>
+    </div>
 
     <h2 id="cleanup">Cleanup on error</h2>
     <p>When a run fails after successfully creating a new container, the installer asks in a terminal whether to remove it. Set <code>NS_REMOVE_ON_ERROR=1</code> to have it attempt to stop and remove the container with <code>pct destroy</code>. Use <code>0</code> to keep it for troubleshooting. Before retrying, use <code>pct status 123</code> to check whether the CT ID is still in use.</p>
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
-    <p>Select Update, Back up or Remove in the generator. Once a release is approved, it displays the starter command for that action.</p>
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Update</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-docs-update">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
+  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
+  bash ./start.sh pihole update</code></pre>
+    </div>
+<div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Back up</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Back up" data-done="Copied" hidden data-copy="cmd-docs-sichern">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
+  NS_BACKUP_STORAGE=backup \
+  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
+  bash ./start.sh pihole sichern</code></pre>
+    </div>
+<div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Remove</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-docs-entfernen">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
+  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
+  bash ./start.sh pihole entfernen</code></pre>
+    </div>
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
 
@@ -228,7 +267,7 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
     <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../../features.html">Features</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../../community.html">Community</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../../license.html">License</a></li><li><a href="../../privacy.html">Privacy</a></li><li><a href="../../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="../../docs/">Guides</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="../../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="../../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../../linux-antivirus.html">Linux antivirus</a></li><li><a href="../../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>

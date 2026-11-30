@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab dashboard","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.15.0","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nodvard.com/#organization","name":"Nodvard","url":"https://nodvard.com/","logo":"https://nodvard.com/assets/apple-touch-icon.png","sameAs":["https://github.com/nodvard","https://discord.gg/gTTs7qMabt","https://x.com/Nodvard","https://www.youtube.com/@Nodvard"]},{"@type":"WebSite","@id":"https://nodvard.com/en/#website","url":"https://nodvard.com/en/","name":"Nodvard Deck","inLanguage":"en","publisher":{"@id":"https://nodvard.com/#organization"}}]}</script>
 </head>
@@ -50,19 +50,26 @@
 <section class="hero home-hero">
   <div class="wrap">
     <h1>Servers, containers and backups in one place</h1>
-    <p class="lead">Nodvard Deck runs on your own hardware. You can connect Proxmox when you need it.</p>
-    <div class="btns">
-      <a class="btn btn-main" href="get-started.html#befehl">Install with Docker Compose</a>
-      <a class="btn btn-alt" href="scripts/deck-lxc.html">Install on Proxmox</a>
+    <div class="product-choice">
+      <div><a href="features.html">Nodvard Deck</a><p>Deck brings servers, containers and Proxmox backups into one dashboard.</p></div>
+      <div><a href="dock.html">Nodvard Dock</a><p>Dock focuses on Docker containers and Compose stacks across your servers.</p></div>
     </div>
-    <p class="hero-links">After installation, you can load sample data in the setup wizard. <a href="#demo">See the sample dashboard</a></p>
+    <div class="btns">
+      <a class="btn btn-main" href="get-started.html">Install Deck</a>
+      <a class="btn btn-alt" href="#demo">Explore the sample dashboard</a>
+    </div>
     <p class="trust">Self-hosted · Free for personal use · Source code available · <a href="license.html">License</a></p>
   </div>
-  <div class="bleed ansicht" id="demo" data-ansicht>
+  <section class="bleed ansicht" id="demo" data-ansicht aria-labelledby="h-demo">
+    <h2 id="h-demo">Deck with sample data</h2>
     <div class="ansicht-tabs" role="tablist" aria-label="Views from Nodvard Deck" hidden><button type="button" role="tab" id="t-uebersicht" aria-controls="v-uebersicht" aria-selected="true">Overview</button><button type="button" role="tab" id="t-docker" aria-controls="v-docker" aria-selected="false" tabindex="-1">Docker</button><button type="button" role="tab" id="t-shield" aria-controls="v-shield" aria-selected="false" tabindex="-1">Shield</button><button type="button" role="tab" id="t-backups" aria-controls="v-backups" aria-selected="false" tabindex="-1">Proxmox backups</button><button type="button" role="tab" id="t-meldungen" aria-controls="v-meldungen" aria-selected="false" tabindex="-1">Notifications</button><button type="button" role="tab" id="t-apps" aria-controls="v-apps" aria-selected="false" tabindex="-1">Apps</button></div>
     <div class="ansicht-stage">
-    <div class="ansicht-panel" id="v-uebersicht" role="tabpanel" aria-labelledby="t-uebersicht">
+    <div class="ansicht-panel preview-overview" id="v-uebersicht" role="tabpanel" aria-labelledby="t-uebersicht">
       <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-uebersicht-handy.jpg" width="780" height="980"><img src="../assets/img/0150-uebersicht.jpg" width="1440" height="690" fetchpriority="high" alt="Nodvard Deck 0.15.0 with sample data: servers, running services, backups and unread notifications."></picture>
+      <figure class="nas-example">
+        <div class="nas-crop"><img src="../assets/img/0150-speicher-handy.jpg" width="708" height="315" alt=""></div>
+        <figcaption>The sample NAS has <strong>8% storage left</strong>. The warning appears under Notifications.</figcaption>
+      </figure>
     </div>
     <div class="ansicht-panel" id="v-docker" role="tabpanel" aria-labelledby="t-docker" hidden>
       <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0150-docker.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Docker with sample data: container status, image updates and tabs for stacks, registries and events."></picture>
@@ -80,19 +87,15 @@
       <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-apps-handy.jpg" width="780" height="1015"><img src="../assets/img/0150-apps.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Sample app tiles for a router, Pi-hole and a NAS in two folders."></picture>
     </div>
     </div>
-  </div>
+  </section>
   <div class="wrap">
-    <p class="caption">Deck with sample data. Open Notifications to see that the sample NAS has just 8% storage left.</p>
     <p class="product-release"><a href="https://github.com/nodvard/deck/releases/tag/v0.15.0">New in Deck 0.15.0</a> · Bots, Docker events and the Proxmox installer</p>
-    <p class="hero-links"><a href="https://github.com/nodvard/deck">GitHub</a> · <a href="https://discord.gg/gTTs7qMabt">Discord</a></p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="home-features">
   <div class="wrap">
     <h2 id="home-features">What you can do with Deck</h2>
-    <p class="intro"><strong>Nodvard Deck <span class="beta">Beta</span></strong> · Servers, containers, Proxmox and backups<br>
-    <a href="dock.html"><strong>Nodvard Dock</strong></a> <span class="beta">Beta</span> · Containers and Compose stacks</p>
     <div class="quick-features">
       <article><h3>Docker</h3><p>Edit Compose stacks and check for image updates across your servers.</p><a href="features.html#h-docker">Docker features</a></article>
       <article><h3>Servers and backups</h3><p>See server load, services and Proxmox backups at a glance.</p><a href="features.html#h-server">Servers and Proxmox</a></article>
@@ -108,7 +111,6 @@
       <a class="btn btn-main" href="get-started.html#befehl">Install with Docker Compose</a>
       <a class="btn btn-alt" href="scripts/deck-lxc.html">Install on Proxmox</a>
     </div>
-    <p class="trust">Self-hosted · Free for personal use · Source code available · <a href="license.html">License</a></p>
   </div>
 </section>
 
@@ -126,26 +128,25 @@
   </div>
 </section>
 
+<section class="section" aria-labelledby="home-scripts">
+  <div class="wrap">
+    <div class="scripts-entry">
+      <div><h2 id="home-scripts">Nodvard Scripts</h2>
+      <p>Find installers for Deck, Dock and homelab apps, with requirements, commands and test results.</p></div>
+      <a class="btn btn-alt" href="scripts/"><span><span data-tested-installers>31</span> tested installers</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="h-more">
   <div class="wrap">
     <h2 id="h-more">Read on</h2>
-    <ul class="points">
-      <li><a href="proxmox-docker-dashboard.html">Proxmox and Docker in one dashboard</a></li>
-      <li><a href="docker-on-proxmox.html">Managing Docker on Proxmox: VM or LXC</a></li>
-      <li><a href="pihole-synology-docker.html">Keeping an eye on Pi-hole on Synology in Docker</a></li>
-      <li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li>
-      <li><a href="linux-antivirus.html">Antivirus for Linux servers with ClamAV</a></li>
-      <li><a href="homelab-dashboard.html">Homelab dashboard: more than a page of tiles</a></li>
-      <li><a href="why-nodvard-deck.html">Why Nodvard Deck</a>, <a href="license.html">the license</a> and the <a href="community.html">community</a></li>
-          <li><a href="docker-updates-with-rollback.html">Docker updates with an automatic way back</a></li>
-      <li><a href="linux-servers-central-protection.html">Fail2ban and antivirus for several Linux servers, centrally</a></li>
-      <li><a href="homelab-from-your-phone.html">Control and monitor your homelab from your phone</a></li>
-      <li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager in a dashboard</a></li>
-          <li><a href="move-from-portainer-to-dock.html">Move stacks from Portainer to Dock</a></li>
-      <li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose on several servers over SSH</a></li>
-      <li><a href="linux-updates-multiple-servers.html">Linux updates on several servers at a glance</a></li>
-      <li><a href="docs/">Guides: setup, Raspberry Pi, Proxmox, reverse proxy, Synology</a></li>
-    </ul>
+    <div class="guide-groups">
+      <section><h3>Set up</h3><ul><li><a href="docs/first-setup.html">Set up Deck for the first time</a></li><li><a href="docs/raspberry-pi.html">Install Deck on a Raspberry Pi</a></li><li><a href="docs/synology-dsm.html">Connect Synology DSM</a></li></ul></section>
+      <section><h3>Manage Docker</h3><ul><li><a href="docker-compose-multiple-servers-ssh.html">Manage Compose across multiple servers</a></li><li><a href="docker-updates-with-rollback.html">Apply Docker updates with a rollback option</a></li><li><a href="move-from-portainer-to-dock.html">Move stacks from Portainer</a></li></ul></section>
+      <section><h3>Monitor servers and backups</h3><ul><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="linux-updates-multiple-servers.html">Track Linux updates</a></li><li><a href="backup-nas-nfs.html">Back up Deck to a NAS</a></li></ul></section>
+    </div>
+    <p class="more"><a href="docs/#alle-anleitungen">All guides</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="people">
@@ -168,6 +169,6 @@
   </div>
 </footer>
 <script src="../assets/copy.js" defer></script>
-<script src="../assets/ansicht.js" defer></script>
+<script src="../assets/ansicht.js?v=seite3" defer></script>
 </body>
 </html>

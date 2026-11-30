@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=0150d">
+<link rel="stylesheet" href="assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Pi-hole auf Synology","item":"https://nodvard.com/pihole-synology-docker.html"}]}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
     <p>Die offizielle Anleitung unter <a href="https://docs.pi-hole.net/docker/">docs.pi-hole.net/docker</a> zeigt die Compose-Datei. Das Beispiel hier folgt ihr, mit anderem Port für die Weboberfläche. Passwort und Zeitzone passt du an.</p>
     <div class="cmd">
       <div class="cmd-head"><span>compose.yml für Pi-hole</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-pihole">Kopieren</button></div>
-      <pre><code id="cmd-pihole">services:
+      <pre tabindex="0"><code id="cmd-pihole">services:
   pihole:
     image: pihole/pihole:latest
     ports:
@@ -97,10 +97,10 @@
 <section class="section cta" aria-labelledby="cta">
   <div class="wrap">
     <h2 id="cta">Probier es mit Beispieldaten aus</h2>
-    <p class="intro">Installiert ist Deck in drei Befehlen, und die Beispieldaten zeigen dir alles, bevor deine eigenen Server dazukommen. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
+    <p class="intro">Nach der Einrichtung im Browser kannst du Deck mit Beispieldaten erkunden. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
     <div class="cmd">
       <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
-      <pre><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
 docker compose up -d</code></pre>
     </div>

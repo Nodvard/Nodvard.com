@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=0150d">
+<link rel="stylesheet" href="../assets/site.css?v=seite3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://nodvard.com/docs/"},{"@type":"ListItem","position":3,"name":"Erst-Einrichtung von Nodvard Deck","item":"https://nodvard.com/docs/erst-einrichtung.html"}]}</script>
 </head>
 <body>
@@ -64,7 +64,7 @@ die Suche (Strg+K, „Anleitung“, „Hilfe“ oder „Doku“). An vielen Stel
 
 <p><strong>Einrichten</strong></p>
 <ol>
-<li><a href="#1-schnellstart">Schnellstart</a>: Nodvard Deck mit drei Befehlen starten</li>
+<li><a href="#1-schnellstart">Schnellstart</a>: den Container mit Docker Compose starten</li>
 <li><a href="#2-einrichtungsassistent-setup">Einrichtungsassistent</a>: Konto anlegen, Zeitzone, Module</li>
 <li><a href="#3-den-ersten-server-verbinden">Den ersten Server verbinden</a>: Server anlegen, SSH-Zugang, Verbindung prüfen</li>
 <li><a href="#4-erweiterungen-einschalten">Erweiterungen einschalten</a>: ein guter Anfang, mit oder ohne
@@ -81,12 +81,14 @@ die Suche (Strg+K, „Anleitung“, „Hilfe“ oder „Doku“). An vielen Stel
 <h2 id="1-schnellstart">1. Schnellstart</h2>
 <p><a id="1-container-starten"></a></p>
 <p>Nodvard Deck läuft als Docker-Container. Das fertige Image kommt aus der GitHub-Container-Registry
-(<code>ghcr.io/nodvard/deck</code>, für x86-Rechner und Raspberry Pi), es wird nichts gebaut. Auf einem Rechner mit Docker und
-Docker Compose sind es drei Befehle:</p>
-<pre><code class="language-bash">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+(<code>ghcr.io/nodvard/deck</code>, für x86-Rechner und Raspberry Pi). Lege auf deinem Docker-Rechner einen Ordner an, lade die Compose-Datei und starte den Container.</p>
+<div class="cmd">
+  <div class="cmd-head"><span>Linux, macOS, WSL oder Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-schnellstart">Kopieren</button></div>
+  <pre tabindex="0"><code id="cmd-schnellstart" class="language-bash">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml &amp;&amp;
 docker compose up -d
 </code></pre>
+</div>
 <p>Danach im Browser <strong><code>http://&lt;Adresse-des-Rechners&gt;:8080</code></strong> öffnen, z. B. <strong>http://192.168.1.10:8080</strong> (auf demselben
 Rechner <strong>http://localhost:8080</strong>). Dort wartet der Einrichtungsassistent (<a href="#2-einrichtungsassistent-setup">Abschnitt 2</a>).
 Er fragt als Erstes nach einem Einrichtungscode aus dem Protokoll des Containers; wo der steht, zeigt
@@ -100,8 +102,8 @@ Er fragt als Erstes nach einem Einrichtungscode aus dem Protokoll des Containers
 <li><strong>„permission denied“ unter Linux:</strong> Dann <code>sudo</code> vor <code>docker</code> schreiben. Ist dein Benutzer in der Gruppe <code>docker</code>, geht
   es ohne. Die Beispiele in dieser Anleitung schreiben <code>sudo docker …</code>.</li>
 <li><strong>Windows oder macOS zum Ausprobieren:</strong> <a href="https://docs.docker.com/desktop/">Docker Desktop</a> installieren und starten,
-  dann die drei Befehle in einem Terminal eingeben (Windows: PowerShell, macOS: Terminal). In PowerShell <code>curl.exe</code> statt
-  <code>curl</code> schreiben und die Befehle einzeln ausführen. Für den Dauerbetrieb ist ein Rechner besser, der immer läuft.</li>
+  dann die Befehle oben im Terminal von macOS oder unter Windows per WSL oder Git Bash ausführen. In
+  <a href="../loslegen.html#powershell">Loslegen</a> findest du den eigenen Befehlsblock für PowerShell.</li>
 <li><strong>Port 8080 schon belegt?</strong> (Meldung „port is already allocated“ oder „address already in use“): Neben die
   <code>compose.yml</code> eine Datei <code>.env</code> mit der Zeile <code>NODVARD_DECK_PORT=8081</code> legen und <code>docker compose up -d</code> noch einmal
   ausführen. Die Adresse ist dann <code>…:8081</code>, auch bei der Kontrolle oben.</li>

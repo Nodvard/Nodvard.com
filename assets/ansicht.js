@@ -1,9 +1,8 @@
-// Umschalter für die Ansichten im Kopf der Startseite. Ohne JavaScript bleibt die Übersicht stehen.
+// Umschalter für die Deck-Vorschau und die Terminal-Befehle.
 document.querySelectorAll("[data-ansicht]").forEach(function (box) {
   var tabs = box.querySelector("[role=tablist]");
   var knoepfe = Array.prototype.slice.call(box.querySelectorAll("[role=tab]"));
   if (!tabs || !knoepfe.length) return;
-  tabs.hidden = false;
   function zeige(k, fokus) {
     knoepfe.forEach(function (b) {
       var an = b === k;
@@ -11,7 +10,31 @@ document.querySelectorAll("[data-ansicht]").forEach(function (box) {
       b.tabIndex = an ? 0 : -1;
       document.getElementById(b.getAttribute("aria-controls")).hidden = !an;
     });
-    if (fokus) k.focus();
+    if (fokus) k.focus({ preventScroll: true });
+    if (tabs.scrollWidth > tabs.clientWidth) {
+      var leiste = tabs.getBoundingClientRect();
+      var knopf = k.getBoundingClientRect();
+      if (knopf.left < leiste.left + 4) tabs.scrollLeft += knopf.left - leiste.left - 4;
+      if (knopf.right > leiste.right - 4) tabs.scrollLeft += knopf.right - leiste.right + 4;
+    }
+  }
+  function verlinkterTab() {
+    return knoepfe.find(function (knopf) {
+      return "#" + knopf.getAttribute("aria-controls") === window.location.hash;
+    });
+  }
+  var folgtFragment = box.hasAttribute("data-tab-fragment");
+  function zeigeFragment() {
+    var knopf = verlinkterTab();
+    if (!knopf) return;
+    zeige(knopf, false);
+    box.scrollIntoView();
+  }
+  tabs.hidden = false;
+  zeige((folgtFragment && verlinkterTab()) || knoepfe[0], false);
+  if (folgtFragment) {
+    if (verlinkterTab()) requestAnimationFrame(zeigeFragment);
+    window.addEventListener("hashchange", zeigeFragment);
   }
   knoepfe.forEach(function (b, i) {
     b.addEventListener("click", function () { zeige(b, false); });

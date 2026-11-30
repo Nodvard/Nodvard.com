@@ -2,10 +2,12 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
-const { normalizeSearch, searchMatcher, validateSettings, generateCommands, maintenanceCommand } = require("../../assets/scripts.js");
+const { normalizeSearch, searchMatcher, validateSettings, generateCommands, terminalCommand,
+  maintenanceCommand } = require("../../assets/scripts.js");
 const root = path.join(__dirname, "../..");
 const read = (filename) => fs.readFileSync(path.join(root, filename), "utf8");
 const data = runInNewContext(read("scripts/index-data.js") + "\nnodvardScripts;");
@@ -88,6 +90,29 @@ test("generator uses the starter and limits shell assignments to supported varia
   assert.equal(generateCommands(signed("deck-compose"), {}).dry,
     "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash ./start.sh deck-compose");
   assert.match(generateCommands(signed("minecraft"), { NS_MINECRAFT_EULA: "true" }).start, /^NS_MINECRAFT_EULA='true' /);
+});
+
+test("copied terminal commands preserve starter arguments and shell values", () => {
+  for (const id of ["pihole", "deck-lxc", "deck-compose", "dock-compose"]) {
+    const entry = signed(id);
+    const hostname = "node's pve";
+    for (const dry of [false, true]) {
+      const commands = generateCommands(entry, { NS_HOSTNAME: hostname });
+      const command = terminalCommand(dry ? commands.dry : commands.start);
+      assert.match(command, /\\\n/);
+      assert.doesNotMatch(command, /\bcurl\b|sha256sum/);
+      const stub = 'bash() { printf "%s\\n" "$NS_RELEASE_COMMIT" "$@" "${NS_HOSTNAME-}" "${NS_DRY_RUN-}"; }';
+      const result = spawnSync(process.env.NODVARD_BASH || "bash", ["--noprofile", "--norc"], {
+        input: stub + "\n" + command + "\n",
+        encoding: "utf8",
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(result.stdout.split(/\r?\n/), [
+        commit, "./start.sh", id, entry.configurable ? hostname : "", dry ? "1" : "", "",
+      ]);
+    }
+  }
 });
 
 test("search tolerates casing, diacritics, hyphens, partial words and ports", () => {

@@ -5,7 +5,7 @@
   background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
 }
 .submission-tabs button[aria-selected="true"] {
-  border-color: var(--accent); color: var(--accent); text-decoration: underline; text-underline-offset: 0.28em;
+  border-color: var(--accent); color: var(--accent);
 }
 .submission-note { color: var(--soft); }
 .submission-grid, .submission .submission-resources {
@@ -26,11 +26,11 @@
   width: 1.25rem; height: 1.25rem; flex: 0 0 auto; min-height: 0; padding: 0; accent-color: var(--accent);
 }
 .submission-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.submission-actions p { margin: 6px 0 0; color: var(--soft); font-size: .875rem; }
+.submission-action-note { margin: 6px 0 0; color: var(--soft); font-size: .875rem; }
 .submission button.btn { font: inherit; text-align: start; white-space: normal; cursor: pointer; }
 .submission-result {
   margin-top: 24px; padding: clamp(12px, 4vw, 24px); border: 1px solid var(--line-strong);
