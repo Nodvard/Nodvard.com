@@ -22,15 +22,21 @@ case $action in install|installieren) action=install ;; update|sichern|entfernen
 [[ ${NS_RELEASE_COMMIT:-} =~ ^[a-f0-9]{40}$ ]] || fail 'Ein vollständiger Release-Commit ist erforderlich.'
 [[ ${NS_DRY_RUN:-0} =~ ^[01]$ ]] || fail 'NS_DRY_RUN muss 0 oder 1 sein.'
 [[ $EUID == 0 ]] || fail 'Der Starter benötigt eine Root-Shell.'
-[[ -f $policy && ! -L $policy && ! -L ${policy%/*} ]] \
-  || fail 'Der unabhängig verteilte Release-Mindeststand fehlt.'
-for path in "${policy%/*}" "$policy"; do
-  read -r owner mode < <(stat -c '%u %a' -- "$path")
-  [[ $owner == 0 && $mode =~ ^[0-7]{3,4}$ ]] && (( !(8#$mode & 022) )) \
-    || fail 'Unsichere Datei für den Release-Mindeststand.'
-done
-minimum_release=$(< "$policy")
-[[ $minimum_release =~ ^[1-9][0-9]{0,8}$ ]] || fail 'Ungültiger Release-Mindeststand.'
+
+lese_mindeststand() {
+  local path owner mode
+  [[ -f $policy && ! -L $policy && ! -L ${policy%/*} ]] \
+    || fail 'Der unabhängig verteilte Release-Mindeststand fehlt.'
+  for path in "${policy%/*}" "$policy"; do
+    read -r owner mode < <(stat -c '%u %a' -- "$path") \
+      || fail 'Release-Mindeststand konnte nicht geprüft werden.'
+    [[ $owner == 0 && $mode =~ ^[0-7]{3,4}$ ]] && (( !(8#$mode & 022) )) \
+      || fail 'Unsichere Datei für den Release-Mindeststand.'
+  done
+  minimum_release=$(< "$policy") || fail 'Release-Mindeststand konnte nicht gelesen werden.'
+  [[ $minimum_release =~ ^[1-9][0-9]{0,8}$ ]] || fail 'Ungültiger Release-Mindeststand.'
+}
+lese_mindeststand
 
 tmp=$(mktemp -d /tmp/nodvard-start.XXXXXXXX) || fail 'Temporäres Verzeichnis konnte nicht angelegt werden.'
 cleanup() { rm -rf -- "$tmp"; }
@@ -127,6 +133,8 @@ mkdir -m 0700 -- "$state" 2>/dev/null || [[ -d $state ]] || fail 'Release-Speich
 [[ ! -L $state/lock ]] || fail 'Ungültige Release-Sperre.'
 exec 9>"$state/lock"
 flock -x 9 || fail 'Release-Speicher konnte nicht gesperrt werden.'
+lese_mindeststand
+(( release >= minimum_release )) || fail 'Ungültige oder zu alte Release-Nummer.'
 [[ ! -L $state/accepted ]] || fail 'Ungültiger gespeicherter Release-Stand.'
 read -r manifest_hash _ < <(sha256sum manifest.json)
 if [[ -e $state/accepted ]]; then

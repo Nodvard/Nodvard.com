@@ -114,7 +114,7 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
                                 "policy=" + shlex.quote(policy.as_posix()))
         script = script.replace("[[ $owner == 0 && $mode", '[[ $owner == "$EUID" && $mode')
         if os.name == "nt":
-            script = re.sub(r'(?ms)^for path in .*?^done\n', '', script)
+            script = re.sub(r'(?ms)^  for path in .*?^  done\n', '', script)
             script = re.sub(r'(?ms)^    sicheres_verzeichnis\(\) \{.*?^    \}', '    sicheres_verzeichnis() { [[ -d $1 ]]; }', script)
         werkzeuge = ":".join(bash_path(pfad) for pfad in (self.bin, *GIT_WERKZEUGE))
         script = script.replace("export PATH=/usr/sbin:/usr/bin:/sbin:/bin",
@@ -155,6 +155,17 @@ cp -- {shlex.quote(self.tmp.as_posix())}/"$path" "$2"
         self.assertNotEqual(result.returncode, 0, result)
         self.assertIn("zu alte Release-Nummer", result.stderr)
         self.assertFalse(self.marker.exists())
+
+    def test_wartender_start_prueft_mindeststand_nach_sperre_erneut(self):
+        self.publish(release=2)
+        policy = shlex.quote(self.tmp.joinpath("minimum-release").as_posix())
+        # Ein anderer Prozess hebt den Mindeststand an, bevor flock zurückkehrt.
+        self.tool("flock", f"printf '%s\\n' 3 > {policy}\n")
+        result = self.run_starter()
+        self.assertNotEqual(result.returncode, 0, result)
+        self.assertIn("zu alte Release-Nummer", result.stderr)
+        self.assertFalse(self.marker.exists())
+        self.assertFalse(self.tmp.joinpath("state/accepted").exists())
 
     def test_historische_oder_zu_weit_vordatierte_freigaben_sind_ungueltig(self):
         jetzt = int(time.time())
