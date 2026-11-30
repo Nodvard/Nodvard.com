@@ -1414,10 +1414,12 @@ def restrisiken(en):
     if en:
         return """    <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
     <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running.</p>
-    <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge.</p>"""
+    <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge.</p>
+    <p>The website, the README and the release notes with the starter fingerprint all live in the same GitHub repository. Checking the starter yourself protects you if only the website or the domain is taken over, not if the repository itself is. Keep a starter you have checked once, and compare new versions with the fingerprint we also post on X (@Nodvard) for every release.</p>"""
     return """    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
     <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft.</p>
-    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost.</p>"""
+    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost.</p>
+    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen alle im selben GitHub-Repository. Die eigene Prüfung des Starters schützt dich deshalb, wenn nur die Webseite oder die Domain übernommen wird, nicht aber, wenn das Repository selbst übernommen wird. Hebe einen einmal geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release zusätzlich auf X (@Nodvard) veröffentlichen.</p>"""
 
 
 def sicherheitsseite(en):

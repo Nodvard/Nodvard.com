@@ -14,7 +14,7 @@ Mit `python tools/pruefe.py` prüfst du lokale Links, Sprungziele, Bildtexte, Ko
 
 ## Starter-Fingerabdruck
 
-Der Fingerabdruck gehört zur Datei [`scripts/start.sh`](scripts/start.sh) in diesem Stand. Berechne den Wert deiner heruntergeladenen Datei mit `sha256sum start.sh`. Für einen früheren Stand nutze die zugehörigen [Release-Notizen](https://github.com/Nodvard/Nodvard.com/releases).
+Der Fingerabdruck gehört zur Datei [`scripts/start.sh`](scripts/start.sh) in diesem Stand. Berechne den Wert deiner heruntergeladenen Datei mit `sha256sum start.sh`. Für einen früheren Stand nutze die zugehörigen [Release-Notizen](https://github.com/Nodvard/Nodvard.com/releases). README, Webseite und Release-Notizen liegen im selben Repository; gegen eine Übernahme des Repositorys selbst schützt dieser Vergleich nicht. Hebe einen geprüften `start.sh` auf und vergleiche neue Versionen zusätzlich mit dem Fingerabdruck, den wir zu jedem Release auf X (@Nodvard) veröffentlichen.
 
 <!-- starter-sha256 -->
 SHA-256 (`scripts/start.sh`): `0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87`

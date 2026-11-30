@@ -33,7 +33,8 @@ Aktualisiere diese Mindestnummer im Provisioning vor der Inbetriebnahme neuer Ho
 
 4. Lege `manifest.json` und `manifest.json.sig` mit den geprüften Artefakten unter `scripts/` in einen Release-Commit. Vergleiche seine Dateihashes mit dem Manifest und veröffentliche ihn. Verteile die neue Mindestnummer über den unabhängigen Kanal. Trage die vollständige ID des Release-Commits anschließend in `scripts/freigabe.json` ein, führe `python3 tools/katalog_erzeugen.py` aus und überprüfe die erzeugten Seiten vor der Veröffentlichung. Der Quellstand je Katalogeintrag zeigt auf den Commit mit dem aktuellen, zu `sha256` passenden Installer. Sofern nur der dokumentierte Echtteststand vorliegt, kennzeichnet die Detailseite den Quelltext als Archiv.
 5. Veröffentliche das GitHub-Release zum signierten Release-Commit. Hänge die geprüfte Datei `start.sh` an und übernimm die erzeugte [Release-Notiz](../RELEASE-NOTES.md) in den Text auf GitHub. Vergleiche vor dem Veröffentlichen den SHA-256-Wert der angehängten Datei mit dem erzeugten Wert sowohl in der Release-Notiz als auch im [README](../../README.md#starter-fingerabdruck). Veröffentliche dieses README im Standardzweig. Betreiber können so die Prüfsumme und den Release-Commit direkt auf GitHub nachlesen.
-6. Starte den Wächter aus einem freigegebenen Checkout mit der vollständigen Website-Commit-ID und dem unabhängig bezogenen öffentlichen Schlüssel.
+6. Veröffentliche den SHA-256-Fingerabdruck von `scripts/start.sh` zusätzlich auf X (@Nodvard), damit er außerhalb dieses Repositorys nachprüfbar ist.
+7. Starte den Wächter aus einem freigegebenen Checkout mit der vollständigen Website-Commit-ID und dem unabhängig bezogenen öffentlichen Schlüssel.
 
    ~~~sh
    python3 -B scripts/werkzeug/live_waechter.py --web-stand "$WEB_COMMIT" \
