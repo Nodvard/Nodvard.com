@@ -156,7 +156,7 @@
         "prometheus": "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
       },
       "kind": "lxc",
-      "sha256": "13516783810a39800b97b5b793112affe8d37b10bc58760e74fef8d4c743bb2f"
+      "sha256": "334de8368df1e622fe7873dd8304487e5561a7273af71471c587d99368a7fdae"
     },
     "qbittorrent": {
       "images": {
@@ -201,7 +201,7 @@
       "sha256": "3a2ef373a3341abff9b1776b68a62efe07711ee078d0ace9c3b28aec40b22d9b"
     }
   },
-  "expires": 1798570092,
+  "expires": 1798577367,
   "image_nachweise": {
     "adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2": {
       "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern adguard-home (b9fa3377b601) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
@@ -300,8 +300,8 @@
       "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern vaultwarden (f280bc1d2c1f) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     }
   },
-  "issued": 1796064492,
+  "issued": 1796071780,
   "lxc_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
-  "release": 2,
+  "release": 3,
   "schema": 2
 }
