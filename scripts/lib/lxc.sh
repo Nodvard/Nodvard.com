@@ -148,6 +148,12 @@ ns_run() {
   fi
 }
 
+# Proxmox übernimmt beim Anlegen von Containerdateien die umask des Aufrufers.
+ns_run_pct() (
+  umask 022
+  ns_run pct "$@"
+)
+
 ns_template() {
   local arch
   arch=$(dpkg --print-architecture) || return 1
@@ -196,6 +202,7 @@ ns_start_app() {
   command=$(cat <<'INSTALL'
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive TMPDIR=/tmp LC_ALL=C.UTF-8 LANG=C.UTF-8
+chmod 0644 -- /etc/resolv.conf /etc/hosts /etc/hostname
 if ! timeout 60s bash -c 'until runuser -u _apt -- getent ahostsv4 deb.debian.org >/dev/null 2>&1; do sleep 2; done'; then
   printf 'Fehler: Im Container konnte _apt deb.debian.org innerhalb von 60 Sekunden nicht per DNS auflösen. Prüfe Gateway und Nameserver.\n' >&2
   exit 1
@@ -247,14 +254,14 @@ ns_install() {
   trap ns_cleanup EXIT
   trap 'exit 130' INT
   trap 'exit 143' TERM
-  ns_run pct create "$NS_CTID" "$volume" --hostname "$NS_HOSTNAME" --unprivileged 1 \
+  ns_run_pct create "$NS_CTID" "$volume" --hostname "$NS_HOSTNAME" --unprivileged 1 \
     --features nesting=1,keyctl=1 --cores "$NS_CORES" --memory "$NS_MEMORY" \
     --rootfs "$NS_STORAGE:$NS_DISK" --net0 "$ns_net0" "${ns_dns_args[@]}" \
     --tags "nodvard-$app_id" --onboot 1 --start 0 || ns_fail "Container $NS_CTID konnte nicht angelegt werden."
   if [[ $NS_DRY_RUN == 0 ]]; then
     ns_created=1
   fi
-  ns_run pct start "$NS_CTID" || ns_fail "Container $NS_CTID konnte nicht gestartet werden."
+  ns_run_pct start "$NS_CTID" || ns_fail "Container $NS_CTID konnte nicht gestartet werden."
   if [[ $NS_DRY_RUN == 1 ]]; then
     ns_run pct exec "$NS_CTID" -- ip -4 -o addr show dev eth0 scope global
   else

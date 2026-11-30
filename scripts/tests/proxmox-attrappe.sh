@@ -115,8 +115,18 @@ case "$command" in
           snapshot_fehler) printf 'storage offline\n' >&2; exit 1 ;;
         esac
         ;;
-      create) [[ ${NS_TEST_CREATE_FAILS:-0} == 0 ]] ;;
-      start|stop|destroy) ;;
+      create)
+        [[ ${NS_TEST_CREATE_FAILS:-0} == 0 ]] || exit 1
+        printf 'create %s\n' "$(umask)" >> "$NS_TEST_TMP/pct-umask"
+        mkdir -p -- "$NS_TEST_TMP/gast-etc"
+        : > "$NS_TEST_TMP/gast-etc/hosts"
+        : > "$NS_TEST_TMP/gast-etc/hostname"
+        ;;
+      start)
+        printf 'start %s\n' "$(umask)" >> "$NS_TEST_TMP/pct-umask"
+        : > "$NS_TEST_TMP/gast-etc/resolv.conf"
+        ;;
+      stop|destroy) ;;
       exec)
         case "$4" in
           ip)
@@ -132,6 +142,7 @@ case "$command" in
               exec bash -c "$code" "${@:7}"
             fi
             [[ "$5" == -c && "$7" == nodvard-install ]] || exit 90
+            printf 'install %s\n' "$(umask)" >> "$NS_TEST_TMP/pct-umask"
             printf '%s\n' "$6" > "$NS_TEST_TMP/install"
             printf '%s\n' "$8" > "$NS_TEST_TMP/app"
             printf '%s\n' "$9" > "$NS_TEST_TMP/compose.yml"

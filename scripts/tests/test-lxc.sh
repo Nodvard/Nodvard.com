@@ -139,7 +139,34 @@ assert_has "$out" 'pct create 123 local:vztmpl/debian-13-standard_13.0-10_arm64.
 assert_lacks "$out" 'pveam download'
 cases=$((cases + 1))
 
-run_app "$fixture" NS_DRY_RUN=0 || fail 'Simulierte Installation'
+assert_guest_modes() {
+  local etc=$1 mode=$2 file
+  for file in resolv.conf hosts hostname; do
+    [[ -f $etc/$file ]] || fail "Gastdatei fehlt: $file"
+    # Git Bash auf NTFS bildet die Linux-Dateimodi nicht zuverlässig ab.
+    if [[ $OSTYPE != cygwin && $OSTYPE != msys* && $(stat -c %a -- "$etc/$file") != "$mode" ]]; then
+      fail "Erwarteter Gastdateimodus für $file: $mode"
+    fi
+  done
+}
+
+# Die ursprünglichen direkten pct-Aufrufe erben die Maske des Starters.
+mkdir -- "$scratch/alte-proxmox-dateien"
+(
+  umask 077
+  export NS_TEST_TMP="$scratch/alte-proxmox-dateien"
+  pct create 123
+  pct start 123
+)
+[[ $(cat "$scratch/alte-proxmox-dateien/pct-umask") == $'create 0077\nstart 0077' ]] ||
+  fail 'Direkte pct-Aufrufe müssen die Starter-umask erben'
+assert_guest_modes "$scratch/alte-proxmox-dateien/gast-etc" 600
+cases=$((cases + 1))
+
+(umask 077; run_app "$fixture" NS_DRY_RUN=0) || fail 'Simulierte Installation mit Starter-umask'
+[[ $(cat "$scratch/pct-umask") == $'create 0022\nstart 0022\ninstall 0077' ]] ||
+  fail 'Die umask 022 muss auf pct create und pct start begrenzt bleiben'
+assert_guest_modes "$scratch/gast-etc" 644
 assert_has "$NS_TEST_LOG" 'pct start'
 bash -n "$scratch/install" || fail 'Bash-Syntax des Installationsbefehls im Container'
 assert_has "$scratch/install" 'docker compose --env-file "$env_file" --project-directory "$PWD" -f "$PWD/compose.yml" up -d --wait'
@@ -155,14 +182,18 @@ assert_lacks "$NS_TEST_LOG" 'pct destroy'
 cases=$((cases + 1))
 
 # Führe den Anfang des echten Gastbefehls mit verzögertem DNS und ohne DNS aus.
-sed '/^systemctl /,$d' "$scratch/install" > "$scratch/pakete.sh"
+sed -e '/^systemctl /,$d' \
+  -e 's|/etc/\([a-z.]*\)|"$NS_TEST_TMP/gast-etc/\1"|g' \
+  "$scratch/install" > "$scratch/pakete.sh"
 mkdir "$scratch/gast"
 for command in timeout runuser sleep apt-get; do
   cp -- "$root/tests/proxmox-attrappe.sh" "$scratch/gast/$command"
   chmod +x "$scratch/gast/$command"
 done
 : > "$NS_TEST_LOG"
+chmod 0600 -- "$scratch/gast-etc/"{resolv.conf,hosts,hostname}
 PATH="$scratch/gast:$PATH" bash "$scratch/pakete.sh" >"$out" 2>"$err" || fail 'Verzögerte DNS-Auflösung'
+assert_guest_modes "$scratch/gast-etc" 644
 expected=$'timeout 60s\nrunuser -u\nsleep 2\nrunuser -u\napt-get -o\napt-get -o'
 [[ $(cat "$NS_TEST_LOG") == "$expected" ]] || fail 'DNS muss vor beiden APT-Aufrufen funktionieren'
 assert_has "$scratch/apt" 'update'
