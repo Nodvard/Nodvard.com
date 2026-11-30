@@ -5,98 +5,98 @@
         "adguard-home": "adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2"
       },
       "kind": "lxc",
-      "sha256": "b9fa3377b601398e0c482f697cacac0e7821830ec7b8b7a9b363021d28979290"
+      "sha256": "da48f57dd805615b5792ddb0fe5f7a9e00437b4cf4acbb5fc44e3dc87b559a5e"
     },
     "audiobookshelf": {
       "images": {
         "audiobookshelf": "ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3"
       },
       "kind": "lxc",
-      "sha256": "48cdeb7a655709604e41339f65610b0bbfdbc8d8588b2f987c894627132b12ad"
+      "sha256": "fd4b5791668a136f8696b17c93dc19e1d777850f6947dd23ed2a14711343b0b1"
     },
     "dockge": {
       "images": {
         "dockge": "louislam/dockge:1.5.0@sha256:335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf"
       },
       "kind": "lxc",
-      "sha256": "8803d438399ab615c747b906b0474a1ca88e701d72f0966e3132aa91d0d8b3a0"
+      "sha256": "8dc3a740131eaf812e052dd63eb18de2fc3660408ecc7028799d95987e809be9"
     },
     "forgejo": {
       "images": {
         "forgejo": "codeberg.org/forgejo/forgejo:17.0.2@sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c"
       },
       "kind": "lxc",
-      "sha256": "d4e78586f37bcd4b754a68706d2b959fc2a4fe4a9c4ec8a94fed35eec151896f"
+      "sha256": "6a4d367017195c8dd30e1f0e92cdd54b454cc58bf5dfac7e394dbbb517ad5cd6"
     },
     "grafana": {
       "images": {
         "grafana": "grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
       },
       "kind": "lxc",
-      "sha256": "2010cf8b2fa45ffd52401866d3fefa6f03aebe4446c97df686593e8eb9f7d6f7"
+      "sha256": "e969bbf27a974d78e870a4fe2bdf5f3d60669562ee66eab276b4792739f9a11a"
     },
     "home-assistant": {
       "images": {
         "home-assistant": "ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847"
       },
       "kind": "lxc",
-      "sha256": "e454df3edb40c03d35fb61178374259fa143d308c1a50192eac8f90d0b3141f5"
+      "sha256": "5c017ae32a6102ea98a209c95a831d155de970975bd5aaf9808158dcbcbba6a4"
     },
     "homepage": {
       "images": {
         "homepage": "ghcr.io/gethomepage/homepage:v2.8.0@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18"
       },
       "kind": "lxc",
-      "sha256": "a10a30320319522a2991229c771ca6ae83ad856b5390f8be66a3fa35e935d24a"
+      "sha256": "6e13d221450fcf99a2aed2271a9e3e957ee097fe85b97c824007fd647130b0ab"
     },
     "influxdb": {
       "images": {
         "influxdb": "influxdb:2.9.1@sha256:05d6fb735bc22449c401094d42846123a24e3325d3a6e092242a45bfd68fff21"
       },
       "kind": "lxc",
-      "sha256": "db5afd66ed607997fe1d3d8b7e4de14182979ba860e22268df86e3c781e2ab64"
+      "sha256": "f463c0c46418c32bbe67302e826fd392173ea4220189da01e5d59769b872cdd9"
     },
     "jellyfin": {
       "images": {
         "jellyfin": "ghcr.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
       },
       "kind": "lxc",
-      "sha256": "bd8ff908970f76307bcc191230c617f921c1bd35a6695019f65b8484d0d2f1ed"
+      "sha256": "885c4f69f2f79dc5034243d98848b2f254b4fd252c5de7ba3baafb91b2f6a5b4"
     },
     "kopia": {
       "images": {
         "kopia": "kopia/kopia:0.23.1@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e"
       },
       "kind": "lxc",
-      "sha256": "9cb5b342eeeb51779262be55bd9648cfe70fa5ca20bd664af55e3c3e6539b41f"
+      "sha256": "670efcf287ceba94f8529ff62a1a96852c8cfdb2c9c83b730c6761dc982bae46"
     },
     "mariadb": {
       "images": {
         "mariadb": "mariadb:12.3.4@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3"
       },
       "kind": "lxc",
-      "sha256": "d4217f2d2cfeb29d41667d0d6dcd9ca3e56f47048040d8459b9714fe4a9a841f"
+      "sha256": "ec5d27baf06e8684e32577a8d2efde1195ea6034001ca3f899521c33cf8b3d16"
     },
     "minecraft": {
       "images": {
         "minecraft": "itzg/minecraft-server:2026.11.1-java25@sha256:0634ff76eee896c7e9760a35117d24fad394857d10bc8c1d9bc7f7ff7deef3c2"
       },
       "kind": "lxc",
-      "sha256": "128bb348a2cd7e4455a36076066930fb9b2d65548129dd1681fd1979437fa6f1"
+      "sha256": "fccd9a26a6e82d6a4fbf0c29df1d89a39eecd37e6519c06c911fd0724407ace4"
     },
     "mosquitto": {
       "images": {
         "mosquitto": "eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4"
       },
       "kind": "lxc",
-      "sha256": "453dad1203ebd15a30d64f7253a6cc4cd9937b35b75ddfb58b3273061a8707c8"
+      "sha256": "85ec8f6a6d6c5deaf8244b98d114cf04a5b3cb498e69a184f3a00cef4d9b04bf"
     },
     "navidrome": {
       "images": {
         "navidrome": "deluan/navidrome:0.64.2@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52"
       },
       "kind": "lxc",
-      "sha256": "5b24d15158b5e863fcc1cf6c0c49b077a03da228110772d4a117e188dc173c8b"
+      "sha256": "716d9a19395e0776ede66edcedcfba356da63a683c9881f296788cabe937dc8d"
     },
     "nextcloud": {
       "images": {
@@ -104,21 +104,21 @@
         "nextcloud": "nextcloud:35.0.3-apache@sha256:f22d1dd63844bd15bbf6c2019149653c3d1c775ba48b173b56c3c6ad5f386196"
       },
       "kind": "lxc",
-      "sha256": "310535285d3c34c3774588038e41b4c4998f21fe55f6dd2f433bb719ae7eb17f"
+      "sha256": "d3806e6579046a4d6ed6ee5042af6c44b965370fd2118280eabb8fec4f15edc5"
     },
     "nginx-proxy-manager": {
       "images": {
         "nginx-proxy-manager": "jc21/nginx-proxy-manager:2.17.1@sha256:04a9d0835560b9719ab577275f84fe1f713298a1c1e2bdefa034b87f10e062e1"
       },
       "kind": "lxc",
-      "sha256": "ee636fddef4e7b1eea77c7f1307603a4badc893d62949cff8d76612e6b9b22b3"
+      "sha256": "3b441dd79417a0152a3555290b690a0ca9c25334c85a59af90906328a133f4ba"
     },
     "node-red": {
       "images": {
         "node-red": "nodered/node-red:5.0.10@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d"
       },
       "kind": "lxc",
-      "sha256": "136ade384bb74e6579402476d9837b63b11f1578dd52c37a8e59cec5598c4c4b"
+      "sha256": "aaa0f8b391f3db8ebb215cfd5dbb3d91dafcf6a6e180116fe6bbca703793765e"
     },
     "ollama": {
       "images": {
@@ -126,7 +126,7 @@
         "open-webui": "ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f"
       },
       "kind": "lxc",
-      "sha256": "22b9e8ddf072338ae875a8186c7210951fc5eddf48bb58bc24f77f6dc2871276"
+      "sha256": "184c2fefb142896dda6f69823f139238c977ebc0150e51049884c8bdff337777"
     },
     "paperless-ngx": {
       "images": {
@@ -135,173 +135,173 @@
         "redis": "redis:8.10.3-alpine@sha256:21090af93f8324db2f0f0f4f38a7c60369d47d917e000c3423d89d2ae2883537"
       },
       "kind": "lxc",
-      "sha256": "af09a9420fb525400d20cbbe69a42a2159916c1b0a351e75be25c94e1b310902"
+      "sha256": "f97843e494351ce36125671c35f769ca3db40f3388f0b39fc732c9984b856444"
     },
     "pihole": {
       "images": {
         "pihole": "pihole/pihole:2026.11.0@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778"
       },
       "kind": "lxc",
-      "sha256": "7d8a5223492d746088b00baf8b695978460225178e1f18dec086b912d8495c56"
+      "sha256": "49c0efe29d8659c07031f6cf79da183afbe02613331829315a15ee2dabf1628a"
     },
     "postgres": {
       "images": {
         "postgres": "postgres:19.0@sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1"
       },
       "kind": "lxc",
-      "sha256": "3102d28d93993181212dec3bd51b0d904f9060bf74cb0a4cff86150cb0f1de37"
+      "sha256": "a8bd609474e5694608f763d49492441ad94578deebeca23d4448ee0db8589854"
     },
     "prometheus": {
       "images": {
         "prometheus": "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
       },
       "kind": "lxc",
-      "sha256": "8f2ef81ee20d6b3eda9da41f6441dafce2ed3663c9b4766b0f978d1fa64464fa"
+      "sha256": "13516783810a39800b97b5b793112affe8d37b10bc58760e74fef8d4c743bb2f"
     },
     "qbittorrent": {
       "images": {
         "qbittorrent": "ghcr.io/linuxserver/qbittorrent:5.3.1@sha256:1fa2f9692501f27ce51c4fffd771d63ec38f1163cb648941c324344b7c5a3915"
       },
       "kind": "lxc",
-      "sha256": "90c68db0ba0034c69f97a97bf1f10517a942c06d23597485605dfb06c217262e"
+      "sha256": "ef2f85e016d5fd7ea8f7af53cee884f54a2489bcac4d6139f98f08e73d5da2dd"
     },
     "syncthing": {
       "images": {
         "syncthing": "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546"
       },
       "kind": "lxc",
-      "sha256": "344b390939f9255a141cb1bca30e767784f6d72766256cc5aedfc8d5cf75d62d"
+      "sha256": "9761af9c1f78cf1319417d7f35725db9f51e46462acf0c1d24d5f8ec3cab4e61"
     },
     "traefik": {
       "images": {
         "traefik": "traefik:v3.8.0@sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098"
       },
       "kind": "lxc",
-      "sha256": "0b7338a959cd73dbf7ba04024330f105a1e72445b7824d9e3c31d166b67c1bf2"
+      "sha256": "bfb0a356bc21ba881fdc59ee18aba211861fda71465f9ffb0a314e7677c57ae0"
     },
     "uptime-kuma": {
       "images": {
         "uptime-kuma": "louislam/uptime-kuma:2.5.12@sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a"
       },
       "kind": "lxc",
-      "sha256": "31445fb2ea21ace8661981a935656625385908c9feb543631c6c95a69848dd94"
+      "sha256": "c96a63fbb62fb35f6384e673b961a2851180537794cb9dc9b32e7d03c5bdc225"
     },
     "vaultwarden": {
       "images": {
         "vaultwarden": "vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f"
       },
       "kind": "lxc",
-      "sha256": "f280bc1d2c1f217426d1cf50517939a57b31475791803d4125cf00cefbb69ef4"
+      "sha256": "2d6294f2288d4acc8099be7bbc04838ba127e2c89b7cc1648cbc3b9545342d97"
     },
     "zigbee2mqtt": {
       "images": {
         "zigbee2mqtt": "ghcr.io/koenkk/zigbee2mqtt:2.14.3@sha256:fb4a6b0f6868ad1cd6a9996479802b2420e599c3463b62bbff8c8cd9a908f43a"
       },
       "kind": "lxc",
-      "sha256": "13f7b2bcdddc834a40514797660806e3957e9bd52c0ab4fc3521456326daa1de"
+      "sha256": "3a2ef373a3341abff9b1776b68a62efe07711ee078d0ace9c3b28aec40b22d9b"
     }
   },
-  "expires": 1798553849,
+  "expires": 1798570092,
   "image_nachweise": {
     "adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer b9fa3377b601 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, adguard-home."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern adguard-home (b9fa3377b601) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "codeberg.org/forgejo/forgejo:17.0.2@sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer d4e78586f37b geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, forgejo."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern forgejo (d4e78586f37b) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "deluan/navidrome:0.64.2@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 5b24d15158b5 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, navidrome."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern navidrome (5b24d15158b5) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 453dad1203eb geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, mosquitto."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern mosquitto (453dad1203eb) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 48cdeb7a6557 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, audiobookshelf."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern audiobookshelf (48cdeb7a6557) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/gethomepage/homepage:v2.8.0@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer a10a30320319 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, homepage."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern homepage (a10a30320319) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer e454df3edb40 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, home-assistant."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern home-assistant (e454df3edb40) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer bd8ff908970f geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, jellyfin."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern jellyfin (bd8ff908970f) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/koenkk/zigbee2mqtt:2.14.3@sha256:fb4a6b0f6868ad1cd6a9996479802b2420e599c3463b62bbff8c8cd9a908f43a": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 13f7b2bcdddc geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, zigbee2mqtt."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern zigbee2mqtt (13f7b2bcdddc) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/linuxserver/qbittorrent:5.3.1@sha256:1fa2f9692501f27ce51c4fffd771d63ec38f1163cb648941c324344b7c5a3915": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 90c68db0ba00 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, qbittorrent."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern qbittorrent (90c68db0ba00) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/open-webui/open-webui:v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 22b9e8ddf072 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, ollama."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern ollama (22b9e8ddf072) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ghcr.io/paperless-ngx/paperless-ngx:3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer af09a9420fb5 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, paperless-ngx."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern paperless-ngx (af09a9420fb5) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 2010cf8b2fa4 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, grafana."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern grafana (2010cf8b2fa4) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "influxdb:2.9.1@sha256:05d6fb735bc22449c401094d42846123a24e3325d3a6e092242a45bfd68fff21": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer db5afd66ed60 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, influxdb."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern influxdb (db5afd66ed60) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "itzg/minecraft-server:2026.11.1-java25@sha256:0634ff76eee896c7e9760a35117d24fad394857d10bc8c1d9bc7f7ff7deef3c2": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 128bb348a2cd geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, minecraft."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern minecraft (128bb348a2cd) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "jc21/nginx-proxy-manager:2.17.1@sha256:04a9d0835560b9719ab577275f84fe1f713298a1c1e2bdefa034b87f10e062e1": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer ee636fddef4e geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, nginx-proxy-manager."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern nginx-proxy-manager (ee636fddef4e) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "kopia/kopia:0.23.1@sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 9cb5b342eeeb geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, kopia."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern kopia (9cb5b342eeeb) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "louislam/dockge:1.5.0@sha256:335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 8803d438399a geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, dockge."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern dockge (8803d438399a) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "louislam/uptime-kuma:2.5.12@sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 31445fb2ea21 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, uptime-kuma."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern uptime-kuma (31445fb2ea21) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "mariadb:11.8.10@sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 310535285d3c geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, nextcloud."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern nextcloud (310535285d3c) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "mariadb:12.3.4@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer d4217f2d2cfe geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, mariadb."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern mariadb (d4217f2d2cfe) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "nextcloud:35.0.3-apache@sha256:f22d1dd63844bd15bbf6c2019149653c3d1c775ba48b173b56c3c6ad5f386196": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 310535285d3c geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, nextcloud."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern nextcloud (310535285d3c) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "nodered/node-red:5.0.10@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 136ade384bb7 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, node-red."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern node-red (136ade384bb7) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 22b9e8ddf072 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, ollama."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern ollama (22b9e8ddf072) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "pihole/pihole:2026.11.0@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 7d8a5223492d geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, pihole."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern pihole (7d8a5223492d) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "postgres:18.7@sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer af09a9420fb5 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, paperless-ngx."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern paperless-ngx (af09a9420fb5) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "postgres:19.0@sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 3102d28d9399 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, postgres."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern postgres (3102d28d9399) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 8f2ef81ee20d geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, prometheus."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern prometheus (8f2ef81ee20d) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "redis:8.10.3-alpine@sha256:21090af93f8324db2f0f0f4f38a7c60369d47d917e000c3423d89d2ae2883537": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer af09a9420fb5 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, paperless-ngx."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern paperless-ngx (af09a9420fb5) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 344b390939f9 geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, syncthing."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern syncthing (344b390939f9) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "traefik:v3.8.0@sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer 0b7338a959cd geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, traefik."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern traefik (0b7338a959cd) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     },
     "vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f": {
-      "ausnahme": "Upstream-Signatur in Release 1 nicht geprüft; offizielles Image des Projekts; Digest im Echttest vom 2026-11-29 mit Installer f280bc1d2c1f geprüft. Review-Beleg: scripts/katalog.json @ 963b0df, vaultwarden."
+      "ausnahme": "Upstream-Signatur in Release 2 offline nicht geprüft. Offizielles Image des Projekts. Digest im direkten Proxmox-Echttest vom 2026-11-30 mit den Installern vaultwarden (f280bc1d2c1f) geprüft. Review-Beleg: echttest-r1.txt und scripts/ct @ 963b0df. Der Echttest mit dem korrigierten Starter-Installationsweg steht aus."
     }
   },
-  "issued": 1796048249,
-  "lxc_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
-  "release": 1,
+  "issued": 1796064492,
+  "lxc_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+  "release": 2,
   "schema": 2
 }
