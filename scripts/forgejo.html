@@ -124,22 +124,42 @@
         <button type="button" aria-label="Kopieren – Proxmox-Shell" data-done="Kopiert" hidden data-copy="cmd-forgejo-setup">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-forgejo-setup">bash &lt;&lt;&#x27;NODVARD_SETUP&#x27;
 set -euo pipefail
-umask 022
+umask 077
 [[ $EUID == 0 ]] || { printf &#x27;%s\n&#x27; &#x27;Führe diesen Block als root aus.&#x27; &gt;&amp;2; exit 1; }
 starter=/usr/local/lib/nodvard-scripts/start.sh
 config=/etc/nodvard-scripts
+state=/var/lib/nodvard-scripts
+lock=&quot;$state/lock&quot;
 policy=&quot;$config/minimum-release&quot;
 minimum=1
 
-fail() { printf &#x27;%s\n&#x27; &#x27;Unsicheres Verzeichnis oder ungültige Mindestnummer.&#x27; &gt;&amp;2; exit 1; }
-for dir in &quot;${starter%/*}&quot; &quot;$config&quot;; do
-  mkdir -m 0755 -- &quot;$dir&quot; 2&gt;/dev/null || [[ -d $dir ]] || fail
-  [[ ! -L $dir ]] || fail
-  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$dir&quot;) || fail
+fail() { printf &#x27;%s\n&#x27; &#x27;Unsicheres Verzeichnis, ungültige Release-Sperre oder ungültige Mindestnummer.&#x27; &gt;&amp;2; exit 1; }
+pruefe_rechte() {
+  local owner mode
+  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$1&quot;) || fail
   [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
-  chown root:root -- &quot;$dir&quot;
-  chmod 0755 -- &quot;$dir&quot;
+}
+pruefe_verzeichnisse() {
+  local ziel=$1 dir=/ teil
+  local -a teile
+  pruefe_rechte &quot;$dir&quot;
+  IFS=/ read -r -a teile &lt;&lt;&lt; &quot;${ziel#/}&quot;
+  for teil in &quot;${teile[@]}&quot;; do
+    dir=&quot;${dir%/}/$teil&quot;
+    if [[ $dir == &quot;$ziel&quot; ]]; then
+      mkdir -m 0755 -- &quot;$dir&quot; 2&gt;/dev/null || [[ -d $dir ]] || fail
+    fi
+    [[ ! -L $dir &amp;&amp; -d $dir ]] || fail
+    pruefe_rechte &quot;$dir&quot;
+  done
+}
+for dir in &quot;${starter%/*}&quot; &quot;$config&quot; &quot;$state&quot;; do
+  pruefe_verzeichnisse &quot;$dir&quot;
 done
+chown root:root -- &quot;${starter%/*}&quot; &quot;$config&quot; &quot;$state&quot;
+chmod 0755 -- &quot;${starter%/*}&quot; &quot;$config&quot;
+# start.sh requires mode 0700 for its release state.
+chmod 0700 -- &quot;$state&quot;
 
 trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; EXIT
 trap &#x27;exit 1&#x27; HUP INT TERM
@@ -149,15 +169,19 @@ curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --outp
 printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
   | sha256sum --check --strict &gt;/dev/null
 
-exec 9&lt;&quot;$config&quot;
-flock -x 9
+[[ ! -L $lock ]] || fail
+if [[ -e $lock ]]; then
+  [[ -f $lock ]] || fail
+  pruefe_rechte &quot;$lock&quot;
+fi
+exec 9&gt;&gt;&quot;$lock&quot;
+flock -x 9 || fail
 [[ ! -L $policy ]] || fail
 current=0
 if [[ -e $policy ]]; then
   [[ -f $policy ]] || fail
-  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$policy&quot;) || fail
-  [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
-  current=$(&lt; &quot;$policy&quot;)
+  pruefe_rechte &quot;$policy&quot;
+  current=$(&lt; &quot;$policy&quot;) || fail
   [[ $current =~ ^(0|[1-9][0-9]{0,8})$ ]] || fail
 fi
 if (( current &lt; minimum )); then

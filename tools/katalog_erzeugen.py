@@ -184,26 +184,47 @@ def starter_hinweis(en):
 def starter_einrichten(sid, en, commit, fingerabdruck, minimum):
     url = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{commit}/scripts/start.sh"
     root = "Run this block as root." if en else "Führe diesen Block als root aus."
-    fehler = "Unsafe directory or minimum release file." if en else "Unsicheres Verzeichnis oder ungültige Mindestnummer."
+    fehler = ("Unsafe directory, release lock or minimum release file." if en else
+              "Unsicheres Verzeichnis, ungültige Release-Sperre oder ungültige Mindestnummer.")
     fertig = "Starter configured" if en else "Starter eingerichtet"
     befehl = rf"""bash <<'NODVARD_SETUP'
 set -euo pipefail
-umask 022
+umask 077
 [[ $EUID == 0 ]] || {{ printf '%s\n' {shlex.quote(root)} >&2; exit 1; }}
 starter={STARTER_PATH}
 config=/etc/nodvard-scripts
+state=/var/lib/nodvard-scripts
+lock="$state/lock"
 policy="$config/minimum-release"
 minimum={minimum}
 
 fail() {{ printf '%s\n' {shlex.quote(fehler)} >&2; exit 1; }}
-for dir in "${{starter%/*}}" "$config"; do
-  mkdir -m 0755 -- "$dir" 2>/dev/null || [[ -d $dir ]] || fail
-  [[ ! -L $dir ]] || fail
-  read -r owner mode < <(stat -c '%u %a' -- "$dir") || fail
+pruefe_rechte() {{
+  local owner mode
+  read -r owner mode < <(stat -c '%u %a' -- "$1") || fail
   [[ $owner == 0 && $mode =~ ^[0-7]{{3,4}}$ ]] && (( !(8#$mode & 022) )) || fail
-  chown root:root -- "$dir"
-  chmod 0755 -- "$dir"
+}}
+pruefe_verzeichnisse() {{
+  local ziel=$1 dir=/ teil
+  local -a teile
+  pruefe_rechte "$dir"
+  IFS=/ read -r -a teile <<< "${{ziel#/}}"
+  for teil in "${{teile[@]}}"; do
+    dir="${{dir%/}}/$teil"
+    if [[ $dir == "$ziel" ]]; then
+      mkdir -m 0755 -- "$dir" 2>/dev/null || [[ -d $dir ]] || fail
+    fi
+    [[ ! -L $dir && -d $dir ]] || fail
+    pruefe_rechte "$dir"
+  done
+}}
+for dir in "${{starter%/*}}" "$config" "$state"; do
+  pruefe_verzeichnisse "$dir"
 done
+chown root:root -- "${{starter%/*}}" "$config" "$state"
+chmod 0755 -- "${{starter%/*}}" "$config"
+# start.sh requires mode 0700 for its release state.
+chmod 0700 -- "$state"
 
 trap 'rm -f -- "${{download:-}}" "${{policy_tmp:-}}"' EXIT
 trap 'exit 1' HUP INT TERM
@@ -213,15 +234,19 @@ curl -q -fsSL --proto '=https' --proto-redir '=https' --output "$download" \
 printf '%s  %s\n' '{fingerabdruck}' "$download" \
   | sha256sum --check --strict >/dev/null
 
-exec 9<"$config"
-flock -x 9
+[[ ! -L $lock ]] || fail
+if [[ -e $lock ]]; then
+  [[ -f $lock ]] || fail
+  pruefe_rechte "$lock"
+fi
+exec 9>>"$lock"
+flock -x 9 || fail
 [[ ! -L $policy ]] || fail
 current=0
 if [[ -e $policy ]]; then
   [[ -f $policy ]] || fail
-  read -r owner mode < <(stat -c '%u %a' -- "$policy") || fail
-  [[ $owner == 0 && $mode =~ ^[0-7]{{3,4}}$ ]] && (( !(8#$mode & 022) )) || fail
-  current=$(< "$policy")
+  pruefe_rechte "$policy"
+  current=$(< "$policy") || fail
   [[ $current =~ ^(0|[1-9][0-9]{{0,8}})$ ]] || fail
 fi
 if (( current < minimum )); then
@@ -1020,8 +1045,8 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     signed = f'<p role="status">{freigabe_fehlt(en)}</p>'
     setup = ""
     if starter_release:
-        release_commit, minimum = starter_release
-        setup = starter_einrichten(sid, en, release_commit, starter_sha256, minimum)
+        release_commit, minimum, release_sha256 = starter_release
+        setup = starter_einrichten(sid, en, release_commit, release_sha256, minimum)
     if signed_start:
         quick = command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en, primary=True)
         dry = command(sid, "signed-dry", "Dry run" if en else "Trockenlauf", starter_befehl(e, trocken=True), en)
@@ -1548,7 +1573,7 @@ def sicherheitsseite(en):
     <h2>{'One-time setup' if en else 'Einmal-Einrichtung'}</h2>
     <p>{einrichtung}</p>
 {restrisiken(en)}
-    <p>{'On each detail page, open “Verify the starter yourself” under Install to check the downloaded file.' if en else 'Öffne auf der Detailseite unter Installieren „Starter selbst prüfen“, um die heruntergeladene Datei zu prüfen.'}</p>
+    <p>{'Anyone who takes over the website could also change the “One-time setup” block. Before running the starter, follow “Verify the starter yourself” under Install on the detail page and compare the download with the release fingerprint on X (@Nodvard).' if en else 'Wer die Webseite übernimmt, könnte auch den Block „Einmal einrichten“ ändern. Prüfe den Starter vor dem Ausführen wie unter Installieren bei „Starter selbst prüfen“ beschrieben und vergleiche die Datei mit dem Release-Fingerabdruck auf X (@Nodvard).'}</p>
   </article>
 </div>
 </main>"""
@@ -1617,7 +1642,7 @@ def main(refresh=False, app_data_file=None):
         if not release_starter:
             raise ValueError("Der Starter fehlt im Release-Commit.")
         release_sha256 = hashlib.sha256(release_starter).hexdigest()
-        starter_release = release_commit, manifest["release"]
+        starter_release = release_commit, manifest["release"], release_sha256
     release_entries = manifest.get("entries", {})
     starter_publikationen(starter_sha256, release_commit, release_sha256)
     for eintrag in eintraege:
