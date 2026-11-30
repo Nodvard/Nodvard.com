@@ -14,7 +14,7 @@ Nodvard Scripts sind Installer für Apps auf Proxmox. Über das [Formular](https
 
 ## Regeln
 
-- **Echttest vor der Aufnahme:** Nodvard probiert jedes Skript auf einem echten Proxmox-Knoten aus, bevor es in der Liste steht. Das Datum des Tests steht im Katalog. Ohne Echttest erscheint kein Skript auf der Webseite.
+- **Echttest vor der Aufnahme:** Nach Prüfung und Merge läuft die Einreichung im Nachttest auf einem echten Proxmox-Knoten. Das Datum des bestandenen Tests steht nach der Aufnahme im Katalog.
 - **Offizielle Images:** Gib jeden Dienst mit festem Versions-Tag und SHA-256-Digest an. Compose erlaubt Portzuordnungen und Volumes unter `/opt/<id>`. Optionale Variablennamen stehen als Liste in `x-nodvard-env`. Dienste können die daraus erzeugte Datei mit `env_file: [.nodvard.env]` einbinden.
 - **Eigener Code:** Reiche nur Code ein, den du selbst geschrieben hast oder der unter einer Lizenz steht, die zur MIT-Lizenz passt, mit Quellenangabe.
 - **Lizenz:** Beiträge stehen unter der MIT-Lizenz (siehe `scripts/LICENSE`). Nodvard Deck selbst bleibt unter PolyForm Noncommercial 1.0.0.
@@ -35,7 +35,7 @@ Nodvard Scripts are installers for apps on Proxmox. Use the [form](https://nodva
 
 ## Rules
 
-- **Real test before inclusion:** Nodvard tries every script on a real Proxmox node before it is listed. The date of the test is in the catalog. Without a real test, no script appears on the website.
+- **Real test before inclusion:** After review and merge, the submission runs in the nightly test on a real Proxmox node. Once the submission is listed, the catalog shows the date when it passed.
 - **Official images:** Use a fixed version tag and SHA-256 digest for each service. Compose supports port mappings and volumes under `/opt/<id>`. List optional variable names in `x-nodvard-env`. Services can use the file generated from these names with `env_file: [.nodvard.env]`.
 - **Your own code:** Only submit code you wrote yourself or code under a license that fits the MIT license, with its source named.
 - **License:** Contributions are under the MIT license (see `scripts/LICENSE`). Nodvard Deck itself stays under PolyForm Noncommercial 1.0.0.

@@ -6,6 +6,7 @@
   <nav class="scripts-doc-toc" aria-label="Auf dieser Seite">
     <p>Auf dieser Seite</p>
     <ul class="script-doc-links">
+      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#variablen">Variablen</a></li>
@@ -18,6 +19,10 @@
     </ul>
   </nav>
   <article class="prose docs">
+
+    <!-- restrisiken -->
+    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der PC-Selbstlauf ist aus. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
+    <p><a href="sicherheit.html">Sicherheitsseite von Nodvard Scripts</a></p>
 
     <h2 id="voraussetzungen">Voraussetzungen</h2>
     <ul>

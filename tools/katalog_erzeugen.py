@@ -22,7 +22,10 @@ from scripts_einreichen import einreichen
 R = pathlib.Path(".").resolve()
 GIT_WURZEL = None
 BASE = "https://nodvard.com/"
-SCRIPT_REPO = "https://github.com/Nodvard/Nodvard.com/commit/"
+GITHUB_REPO = "https://github.com/Nodvard/Nodvard.com"
+SCRIPT_REPO = GITHUB_REPO + "/commit/"
+STARTER_README = GITHUB_REPO + "#starter-fingerabdruck"
+STARTER_RELEASES = GITHUB_REPO + "/releases"
 AKTIONEN = {
     "install": ("Installieren", "Install"),
     "update": ("Aktualisieren", "Update"),
@@ -182,6 +185,53 @@ def starter_hinweis(en):
 def freigabe_fehlt(en):
     return ("Starter not yet approved for this entry." if en else
             "Starter für diesen Eintrag noch nicht freigegeben.")
+
+
+def starter_pruefen(e, en, fingerabdruck):
+    if en:
+        title = "Verify the starter yourself"
+        download = f'Download <code>start.sh</code> once from the matching <a href="{STARTER_RELEASES}">GitHub Release</a>.'
+        compare = (f'Open the <a href="{STARTER_README}">GitHub README</a> or the release notes directly on GitHub. '
+                   'Compare the full fingerprint with the value for your download. Only continue if it matches.')
+        label = "Fingerprint for this version of the starter"
+        start = ('On the target host, configure the minimum release number and set <code>NS_RELEASE_COMMIT</code> '
+                 'to the full commit ID from the GitHub release notes. In the directory with the verified file, type')
+    else:
+        title = "Starter selbst prüfen"
+        download = f'Lade <code>start.sh</code> einmal aus dem passenden <a href="{STARTER_RELEASES}">GitHub-Release</a> herunter.'
+        compare = (f'Öffne das <a href="{STARTER_README}">GitHub-README</a> oder die Release-Notizen direkt auf GitHub. '
+                   'Vergleiche den vollständigen Fingerabdruck mit dem Wert für deinen Download. Fahre nur fort, wenn er übereinstimmt.')
+        label = "Fingerabdruck für diesen Stand des Starters"
+        start = ('Hinterlege auf dem Zielhost die Mindest-Release-Nummer und setze <code>NS_RELEASE_COMMIT</code> '
+                 'auf die vollständige Commit-ID aus den GitHub-Release-Notizen. Tippe im Ordner mit der geprüften Datei')
+    letzter_schritt = (f'            <li>{start} <code>bash start.sh {esc(e["id"])}</code>.</li>\n'
+                       if e.get("release_commit") else "")
+    return f"""<details class="scripts-requirements scripts-starter-check">
+          <summary>{title}</summary>
+          <ol>
+            <li>{download}</li>
+            <li>{'Calculate the SHA-256 fingerprint with' if en else 'Berechne den SHA-256-Fingerabdruck mit'} <code>sha256sum start.sh</code>.</li>
+            <li>{compare}<br>{label}<br><code class="scripts-checksum">{fingerabdruck}</code></li>
+{letzter_schritt}          </ol>
+        </details>"""
+
+
+def starter_publikationen(fingerabdruck, release_commit):
+    readme = "README.md"
+    zeile = f"SHA-256 (`scripts/start.sh`): `{fingerabdruck}`"
+    markierung = r"(<!-- starter-sha256 -->\n).*?(\n<!-- /starter-sha256 -->)"
+    inhalt, anzahl = re.subn(markierung, lambda fund: fund[1] + zeile + fund[2], rd(readme), flags=re.S)
+    if anzahl != 1:
+        raise ValueError("Im README muss genau ein Abschnitt für den Starter-Fingerabdruck stehen.")
+    wr(readme, inhalt)
+    commit = f"\nRelease-Commit (`NS_RELEASE_COMMIT`): `{release_commit}`\n" if release_commit else ""
+    wr("scripts/RELEASE-NOTES.md", f"""# Nodvard Scripts
+
+{zeile}
+{commit}
+- Die Detailseiten erklären, wie du `start.sh` vor dem Ausführen prüfst.
+- The detail pages explain how to check `start.sh` before running it.
+""")
 
 
 # Befehle und Anforderungen der Nodvard-Einträge, die nicht über scripts/ct/ laufen
@@ -851,7 +901,7 @@ def testverlauf_html(e, en):
     return f'<h3>{"Recent real tests" if en else "Letzte Echttests"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
 
 
-def detail(e, en, related, app_daten):
+def detail(e, en, related, app_daten, starter_sha256):
     sid = e["id"]
     name = display_name(e, en)
     L = "en" if en else "de"
@@ -1064,6 +1114,7 @@ def detail(e, en, related, app_daten):
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
         {signed}
+        {starter_pruefen(e, en, starter_sha256)}
       </section>
       {wartungsabschnitte(e, en)}
       {hinweise_html}
@@ -1359,11 +1410,34 @@ def generator(eintraege, en):
 
 
 
-def doku(en):
-    sprache = "en" if en else "de"
+def restrisiken(en):
+    if en:
+        return """    <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
+    <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running.</p>
+    <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge.</p>"""
+    return """    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
+    <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft.</p>
+    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost.</p>"""
+
+
+def sicherheitsseite(en):
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-guide">
-{rd(f"tools/scripts_doku.{sprache}.inc").rstrip()}
+  <header class="page-head"><h1>{'Security' if en else 'Sicherheit'}</h1></header>
+  <article class="prose docs">
+{restrisiken(en)}
+    <p>{'On each detail page, open “Verify the starter yourself” under Install to check the downloaded file.' if en else 'Öffne auf der Detailseite unter Installieren „Starter selbst prüfen“, um die heruntergeladene Datei zu prüfen.'}</p>
+  </article>
+</div>
+</main>"""
+
+
+def doku(en):
+    sprache = "en" if en else "de"
+    inhalt = rd(f"tools/scripts_doku.{sprache}.inc").rstrip().replace("    <!-- restrisiken -->", restrisiken(en))
+    return f"""<main id="{'content' if en else 'inhalt'}">
+<div class="wrap script-guide">
+{inhalt}
 </div>
 </main>"""
 
@@ -1387,6 +1461,8 @@ def main(refresh=False, app_data_file=None):
     eintraege = [e for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
     validiere(eintraege)
     release_commit, release_entries = freigaben(R, git)
+    starter_sha256 = hashlib.sha256((R / "scripts/start.sh").read_bytes()).hexdigest()
+    starter_publikationen(starter_sha256, release_commit)
     for eintrag in eintraege:
         vervollstaendigen(eintrag)
         release = release_entries.get(eintrag["id"], {})
@@ -1446,6 +1522,14 @@ def main(refresh=False, app_data_file=None):
             seite_rahmen(pre + "scripts/" + datei, url + ziel, alt + ziel, f"{titel[en]} | Nodvard Scripts",
                          beschreibung[en], crumbs + [(ABSCHNITTE[ziel][en], url + ziel)], inhalt, en, abschnitt=ziel)
             sm = sitemap_eintrag(sm, url + ziel)
+        ziel = "docs/sicherheit.html"
+        titel = "Security" if en else "Sicherheit"
+        beschreibung = ("What we cannot prevent when you copy commands and when we run nightly tests." if en else
+                        "Was wir beim Kopieren der Befehle und beim nächtlichen Echttest nicht verhindern können.")
+        seite_rahmen(pre + "scripts/" + ziel, url + ziel, alt + ziel, f"{titel} | Nodvard Scripts",
+                     beschreibung, crumbs + [(ABSCHNITTE["docs/"][en], url + "docs/"), (titel, url + ziel)],
+                     sicherheitsseite(en), en, abschnitt="docs/")
+        sm = sitemap_eintrag(sm, url + ziel)
         ids = {e["id"] for e in eintraege}
         for datei in sorted((R / pre / "scripts").glob("*.html")):
             if datei.name != "index.html" and datei.name not in ABSCHNITTE and datei.stem not in ids:
@@ -1464,7 +1548,7 @@ def main(refresh=False, app_data_file=None):
                              key=lambda other: display_name(other, en).casefold())[:4]
             seite_rahmen(f"{pre}scripts/{e['id']}.html", durl, dalt, dtitle, ddesc,
                          crumbs + [(KATEGORIEN[kat][en], f"{url}kategorie/{kat}.html"), (name, durl)],
-                         detail(e, en, related, app_daten), en, abschnitt="")
+                         detail(e, en, related, app_daten, starter_sha256), en, abschnitt="")
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
     wr("sitemap.xml", sm)

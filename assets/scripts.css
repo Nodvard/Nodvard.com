@@ -625,6 +625,7 @@
 .scripts-detail-aside dd a { text-decoration: none; }
 .scripts-detail-aside dd a:hover { text-decoration: underline; }
 .scripts-detail-aside dd .scripts-ui-icon, .scripts-changes dd .scripts-ui-icon { width: 13px; height: 13px; }
+.scripts-starter-check code { overflow-wrap: anywhere; }
 .scripts-detail-aside .script-facts > div:has(.scripts-checksum) { grid-template-columns: 1fr; gap: 4px; }
 .scripts-detail-aside .script-facts > div:has(.scripts-checksum) dd { text-align: start; }
 .scripts-detail-aside .scripts-checksum { padding: 0; border: 0; background: transparent; font-size: .75rem; }

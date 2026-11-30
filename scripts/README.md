@@ -23,6 +23,12 @@ NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 \
 NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash start.sh pihole
 ```
 
+## Was wir nicht verhindern können
+
+Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Unter „Starter selbst prüfen“ auf jeder Detailseite steht, wie du den heruntergeladenen Starter mit dem Fingerabdruck im [GitHub-README](../README.md#starter-fingerabdruck) oder in den [Release-Notizen](https://github.com/Nodvard/Nodvard.com/releases) vergleichst.
+
+Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Neue Skripte kommen über [Community-Einreichungen](CONTRIBUTING.md) in die Sammlung. Der Nachttest prüft auch Versionsupdates vorhandener Skripte. [Ablauf der Fabrik](fabrik/LIESMICH.md)
+
 ## Einstellungen für einzelne Apps
 
 - **Ollama und Open WebUI** laufen im selben Compose-Projekt. Die Weboberfläche ist auf Port 8080 erreichbar und spricht Ollama intern an. Wähle ein Modell passend zum verfügbaren RAM. Für GPU-Betrieb müssen Proxmox und Docker Zugriff auf die GPU erhalten.

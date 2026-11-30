@@ -16,7 +16,7 @@ EINREICHUNG = re.compile(r"scripts/(?:einreichungen/[a-z0-9]+(?:-[a-z0-9]+)*\.js
                          r"ct/[a-z0-9]+(?:-[a-z0-9]+)*\.sh|katalog\.json)")
 WEB_AUSGABE = re.compile(r"sitemap\.xml|(?:en/)?scripts/(?:"
                          r"(?:kategorie/)?[a-z0-9]+(?:-[a-z0-9]+)*\.html|"
-                         r"docs/index\.html|index-data\.js|neu\.xml)")
+                         r"docs/(?:index|sicherheit)\.html|index-data\.js|neu\.xml)")
 
 
 def git(wurzel, *args):

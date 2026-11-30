@@ -46,18 +46,17 @@ Wenn der Lauf Minecraft enthält, gilt die Minecraft-EULA auch für den Testcont
 
 Der Runner räumt den von ihm angelegten CT nach jedem Test auf. Bei einer belegten CT-ID oder fehlgeschlagenen Bereinigung hält der Lauf an. Pro Durchlauf gibt es ein eigenes Verzeichnis mit App-Logs sowie ergebnis.json. Der Pfad zur JSON-Datei erscheint auf stdout. Sobald ein App-Test fehlschlägt, ist der abschließende Exitcode 1. Die JSON-Datei kann dennoch bestandene Tests enthalten.
 
-## Wöchentlicher Lauf von CT 121
+## Nachttest von CT 121
 
-Der Zeitplan auf CT 121 ruft wöchentlich die Versionsprüfung auf und legt Bericht und Patch in einem neuen Laufverzeichnis ab. Nach der Prüfung und Freigabe des Versionspatches auf `web/fabrik` startet CT 121 den Echttest per SSH und holt die Ergebnisdatei zurück. Die Remote-Tracking-Refs müssen auf Power und CT 121 vorher aktualisiert sein. Beispiel mit `/srv/Nodvard.com` als Checkout und power als SSH-Host:
+Der PC-Selbstlauf ist aus. Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung. Einreichungen werden geprüft und gemergt, bevor sie nachts auf dem Testhost laufen. Die wöchentliche Versionsprüfung liefert Vorschläge für vorhandene Skripte. Nach Prüfung kommen die Versionsupdates zusammen mit den gemergten Einreichungen in das freigegebene Inventar auf `web/fabrik`. [Ablauf der Fabrik](../fabrik/LIESMICH.md)
+
+CT 121 startet den nächtlichen Echttest per SSH und holt die Ergebnisdatei zurück. Die Remote-Tracking-Refs müssen auf Power und CT 121 vorher aktualisiert sein. Das folgende Beispiel übergibt die vollständige ID des zuvor geprüften Inventars. `/srv/Nodvard.com` ist der Checkout und `power` der SSH-Host.
 
 ```bash
 cd /srv/Nodvard.com || exit 1
 lauf=$(mktemp -d /var/tmp/nodvard-scripts.XXXXXXXX) || exit 1
 rc=0
-python3 -B scripts/werkzeug/versionen_pruefen.py \
-  --bericht "$lauf/versionen.txt" --patch "$lauf/versionen.patch" || rc=1
-inventar=$(git rev-parse --verify refs/remotes/origin/web/fabrik) || exit 1
-ergebnis=$(ssh root@power "cd /srv/Nodvard.com && bash scripts/werkzeug/echttest.sh '$inventar' /var/tmp/nodvard-echttests") || rc=1
+ergebnis=$(ssh root@power "cd /srv/Nodvard.com && bash scripts/werkzeug/echttest.sh '$INVENTAR_COMMIT' /var/tmp/nodvard-echttests") || rc=1
 if [[ -n $ergebnis ]]; then
   scp "root@power:$ergebnis" "$lauf/ergebnis.json" &&
     python3 -B scripts/werkzeug/katalog_testdatum.py "$lauf/ergebnis.json" || rc=1
