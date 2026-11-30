@@ -12,7 +12,7 @@ app_first_step='Führe in /opt/paperless-ngx docker compose exec paperless creat
 app_compose=$(cat <<'COMPOSE'
 services:
   paperless:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
     restart: unless-stopped
     ports:
       - "8000:8000"
@@ -35,7 +35,7 @@ services:
       - media:/usr/src/paperless/media
       - ./consume:/usr/src/paperless/consume
   db:
-    image: postgres:18.7@sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a
+    image: postgres:18.7
     restart: unless-stopped
     environment:
       POSTGRES_DB: paperless
@@ -49,7 +49,7 @@ services:
     volumes:
       - database:/var/lib/postgresql
   redis:
-    image: redis:8.10.3-alpine@sha256:21090af93f8324db2f0f0f4f38a7c60369d47d917e000c3423d89d2ae2883537
+    image: redis:8.10.3-alpine
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -75,12 +75,12 @@ lib=$(mktemp /tmp/nodvard-lxc.XXXXXXXX)
 trap 'rm -f -- "$lib"' EXIT
 if [[ -n ${NS_LXC_LIB:-} ]]; then
   cp -- "$NS_LXC_LIB" "$lib" || exit 1
-elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --connect-timeout 10 --max-time 30 \
+elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 \
   -o "$lib" https://nodvard.com/scripts/lib/lxc.sh; then
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' 'faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' '5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Prüfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi

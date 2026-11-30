@@ -6,7 +6,6 @@
   <nav class="scripts-doc-toc" aria-label="On this page">
     <p>On this page</p>
     <ul class="script-doc-links">
-      <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#variables">Variables</a></li>
@@ -19,10 +18,6 @@
     </ul>
   </nav>
   <article class="prose docs">
-
-    <!-- restrisiken -->
-    <p>New scripts come from <a href="../einreichen.html">community submissions</a>. The automated PC run is disabled. The nightly test checks submissions after merge and version updates to existing scripts.</p>
-    <p><a href="sicherheit.html">Nodvard Scripts security page</a></p>
 
     <h2 id="requirements">Requirements</h2>
     <ul>
@@ -42,7 +37,7 @@
     </ol>
 
     <h2 id="variables">Variables</h2>
-    <p>Set the variables before the starter command. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
+    <p>Set the variables before <code>bash</code>. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_CTID">
         <summary><code>NS_CTID</code><span>Next unused ID reported by Proxmox</span></summary>
@@ -111,15 +106,17 @@
     </div>
 
     <h2 id="dry-run">Dry run</h2>
-    <p>Verify the starter as described on the detail page in the <a href="../">catalog</a>. Set <code>NS_DRY_RUN=1</code> before the starter command or select a dry run in the generator. The installer runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>
-    <!-- starter-trockenlauf -->
+    <p>Download the installer from the <a href="../">catalog</a> and read it. Set <code>NS_DRY_RUN=1</code> before the <code>bash</code> command. The installer downloads and verifies the library, runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>
+    <pre data-command="dry"><code>NS_CTID=123 NS_HOSTNAME=pihole NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 NS_BRIDGE=vmbr0 NS_STORAGE=local-lvm NS_TEMPLATE_STORAGE=local NS_DRY_RUN=1 bash pihole.sh</code></pre>
 
     <h2 id="cleanup">Cleanup on error</h2>
     <p>When a run fails after successfully creating a new container, the installer asks in a terminal whether to remove it. Set <code>NS_REMOVE_ON_ERROR=1</code> to have it attempt to stop and remove the container with <code>pct destroy</code>. Use <code>0</code> to keep it for troubleshooting. Before retrying, use <code>pct status 123</code> to check whether the CT ID is still in use.</p>
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
-    <!-- starter-wartung -->
+    <pre data-command="update"><code>NS_AKTION=update NS_CTID=123 bash pihole.sh</code></pre>
+    <pre data-command="sichern"><code>NS_AKTION=sichern NS_CTID=123 NS_BACKUP_STORAGE=backup bash pihole.sh</code></pre>
+    <pre data-command="entfernen"><code>NS_AKTION=entfernen NS_CTID=123 bash pihole.sh</code></pre>
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
 

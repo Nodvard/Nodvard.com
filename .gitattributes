@@ -1,11 +1,5 @@
 scripts/lib/*.sh text eol=lf
-scripts/start.sh text eol=lf
-scripts/nodvard-scripts.pub text eol=lf
 scripts/ct/*.sh text eol=lf
 scripts/tests/*.sh text eol=lf
 scripts/werkzeug/*.sh text eol=lf
-scripts/werkzeug/*.sh.in text eol=lf
-scripts/release/*.yml text eol=lf
-scripts/manifest.json text eol=lf
-scripts/manifest.json.sig binary
 scripts/katalog.json text eol=lf

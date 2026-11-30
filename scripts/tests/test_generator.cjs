@@ -3,6 +3,8 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { spawnSync } = require("node:child_process");
+const { createHash } = require("node:crypto");
+const { tmpdir } = require("node:os");
 const path = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
@@ -71,48 +73,19 @@ test("app variables come from the generated catalog and use installer constraint
   }
 });
 
-const commit = "a".repeat(40);
-const signed = (id) => ({ ...entries.get(id), releaseCommit: commit });
-
-test("generator uses the starter and limits shell assignments to supported variables", () => {
-  const entry = signed("pihole");
+test("commands retain the download and review steps and quote the configuration", () => {
+  const entry = entries.get("pihole");
   const values = { ...defaults, ...ip, NS_REMOVE_ON_ERROR: "0", NS_CTID: "" };
-  const commands = generateCommands(entry, { ...values, "NS_DUMMY; echo": "bad", NS_LXC_LIB: "/tmp/lib",
-    NS_RELEASE_COMMIT: "bad", NS_MINECRAFT_EULA: "true" });
-  assert.deepEqual(commands, generateCommands(entry, values));
-  assert.equal(generateCommands({ ...entry, id: "invalid; command" }, values).start, "");
-  assert.equal(generateCommands({ ...entry, releaseCommit: commit + "\n" }, values).start, "");
+  const commands = generateCommands(entry, values);
+  assert.equal(commands.download, entry.commands.download);
+  assert.equal(commands.review, "less pihole.sh");
   assert.doesNotMatch(commands.start, /NS_CTID=/);
   assert.match(commands.start, /NS_IP='192\.0\.2\.10\/24'/);
-  assert.ok(commands.start.endsWith("NS_REMOVE_ON_ERROR='0' NS_RELEASE_COMMIT=" + commit + " bash /usr/local/lib/nodvard-scripts/start.sh pihole"));
+  assert.match(commands.start, /NS_REMOVE_ON_ERROR='0' bash pihole\.sh$/);
   assert.equal(commands.dry, "NS_DRY_RUN=1 " + commands.start);
   assert.equal(generateCommands(entry, { ...values, NS_DRY_RUN: "1" }).start, commands.dry);
-  assert.equal(generateCommands(signed("deck-compose"), {}).dry,
-    "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + commit + " bash /usr/local/lib/nodvard-scripts/start.sh deck-compose");
-  assert.match(generateCommands(signed("minecraft"), { NS_MINECRAFT_EULA: "true" }).start, /^NS_MINECRAFT_EULA='true' /);
-});
-
-test("copied terminal commands preserve starter arguments and shell values", () => {
-  for (const id of ["pihole", "deck-lxc", "deck-compose", "dock-compose"]) {
-    const entry = signed(id);
-    const hostname = "node's pve";
-    for (const dry of [false, true]) {
-      const commands = generateCommands(entry, { NS_HOSTNAME: hostname });
-      const command = terminalCommand(dry ? commands.dry : commands.start);
-      assert.match(command, /\\\n/);
-      assert.doesNotMatch(command, /\bcurl\b|sha256sum/);
-      const stub = 'bash() { printf "%s\\n" "$NS_RELEASE_COMMIT" "$@" "${NS_HOSTNAME-}" "${NS_DRY_RUN-}"; }';
-      const result = spawnSync(process.env.NODVARD_BASH || "bash", ["--noprofile", "--norc"], {
-        input: stub + "\n" + command + "\n",
-        encoding: "utf8",
-      });
-      assert.ifError(result.error);
-      assert.equal(result.status, 0, result.stderr);
-      assert.deepEqual(result.stdout.split(/\r?\n/), [
-        commit, "/usr/local/lib/nodvard-scripts/start.sh", id, entry.configurable ? hostname : "", dry ? "1" : "", "",
-      ]);
-    }
-  }
+  assert.equal(generateCommands(entries.get("deck-lxc"), {}).dry, "DECK_DRY_RUN=1 bash install-deck-lxc.sh");
+  assert.equal(generateCommands(entries.get("deck-compose"), {}).dry, "docker compose config");
 });
 
 test("search tolerates casing, diacritics, hyphens, partial words and ports", () => {
@@ -127,31 +100,89 @@ test("search tolerates casing, diacritics, hyphens, partial words and ports", ()
   assert.equal(matches("pihole", "jellyfin"), false);
 });
 
-test("unsigned detail pages offer plain source and keep start commands disabled", () => {
+test("generator verification uses the catalog SHA-256 and local filename in both languages", () => {
+  const catalog = JSON.parse(read("scripts/katalog.json"));
+  const checksums = new Map(catalog.skripte.map(entry => [entry.id, entry.sha256]));
   const english = runInNewContext(read("en/scripts/index-data.js") + "\nnodvardScripts;");
-  for (const [prefix, catalog] of [["", data], ["en/", english]]) {
-    assert.match(read(prefix + "scripts/generator.html"), /data-release-unavailable/);
-    for (const entry of catalog.entries) {
-      const page = read(prefix + "scripts/" + entry.id + ".html");
-      assert.match(page, /Quelltext ansehen|View source/);
-      assert.doesNotMatch(page.replace(/<code id="cmd-[\w-]+-setup">[\s\S]*?<\/code>/, ""),
-        /sha256sum --check --strict|docker compose --env-file/);
-      assert.deepEqual(generateCommands({ ...entry, releaseCommit: null }, {}), { start: "", dry: "" });
+  for (const { entries } of [data, english]) {
+    for (const entry of entries) {
+      const checksum = checksums.get(entry.id);
+      const filename = entry.commands.review.split(" ").at(-1);
+      assert.match(checksum, /^[a-f0-9]{64}$/, entry.id);
+      assert.equal(entry.commands.checksum, checksum, entry.id);
+      assert.equal(entry.commands.verify,
+        "printf '%s\\n' '" + checksum + "  " + filename + "' | sha256sum --check --strict",
+        entry.id);
     }
   }
 });
 
-test("maintenance uses the starter and requires a valid CT and backup storage", () => {
-  const pihole = signed("pihole");
+test("quick start gates both Bash and Docker execution on the verified download", () => {
+  for (const id of ["pihole", "deck-lxc", "deck-compose", "dock-compose"]) {
+    const entry = entries.get(id);
+    const docker = entry.kind === "docker";
+    const payload = docker ? "services: {}\n" : "printf 'started:%s\\n' \"\${NS_HOSTNAME:-default}\"\n";
+    const hash = createHash("sha256").update(payload).digest("hex");
+    const downloadStub = [
+      "curl() {",
+      "  [[ $1 == -fsSL && $2 == -o && $4 == https://* ]] || return 90",
+      "  printf %s '" + payload.replaceAll("'", "'\\''") + "' > \"$3\"",
+      "}",
+      "docker() {",
+      "  [[ \"$*\" == 'compose up -d' && -r compose.yml ]] || return 91",
+      "  printf 'started:docker\\n'",
+      "}",
+    ].join("\n");
+    const staticBlock = read("scripts/" + id + ".html").match(
+      new RegExp('<code id="cmd-' + id + '-quick">([^<]+)</code>'));
+    assert.ok(staticBlock, id);
+    const staticQuick = staticBlock[1].replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+    const generatorQuick = terminalCommand(generateCommands(entry, { NS_HOSTNAME: "node's pve" }).quick);
+    for (const [command, expected] of [
+      [staticQuick, docker ? "docker" : "default"],
+      [generatorQuick, docker ? "docker" : entry.configurable ? "node's pve" : "default"],
+    ]) {
+      assert.match(command, /sha256sum --check --strict &&\n/);
+      assert.match(command, /\\\n/);
+      const localCommand = command.replaceAll("~/", "./");
+      for (const valid of [true, false]) {
+        const folder = fs.mkdtempSync(path.join(tmpdir(), "nodvard-quick-"));
+        try {
+          const result = spawnSync(process.env.NODVARD_BASH || "bash", ["--noprofile", "--norc"], {
+            cwd: folder,
+            input: downloadStub + "\n" +
+              (valid ? localCommand.replace(entry.commands.checksum, hash) : localCommand) + "\n",
+            encoding: "utf8",
+          });
+          assert.ifError(result.error);
+          if (valid) {
+            assert.equal(result.status, 0, result.stderr);
+            assert.match(result.stdout, new RegExp("started:" + expected + "\\n"));
+          } else {
+            assert.equal(result.status, 1, result.stderr);
+            assert.ok(result.stdout.startsWith(entry.commands.review.split(" ").at(-1) + ":"));
+            assert.ok(result.stderr.length > 0);
+            assert.doesNotMatch(result.stdout, /started:/);
+          }
+        } finally {
+          fs.rmSync(folder, { recursive: true, force: true });
+        }
+      }
+    }
+  }
+});
+
+test("maintenance commands verify the script and require a valid CT and backup storage", () => {
+  const pihole = entries.get("pihole");
   for (const ctid of ["", "99", "0123", "123\n", "123; echo test"]) {
     assert.equal(maintenanceCommand(pihole, "update", ctid), "");
   }
   assert.equal(maintenanceCommand(pihole, "sichern", "123", ".invalid"), "");
   assert.equal(maintenanceCommand(pihole, "sichern", "123"), "");
-  assert.equal(maintenanceCommand(signed("deck-lxc"), "update", "123"), "");
-  const starter = " NS_RELEASE_COMMIT=" + commit + " bash /usr/local/lib/nodvard-scripts/start.sh pihole ";
-  assert.equal(maintenanceCommand(pihole, "update", "123"), "NS_CTID='123'" + starter + "update");
+  assert.equal(maintenanceCommand(entries.get("deck-lxc"), "update", "123"), "");
+  const prefix = pihole.commands.download + " &&\n" + pihole.commands.verify + " &&\n";
+  assert.equal(maintenanceCommand(pihole, "update", "123"), prefix + "NS_AKTION=update NS_CTID='123' bash pihole.sh");
   assert.equal(maintenanceCommand(pihole, "sichern", "123", "pbs-1"),
-    "NS_CTID='123' NS_BACKUP_STORAGE='pbs-1'" + starter + "sichern");
-  assert.equal(maintenanceCommand(pihole, "entfernen", "123"), "NS_CTID='123'" + starter + "entfernen");
+    prefix + "NS_AKTION=sichern NS_CTID='123' NS_BACKUP_STORAGE='pbs-1' bash pihole.sh");
+  assert.equal(maintenanceCommand(pihole, "entfernen", "123"), prefix + "NS_AKTION=entfernen NS_CTID='123' bash pihole.sh");
 });

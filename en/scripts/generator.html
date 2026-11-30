@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/en/scripts/generator.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
+<link rel="stylesheet" href="/assets/scripts.css?v=design3">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
-<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
+<script src="/en/scripts/index-data.js?v=design3" defer></script>
+<script src="/assets/scripts.js?v=design3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -117,7 +117,7 @@
         <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
       </dl>
       <p data-standard hidden>This entry uses the standard commands from its guide.</p>
-      <a data-generator-detail href="./">Guide and advanced steps</a>
+      <a data-generator-detail href="./">Guide and checksum</a>
       <dl class="scripts-proof"><div><dt>Test status</dt><dd><span class="scripts-test-badge" data-proof="status"></span></dd></div><div><dt>Test environment</dt><dd data-proof="environment"></dd></div><div><dt>Tested architecture</dt><dd data-proof="architecture"></dd></div></dl>
       <div class="script-action-tabs" data-action-tabs role="group" aria-label="Script action" hidden><button type="button" class="scripts-action" data-aktion="install" aria-pressed="true">Install</button><button type="button" class="scripts-action" data-aktion="update" aria-pressed="false">Update</button><button type="button" class="scripts-action" data-aktion="sichern" aria-pressed="false">Back up</button><button type="button" class="scripts-action" data-aktion="entfernen" aria-pressed="false">Remove</button></div>
     </section>
@@ -128,29 +128,47 @@
     <div class="script-output" id="generator-befehle" tabindex="-1">
       <h2>Installation commands</h2>
       <p data-proxmox><strong>Run on the Proxmox node as root.</strong></p>
-      <p data-docker hidden><strong>Run as root on the Docker host.</strong></p>
+      <p data-docker hidden><strong>Run on the Docker host in a shell with Docker Compose access.</strong></p>
       <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
-      <p data-release-unavailable role="status">Starter not yet approved for this entry.</p>
-      <p data-release-ready hidden>On a new host, run the <a data-generator-setup href="./">one-time setup</a> first. Run the commands as root on the target host. <a data-generator-starter-check href="./">Verify the starter</a></p>
-      <div data-release-commands hidden><fieldset class="scripts-install-views">
+      <fieldset class="scripts-install-views">
           <legend class="sr">Installation instructions</legend>
           <input class="sr" type="radio" name="install-view" id="install-quick" aria-controls="install-quick-panel" checked>
           <label for="install-quick">Quick start</label>
           <input class="sr" type="radio" name="install-view" id="install-steps" aria-controls="install-steps-panel">
-          <label for="install-steps">Individual steps</label>
-          <div class="scripts-install-view" id="install-quick-panel"><div data-step="start"><div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Starter command</span><span class="sr" role="status"></span>
+          <label for="install-steps">Individual steps and preview</label>
+          <div class="scripts-install-view" id="install-quick-panel"><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Quick start</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" class="scripts-primary" aria-label="Copy – Starter command" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
-    </div></div></div>
-          <div class="scripts-install-view" id="install-steps-panel"><p><a data-generator-source href="./">Source and checksums</a></p><div data-step="dry"><div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Dry run</span><span class="sr" role="status"></span>
+        <button type="button" class="scripts-primary" aria-label="Copy – Quick start" data-done="Copied" hidden data-copy="cmd-generator-quick">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-quick" data-live-command></code></pre>
+    </div></div>
+          <div class="scripts-install-view" id="install-steps-panel"><ol class="script-command-list"><li data-step="download"><h3>1 Download</h3><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Download</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
+        <button type="button" aria-label="Copy – Download" data-done="Copied" hidden data-copy="cmd-generator-download">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-download" data-live-command></code></pre>
+    </div></li><li data-step="verify"><h3>2 Review and verify</h3><p><a data-generator-source href="./">View source file</a></p><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Read the downloaded file</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Read the downloaded file" data-done="Copied" hidden data-copy="cmd-generator-review">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-review" data-live-command></code></pre>
+    </div><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Verify SHA-256</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Verify SHA-256" data-done="Copied" hidden data-copy="cmd-generator-verify">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-verify" data-live-command></code></pre>
+    </div></li><li data-step="dry"><h3>3 Preview</h3><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Preview</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Preview" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-dry" data-live-command></code></pre>
-    </div></div></div>
-        </fieldset></div>
+    </div></li><li data-step="start" data-dry-label="4 Start (dry run)"><h3>4 Start</h3><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Start</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Start" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
+    </div></li></ol></div>
+        </fieldset>
       <p class="script-share"><a data-share href="./">Link to these settings</a>
       <span>The address contains these settings. Share it only if the values can be public.</span></p>
     </div>
@@ -277,10 +295,9 @@
     </form>
     </details>
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
-      <p data-maintenance-unavailable role="status">Starter not yet approved for this entry.</p>
       <h2 data-action-title></h2>
       <p><strong>Run on the Proxmox node as root.</strong></p>
-      <p data-wartung="update" hidden>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p><p data-wartung="sichern" hidden>Uses vzdump to back up the CT to the selected Proxmox storage.</p><p data-wartung="entfernen" hidden>Stops and deletes the CT after you type its ID in the terminal.</p>
+      <p data-wartung="update" hidden>Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first.</p><p data-wartung="sichern" hidden>Uses vzdump to back up the CT to the selected Proxmox storage.</p><p data-wartung="entfernen" hidden>Stops and deletes the CT after you type its ID in the terminal.</p>
       <div class="script-maintenance-fields">
         <div class="script-field"><label for="maintenance-ctid">Existing CT ID</label>
           <input id="maintenance-ctid" inputmode="numeric" required pattern="[1-9][0-9]{2,8}" aria-describedby="maintenance-ctid-help">
@@ -290,9 +307,9 @@
           <small id="maintenance-storage-help">Proxmox storage ID with backup content enabled.</small></div>
       </div>
       <div data-maintenance-command hidden><div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Start command</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span class="scripts-command-label">Verified command</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Copy – Start command" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
+        <button type="button" aria-label="Copy – Verified command" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-maintenance" data-live-command></code></pre>
     </div></div>
     </section>

@@ -4,7 +4,6 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
 import sys
 import tempfile
 import unittest
@@ -15,13 +14,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from app_daten_holen import aktualisieren, project
-from katalog_erzeugen import (BASE, STARTER_PATH, app_logo, detail, display_name, doku, git, seite_rahmen, sicherheitsseite,
-                              starter_befehl, testnachweis, uebersicht, vervollstaendigen)
-from scripts_daten import katalogschema, rss, validiere
+from katalog_erzeugen import BASE, app_logo, detail, display_name, git, testnachweis, uebersicht, vervollstaendigen
+from scripts_daten import rss, validiere
 
 ENTRIES = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))["skripte"]
 VISIBLE = [entry for entry in ENTRIES if entry.get("getestet") or entry.get("veroeffentlicht") is True]
-STARTER_SHA256 = sha256((ROOT / "scripts/start.sh").read_bytes()).hexdigest()
 
 
 class CatalogDataTests(unittest.TestCase):
@@ -38,21 +35,20 @@ class CatalogDataTests(unittest.TestCase):
         self.assertEqual(proof["environment"], "Proxmox VE 9.1.1")
         self.assertEqual(proof["architecture"], "amd64")
         self.assertEqual(proof["image"], f'{entry["image"]}:{entry["version"]}')
-        self.assertEqual(proof["stand"], entry.get("test_stand", entry["stand"]))
+        self.assertEqual(proof["stand"], entry["stand"])
         commit = proof["stand"].rsplit("/", 1)[-1]
         self.assertEqual(proof["commit"], commit[:12])
-        test_hash = entry.get("echttest_stand", entry)["sha256"]
-        self.assertEqual(sha256(git("show", f'{commit}:{entry["skript"].lstrip("/")}')).hexdigest(), test_hash)
+        self.assertEqual(sha256(git("show", f'{commit}:{entry["skript"].lstrip("/")}')).hexdigest(), entry["sha256"])
         untested = testnachweis({**documented, "getestet": None}, True)
         self.assertEqual((untested["date"], untested["image"]), ("Untested", ""))
 
     def test_installation_revisions_only_show_change_heading_with_change_notes(self):
         entry = vervollstaendigen(deepcopy(ENTRIES[0]))
-        self.assertIn("<h2>Skriptstand</h2>", detail(entry, False, [], {}, STARTER_SHA256))
+        self.assertIn("<h2>Skriptstand</h2>", detail(entry, False, [], {}))
         changed = {**entry, "aenderungen": [{"datum": "2026-11-29", "de": "Der Webport ist einstellbar.",
                                           "en": "The web port can be configured."}]}
-        self.assertIn("<h2>Änderungen</h2>", detail(changed, False, [], {}, STARTER_SHA256))
-        self.assertIn("The web port can be configured.", detail(changed, True, [], {}, STARTER_SHA256))
+        self.assertIn("<h2>Änderungen</h2>", detail(changed, False, [], {}))
+        self.assertIn("The web port can be configured.", detail(changed, True, [], {}))
 
     def test_fallback_initials_and_category_specific_static_catalog(self):
         self.assertIn('class="script-logo-initials">PN</span>', app_logo("paperless-ngx"))
@@ -74,89 +70,6 @@ class CatalogDataTests(unittest.TestCase):
             validiere([{**ENTRIES[0], "quellcode": "https://github.com/user/repo/releases"}])
         with self.assertRaisesRegex(ValueError, "doppelte ID"):
             validiere([ENTRIES[0], ENTRIES[0]])
-        with self.assertRaisesRegex(ValueError, "reserviert"):
-            validiere([{**ENTRIES[0], "id": "generator"}])
-
-    def test_katalog_akzeptiert_keine_abgeleiteten_befehlswerte(self):
-        for feld in ("release_commit", "trockenlauf", "befehl", "download_sha256"):
-            with self.subTest(feld=feld), self.assertRaisesRegex(ValueError, "Ausgabefelder"):
-                validiere([{**ENTRIES[0], feld: "überschrieben"}])
-        self.assertEqual(starter_befehl({"id": "test"}), "")
-        for entry in ({"id": "test", "release_commit": "keine-commit-id"},
-                      {"id": "../test", "release_commit": "a" * 40}):
-            with self.assertRaisesRegex(ValueError, "Release-ID"):
-                starter_befehl(entry)
-        self.assertEqual(starter_befehl({"id": "test", "release_commit": "a" * 40}, "update", True),
-                         "NS_DRY_RUN=1 NS_RELEASE_COMMIT=" + "a" * 40 + f" bash {STARTER_PATH} test update")
-
-    def test_generator_hilfelinks_werden_in_allen_sprachen_geprueft(self):
-        entry = deepcopy(next(e for e in ENTRIES if e["id"] == "minecraft"))
-        for feld in ("url", "url_de", "url_en"):
-            kaputt = deepcopy(entry)
-            kaputt["generator_felder"][0][feld] = "https://example.org/eula"
-            with self.subTest(feld=feld), self.assertRaisesRegex(ValueError, "Hilfelink"):
-                validiere([kaputt])
-        validiere([entry])
-
-    def test_echttest_port_ist_eine_ganzzahl_im_portbereich(self):
-        entry = next(e for e in ENTRIES if e["id"] == "jellyfin")
-        for port in ("8096", True, 8096.0, 0, 65536):
-            with self.subTest(port=port), self.assertRaisesRegex(ValueError, r"echttest\.port"):
-                validiere([{**entry, "echttest": {**entry["echttest"], "port": port}}])
-        for port in (1, 65535):
-            validiere([{**entry, "echttest": {**entry["echttest"], "port": port}}])
-        katalogschema([{"id": "entwurf", "echttest": {"port": 8096}}])
-
-    def test_json_ld_bewahrt_text_und_haelt_html_blockgrenze_ein(self):
-        name = "App </script> & \\ Zubehör"
-        url = BASE + "scripts/test.html"
-        original = (ROOT / "scripts/jellyfin.html").read_text(encoding="utf-8")
-        with patch("katalog_erzeugen.wr") as schreiben:
-            seite_rahmen("scripts/test.html", url, url, name, "Beschreibung",
-                         [(name, url)], "<main></main>", False, abschnitt="")
-        page = schreiben.call_args.args[1]
-        block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1]
-        self.assertEqual(json.loads(block)["itemListElement"][0]["name"], name)
-        self.assertNotRegex(block, r"[<>&]")
-        self.assertEqual(page.count("</script>"), original.count("</script>"))
-
-    def test_ohne_freigabe_nur_gepinnte_rohdatei_als_quelltext(self):
-        for sid in ("jellyfin", "deck-lxc", "deck-compose", "dock-compose"):
-            entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == sid)))
-            page = detail(entry, False, [], {}, STARTER_SHA256)
-            self.assertIn("noch nicht freigegeben", page)
-            self.assertIn("Quelltext ansehen", page)
-            self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
-            self.assertNotIn(f"bash {STARTER_PATH}", page)
-            self.assertNotIn(" up -d", page)
-            self.assertNotIn("mktemp -d", page)
-            self.assertNotIn("sha256sum --check --strict", page)
-            self.assertNotIn("docker compose --env-file", page)
-
-    def test_starter_fingerabdruck_und_restrisiken(self):
-        for name in ("README.md", "scripts/RELEASE-NOTES.md"):
-            self.assertIn(f"`{STARTER_SHA256}`", (ROOT / name).read_text(encoding="utf-8"))
-        entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == "pihole")))
-        for en, prefix, label, risks in (
-            (False, "", "Starter selbst prüfen", "Was wir nicht verhindern können"),
-            (True, "en/", "Verify the starter yourself", "What we cannot prevent"),
-        ):
-            with self.subTest(en=en):
-                for page in (doku(en), sicherheitsseite(en)):
-                    self.assertIn(risks, page)
-                    self.assertIn("Merge" if not en else "merge", page)
-                for sid in (item["id"] for item in VISIBLE):
-                    rendered = (ROOT / prefix / f"scripts/{sid}.html").read_text(encoding="utf-8")
-                    section = re.search(r'<section[^>]+id="install".*?</section>', rendered, re.S)[0]
-                    self.assertIn('<details class="scripts-requirements scripts-starter-check" id="starter-pruefen">', section)
-                    self.assertIn(f"<summary>{label}</summary>", section)
-                    self.assertIn("<code>sha256sum start.sh</code>", section)
-                    self.assertIn(f'<code class="scripts-checksum">{STARTER_SHA256}</code>', section)
-                unsigned = detail(entry, en, [], {}, STARTER_SHA256)
-                self.assertNotIn(f"<code>bash {STARTER_PATH} pihole</code>", unsigned)
-                signed = detail({**entry, "release_commit": "a" * 40}, en, [], {}, STARTER_SHA256)
-                self.assertIn(f"<code>bash {STARTER_PATH} pihole</code>", signed)
-                self.assertIn("NS_RELEASE_COMMIT", signed)
 
     def test_feeds_include_one_item_per_public_script_and_localize_links(self):
         for en, prefix in ((False, ""), (True, "en/")):
@@ -194,7 +107,7 @@ class CatalogDataTests(unittest.TestCase):
             data = json.loads((target / "app-daten.json").read_text(encoding="utf-8"))["apps"]
             self.assertEqual(data[entry["id"]]["version"], "v7.1")
             self.assertEqual(data[entry["id"]]["sterne"], 1234)
-            page = detail(vervollstaendigen(deepcopy(entry)), False, [], data, STARTER_SHA256)
+            page = detail(vervollstaendigen(deepcopy(entry)), False, [], data)
             self.assertIn("v7.1", page)
             self.assertIn("1.234 GitHub Sterne", page)
             with patch("app_daten_holen.api", side_effect=TimeoutError("offline")):

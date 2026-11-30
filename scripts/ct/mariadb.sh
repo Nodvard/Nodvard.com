@@ -13,7 +13,7 @@ app_first_step='Verbinde dich mit der Datenbank nodvard als nodvard. Startpassw√
 app_compose=$(cat <<'COMPOSE'
 services:
   mariadb:
-    image: mariadb:12.3.4@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3
+    image: mariadb:12.3.4
     restart: unless-stopped
     ports:
       - "3306:3306"
@@ -46,12 +46,12 @@ lib=$(mktemp /tmp/nodvard-lxc.XXXXXXXX)
 trap 'rm -f -- "$lib"' EXIT
 if [[ -n ${NS_LXC_LIB:-} ]]; then
   cp -- "$NS_LXC_LIB" "$lib" || exit 1
-elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --tlsv1.2 --connect-timeout 10 --max-time 30 \
+elif ! curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 \
   -o "$lib" https://nodvard.com/scripts/lib/lxc.sh; then
   printf 'Fehler: Die LXC-Bibliothek konnte nicht geladen werden.\n' >&2
   exit 1
 fi
-if ! printf '%s  %s\n' 'faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be' "$lib" | sha256sum --check --status; then
+if ! printf '%s  %s\n' '5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30' "$lib" | sha256sum --check --status; then
   printf 'Fehler: Die SHA-256-Pr√ºfsumme der LXC-Bibliothek stimmt nicht.\n' >&2
   exit 1
 fi

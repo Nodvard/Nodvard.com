@@ -3,7 +3,6 @@
 import argparse
 import os
 import re
-import sys
 import tempfile
 from datetime import date, datetime
 from pathlib import Path
@@ -11,9 +10,6 @@ from pathlib import Path
 from echttest_bild import png_groesse, webp_groesse
 from echttest_daten import RAM_METHODEN, http_ok
 from katalog_daten import WURZEL, atomar_schreiben, installer, katalog_text, lesen, sha256, skripte
-
-sys.path.insert(0, str(WURZEL / "tools"))
-from scripts_daten import katalogschema
 
 MESSWERTE = ("ram_mib_leerlauf", "platte_mib", "container_anzahl", "lxc_anzahl", "sek_bis_bereit", "sek_nach_neustart")
 
@@ -60,9 +56,7 @@ def aktualisieren(wurzel, ergebnis, lauf=None, freigaben=()):
         raise ValueError("Unbekanntes Echttest-Format")
     pfad = wurzel / "scripts/katalog.json"
     katalog = lesen(pfad)
-    eintraege = skripte(katalog)
-    katalogschema(eintraege)
-    lokal = {e["id"]: e for e in eintraege if installer(e)}
+    lokal = {e["id"]: e for e in skripte(katalog) if installer(e)}
     lib_hash = sha256((wurzel / "scripts/lib/lxc.sh").read_bytes())
     aktualisiert, uebersprungen, bilder = [], [], {}
     offen = set(freigaben)
@@ -89,8 +83,6 @@ def aktualisieren(wurzel, ergebnis, lauf=None, freigaben=()):
         datum = date.fromisoformat(test["datum"]).isoformat()
         if ok and datum > (eintrag.get("getestet") or ""):
             eintrag["getestet"] = datum
-        if ok and datum >= (eintrag.get("getestet") or ""):
-            eintrag.pop("echttest_stand", None)
         if zeitpunkt:
             zeit = datetime.fromisoformat(zeitpunkt)
             if zeit.utcoffset() is None or zeit.utcoffset().total_seconds() != 0 or zeit.date().isoformat() != datum:

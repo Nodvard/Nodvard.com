@@ -4,16 +4,20 @@ Die Installer unter `ct/` laufen als root in der Shell eines Proxmox-VE-Knotens.
 
 ## Start auf dem Proxmox-Knoten
 
-Führe beim ersten Mal auf jedem Proxmox-Knoten den Block „Einmal einrichten (nur beim ersten Mal)“ im Reiter „Installieren“ der Detailseite als root aus. Der Block lädt `start.sh` vom festen GitHub-Release-Commit, prüft SHA-256 und legt die Datei unter `/usr/local/lib/nodvard-scripts/start.sh` ab. Er legt `/etc/nodvard-scripts/minimum-release` an oder hebt einen niedrigeren Wert auf die Nummer des signierten Releases an. Sobald „Starter eingerichtet“ erscheint, kannst du den Startbefehl kopieren.
+Lade den Installer über die [Übersicht auf nodvard.com](https://nodvard.com/scripts/), lies die Datei und vergleiche ihre SHA-256-Prüfsumme mit dem [Katalog](katalog.json). Die [LXC-Bibliothek](lib/lxc.sh) lädt und prüft der Installer selbst.
 
-Der [Befehlsgenerator](https://nodvard.com/scripts/generator.html) zeigt die Befehle und die vollständige Commit-ID eines signierten Releases an. Auf den Detailseiten steht der Quelltext unter „Details“. Der [Freigabeablauf](werkzeug/SICHERHEIT.md) beschreibt die Schlüssel- und Release-Verteilung.
+```bash
+curl -fsSLo pihole.sh https://nodvard.com/scripts/ct/pihole.sh
+less pihole.sh
+sha256sum pihole.sh
+```
 
 Bei interaktiver Eingabe übernimmt Enter den angezeigten Wert. Für einen unbeaufsichtigten Trockenlauf gib alle abgefragten Werte mit. Passe die CT-ID, Speicher und Netzwerkbrücke an deinen Knoten an.
 
 ```bash
 NS_CTID=123 NS_HOSTNAME=pihole NS_TEMPLATE_STORAGE=local NS_STORAGE=local-lvm \
 NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 NS_BRIDGE=vmbr0 NS_DRY_RUN=1 \
-NS_REMOVE_ON_ERROR=0 NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash /usr/local/lib/nodvard-scripts/start.sh pihole
+NS_REMOVE_ON_ERROR=0 bash pihole.sh
 ```
 
 Der Trockenlauf nutzt den vorhandenen Proxmox-Vorlagenkatalog und zeigt die geplanten Änderungen an. Mit `NS_DRY_RUN=0` führst du die Installation aus. Nach einem Fehler löscht `NS_REMOVE_ON_ERROR=1` den in diesem Lauf angelegten Container. Ohne Einstellung fragt der Installer im Terminal nach. Ohne Terminal oder mit `NS_REMOVE_ON_ERROR=0` bleibt der Container für die Fehlersuche erhalten.
@@ -21,22 +25,13 @@ Der Trockenlauf nutzt den vorhandenen Proxmox-Vorlagenkatalog und zeigt die gepl
 Ohne Netzwerkinformationen nutzt der Installer DHCP. Für eine feste Adresse setze `NS_IP` als IPv4-CIDR und `NS_GATEWAY` als andere Hostadresse im selben Subnetz. Übergib optional `NS_DNS` als einzelnen IPv4-Nameserver. Ohne diese Angabe übernimmt Proxmox die Nameserver-Vorgabe des Knotens. Das Adresspaar muss zu der gewählten Bridge passen.
 
 ```bash
-NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 \
-NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash /usr/local/lib/nodvard-scripts/start.sh pihole
+NS_IP=192.0.2.10/24 NS_GATEWAY=192.0.2.1 NS_DNS=192.0.2.53 bash pihole.sh
 ```
-
-## Was wir nicht verhindern können
-
-Wer die Webseite übernimmt, könnte auch den Block „Einmal einrichten“ ändern. Prüfe den Starter vor dem Ausführen wie auf der Detailseite unter „Starter selbst prüfen“ beschrieben und vergleiche die Datei mit dem Release-Fingerabdruck auf X (@Nodvard).
-
-Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen, und Download-Link und Vergleichswert ließen sich auf ein anderes Repository umlenken. Unter „Starter selbst prüfen“ auf jeder Detailseite steht, wie du den heruntergeladenen Starter mit dem Fingerabdruck im [GitHub-README](../README.md#starter-fingerabdruck) oder in den [Release-Notizen](https://github.com/Nodvard/Nodvard.com/releases) vergleichst. README, Webseite und Release-Notizen liegen im selben Repository; gegen dessen Übernahme schützt der Vergleich nicht. Hebe einen geprüften `start.sh` auf und vergleiche neue Versionen auch mit dem Fingerabdruck, den wir zu jedem Release auf X (@Nodvard) veröffentlichen.
-
-Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern; der Test führt den Installer als root auf dem Proxmox-Host aus. Neue Skripte kommen über [Community-Einreichungen](CONTRIBUTING.md) in die Sammlung. Der Nachttest prüft auch Versionsupdates vorhandener Skripte. [Ablauf der Fabrik](fabrik/LIESMICH.md)
 
 ## Einstellungen für einzelne Apps
 
 - **Ollama und Open WebUI** laufen im selben Compose-Projekt. Die Weboberfläche ist auf Port 8080 erreichbar und spricht Ollama intern an. Wähle ein Modell passend zum verfügbaren RAM. Für GPU-Betrieb müssen Proxmox und Docker Zugriff auf die GPU erhalten.
-- **qBittorrent** nutzt standardmäßig Port 8080 für die Weboberfläche. Mit `NS_QBITTORRENT_WEBUI_PORT=9080 NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash start.sh qbittorrent` setzt du den Webport auf 9080. BitTorrent nutzt Port 6881 für TCP und UDP.
+- **qBittorrent** nutzt standardmäßig Port 8080 für die Weboberfläche. Mit `NS_QBITTORRENT_WEBUI_PORT=9080 bash qbittorrent.sh` setzt du den Webport auf 9080. BitTorrent nutzt Port 6881 für TCP und UDP.
 - **Kopia** startet mit HTTPS und einem selbstsignierten Zertifikat. Das Repository unter `/opt/kopia/repository` liegt zunächst auf der Containerplatte. Für Backups bei Ausfall dieser Platte brauchst du einen separaten Datenträger oder ein externes Repository.
 - **Minecraft** erfordert eine ausdrückliche Zustimmung. Lies die [Minecraft-EULA](https://www.minecraft.net/eula) und starte bei Zustimmung mit `NS_MINECRAFT_EULA=true bash minecraft.sh`. Die Abfrage gilt auch für den Trockenlauf.
 - **Traefik** bindet das Dashboard im LXC an `127.0.0.1:8080`. Prüfe es im Container mit `curl http://127.0.0.1:8080/dashboard/`. Weitere Router legst du als Dateien unter `/opt/traefik/dynamic/` ab.

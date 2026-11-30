@@ -48,8 +48,8 @@ def einreichen(en, kategorien):
           <button class="btn btn-alt" type="submit" value="discord">{discord}</button>
         </div>
         <p class="submission-action-note">{t(
-            "GitHub öffnet ein vorausgefülltes Formular. Beim Öffnen werden die vorausgefüllten Angaben an GitHub übertragen, und das Issue ist nach dem Absenden öffentlich. Für Discord kopierst du den Text und fügst ihn dort in deine Nachricht ein.",
-            "GitHub opens a prefilled form. Opening it sends the prefilled details to GitHub, and the issue is public once you submit it. For Discord, copy the text and paste it into your message.")}</p>"""
+            "GitHub öffnet ein vorausgefülltes Formular. Für Discord kopierst du den Text und fügst ihn dort in deine Nachricht ein.",
+            "GitHub opens a prefilled form. For Discord, copy the text and paste it into your message.")}</p>"""
 
     zahlen = 'inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"'
     return f"""<main id="{t("inhalt", "content")}">
@@ -57,8 +57,8 @@ def einreichen(en, kategorien):
   <header class="page-head">
     <h1>{t("Skript wünschen oder einreichen", "Request or submit a script")}</h1>
     <p class="lead">{t(
-        "Schlage eine App vor oder reiche getestete Compose-Daten für einen LXC-Installer ein.",
-        "Suggest an app or submit tested Compose data for an LXC installer.")}</p>
+        "Schlage eine App vor oder reiche ein getestetes LXC-Skript ein.",
+        "Suggest an app or submit a tested LXC script.")}</p>
     <p>{t(
         "Echttests für den Katalog laufen für LXC auf einem echten Proxmox-Knoten und für Docker Compose auf einem echten Docker-Host.",
         "Catalog tests run on a real Proxmox node for LXC and a real Docker host for Docker Compose.")}</p>
@@ -100,8 +100,7 @@ def einreichen(en, kategorien):
         </fieldset>
         {feld("einreichung", "erster-schritt", t("Erster Schritt nach der Installation", "First step after installation"), 'rows="3" maxlength="350"')}
         {feld("einreichung", "compose", t("Compose-Inhalt", "Compose contents"), 'rows="8" maxlength="12000" spellcheck="false"',
-              t("Dienste mit Image-Digest, Ports und Volumes unter /opt/<id>. Optionale Variablennamen stehen als Liste in x-nodvard-env.",
-                "Use service image digests, ports and volumes under /opt/<id>. List optional variable names in x-nodvard-env."))}
+              t("Füge den Inhalt deiner Compose-Datei ein.", "Paste the contents of your Compose file."))}
         {feld("einreichung", "quelle", t("Quelle (Link)", "Source (link)"), 'type="url" maxlength="300"')}
         <fieldset class="submission-confirmations">
           <legend>{t("Lizenz und Echttest", "License and real-world test")}</legend>

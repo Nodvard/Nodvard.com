@@ -17,19 +17,9 @@ REGISTRY = {
     "docker.io": ("registry-1.docker.io", "auth.docker.io"),
     "ghcr.io": ("ghcr.io", "ghcr.io"),
     "codeberg.org": ("codeberg.org", "codeberg.org"),
-    # LinuxServer.io leitet lscr.io auf GHCR weiter. Registry-Abrufe erlauben keine Redirects.
-    "lscr.io": ("ghcr.io", "ghcr.io"),
-    "quay.io": ("quay.io", "quay.io"),
 }
 VERSION = re.compile(r"(v?)(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:\.(0|[1-9][0-9]*))?(-[a-z0-9.]+)?")
-REPOSITORY = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)*")
-DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
-MANIFEST_TYPEN = (
-    "application/vnd.oci.image.index.v1+json",
-    "application/vnd.docker.distribution.manifest.list.v2+json",
-    "application/vnd.oci.image.manifest.v1+json",
-    "application/vnd.docker.distribution.manifest.v2+json",
-)
+REPOSITORY = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)+")
 
 
 class OhneRedirect(HTTPRedirectHandler):
@@ -55,9 +45,7 @@ def json_get(url, token=None):
 
 def referenz(image):
     teile = image.split("/")
-    erstes = teile[0]
-    hat_registry = len(teile) > 1 and ("." in erstes or ":" in erstes or erstes == "localhost")
-    registry = teile.pop(0) if hat_registry else "docker.io"
+    registry = teile.pop(0) if "." in teile[0] else "docker.io"
     if len(teile) == 1 and registry == "docker.io":
         teile.insert(0, "library")
     repo = "/".join(teile)
@@ -113,36 +101,6 @@ def registry_tags(registry, repo):
     return tags
 
 
-def manifest_get(url, token=None):
-    headers = {"Accept": ", ".join(MANIFEST_TYPEN), "User-Agent": "Nodvard-Scripts/1"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    with OPENER.open(Request(url, headers=headers), timeout=20) as antwort:
-        daten = antwort.read(16 * 1024 * 1024 + 1)
-        if (len(daten) > 16 * 1024 * 1024
-                or antwort.headers.get_content_type() not in MANIFEST_TYPEN):
-            raise ValueError("Registry lieferte kein unterstütztes Image-Manifest")
-        digest = "sha256:" + sha256(daten)
-        angegeben = antwort.headers.get("Docker-Content-Digest")
-        if angegeben is not None and angegeben != digest:
-            raise ValueError("Digest im Registry-Header stimmt nicht mit dem Manifest überein")
-        return digest
-
-
-def registry_digest(registry, repo, tag):
-    if not VERSION.fullmatch(tag):
-        raise ValueError("Installer hat keinen festen Versions-Tag")
-    host, token_host = REGISTRY[registry]
-    url = f"https://{host}/v2/{repo}/manifests/{tag}"
-    try:
-        return manifest_get(url)
-    except HTTPError as fehler:
-        if fehler.code != 401:
-            raise
-        token = pull_token(fehler, token_host, host, repo)
-    return manifest_get(url, token)
-
-
 def stabile_version(tag, variante):
     match = VERSION.fullmatch(tag) if tag else None
     if match and (match[5] or "") == variante:
@@ -163,15 +121,12 @@ def neuester_tag(tags, aktuell, serie=None):
     return max(kandidaten)[-1] if kandidaten else None
 
 
-def setze_pin(original, image, alt, digest_alt, neu, digest_neu):
-    if not isinstance(digest_neu, str) or not DIGEST.fullmatch(digest_neu):
-        raise ValueError(f"{image}:{neu}: ungültiger Digest")
-    alter_pin = f"{image}:{alt}" + (f"@{digest_alt}" if digest_alt else "")
+def setze_tag(original, image, alt, neu):
     zeile = re.compile(
-        rf"^([ \t]*image:[ \t]+){re.escape(alter_pin)}(?=[ \t]*$)",
+        rf"^(\s*image:[ \t]+){re.escape(image)}:{re.escape(alt)}(?=[ \t]*$)",
         re.MULTILINE,
     )
-    inhalt, anzahl = zeile.subn(lambda m: f"{m[1]}{image}:{neu}@{digest_neu}", original)
+    inhalt, anzahl = zeile.subn(lambda m: f"{m[1]}{image}:{neu}", original)
     if not anzahl:
         raise ValueError(f"{image}:{alt} fehlt im Installer")
     return inhalt
@@ -183,33 +138,12 @@ def diff(pfad, alt, neu):
     ))
 
 
-def aktualisiere_deklaration(wurzel, app, original, bibliothek, pins):
-    from compose_daten import lade_compose, yaml_werkzeug
-    from einreichung_pruefen import installer_erzeugen, lesen, repo_datei
-
-    pfad = Path(f"scripts/einreichungen/{app}.json")
-    datei = repo_datei(wurzel, pfad)
-    if not datei.is_file():
-        return None
-    daten = lesen(datei)
-    if installer_erzeugen(app, daten, bibliothek) != original:
-        raise ValueError("Deklaration und vorhandener Installer stimmen nicht überein.")
-    compose = lade_compose(daten["compose"])
-    ersatz = {f'{info["image"]}:{info["version"]}@{info["digest"]}': f'{info["image"]}:{tag}@{digest}'
-              for info, tag, digest in pins}
-    for dienst in compose["services"].values():
-        dienst["image"] = ersatz.get(dienst["image"], dienst["image"])
-    daten["compose"] = yaml_werkzeug("schreiben", json.dumps(compose))
-    neu = json.dumps(daten, ensure_ascii=False, indent=2) + "\n"
-    return installer_erzeugen(app, daten, bibliothek), diff(pfad.as_posix(), datei.read_text(encoding="utf-8"), neu)
-
-
-def pruefen(wurzel, tags_abfragen=registry_tags, digest_abfragen=registry_digest):
+def pruefen(wurzel, tags_abfragen=registry_tags):
     katalog_pfad = Path("scripts/katalog.json")
     alttext = (wurzel / katalog_pfad).read_text(encoding="utf-8")
     katalog = json.loads(alttext)
     neu = copy.deepcopy(katalog)
-    bericht, patch, cache, digests = [], [], {}, {}
+    bericht, patch, cache = [], [], {}
     fehler = False
     for eintrag in skripte(neu):
         app = eintrag["id"]
@@ -229,9 +163,8 @@ def pruefen(wurzel, tags_abfragen=registry_tags, digest_abfragen=registry_digest
                 tags = cache[key]
                 if isinstance(tags, Exception):
                     raise tags
-                if pfad and (not VERSION.fullmatch(alt or "")
-                             or not DIGEST.fullmatch(image_info.get("digest") or "")):
-                    raise ValueError("Installer braucht Versions-Tag und SHA-256-Digest")
+                if pfad and not VERSION.fullmatch(alt or ""):
+                    raise ValueError("Installer hat keinen festen Versions-Tag")
                 match = VERSION.fullmatch(alt or "")
                 variante = (match[5] or "") if match else ""
                 neuester = neuester_tag(tags, alt)
@@ -243,14 +176,8 @@ def pruefen(wurzel, tags_abfragen=registry_tags, digest_abfragen=registry_digest
                 if not pfad:
                     bericht.append(f"{vergleich}: {neuester} · externer Installer")
                 elif stabile_version(ziel, variante) > stabile_version(alt, variante):
-                    digest_key = (*key, ziel)
-                    if digest_key not in digests:
-                        digests[digest_key] = digest_abfragen(*digest_key)
-                    digest = digests[digest_key]
-                    if not isinstance(digest, str) or not DIGEST.fullmatch(digest):
-                        raise ValueError("Registry lieferte keinen gültigen Digest")
-                    bericht.append(f"{vergleich}: Update auf {ziel}@{digest} · Herkunft prüfen")
-                    aenderungen.append((image_info, ziel, digest))
+                    bericht.append(f"{vergleich}: Update auf {ziel}")
+                    aenderungen.append((image_info, ziel))
                 else:
                     bericht.append(f"{vergleich}: aktuell (Registry: {ziel})")
                 if serie and ziel != neuester:
@@ -264,16 +191,11 @@ def pruefen(wurzel, tags_abfragen=registry_tags, digest_abfragen=registry_digest
                 if sha256(datei) != eintrag["sha256"]:
                     raise ValueError("SHA-256 passt nicht zum Katalog")
                 original = datei.decode("utf-8")
-                deklaration = aktualisiere_deklaration(wurzel, app, original, eintrag["lib_sha256"], aenderungen)
-                if deklaration:
-                    inhalt, deklaration_patch = deklaration
-                    patch.append(deklaration_patch)
-                else:
-                    inhalt = original
-                    for info, ziel, digest in aenderungen:
-                        inhalt = setze_pin(inhalt, info["image"], info["version"], info["digest"], ziel, digest)
-                for info, ziel, digest in aenderungen:
-                    info.update(version=ziel, digest=digest)
+                inhalt = original
+                for info, ziel in aenderungen:
+                    inhalt = setze_tag(inhalt, info["image"], info["version"], ziel)
+                for info, ziel in aenderungen:
+                    info["version"] = ziel
                 eintrag["sha256"] = sha256(inhalt.encode("utf-8"))
                 eintrag["getestet"] = None
                 patch.append(diff(pfad.as_posix(), original, inhalt))

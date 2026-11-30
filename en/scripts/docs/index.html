@@ -32,11 +32,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Docs","item":"https://nodvard.com/en/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
+<link rel="stylesheet" href="/assets/scripts.css?v=design3">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
-<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
+<script src="/en/scripts/index-data.js?v=design3" defer></script>
+<script src="/assets/scripts.js?v=design3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -79,7 +79,6 @@
   <nav class="scripts-doc-toc" aria-label="On this page">
     <p>On this page</p>
     <ul class="script-doc-links">
-      <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#variables">Variables</a></li>
@@ -92,13 +91,6 @@
     </ul>
   </nav>
   <article class="prose docs">
-
-    <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
-    <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running, so a changed command could already run any code as root the moment you paste it. Whoever controls the website can also point the download link and the comparison value to a different repository.</p>
-    <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge. Whoever controls the accepted repository state can change installers and their checksums together, and the test runs the installer as root on the Proxmox host before the test container exists.</p>
-    <p>The website, the README and the release notes with the starter fingerprint all live in the same GitHub repository. Checking the starter yourself protects you if only the website or the domain is taken over, not if the repository itself is. Keep a starter you have checked once, and compare new versions with the fingerprint we also post on X (@Nodvard) for every release.</p>
-    <p>New scripts come from <a href="../einreichen.html">community submissions</a>. The automated PC run is disabled. The nightly test checks submissions after merge and version updates to existing scripts.</p>
-    <p><a href="sicherheit.html">Nodvard Scripts security page</a></p>
 
     <h2 id="requirements">Requirements</h2>
     <ul>
@@ -118,7 +110,7 @@
     </ol>
 
     <h2 id="variables">Variables</h2>
-    <p>Set the variables before the starter command. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
+    <p>Set the variables before <code>bash</code>. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_CTID">
         <summary><code>NS_CTID</code><span>Next unused ID reported by Proxmox</span></summary>
@@ -187,11 +179,11 @@
     </div>
 
     <h2 id="dry-run">Dry run</h2>
-    <p>Verify the starter as described on the detail page in the <a href="../">catalog</a>. Set <code>NS_DRY_RUN=1</code> before the starter command or select a dry run in the generator. The installer runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>
+    <p>Download the installer from the <a href="../">catalog</a> and read it. Set <code>NS_DRY_RUN=1</code> before the <code>bash</code> command. The installer downloads and verifies the library, runs host checks and reads the existing template catalog. It prints changes such as <code>pveam update</code>, template downloads and container creation as planned commands. If the existing catalog has no matching template, run <code>pveam update</code> on the node and retry the dry run.</p>
     <div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Pi-hole dry run</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span class="scripts-command-label">Dry run</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Copy – Pi-hole dry run" data-done="Copied" hidden data-copy="cmd-docs-dry">Copy</button></div>
+        <button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-docs-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-docs-dry">NS_CTID=123 \
   NS_HOSTNAME=pihole \
   NS_CORES=1 \
@@ -201,8 +193,7 @@
   NS_STORAGE=local-lvm \
   NS_TEMPLATE_STORAGE=local \
   NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash /usr/local/lib/nodvard-scripts/start.sh pihole</code></pre>
+  bash pihole.sh</code></pre>
     </div>
 
     <h2 id="cleanup">Cleanup on error</h2>
@@ -214,26 +205,26 @@
       <div class="cmd-head"><span class="scripts-command-label">Update</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-docs-update">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
-  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
+      <pre tabindex="0"><code id="cmd-docs-update">NS_AKTION=update \
+  NS_CTID=123 \
+  bash pihole.sh</code></pre>
     </div>
-<div class="cmd scripts-terminal">
+    <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Back up</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Copy – Back up" data-done="Copied" hidden data-copy="cmd-docs-sichern">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
+      <pre tabindex="0"><code id="cmd-docs-sichern">NS_AKTION=sichern \
+  NS_CTID=123 \
   NS_BACKUP_STORAGE=backup \
-  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
+  bash pihole.sh</code></pre>
     </div>
-<div class="cmd scripts-terminal">
+    <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Remove</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-docs-entfernen">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
-  NS_RELEASE_COMMIT=0656278ecc4548fc7ad6a355c8bd64a24118650b \
-  bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
+      <pre tabindex="0"><code id="cmd-docs-entfernen">NS_AKTION=entfernen \
+  NS_CTID=123 \
+  bash pihole.sh</code></pre>
     </div>
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
@@ -272,5 +263,6 @@
   </div>
 </footer>
 
+<script src="../../../assets/copy.js?v=design3" defer></script>
 </body>
 </html>

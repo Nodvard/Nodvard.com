@@ -6,7 +6,6 @@
   <nav class="scripts-doc-toc" aria-label="Auf dieser Seite">
     <p>Auf dieser Seite</p>
     <ul class="script-doc-links">
-      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#variablen">Variablen</a></li>
@@ -19,10 +18,6 @@
     </ul>
   </nav>
   <article class="prose docs">
-
-    <!-- restrisiken -->
-    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der PC-Selbstlauf ist aus. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
-    <p><a href="sicherheit.html">Sicherheitsseite von Nodvard Scripts</a></p>
 
     <h2 id="voraussetzungen">Voraussetzungen</h2>
     <ul>
@@ -42,7 +37,7 @@
     </ol>
 
     <h2 id="variablen">Variablen</h2>
-    <p>Setze die Variablen vor den Starter-Aufruf. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
+    <p>Setze die Variablen vor <code>bash</code>. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_CTID">
         <summary><code>NS_CTID</code><span>Nächste freie ID laut Proxmox</span></summary>
@@ -111,15 +106,17 @@
     </div>
 
     <h2 id="trockenlauf">Trockenlauf</h2>
-    <p>Prüfe den Starter wie auf der Detailseite im <a href="../">Katalog</a> beschrieben. Setze <code>NS_DRY_RUN=1</code> vor den Starter-Aufruf oder wähle den Trockenlauf im Generator. Der Installer prüft den Knoten und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>
-    <!-- starter-trockenlauf -->
+    <p>Lade den Installer aus dem <a href="../">Katalog</a> herunter und lies ihn. Setze <code>NS_DRY_RUN=1</code> vor dem Aufruf mit <code>bash</code>. Der Installer lädt und prüft die Bibliothek, führt die Prüfungen am Knoten aus und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>
+    <pre data-command="dry"><code>NS_CTID=123 NS_HOSTNAME=pihole NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 NS_BRIDGE=vmbr0 NS_STORAGE=local-lvm NS_TEMPLATE_STORAGE=local NS_DRY_RUN=1 bash pihole.sh</code></pre>
 
     <h2 id="aufraeumen">Aufräumen bei Fehlern</h2>
     <p>Wenn das Skript nach dem erfolgreichen Anlegen eines neuen Containers fehlschlägt, fragt es im Terminal, ob dieser entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> versucht es, den Container zu stoppen und mit <code>pct destroy</code> zu löschen. Mit <code>0</code> bleibt er zur Diagnose erhalten. Schau vor einem erneuten Lauf mit <code>pct status 123</code> nach, ob die verwendete CT-ID noch belegt ist.</p>
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <!-- starter-wartung -->
+    <pre data-command="update"><code>NS_AKTION=update NS_CTID=123 bash pihole.sh</code></pre>
+    <pre data-command="sichern"><code>NS_AKTION=sichern NS_CTID=123 NS_BACKUP_STORAGE=backup bash pihole.sh</code></pre>
+    <pre data-command="entfernen"><code>NS_AKTION=entfernen NS_CTID=123 bash pihole.sh</code></pre>
     <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
 

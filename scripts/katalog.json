@@ -55,16 +55,11 @@
       },
       "image": "pihole/pihole",
       "version": "2026.11.0",
-      "digest": "sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778",
       "skript": "/scripts/ct/pihole.sh",
-      "sha256": "7d8a5223492d746088b00baf8b695978460225178e1f18dec086b912d8495c56",
+      "sha256": "141bcba21e69e1b2f78f269fe53178089e8b99688308c6ed3090b77709447994",
       "quelle": "https://docs.pi-hole.net/docker/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "141bcba21e69e1b2f78f269fe53178089e8b99688308c6ed3090b77709447994"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 80,
         "pfad": "/admin/"
@@ -131,16 +126,11 @@
       },
       "image": "adguard/adguardhome",
       "version": "v1.0.0",
-      "digest": "sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2",
       "skript": "/scripts/ct/adguard-home.sh",
-      "sha256": "b9fa3377b601398e0c482f697cacac0e7821830ec7b8b7a9b363021d28979290",
+      "sha256": "1244aabd0a5747ed27a838dc794843695db070a7c51b79983f3fd15af0fb415e",
       "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "1244aabd0a5747ed27a838dc794843695db070a7c51b79983f3fd15af0fb415e"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 3000,
         "pfad": "/"
@@ -191,16 +181,11 @@
       },
       "image": "louislam/uptime-kuma",
       "version": "2.5.12",
-      "digest": "sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a",
       "skript": "/scripts/ct/uptime-kuma.sh",
-      "sha256": "31445fb2ea21ace8661981a935656625385908c9feb543631c6c95a69848dd94",
+      "sha256": "81d0833c790cdb736f512e39f1945dc0a3a40c5d9a1a6118c658136b71e643b6",
       "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "81d0833c790cdb736f512e39f1945dc0a3a40c5d9a1a6118c658136b71e643b6"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 3001,
         "pfad": "/"
@@ -251,16 +236,11 @@
       },
       "image": "vaultwarden/server",
       "version": "1.37.5",
-      "digest": "sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
       "skript": "/scripts/ct/vaultwarden.sh",
-      "sha256": "f280bc1d2c1f217426d1cf50517939a57b31475791803d4125cf00cefbb69ef4",
+      "sha256": "d2fe6c9711a97547e3a497410774891de9eb8f945a7629ee0dec6cf8389b34a7",
       "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "d2fe6c9711a97547e3a497410774891de9eb8f945a7629ee0dec6cf8389b34a7"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 80,
         "pfad": "/"
@@ -321,16 +301,11 @@
       },
       "image": "jc21/nginx-proxy-manager",
       "version": "2.17.1",
-      "digest": "sha256:04a9d0835560b9719ab577275f84fe1f713298a1c1e2bdefa034b87f10e062e1",
       "skript": "/scripts/ct/nginx-proxy-manager.sh",
-      "sha256": "ee636fddef4e7b1eea77c7f1307603a4badc893d62949cff8d76612e6b9b22b3",
+      "sha256": "94d73927f7f05af12e648f65532fac6d5e469cb6b8b4ea9d9296bf2119647a33",
       "quelle": "https://nginxproxymanager.com/setup/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "94d73927f7f05af12e648f65532fac6d5e469cb6b8b4ea9d9296bf2119647a33"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 81,
         "pfad": "/"
@@ -387,16 +362,11 @@
       },
       "image": "ghcr.io/jellyfin/jellyfin",
       "version": "12.4",
-      "digest": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
       "skript": "/scripts/ct/jellyfin.sh",
-      "sha256": "bd8ff908970f76307bcc191230c617f921c1bd35a6695019f65b8484d0d2f1ed",
+      "sha256": "c623d4162354dccd610a0ee5d04ab3e11e6de18d95cc8159ef3f0230d78815e2",
       "quelle": "https://jellyfin.org/docs/general/installation/container/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "c623d4162354dccd610a0ee5d04ab3e11e6de18d95cc8159ef3f0230d78815e2"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8096,
         "pfad": "/"
@@ -447,16 +417,11 @@
       },
       "image": "ghcr.io/home-assistant/home-assistant",
       "version": "2026.11.3",
-      "digest": "sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847",
       "skript": "/scripts/ct/home-assistant.sh",
-      "sha256": "e454df3edb40c03d35fb61178374259fa143d308c1a50192eac8f90d0b3141f5",
+      "sha256": "1802ede5c6dcc1d49ce48036a9e7f1b5befe988b1c98652bf9a2c2698d9f5c13",
       "quelle": "https://www.home-assistant.io/installation/linux/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "1802ede5c6dcc1d49ce48036a9e7f1b5befe988b1c98652bf9a2c2698d9f5c13"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8123,
         "pfad": "/"
@@ -512,16 +477,11 @@
       },
       "image": "codeberg.org/forgejo/forgejo",
       "version": "17.0.2",
-      "digest": "sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c",
       "skript": "/scripts/ct/forgejo.sh",
-      "sha256": "d4e78586f37bcd4b754a68706d2b959fc2a4fe4a9c4ec8a94fed35eec151896f",
+      "sha256": "fc91ccc6f189219f4a3c96d05efc8f9fbfaf662852c70c72504142a8e04e9a58",
       "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "fc91ccc6f189219f4a3c96d05efc8f9fbfaf662852c70c72504142a8e04e9a58"
-      },
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 3000,
         "pfad": "/"
@@ -574,20 +534,15 @@
       },
       "image": "ghcr.io/gethomepage/homepage",
       "version": "v2.8.0",
-      "digest": "sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18",
       "skript": "/scripts/ct/homepage.sh",
-      "sha256": "a10a30320319522a2991229c771ca6ae83ad856b5390f8be66a3fa35e935d24a",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 3000,
         "pfad": "/"
       },
       "quelle": "https://gethomepage.dev/installation/docker/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Bearbeite unter /opt/homepage/config die Datei services.yaml. Ergänze bei DNS-Namen oder geänderter DHCP-Adresse die erlaubten Hosts in /opt/homepage/.env und starte Compose neu.",
@@ -634,20 +589,15 @@
       },
       "image": "louislam/dockge",
       "version": "1.5.0",
-      "digest": "sha256:335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf",
       "skript": "/scripts/ct/dockge.sh",
-      "sha256": "8803d438399ab615c747b906b0474a1ca88e701d72f0966e3132aa91d0d8b3a0",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "afa7e11343130d261bbf2f1f7be4f618f31737a8a15682f4dbb97a39024797cc",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 5001,
         "pfad": "/"
       },
       "quelle": "https://github.com/louislam/dockge",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "afa7e11343130d261bbf2f1f7be4f618f31737a8a15682f4dbb97a39024797cc"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege im Browser ein Admin-Konto an und erstelle einen Stack. Dockge verwaltet den Docker-Dienst in diesem LXC.",
@@ -694,34 +644,27 @@
       },
       "image": "ghcr.io/paperless-ngx/paperless-ngx",
       "version": "3.5.1",
-      "digest": "sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9",
       "nebenimages": [
         {
           "image": "postgres",
           "version": "18.7",
-          "digest": "sha256:eb63372c1e05c755f55fa30cbd07aecc443676fc6c0fa90b9002d01537841e1a",
           "versionsserie": "18"
         },
         {
           "image": "redis",
           "version": "8.10.3-alpine",
-          "digest": "sha256:21090af93f8324db2f0f0f4f38a7c60369d47d917e000c3423d89d2ae2883537",
           "versionsserie": "8"
         }
       ],
       "skript": "/scripts/ct/paperless-ngx.sh",
-      "sha256": "af09a9420fb525400d20cbbe69a42a2159916c1b0a351e75be25c94e1b310902",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "a0f38f4590ba11e79c4934110b525c11f94ee30839953df4044bf7a6ada3768e",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8000,
         "pfad": "/"
       },
       "quelle": "https://docs.paperless-ngx.com/setup/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "a0f38f4590ba11e79c4934110b525c11f94ee30839953df4044bf7a6ada3768e"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Führe in /opt/paperless-ngx docker compose exec paperless createsuperuser aus. Melde dich an und lade das erste Dokument hoch.",
@@ -768,18 +711,16 @@
       },
       "image": "nextcloud",
       "version": "35.0.3-apache",
-      "digest": "sha256:f22d1dd63844bd15bbf6c2019149653c3d1c775ba48b173b56c3c6ad5f386196",
       "nebenimages": [
         {
           "image": "mariadb",
           "version": "11.8.10",
-          "digest": "sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088",
           "versionsserie": "11.8"
         }
       ],
       "skript": "/scripts/ct/nextcloud.sh",
-      "sha256": "310535285d3c34c3774588038e41b4c4998f21fe55f6dd2f433bb719ae7eb17f",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "0532693fed4b14fdae93f123849240010fe555dd4bdcb67a1573147a3496a40c",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 80,
         "pfad": "/status.php",
@@ -787,10 +728,6 @@
       },
       "quelle": "https://hub.docker.com/_/nextcloud",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "0532693fed4b14fdae93f123849240010fe555dd4bdcb67a1573147a3496a40c"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Melde dich als admin an. Das Admin-Passwort steht im LXC unter /opt/nextcloud/.env bei ADMIN_PASSWORD.",
@@ -852,20 +789,15 @@
       },
       "image": "syncthing/syncthing",
       "version": "2.1.7",
-      "digest": "sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
       "skript": "/scripts/ct/syncthing.sh",
-      "sha256": "344b390939f9255a141cb1bca30e767784f6d72766256cc5aedfc8d5cf75d62d",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "b9457ec9ba6fd79c376fe800caec4df1fcf3e05398b21b783eb409d8e8661ef9",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8384,
         "pfad": "/"
       },
       "quelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "b9457ec9ba6fd79c376fe800caec4df1fcf3e05398b21b783eb409d8e8661ef9"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Setze in den GUI-Einstellungen Benutzername und Passwort. Füge danach ein Gerät und einen Ordner hinzu.",
@@ -912,10 +844,9 @@
       },
       "image": "grafana/grafana",
       "version": "13.3.2",
-      "digest": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
       "skript": "/scripts/ct/grafana.sh",
-      "sha256": "2010cf8b2fa45ffd52401866d3fefa6f03aebe4446c97df686593e8eb9f7d6f7",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 3000,
         "pfad": "/api/health",
@@ -923,10 +854,6 @@
       },
       "quelle": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Melde dich als admin mit GF_ADMIN_PASSWORD aus /opt/grafana/.env an und füge Prometheus oder eine andere Datenquelle hinzu.",
@@ -973,10 +900,9 @@
       },
       "image": "prom/prometheus",
       "version": "v3.16.0",
-      "digest": "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
       "skript": "/scripts/ct/prometheus.sh",
-      "sha256": "8f2ef81ee20d6b3eda9da41f6441dafce2ed3663c9b4766b0f978d1fa64464fa",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "c497bf3abe64964474cd37c73d0f64df244374d49dfee461562664811aaac4d2",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 9090,
         "pfad": "/-/ready",
@@ -984,10 +910,6 @@
       },
       "quelle": "https://prometheus.io/docs/prometheus/latest/installation/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "c497bf3abe64964474cd37c73d0f64df244374d49dfee461562664811aaac4d2"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Öffne /targets. Ergänze eigene Ziele in /opt/prometheus/prometheus.yml und lade die Konfiguration mit docker compose restart neu.",
@@ -1034,11 +956,10 @@
       },
       "image": "influxdb",
       "version": "2.9.1",
-      "digest": "sha256:05d6fb735bc22449c401094d42846123a24e3325d3a6e092242a45bfd68fff21",
       "versionsserie": "2",
       "skript": "/scripts/ct/influxdb.sh",
-      "sha256": "db5afd66ed607997fe1d3d8b7e4de14182979ba860e22268df86e3c781e2ab64",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "03fcfb54228b1c269b0371da277f0275c0daafaccc312157ca2d91e98af8d252",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8086,
         "pfad": "/health",
@@ -1046,10 +967,6 @@
       },
       "quelle": "https://docs.influxdata.com/influxdb/v2/install/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "03fcfb54228b1c269b0371da277f0275c0daafaccc312157ca2d91e98af8d252"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege im Webassistenten Benutzer, Organisation und Bucket an. Erzeuge anschließend ein API-Token für deine Datenquelle.",
@@ -1101,10 +1018,9 @@
       },
       "image": "eclipse-mosquitto",
       "version": "2.1.4-alpine",
-      "digest": "sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4",
       "skript": "/scripts/ct/mosquitto.sh",
-      "sha256": "453dad1203ebd15a30d64f7253a6cc4cd9937b35b75ddfb58b3273061a8707c8",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "d18ddbd6c41ae2232780c716b16efbded7355e5a95ab5b777a5ea477b55f4022",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 9883,
         "pfad": "/",
@@ -1113,10 +1029,6 @@
       },
       "quelle": "https://hub.docker.com/_/eclipse-mosquitto",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "d18ddbd6c41ae2232780c716b16efbded7355e5a95ab5b777a5ea477b55f4022"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Verbinde deinen MQTT-Client als nodvard. Das Startpasswort steht im LXC unter /opt/mosquitto/.mqtt-password. Die HTTP-Diagnose ist im LXC auf 127.0.0.1:9883 erreichbar.",
@@ -1163,20 +1075,15 @@
       },
       "image": "nodered/node-red",
       "version": "5.0.10",
-      "digest": "sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d",
       "skript": "/scripts/ct/node-red.sh",
-      "sha256": "136ade384bb74e6579402476d9837b63b11f1578dd52c37a8e59cec5598c4c4b",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "7d7bb84ff8d4a781c95ec5ca066fba19ca7ea33d5bee128d5d946181e8296166",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 1880,
         "pfad": "/"
       },
       "quelle": "https://nodered.org/docs/getting-started/docker",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "7d7bb84ff8d4a781c95ec5ca066fba19ca7ea33d5bee128d5d946181e8296166"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Melde dich als admin mit dem Passwort aus /opt/node-red/.admin-password an. Erstelle einen Flow mit Inject und Debug und klicke Deploy.",
@@ -1229,20 +1136,15 @@
       },
       "image": "ghcr.io/koenkk/zigbee2mqtt",
       "version": "2.14.3",
-      "digest": "sha256:fb4a6b0f6868ad1cd6a9996479802b2420e599c3463b62bbff8c8cd9a908f43a",
       "skript": "/scripts/ct/zigbee2mqtt.sh",
-      "sha256": "13f7b2bcdddc834a40514797660806e3957e9bd52c0ab4fc3521456326daa1de",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8080,
         "pfad": "/"
       },
       "quelle": "https://www.zigbee2mqtt.io/guide/installation/02_docker.html",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Wähle im Assistenten den Adaptertyp und den Ethernet-Koordinator mit tcp://IP:PORT. Trage den MQTT-Broker und seine Zugangsdaten ein.",
@@ -1289,20 +1191,15 @@
       },
       "image": "ghcr.io/advplyr/audiobookshelf",
       "version": "2.38.0",
-      "digest": "sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
       "skript": "/scripts/ct/audiobookshelf.sh",
-      "sha256": "48cdeb7a655709604e41339f65610b0bbfdbc8d8588b2f987c894627132b12ad",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "d03d6e66f00a4a841b7048a1bc9ef8ad9f6962dee583657c4b12d3a77a68368f",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 13378,
         "pfad": "/"
       },
       "quelle": "https://www.audiobookshelf.org/docs/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "d03d6e66f00a4a841b7048a1bc9ef8ad9f6962dee583657c4b12d3a77a68368f"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege ein Admin-Konto an und erstelle eine Bibliothek für /audiobooks. Die Dateien liegen im LXC unter /opt/audiobookshelf/audiobooks.",
@@ -1349,20 +1246,15 @@
       },
       "image": "deluan/navidrome",
       "version": "0.64.2",
-      "digest": "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52",
       "skript": "/scripts/ct/navidrome.sh",
-      "sha256": "5b24d15158b5e863fcc1cf6c0c49b077a03da228110772d4a117e188dc173c8b",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "2fac4092cbce24f1a6823bab4f8bd4ac19f079da1594c9d72a0c0ccf2eb632fe",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 4533,
         "pfad": "/"
       },
       "quelle": "https://www.navidrome.org/docs/installation/docker/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "2fac4092cbce24f1a6823bab4f8bd4ac19f079da1594c9d72a0c0ccf2eb632fe"
-      },
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "geaendert": "2026-11-29",
       "erster_schritt_de": "Lege das Admin-Konto an und kopiere Musik nach /opt/navidrome/music. Der nächste Scan nimmt die Dateien in die Bibliothek auf.",
@@ -1555,17 +1447,15 @@
       },
       "image": "ghcr.io/open-webui/open-webui",
       "version": "v0.13.5-slim",
-      "digest": "sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f",
       "nebenimages": [
         {
           "image": "ollama/ollama",
-          "version": "0.40.19",
-          "digest": "sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4"
+          "version": "0.40.19"
         }
       ],
       "skript": "/scripts/ct/ollama.sh",
-      "sha256": "22b9e8ddf072338ae875a8186c7210951fc5eddf48bb58bc24f77f6dc2871276",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "2f4738dc4f4df9580e8605cd07fd18065d932e0920fd552960c82347890dd0c7",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8080,
         "pfad": "/health",
@@ -1573,10 +1463,6 @@
       },
       "quelle": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "2f4738dc4f4df9580e8605cd07fd18065d932e0920fd552960c82347890dd0c7"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege das erste Admin-Konto an und lade ein zur RAM-Größe passendes Modell. Ollama läuft auf der CPU. GPU-Betrieb erfordert die Gerätefreigabe in Proxmox und eine passende Docker-Konfiguration.",
@@ -1633,20 +1519,15 @@
       },
       "image": "ghcr.io/linuxserver/qbittorrent",
       "version": "5.3.1",
-      "digest": "sha256:1fa2f9692501f27ce51c4fffd771d63ec38f1163cb648941c324344b7c5a3915",
       "skript": "/scripts/ct/qbittorrent.sh",
-      "sha256": "90c68db0ba0034c69f97a97bf1f10517a942c06d23597485605dfb06c217262e",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "e6d85d32e6c78ac98ad3b4a3d231737bea97514d7f0e9ea0c6b0c313e3b1d9e7",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8080,
         "pfad": "/"
       },
       "quelle": "https://docs.linuxserver.io/images/docker-qbittorrent/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "e6d85d32e6c78ac98ad3b4a3d231737bea97514d7f0e9ea0c6b0c313e3b1d9e7"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Melde dich als admin mit dem temporären Passwort aus docker compose logs qbittorrent an und setze ein eigenes Passwort. Downloads liegen im LXC unter /opt/qbittorrent/downloads.",
@@ -1710,10 +1591,9 @@
       },
       "image": "kopia/kopia",
       "version": "0.23.1",
-      "digest": "sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e",
       "skript": "/scripts/ct/kopia.sh",
-      "sha256": "9cb5b342eeeb51779262be55bd9648cfe70fa5ca20bd664af55e3c3e6539b41f",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "b55a0e7497f00c405f357c417f122d0e8cad7d08ad0062e05d6a8f6648ae3ae7",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 51515,
         "pfad": "/",
@@ -1721,10 +1601,6 @@
       },
       "quelle": "https://kopia.io/docs/repository-server/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "b55a0e7497f00c405f357c417f122d0e8cad7d08ad0062e05d6a8f6648ae3ae7"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Melde dich in der Weboberfläche als nodvard an. Die Zugangsdaten stehen in /opt/kopia/credentials.env, das selbstsignierte TLS-Zertifikat in /opt/kopia/config/server.crt. Das Repository liegt in /opt/kopia/repository.",
@@ -1771,21 +1647,16 @@
       },
       "image": "postgres",
       "version": "19.0",
-      "digest": "sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1",
       "versionsserie": "19",
       "skript": "/scripts/ct/postgres.sh",
-      "sha256": "3102d28d93993181212dec3bd51b0d904f9060bf74cb0a4cff86150cb0f1de37",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 5432,
         "protokoll": "tcp"
       },
       "quelle": "https://hub.docker.com/_/postgres",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Verbinde dich mit der Datenbank nodvard als postgres. Das Startpasswort steht im LXC unter /opt/postgres/credentials.env. Lege für Anwendungen eigene Rollen mit passenden Rechten an.",
@@ -1832,21 +1703,16 @@
       },
       "image": "mariadb",
       "version": "12.3.4",
-      "digest": "sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3",
       "versionsserie": "12.3",
       "skript": "/scripts/ct/mariadb.sh",
-      "sha256": "d4217f2d2cfeb29d41667d0d6dcd9ca3e56f47048040d8459b9714fe4a9a841f",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "52e42c652f90fbc1e39ef5c8d21303e511d94b78b9544cda97392f7f2a8433a0",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 3306,
         "protokoll": "tcp"
       },
       "quelle": "https://hub.docker.com/_/mariadb",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "52e42c652f90fbc1e39ef5c8d21303e511d94b78b9544cda97392f7f2a8433a0"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Verbinde dich mit der Datenbank nodvard als nodvard. Startpasswörter für nodvard und den lokalen root-Benutzer stehen im LXC unter /opt/mariadb/credentials.env.",
@@ -1894,20 +1760,15 @@
       },
       "image": "itzg/minecraft-server",
       "version": "2026.11.1-java25",
-      "digest": "sha256:0634ff76eee896c7e9760a35117d24fad394857d10bc8c1d9bc7f7ff7deef3c2",
       "skript": "/scripts/ct/minecraft.sh",
-      "sha256": "128bb348a2cd7e4455a36076066930fb9b2d65548129dd1681fd1979437fa6f1",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "442964a7587977c8d9c6e670f4a59c2c6b147a69a1946a175222dd2f772a5a3c",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 25565,
         "protokoll": "tcp"
       },
       "quelle": "https://docker-minecraft-server.readthedocs.io/en/latest/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "442964a7587977c8d9c6e670f4a59c2c6b147a69a1946a175222dd2f772a5a3c"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Füge die IP des LXC mit Port 25565 in Minecraft Java Edition als Mehrspielerserver hinzu. Die Welt bleibt im Docker-Volume world erhalten.",
@@ -1978,10 +1839,9 @@
       },
       "image": "traefik",
       "version": "v3.8.0",
-      "digest": "sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098",
       "skript": "/scripts/ct/traefik.sh",
-      "sha256": "0b7338a959cd73dbf7ba04024330f105a1e72445b7824d9e3c31d166b67c1bf2",
-      "lib_sha256": "faa30335dc36d822d32b6a84a0b2a1f7bc01465e22d9761a60dae2b3706c65be",
+      "sha256": "8231ab0855cede3b48c5d5133c7752997ba6211a36456321e6af46180bc782c8",
+      "lib_sha256": "5deb34599071a1679ca4c0236f8d003a653b7dba7ef84dd4be9e942cf7ee8b30",
       "echttest": {
         "port": 8080,
         "pfad": "/dashboard/",
@@ -1989,10 +1849,6 @@
       },
       "quelle": "https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/",
       "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "8231ab0855cede3b48c5d5133c7752997ba6211a36456321e6af46180bc782c8"
-      },
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Rufe das Dashboard im LXC auf 127.0.0.1:8080 auf. Lege eigene Router und TLS-Einstellungen in /opt/traefik/dynamic/ ab. Die öffentlichen Einstiegspunkte heißen web (80) und websecure (443).",

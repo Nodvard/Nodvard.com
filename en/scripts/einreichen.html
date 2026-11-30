@@ -32,12 +32,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Community","item":"https://nodvard.com/en/scripts/einreichen.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
+<link rel="stylesheet" href="/assets/scripts.css?v=design3">
 <link rel="stylesheet" href="/assets/einreichen.css?v=design3">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=13a9c67a3224" defer></script>
-<script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
+<script src="/en/scripts/index-data.js?v=design3" defer></script>
+<script src="/assets/scripts.js?v=design3" defer></script>
 <script src="/assets/einreichen.js?v=design3" defer></script>
 </head>
 <body class="scripts-app">
@@ -75,7 +75,7 @@
 <div class="wrap script-guide submission">
   <header class="page-head">
     <h1>Request or submit a script</h1>
-    <p class="lead">Suggest an app or submit tested Compose data for an LXC installer.</p>
+    <p class="lead">Suggest an app or submit a tested LXC script.</p>
     <p>Catalog tests run on a real Proxmox node for LXC and a real Docker host for Docker Compose.</p>
     <p><a href="https://github.com/Nodvard/Nodvard.com/issues?q=is%3Aissue+is%3Aopen+label%3Askript-wunsch">View open script requests</a></p>
   </header>
@@ -135,7 +135,7 @@
           <div><label for="einreichung-platte">Disk (GiB)</label><input id="einreichung-platte" name="platte" required inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
         </fieldset>
         <div><label for="einreichung-erster-schritt">First step after installation</label><textarea id="einreichung-erster-schritt" name="erster-schritt" required rows="3" maxlength="350"></textarea></div>
-        <div><label for="einreichung-compose">Compose contents</label><textarea id="einreichung-compose" name="compose" required aria-describedby="einreichung-compose-hilfe" rows="8" maxlength="12000" spellcheck="false"></textarea><small id="einreichung-compose-hilfe">Use service image digests, ports and volumes under /opt/&lt;id&gt;. List optional variable names in x-nodvard-env.</small></div>
+        <div><label for="einreichung-compose">Compose contents</label><textarea id="einreichung-compose" name="compose" required aria-describedby="einreichung-compose-hilfe" rows="8" maxlength="12000" spellcheck="false"></textarea><small id="einreichung-compose-hilfe">Paste the contents of your Compose file.</small></div>
         <div><label for="einreichung-quelle">Source (link)</label><input id="einreichung-quelle" name="quelle" required type="url" maxlength="300"></div>
         <fieldset class="submission-confirmations">
           <legend>License and real-world test</legend>

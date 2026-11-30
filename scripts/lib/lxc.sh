@@ -211,17 +211,11 @@ if [[ -n $3 ]]; then
   export -f ns_secret
   bash -euo pipefail -c "$3" nodvard-setup "$4" "$5"
 fi
-if [[ -n $6 ]]; then
-  (umask 077; set -o noclobber; printf '%s\n' "$6" > .nodvard.env)
-fi
-unset COMPOSE_FILE COMPOSE_ENV_FILES COMPOSE_PROFILES
-env_file=/dev/null
-[[ ! -f .env ]] || env_file="$PWD/.env"
-docker compose --env-file "$env_file" --project-directory "$PWD" -f "$PWD/compose.yml" up -d --wait --wait-timeout 180
+docker compose up -d --wait --wait-timeout 180
 INSTALL
   )
   ns_run pct exec "$NS_CTID" -- bash -c "$command" nodvard-install "$app_id" "$app_compose" \
-    "${app_init:-}" "$1" "$NS_HOSTNAME" "${app_env:-}"
+    "${app_init:-}" "$1" "$NS_HOSTNAME"
 }
 
 ns_install() {
@@ -282,98 +276,52 @@ set -euo pipefail
   exit 1
 }
 
-# Nur die bisherige Dienstzuordnung dient zum Erkennen älterer Installationen.
-# Die vorhandene Datei wird nie an Docker Compose übergeben.
-awk '
-  function repo(ref) { sub(/@sha256:[0-9a-f]+$/, "", ref); sub(/:[^/:]+$/, "", ref); return ref }
-  /^services:[[:blank:]]*$/ { in_services = 1; service = ""; next }
-  /^[^[:blank:]#]/ { in_services = 0 }
-  in_services && /^  [a-zA-Z0-9_.-]+:[[:blank:]]*$/ { service = $1; sub(/:$/, "", service) }
-  in_services && /^    image:[[:blank:]]+/ {
-    if (FILENAME == "-") target[service] = repo($2)
-    else if (!(service in target) || repo($2) != target[service] || seen[service]++) mismatch = 1
-  }
-  END {
-    for (service in target) if (!seen[service]) mismatch = 1
-    if (!length(target) || mismatch) exit 1
-  }
-' - compose.yml <<< "$2" || {
+render() {
+  # Prüft die Zuordnung von Compose-Dienst und Image-Repository. Andere Zeilen bleiben erhalten.
+  awk '
+    function repo(ref) { sub(/:[^/:]+$/, "", ref); return ref }
+    /^services:[[:blank:]]*$/ { in_services = 1; if (FILENAME != "-") print; next }
+    /^[^[:blank:]#]/ { in_services = 0 }
+    in_services && /^  [a-zA-Z0-9_.-]+:[[:blank:]]*$/ {
+      service = $1; sub(/:$/, "", service)
+      if (FILENAME != "-" && !(service in target)) mismatch = 1
+    }
+    in_services && /^    image:[[:blank:]]+/ {
+      if (FILENAME == "-") { target[service] = $2; next }
+      if (!(service in target) || repo($2) != repo(target[service]) || seen[service]++) {
+        mismatch = 1
+      } else {
+        sub(/image:[[:blank:]]+[^[:blank:]]+/, "image: " target[service])
+      }
+    }
+    FILENAME != "-" { print }
+    END {
+      for (service in target) if (!seen[service]) mismatch = 1
+      if (!length(target) || mismatch) exit 1
+    }
+  ' - compose.yml <<< "$2"
+}
+
+render "$@" >/dev/null || {
   printf 'Fehler: Dienste und Image-Repositories passen nicht zum Nodvard-Skript.\n' >&2
   exit 1
 }
 [[ $3 == update ]] || exit 0
 
-umask 077
+# Die Datei liegt im Projektverzeichnis, damit relative Mounts und .env erhalten bleiben.
 tmp=$(mktemp .nodvard-compose.XXXXXXXX.yml)
-env_temp=
-trap 'rm -f -- "$tmp"; [[ -z $env_temp ]] || rm -f -- "$env_temp"' EXIT
-port=$4
-if [[ $1 == qbittorrent && $8 == 0 ]]; then
-  # Ältere Installationen können einen abweichenden, numerischen Webport verwenden.
-  port=$(sed -nE 's/^      WEBUI_PORT: "?([1-9][0-9]{0,4})"?[[:blank:]]*$/\1/p' compose.yml)
-  [[ $port =~ ^[1-9][0-9]{0,4}$ ]] && (( port <= 65535 && port != 6881 )) || {
-    printf 'Fehler: Setze NS_QBITTORRENT_WEBUI_PORT auf den gewünschten Webport.\n' >&2
-    exit 1
-  }
-  sed -e "s/\"$4:$4\"/\"$port:$port\"/" -e "s/WEBUI_PORT: \"$4\"/WEBUI_PORT: \"$port\"/" <<< "$2" > "$tmp"
-else
-  printf '%s\n' "$2" > "$tmp"
+trap 'rm -f -- "$tmp"' EXIT
+render "$@" > "$tmp"
+chmod --reference=compose.yml "$tmp"
+chown --reference=compose.yml "$tmp"
+docker compose -f "$tmp" pull
+mv -f -- "$tmp" compose.yml
+docker compose -f compose.yml up -d --wait --wait-timeout 180
+
+port=$4 scheme=$5 path=$6
+if [[ $1 == qbittorrent ]]; then
+  port=$(docker compose -f compose.yml config | awk '$1 == "WEBUI_PORT:" {gsub(/"/, "", $2); print $2}')
 fi
-
-pruefe_env() {
-  [[ -f $1 && ! -L $1 ]] && awk -v keys="$2" '
-    BEGIN { split(keys, names, " "); for (i in names) allowed[names[i]] = 1 }
-    /^[[:blank:]]*(#.*)?$/ { next }
-    !/^[A-Z_][A-Z0-9_]*=[A-Za-z0-9_.:,@ -]*$/ { invalid = 1; next }
-    {
-      name = $0; sub(/=.*/, "", name)
-      if (!(name in allowed) || seen[name]++) invalid = 1
-      else print
-    }
-    END { if (invalid || length(seen) != length(allowed)) exit 1 }
-  ' "$1" || { printf 'Fehler: Fehlende oder unzulässige Einstellungen in %s.\n' "$1" >&2; exit 1; }
-}
-
-env_file=/dev/null
-case $1 in
-  grafana) keys='GF_ADMIN_PASSWORD' ;;
-  homepage) keys='HOMEPAGE_ALLOWED_HOSTS' ;;
-  nextcloud) keys='DB_PASSWORD ADMIN_PASSWORD TRUSTED_DOMAINS' ;;
-  paperless-ngx) keys='DB_PASSWORD APP_SECRET' ;;
-  *) keys='' ;;
-esac
-if [[ -n $keys ]]; then
-  env_temp=$(mktemp .nodvard-env.XXXXXXXX)
-  pruefe_env .env "$keys" > "$env_temp"
-  env_file=$env_temp
-fi
-case $1 in
-  kopia) pruefe_env credentials.env 'KOPIA_PASSWORD KOPIA_WEB_PASSWORD KOPIA_SERVER_CONTROL_PASSWORD' >/dev/null ;;
-  mariadb) pruefe_env credentials.env 'MARIADB_PASSWORD MARIADB_ROOT_PASSWORD' >/dev/null ;;
-  postgres) pruefe_env credentials.env 'POSTGRES_PASSWORD' >/dev/null ;;
-esac
-if [[ -n $7 ]]; then
-  pruefe_env .nodvard.env "$(sed 's/=$//' <<< "$7" | paste -sd ' ')" >/dev/null
-fi
-while IFS= read -r quelle; do
-  [[ $(realpath -m -- "$quelle") == "$PWD/$quelle" ]] || {
-    printf 'Fehler: Der Compose-Mount %s folgt einem symbolischen Link.\n' "$quelle" >&2
-    exit 1
-  }
-done < <(sed -nE "s|^[[:blank:]]+- ['\"]?\./([A-Za-z0-9_./-]+):.*|\1|p" "$tmp")
-
-compose() { env -i PATH="$PATH" HOME=/root docker compose --env-file "$env_file" --project-directory "$PWD" "$@"; }
-expected=$(sed -nE 's/^    image: ([^[:blank:]]+@sha256:[a-f0-9]{64})$/\1/p' "$tmp" | sort -u)
-actual=$(compose -f "$tmp" config --images | sort -u)
-[[ -n $expected && $actual == "$expected" ]] || {
-  printf 'Fehler: Die effektiven Images passen nicht zu den freigegebenen Digests.\n' >&2
-  exit 1
-}
-compose -f "$tmp" pull
-mv -fT -- "$tmp" compose.yml
-compose -f compose.yml up -d --wait --wait-timeout 180
-
-scheme=$5 path=$6
 [[ $port =~ ^[1-9][0-9]{0,4}$ ]] && (( port <= 65535 )) || exit 1
 headers=()
 if [[ $1 == homepage ]]; then headers=(-H "Host: $(hostname):$port"); fi
@@ -395,10 +343,7 @@ WARTUNG
   )
   local scheme=${app_check_scheme:-${app_scheme:-http}} port=${app_check_port:-$app_port} path=${app_check_path:-${app_path:-/}}
   case $scheme in http|https) ;; *) scheme=tcp ;; esac
-  local port_gesetzt=0
-  [[ -z ${NS_QBITTORRENT_WEBUI_PORT:-} ]] || port_gesetzt=1
-  pct exec "$NS_CTID" -- bash -c "$command" nodvard-wartung "$app_id" "$app_compose" "$1" "$port" "$scheme" "$path" \
-    "${app_env:-}" "$port_gesetzt"
+  pct exec "$NS_CTID" -- bash -c "$command" nodvard-wartung "$app_id" "$app_compose" "$1" "$port" "$scheme" "$path"
 }
 
 ns_wartung() {

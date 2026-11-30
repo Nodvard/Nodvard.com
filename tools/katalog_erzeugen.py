@@ -15,18 +15,12 @@ from datetime import date
 from urllib.parse import urlencode, urlsplit
 from app_daten_holen import aktualisieren as app_daten_holen, read_json
 from logos_holen import aktualisieren as logos_holen
-from scripts_daten import katalogschema, rss, validiere
-from scripts_freigabe import COMMIT, freigaben
+from scripts_daten import rss, validiere
 from scripts_einreichen import einreichen
 
 R = pathlib.Path(".").resolve()
-GIT_WURZEL = None
 BASE = "https://nodvard.com/"
-GITHUB_REPO = "https://github.com/Nodvard/Nodvard.com"
-SCRIPT_REPO = GITHUB_REPO + "/commit/"
-STARTER_README = GITHUB_REPO + "#starter-fingerabdruck"
-STARTER_RELEASES = GITHUB_REPO + "/releases"
-STARTER_PATH = "/usr/local/lib/nodvard-scripts/start.sh"
+SCRIPT_REPO = "https://github.com/Nodvard/Nodvard.com/commit/"
 AKTIONEN = {
     "install": ("Installieren", "Install"),
     "update": ("Aktualisieren", "Update"),
@@ -34,8 +28,8 @@ AKTIONEN = {
     "entfernen": ("Entfernen", "Remove"),
 }
 WARTUNG = {
-    "update": ("Erneuert die Compose-Datei aus dem freigegebenen Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.",
-               "Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first."),
+    "update": ("Aktualisiert die Image-Tags aus diesem Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.",
+               "Updates the image tags to the versions in this script. If the storage supports snapshots, Proxmox takes a snapshot first."),
     "sichern": ("Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher.",
                 "Uses vzdump to back up the CT to the selected Proxmox storage."),
     "entfernen": ("Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.",
@@ -150,187 +144,18 @@ def bereichsnav(en, abschnitt, alt_pfad):
 </dialog>"""
 
 
-EXTERN = {
-    "deck-lxc": ("deck", "deploy/install-proxmox-lxc.sh"),
-    "deck-compose": ("deck", "deploy/compose.standalone.yml"),
-    "dock-compose": ("dock", "compose.yml"),
-}
-
-
-def starter_befehl(e, action="", trocken=False):
-    commit = e.get("release_commit")
-    if not commit:
-        return ""
-    sid = e["id"]
-    if not COMMIT.fullmatch(commit) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", sid):
-        raise ValueError("Ungültige Release-ID oder ungültiger Release-Commit.")
-    if action and action not in AKTIONEN:
-        raise ValueError("Ungültige Starter-Aktion.")
-    argumente = [f"NS_RELEASE_COMMIT={shlex.quote(commit)}", "bash", STARTER_PATH, shlex.quote(sid)]
-    if action:
-        argumente.append(shlex.quote(action))
-    if trocken:
-        argumente.insert(0, "NS_DRY_RUN=1")
-    return " ".join(argumente)
-
-
-def starter_hinweis(en):
-    setup = ('<a data-generator-setup href="./">one-time setup</a>' if en else
-             '<a data-generator-setup href="./">Einmal-Einrichtung</a>')
-    return (f"On a new host, run the {setup} first. Run the commands as root on the target host." if en else
-            f"Führe auf einem neuen Host zuerst die {setup} aus. Führe die Befehle als root auf dem Zielhost aus.")
-
-
-def starter_einrichten(sid, en, commit, fingerabdruck, minimum):
-    url = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{commit}/scripts/start.sh"
-    root = "Run this block as root." if en else "Führe diesen Block als root aus."
-    fehler = ("Unsafe directory, release lock or minimum release file." if en else
-              "Unsicheres Verzeichnis, ungültige Release-Sperre oder ungültige Mindestnummer.")
-    fertig = "Starter configured" if en else "Starter eingerichtet"
-    befehl = rf"""bash <<'NODVARD_SETUP'
-set -euo pipefail
-umask 077
-[[ $EUID == 0 ]] || {{ printf '%s\n' {shlex.quote(root)} >&2; exit 1; }}
-starter={STARTER_PATH}
-config=/etc/nodvard-scripts
-state=/var/lib/nodvard-scripts
-lock="$state/lock"
-policy="$config/minimum-release"
-minimum={minimum}
-
-fail() {{ printf '%s\n' {shlex.quote(fehler)} >&2; exit 1; }}
-pruefe_rechte() {{
-  local owner mode
-  read -r owner mode < <(stat -c '%u %a' -- "$1") || fail
-  [[ $owner == 0 && $mode =~ ^[0-7]{{3,4}}$ ]] && (( !(8#$mode & 022) )) || fail
-}}
-pruefe_verzeichnisse() {{
-  local ziel=$1 dir=/ teil
-  local -a teile
-  pruefe_rechte "$dir"
-  IFS=/ read -r -a teile <<< "${{ziel#/}}"
-  for teil in "${{teile[@]}}"; do
-    dir="${{dir%/}}/$teil"
-    if [[ $dir == "$ziel" ]]; then
-      mkdir -m 0755 -- "$dir" 2>/dev/null || [[ -d $dir ]] || fail
-    fi
-    [[ ! -L $dir && -d $dir ]] || fail
-    pruefe_rechte "$dir"
-  done
-}}
-for dir in "${{starter%/*}}" "$config" "$state"; do
-  pruefe_verzeichnisse "$dir"
-done
-chown root:root -- "${{starter%/*}}" "$config" "$state"
-chmod 0755 -- "${{starter%/*}}" "$config"
-# start.sh requires mode 0700 for its release state.
-chmod 0700 -- "$state"
-
-trap 'rm -f -- "${{download:-}}" "${{policy_tmp:-}}"' EXIT
-trap 'exit 1' HUP INT TERM
-download=$(mktemp "$starter.XXXXXXXX")
-curl -q -fsSL --proto '=https' --proto-redir '=https' --output "$download" \
-  '{url}'
-printf '%s  %s\n' '{fingerabdruck}' "$download" \
-  | sha256sum --check --strict >/dev/null
-
-[[ ! -L $lock ]] || fail
-if [[ -e $lock ]]; then
-  [[ -f $lock ]] || fail
-  pruefe_rechte "$lock"
-fi
-exec 9>>"$lock"
-flock -x 9 || fail
-[[ ! -L $policy ]] || fail
-current=0
-if [[ -e $policy ]]; then
-  [[ -f $policy ]] || fail
-  pruefe_rechte "$policy"
-  current=$(< "$policy") || fail
-  [[ $current =~ ^(0|[1-9][0-9]{{0,8}})$ ]] || fail
-fi
-if (( current < minimum )); then
-  policy_tmp=$(mktemp "$policy.XXXXXXXX")
-  printf '%s\n' "$minimum" > "$policy_tmp"
-  chown root:root -- "$policy_tmp"
-  chmod 0644 -- "$policy_tmp"
-  mv -fT -- "$policy_tmp" "$policy"
-fi
-chown root:root -- "$download"
-chmod 0644 -- "$download"
-mv -fT -- "$download" "$starter"
-printf '%s\n' {shlex.quote(fertig)}
-NODVARD_SETUP"""
-    titel = "One-time setup (first use only)" if en else "Einmal einrichten (nur beim ersten Mal)"
-    hinweis = ("Run this block as root in the Proxmox node’s shell." if en else
-               "Führe diesen Block als root in der Shell des Proxmox-Knotens aus.")
-    return (f'<div class="scripts-starter-setup" id="starter-einrichten"><h3>{titel}</h3>\n'
-            f'<p>{hinweis}</p>{command(sid, "setup", "Proxmox shell" if en else "Proxmox-Shell", befehl, en)}</div>')
-
-
-def freigabe_fehlt(en):
-    return ("Starter not yet approved for this entry." if en else
-            "Starter für diesen Eintrag noch nicht freigegeben.")
-
-
-def starter_pruefen(e, en, fingerabdruck):
-    if en:
-        title = "Verify the starter yourself"
-        download = f'Download <code>start.sh</code> once from the matching <a href="{STARTER_RELEASES}">GitHub Release</a>.'
-        compare = (f'Open the <a href="{STARTER_README}">GitHub README</a> or the release notes directly on GitHub. '
-                   'Compare the full fingerprint with the value for your download. Only continue if it matches.')
-        label = "Fingerprint for this version of the starter"
-        start = (f'On the target host, place the verified file at <code>{STARTER_PATH}</code>, configure the minimum release '
-                 'number and set <code>NS_RELEASE_COMMIT</code> to the full commit ID from the GitHub release notes. Then run')
-    else:
-        title = "Starter selbst prüfen"
-        download = f'Lade <code>start.sh</code> einmal aus dem passenden <a href="{STARTER_RELEASES}">GitHub-Release</a> herunter.'
-        compare = (f'Öffne das <a href="{STARTER_README}">GitHub-README</a> oder die Release-Notizen direkt auf GitHub. '
-                   'Vergleiche den vollständigen Fingerabdruck mit dem Wert für deinen Download. Fahre nur fort, wenn er übereinstimmt.')
-        label = "Fingerabdruck für diesen Stand des Starters"
-        start = (f'Lege die geprüfte Datei auf dem Zielhost unter <code>{STARTER_PATH}</code> ab. Hinterlege die '
-                 'Mindest-Release-Nummer und setze <code>NS_RELEASE_COMMIT</code> auf die vollständige Commit-ID '
-                 'aus den GitHub-Release-Notizen. Führe dann den folgenden Befehl aus')
-    letzter_schritt = (f'            <li>{start} <code>bash {STARTER_PATH} {esc(e["id"])}</code>.</li>\n'
-                       if e.get("release_commit") else "")
-    return f"""<details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
-          <summary>{title}</summary>
-          <ol>
-            <li>{download}</li>
-            <li>{'Calculate the SHA-256 fingerprint with' if en else 'Berechne den SHA-256-Fingerabdruck mit'} <code>sha256sum start.sh</code>.</li>
-            <li>{compare}<br>{label}<br><code class="scripts-checksum">{fingerabdruck}</code></li>
-{letzter_schritt}          </ol>
-        </details>"""
-
-
-def starter_publikationen(fingerabdruck, release_commit, release_sha256):
-    readme = "README.md"
-    zeile = f"SHA-256 (`scripts/start.sh`): `{fingerabdruck}`"
-    markierung = r"(<!-- starter-sha256 -->\n).*?(\n<!-- /starter-sha256 -->)"
-    inhalt, anzahl = re.subn(markierung, lambda fund: fund[1] + zeile + fund[2], rd(readme), flags=re.S)
-    if anzahl != 1:
-        raise ValueError("Im README muss genau ein Abschnitt für den Starter-Fingerabdruck stehen.")
-    wr(readme, inhalt)
-    commit = f"\nRelease-Commit (`NS_RELEASE_COMMIT`): `{release_commit}`\n" if release_commit else ""
-    release_zeile = f"SHA-256 (`scripts/start.sh`): `{release_sha256}`"
-    wr("scripts/RELEASE-NOTES.md", f"""# Nodvard Scripts
-
-{release_zeile}
-{commit}
-- Die Detailseiten erklären, wie du `start.sh` vor dem Ausführen prüfst.
-- The detail pages explain how to check `start.sh` before running it.
-""")
-
-
 # Befehle und Anforderungen der Nodvard-Einträge, die nicht über scripts/ct/ laufen
 SONDER = {
     "deck-lxc": dict(
+        befehl=["curl -fsSL -o install-deck-lxc.sh {skript}", "less install-deck-lxc.sh", "bash install-deck-lxc.sh"], trockenlauf="DECK_DRY_RUN=1",
         anforderungen_de=["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens", "Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt"],
         anforderungen_en=["Proxmox VE, as root in the shell of the node", "Internet access of the node", "Architecture: that of the node, the Debian template is chosen to match"]),
     "deck-compose": dict(
+        befehl=["mkdir -p ~/nodvard-deck && cd ~/nodvard-deck", "curl -fsSL -o compose.yml {skript}", "less compose.yml", "docker compose up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64 (Raspberry Pi 4 or 5 with a 64-bit system)", "Port 8080 free"]),
     "dock-compose": dict(
+        befehl=["mkdir -p ~/nodvard-dock && cd ~/nodvard-dock", "curl -fsSL -o compose.yml {skript}", "less compose.yml", "docker compose up -d"],
         anforderungen_de=["Docker mit Docker Compose", "Architektur: x86-64 oder arm64", "Port 8080 frei"],
         anforderungen_en=["Docker with Docker Compose", "Architecture: x86-64 or arm64", "Port 8080 free"]),
 }
@@ -338,19 +163,19 @@ SONDER = {
 
 def git(*args):
     try:
-        result = subprocess.run(["git", *args], cwd=GIT_WURZEL or R, capture_output=True, timeout=10)
+        result = subprocess.run(["git", *args], cwd=R, capture_output=True, timeout=10)
     except (OSError, subprocess.TimeoutExpired):
         return b""
     return result.stdout if result.returncode == 0 else b""
 
 
-def skript_verlauf(pfad, commit):
-    history = git("log", "-n", "12", "--format=%H%x09%as%x09%s", commit, "--", pfad).decode("utf-8", errors="replace")
+def skript_verlauf(pfad):
+    history = git("log", "-n", "12", "--format=%H%x09%as%x09%s", "--", pfad).decode("utf-8", errors="replace")
     return [line.split("\t", 2) for line in history.splitlines() if line.count("\t") >= 2]
 
 
 def vervollstaendigen(e):
-    """Ergänzt Herkunft und Anforderungen je nach Art des Eintrags."""
+    """Ergänzt Befehl, Anforderungen und Trockenlauf je nach Art des Eintrags."""
     sid = e["id"]
     e.setdefault("typ", "docker" if sid.endswith("-compose") else "lxc")
     e.setdefault("herkunft", "nodvard")  # Community-Einträge setzen herkunft ausdrücklich
@@ -358,33 +183,19 @@ def vervollstaendigen(e):
     if not e["geaendert"]:
         raise ValueError(f"{sid}: Ein veröffentlichter Eintrag braucht ein Änderungsdatum.")
     sk = e.get("skript", "")
-    extern = EXTERN.get(sid)
-    if sk != f"/scripts/ct/{sid}.sh" and (not extern or not re.fullmatch(
-        rf"https://raw\.githubusercontent\.com/nodvard/{extern[0]}/[0-9a-f]{{40}}/{re.escape(extern[1])}", sk
-    )):
-        raise ValueError(f"{sid}: Ungültige Installationsquelle.")
-    if e["typ"] != ("docker" if extern and sid.endswith("-compose") else "lxc"):
-        raise ValueError(f"{sid}: Installationsart passt nicht zur Quelle.")
     if sk.startswith("/scripts/ct/"):
         e["ct"] = True
-        pfad = sk.lstrip("/")
-        commit = e["commit"]
-        if not COMMIT.fullmatch(commit):
-            raise ValueError(f"{sid}: Ungültiger Installations-Commit.")
-        e["verlauf"] = skript_verlauf(pfad, commit)
-        stand = commit if hashlib.sha256(git("show", f"{commit}:{pfad}")).hexdigest() == e["sha256"] else None
-        e["download_sha256"] = e["sha256"]
-        if nachweis := e.get("echttest_stand"):
-            commit, checksum = nachweis["commit"], nachweis["sha256"]
-            if (not COMMIT.fullmatch(commit) or not re.fullmatch(r"[a-f0-9]{64}", checksum)
-                    or hashlib.sha256(git("show", f"{commit}:{pfad}")).hexdigest() != checksum):
-                raise ValueError(f"{sid}: Echttest-Stand passt nicht zur Prüfsumme.")
-            e["test_stand"] = SCRIPT_REPO + commit
-            if not stand:
-                stand = commit
-                e["download_sha256"] = checksum
+        e["verlauf"] = skript_verlauf(sk.lstrip("/"))
+        kandidaten = [e["verlauf"][0][0]] if e["verlauf"] else []
+        kandidaten.append(e["commit"])
+        stand = next((k for k in dict.fromkeys(kandidaten)
+                      if re.fullmatch(r"[0-9a-f]{40}", k)
+                      and hashlib.sha256(git("show", f"{k}:{sk.lstrip('/')}")).hexdigest() == e["sha256"]), None)
         e["stand"] = SCRIPT_REPO + stand if stand else None
-        e["ansehen"] = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{stand}{sk}" if stand else ""
+        e["ansehen"] = (f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{stand}{sk}" if stand
+                        else BASE.rstrip("/") + sk + "?sha256=" + e["sha256"])
+        e["befehl"] = [f"curl -fsSL -o {sid}.sh {shlex.quote(e['ansehen'])}", f"less {sid}.sh", f"bash {sid}.sh"]
+        e["trockenlauf"] = "NS_DRY_RUN=1"
         e["anforderungen_de"] = ["Proxmox VE, als root in der Shell des Knotens", "Internetzugang des Knotens",
                                  "Aktiver Speicher für Debian-13-Vorlagen und für Container", "Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration"]
         e["anforderungen_en"] = ["Proxmox VE, as root in the shell of the node", "Internet access of the node",
@@ -397,10 +208,12 @@ def vervollstaendigen(e):
     else:
         so = SONDER[sid]
         e["ansehen"] = sk
-        e["download_sha256"] = e["sha256"]
         _, _, _, owner, repo, commit, _ = sk.split("/", 6)
         e["stand"] = f"https://github.com/{owner}/{repo}/commit/{commit}"
+        e["befehl"] = [z.replace("{skript}", sk) for z in so["befehl"]]
         e["anforderungen_de"], e["anforderungen_en"] = so["anforderungen_de"], so["anforderungen_en"]
+        if "trockenlauf" in so:
+            e["trockenlauf"] = so["trockenlauf"]
     return e
 
 
@@ -443,31 +256,27 @@ def vorgaben_text(e, en, include_disk=True):
 def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=None):
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
     s = rd(src)
-    s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
+    s = re.sub(r"<title>[^<]*</title>", f"<title>{esc(title)}</title>", s, count=1)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', s)
     s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*"', lambda m: m.group(1) + ("Preview image: " if en else "Vorschaubild: ") + esc(title) + '"', s)
-    s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: f'<link rel="canonical" href="{esc(url)}">', s)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s)
     s = s.replace('<meta property="og:site_name" content="Nodvard Deck">', '<meta property="og:site_name" content="Nodvard Scripts">')
-    s = re.sub(r'<meta property="og:url" content="[^"]*">', lambda _: f'<meta property="og:url" content="{esc(url)}">', s)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s)
     de_url, en_url = (alt_url, url) if en else (url, alt_url)
-    alternate = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{esc(page)}">'
+    alternate = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{page}">'
                           for lang, page in (("de", de_url), ("en", en_url), ("x-default", de_url)))
-    s = re.sub(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n)+', lambda _: alternate + "\n", s, count=1)
+    s = re.sub(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n)+', alternate + "\n", s, count=1)
     items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
-    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).translate(
-        str.maketrans({"<": r"\u003c", ">": r"\u003e", "&": r"\u0026"})
-    )
-    s = re.sub(r'<script type="application/ld\+json">.*?</script>',
-               lambda _: f'<script type="application/ld+json">{ld_json}</script>', s, count=1, flags=re.S)
-    if abschnitt in ("docs/", "kategorien.html"):
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>", s, count=1, flags=re.S)
+    if abschnitt == "kategorien.html":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     else:
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=design3"')
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=design3">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=design3">\n</head>', 1)
@@ -481,12 +290,10 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     s = re.sub(r'(href|src)="([^"]*)"', up, s)
     prefix = "/en/scripts/" if en else "/scripts/"
     feed_title = "New Nodvard Scripts" if en else "Neue Nodvard Scripts"
-    daten_version = hashlib.sha256((R / prefix.strip("/") / "index-data.js").read_bytes()).hexdigest()[:12]
-    skript_version = hashlib.sha256((R / "assets/scripts.js").read_bytes()).hexdigest()[:12]
     head = ('<script>document.documentElement.classList.add("scripts-js")</script>\n'
             f'<link rel="alternate" type="application/rss+xml" href="{prefix}neu.xml" title="{feed_title}">\n'
-            f'<script src="{prefix}index-data.js?v={daten_version}" defer></script>\n'
-            f'<script src="/assets/scripts.js?v={skript_version}" defer></script>\n')
+            f'<script src="{prefix}index-data.js?v=design3" defer></script>\n'
+            '<script src="/assets/scripts.js?v=design3" defer></script>\n')
     if abschnitt == "einreichen.html":
         head += '<script src="/assets/einreichen.js?v=design3" defer></script>\n'
     s = s.replace("</head>", head + "</head>", 1)
@@ -540,7 +347,7 @@ def image_ref(value):
 
 
 def faktliste(rows):
-    return '<dl class="script-facts">' + "".join(f"<div><dt>{esc(label)}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
+    return '<dl class="script-facts">' + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
 
 
 PAGE_SIZE = 24
@@ -549,7 +356,7 @@ PAGE_SIZE = 24
 def testnachweis(e, en):
     unavailable = "Not recorded" if en else "Nicht erfasst"
     tested = e.get("getestet")
-    stand = e.get("test_stand") or e["stand"] or ""
+    stand = e["stand"] or ""
     refs = [info["image"] + (":" + info["version"] if info.get("version") else "") for info in images(e)]
     if e.get("test_version"):
         refs.append(e["test_version"])
@@ -633,6 +440,18 @@ def index_eintrag(e, en):
     port_numbers = sorted({p if isinstance(p, int) else p["port"] for p in e.get("ports", [])})
     test = e.get("getestet")
     resource = vorgaben_text(e, en)
+    if e["typ"] == "docker":
+        prepare, download, review, start = e["befehl"]
+        dry = "docker compose config"
+    else:
+        download, review, start = e["befehl"]
+        prepare = ""
+        dry = f'{e["trockenlauf"]} {start}' if e.get("trockenlauf") else ""
+    commands = dict(prepare=prepare, download=download, review=review, dry=dry, start=start)
+    filename = shlex.split(review)[-1]
+    checksum = e["sha256"]
+    commands["checksum"] = checksum
+    commands["verify"] = pruefbefehl(checksum, filename)
     card_ports = (("Port " if len(port_numbers) == 1 else "Ports ") + ", ".join(map(str, port_numbers))
                   if port_numbers else "")
     card_resources = vorgaben_text(e, en, include_disk=False).replace(", ", " · ")
@@ -646,10 +465,10 @@ def index_eintrag(e, en):
     if messung:
         ram = messung["ram_mib_leerlauf"]
         bereit = dauer(messung["sek_bis_bereit"])
-        compact = f"~{esc(ram)} MiB RAM · ready in {bereit}" if en else f"~{esc(ram)} MiB RAM · bereit in {bereit}"
+        compact = f"~{ram} MiB RAM · ready in {bereit}" if en else f"~{ram} MiB RAM · bereit in {bereit}"
         if ram * 2 <= v.get("memory", 0):
-            ram_hint = (f"Measured at idle: {esc(ram)} MiB. You can allocate less RAM and leave room for load." if en else
-                        f"Gemessen im Leerlauf: {esc(ram)} MiB. Du kannst weniger RAM geben und Reserve für Last einplanen.")
+            ram_hint = (f"Measured at idle: {ram} MiB. You can allocate less RAM and leave room for load." if en else
+                        f"Gemessen im Leerlauf: {ram} MiB. Du kannst weniger RAM geben und Reserve für Last einplanen.")
     if e.get("ct"):
         v = e["vorgaben"]
         defaults = {
@@ -663,8 +482,8 @@ def index_eintrag(e, en):
                 kindLabel=TYPEN[e["typ"]][en], categoryLabel=KATEGORIEN[kat][en],
                 logo=logo_pfad(sid), initials=logo_kuerzel(sid), added=e.get("hinzugefuegt", e["geaendert"]),
                 target=target(e, en), ports=ports, resource=resource, updated=e["geaendert"],
-                ram=f'{esc(v["memory"])} MiB' if v.get("memory") else "",
-                disk=f'{esc(v["disk"])} GiB' if v.get("disk") else "",
+                ram=f'{v["memory"]} MiB' if v.get("memory") else "",
+                disk=f'{v["disk"]} GiB' if v.get("disk") else "",
                 measurement=compact, ramHint=ram_hint, cardSpecs=card_specs,
                 tested=test, testDate=datum(test, en) if test else "",
                 testStatus=datum(test, en) if test else ("Untested" if en else "Ungetestet"),
@@ -674,7 +493,8 @@ def index_eintrag(e, en):
                 configurable=bool(e.get("ct")), defaults=defaults,
                 fields=[lokales_feld(field, en)
                         for field in e.get("generator_felder", [])],
-                releaseCommit=e.get("release_commit"))
+                source=e["ansehen"],
+                commands=commands)
 
 
 def seiten_index(eintraege, en, pre, beliebt):
@@ -689,7 +509,7 @@ def seiten_index(eintraege, en, pre, beliebt):
 
 def symbol(kat=None):
     href = f'/assets/script-icons.svg#{kat}' if kat else ""
-    return f'<svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{esc(href)}"></use></svg>'
+    return f'<svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{href}"></use></svg>'
 
 
 def logo_pfad(sid):
@@ -709,9 +529,9 @@ def logo_kuerzel(sid):
 
 def app_logo(sid, size=40):
     path = logo_pfad(sid)
-    img = f'<img src="{esc(path)}" width="{esc(size)}" height="{esc(size)}" alt="">' if path else ""
+    img = f'<img src="{esc(path)}" width="{size}" height="{size}" alt="">' if path else ""
     return (f'<span class="script-app-logo" aria-hidden="true">'
-            f'<span class="script-logo-initials">{esc(logo_kuerzel(sid))}</span>{img}</span>')
+            f'<span class="script-logo-initials">{logo_kuerzel(sid)}</span>{img}</span>')
 
 
 def ui_symbol(key):
@@ -732,7 +552,7 @@ def karte(e, en, prefix="", heading="h3"):
     return f"""<li class="script-card"{brand}>
       {app_logo(sid)}
       <div class="script-card-copy">
-        <{heading}><a href="{esc(prefix + sid + '.html') if sid else ''}" data-entry="{esc(sid)}" data-card="name">{esc(data.get('name', ''))}</a></{heading}>
+        <{heading}><a href="{prefix + sid + '.html' if sid else ''}" data-entry="{sid}" data-card="name">{esc(data.get('name', ''))}</a></{heading}>
         <div class="script-card-meta"><span data-card="categoryLabel">{esc(data.get('categoryLabel', ''))}</span>
           <span class="script-badge" data-card="kindLabel">{esc(data.get('kindLabel', ''))}</span></div>
       </div>
@@ -749,7 +569,7 @@ def highlights(entries, heading, en):
     for e in entries:
         links.append(f'<li><a href="{esc(e["id"])}.html">{app_logo(e["id"], 28)}'
                      f'<span><strong>{esc(display_name(e, en))}</strong><small>{esc(install_type(e, en))}</small></span></a></li>')
-    return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{"".join(links)}</ul></section>'
+    return f'<section class="script-highlight"><h2>{heading}</h2><ul>{"".join(links)}</ul></section>'
 
 
 def kategorie_links(eintraege, en):
@@ -942,13 +762,23 @@ def brotkrumen(en, items):
             f'{links}<li aria-current="page">{esc(items[-1][0])}</li></ol></nav>')
 
 
+def pruefbefehl(checksum, filename):
+    return f"printf '%s\\n' '{checksum}  {filename}' | sha256sum --check --strict"
+
+
+def schnellstart(prepare, download, verify, start):
+    return " &&\n".join(part for part in (prepare, download, verify, start) if part)
+
+
 def install_views(quick, steps, en):
+    label = "Quick start" if en else "Schnellstart"
+    details = "Individual steps and preview" if en else "Einzelschritte und Vorschau"
     return f"""<fieldset class="scripts-install-views">
           <legend class="sr">{'Installation instructions' if en else 'Installationsanleitung'}</legend>
           <input class="sr" type="radio" name="install-view" id="install-quick" aria-controls="install-quick-panel" checked>
-          <label for="install-quick">{'Quick start' if en else 'Schnellstart'}</label>
+          <label for="install-quick">{label}</label>
           <input class="sr" type="radio" name="install-view" id="install-steps" aria-controls="install-steps-panel">
-          <label for="install-steps">{'Individual steps' if en else 'Einzelschritte'}</label>
+          <label for="install-steps">{details}</label>
           <div class="scripts-install-view" id="install-quick-panel">{quick}</div>
           <div class="scripts-install-view" id="install-steps-panel">{steps}</div>
         </fieldset>"""
@@ -958,23 +788,23 @@ def wartungsabschnitte(e, en):
     if not e.get("ct"):
         return ""
     sid = e["id"]
+    download, _, start = e["befehl"]
+    verify = pruefbefehl(e["sha256"], sid + ".sh")
     prompt = "CT ID" if en else "CT-ID"
     abschnitte = []
     for action, description in WARTUNG.items():
         titel = AKTIONEN[action][en]
-        aufruf = 'NS_CTID="$ctid"'
+        aufruf = f'NS_AKTION={action} NS_CTID="$ctid"'
         eingabe = f"read -r -p '{prompt} ' ctid"
         if action == "sichern":
             eingabe += " &&\n" + ("read -r -p 'Backup storage ' storage" if en else "read -r -p 'Sicherungsspeicher ' storage")
             aufruf += ' NS_BACKUP_STORAGE="$storage"'
-        start = starter_befehl(e, action)
-        befehl = f"{eingabe} &&\n{aufruf} {start}" if start else ""
-        start_html = command(sid, action, titel, befehl, en) if befehl else f"<p>{freigabe_fehlt(en)}</p>"
+        befehl = f"{eingabe} &&\n{download} &&\n{verify} &&\n{aufruf} {start}"
         abschnitte.append(f'''<section class="scripts-detail-panel" id="{action}" data-detail-action>
         <header class="scripts-install-head"><h2>{titel}</h2>
-          <a class="scripts-action" href="generator.html?skript={esc(sid)}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
+          <a class="scripts-action" href="generator.html?skript={sid}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
         <p>{description[en]}</p>
-        {start_html}
+        {command(sid, action, titel, befehl, en)}
       </section>''')
     return "\n      ".join(abschnitte)
 
@@ -984,11 +814,11 @@ def messung_html(e, en):
     if not messung:
         return ""
     ram, disk, bereit, reboot = (messung[k] for k in ("ram_mib_leerlauf", "platte_mib", "sek_bis_bereit", "sek_nach_neustart"))
-    rows = [("Idle RAM" if en else "RAM im Leerlauf", f"{esc(ram)} MiB"),
-            ("Disk used" if en else "Belegte Platte", f"{esc(disk)} MiB"),
+    rows = [("Idle RAM" if en else "RAM im Leerlauf", f"{ram} MiB"),
+            ("Disk used" if en else "Belegte Platte", f"{disk} MiB"),
             ("Time to ready" if en else "Zeit bis bereit", dauer(bereit)),
             ("After restart" if en else "Nach Neustart", dauer(reboot)),
-            ("Containers" if en else "Container", f'{esc(messung["lxc_anzahl"])} LXC · {esc(messung["container_anzahl"])} Docker')]
+            ("Containers" if en else "Container", f'{messung["lxc_anzahl"]} LXC · {messung["container_anzahl"]} Docker')]
     ram_hinweis = ("Idle RAM is memory in use excluding the file cache." if en else
                    "RAM im Leerlauf ist der belegte Arbeitsspeicher ohne Datei-Cache.")
     pve = esc(messung["test_proxmox"])
@@ -1026,7 +856,7 @@ def testverlauf_html(e, en):
     return f'<h3>{"Recent real tests" if en else "Letzte Echttests"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
 
 
-def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
+def detail(e, en, related, app_daten):
     sid = e["id"]
     name = display_name(e, en)
     L = "en" if en else "de"
@@ -1036,23 +866,34 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         where = "Run as root in the shell of the Proxmox node." if en else "Auf dem Proxmox-Knoten als root ausführen."
         changes = ("Creates an unprivileged Debian 13 container, installs Docker and starts the app in it."
                    if en else "Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.")
+        prepare = preparation = ""
+        download, read, start = e["befehl"]
+        filename = download.split()[3]
     else:
-        where = ("Run as root on the Docker host with Docker Compose."
-                 if en else "Auf dem Docker-Host mit Docker Compose als root ausführen.")
+        where = ("Run on the Docker host in a shell with access to Docker Compose."
+                 if en else "Auf dem Docker-Host in einer Shell mit Zugriff auf Docker Compose ausführen.")
         changes = ("Downloads a Compose file and starts the container with a persistent data volume."
                    if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
-    signed_start = starter_befehl(e)
-    signed = f'<p role="status">{freigabe_fehlt(en)}</p>'
-    setup = ""
-    if starter_release:
-        release_commit, minimum, release_sha256 = starter_release
-        setup = starter_einrichten(sid, en, release_commit, release_sha256, minimum)
-    if signed_start:
-        quick = command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en, primary=True)
-        dry = command(sid, "signed-dry", "Dry run" if en else "Trockenlauf", starter_befehl(e, trocken=True), en)
-        source = (f'<p><a href="#details">{"Source and checksums" if en else "Quelltext und Prüfsummen"}</a></p>'
-                  if e["ansehen"] else "")
-        signed = install_views(quick, source + dry, en)
+        prepare, download, read, start = e["befehl"]
+        filename = "compose.yml"
+        preparation = command(sid, "prepare", "Create and open the folder" if en else "Ordner anlegen und öffnen", prepare, en, docker=True)
+    verify_value = pruefbefehl(e["sha256"], filename)
+    review = command(sid, "review", "Read the downloaded file" if en else "Heruntergeladene Datei lesen", read, en, docker=not is_lxc)
+    verify = command(sid, "verify", "Verify SHA-256" if en else "SHA-256 prüfen", verify_value, en, docker=not is_lxc)
+    dry = ""
+    if e.get("trockenlauf"):
+        dry = command(sid, "dry", "Show planned changes" if en else "Geplante Änderungen anzeigen", e["trockenlauf"] + " " + start, en)
+    elif not is_lxc:
+        dry = command(sid, "preview", "Preview the Compose configuration" if en else "Compose-Konfiguration anzeigen", "docker compose config", en, docker=True)
+    quick = command(sid, "quick", "Quick start" if en else "Schnellstart",
+                    schnellstart(prepare, download, verify_value, start), en, primary=True, docker=not is_lxc)
+    steps = f"""<ol class="scripts-install-steps" role="list">
+          <li><h3>{'Download' if en else 'Herunterladen'}</h3>
+            {preparation}{command(sid, "download", "Download the file" if en else "Datei herunterladen", download, en, docker=not is_lxc)}</li>
+          <li><h3>{'Review and verify' if en else 'Datei lesen und prüfen'}</h3>{review}{verify}</li>
+          <li><h3>{'Preview' if en else 'Vorschau ausführen'}</h3>{dry}</li>
+          <li><h3>{'Start' if en else 'Starten'}</h3>{command(sid, "start", "Start installation" if en else "Installation starten", start, en, docker=not is_lxc)}</li>
+        </ol>"""
     stand = (e["stand"] or "").rsplit("/", 1)[-1]
     vt = vorgaben_text(e, en)
     ablauf = ""
@@ -1077,7 +918,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
       <li>Am Ende zeigt es Adresse, Port und den ersten Schritt. Mit <code>NS_DRY_RUN=1</code> zeigt es nur die geplanten Befehle.</li>
       <li>Geht etwas schief, fragt es im Terminal, ob der neue Container entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> entfernt es ihn, sonst bleibt er zur Fehlersuche erhalten.</li>
     </ul>
-""") % esc(sid)
+""") % sid
     kat = e["kategorie"]
     crumbs = brotkrumen(en, [("Nodvard Scripts", "./"), (KATEGORIEN[kat][en], f"kategorie/{kat}.html"), (name, "")])
     related_links = ""
@@ -1086,10 +927,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     crumbs = crumbs.replace('href="./"', 'href="./" data-catalog-back', 1)
     note = '<p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>' if en and not e.get("ct") else ""
     result = outcome(e, en)
-    file_label = "View source" if en else "Quelltext ansehen"
-    archiv = e["download_sha256"] != e["sha256"]
-    if archiv:
-        file_label += " (archive)" if en else " (Archiv)"
+    file_label = ("View script" if en else "Skript ansehen") if is_lxc else ("View Compose file" if en else "Compose-Datei ansehen")
     hinweise = e.get("hinweise_" + L)
     if isinstance(hinweise, str):
         hinweise = [hinweise]
@@ -1161,24 +999,19 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
 
     date_added = zeit(e["hinzugefuegt"], en)
     date_changed = zeit(e["geaendert"], en)
-    script_facts = [("Category" if en else "Kategorie", f'<a href="kategorie/{esc(kat)}.html">{esc(KATEGORIEN[kat][en])}</a>'),
+    script_facts = [("Category" if en else "Kategorie", f'<a href="kategorie/{kat}.html">{KATEGORIEN[kat][en]}</a>'),
                     ("Origin" if en else "Herkunft", esc(HERKUNFT[e["herkunft"]][en])),
                     ("Added" if en else "Hinzugefügt", date_added),
                     ("Last updated" if en else "Zuletzt geändert", date_changed),
-                    ("Current SHA-256" if en else "Aktueller SHA-256-Wert",
-                     f'<code class="scripts-checksum">{esc(e["sha256"])}</code>')]
-    if e["ansehen"]:
-        script_facts.insert(-1, ("File" if en else "Datei", external(e["ansehen"], file_label)))
+                    ("File" if en else "Datei", external(e["ansehen"], file_label)),
+                    ("Checksum" if en else "Prüfsumme", f'<code class="scripts-checksum">{esc(e["sha256"])}</code>')]
     if stand:
-        script_facts.insert(-1, ("Source commit" if en else "Quellstand", external(e["stand"], stand[:12])))
+        script_facts.insert(-1, ("Download commit" if en else "Download-Commit", external(e["stand"], stand[:12])))
     for info in images(e):
         ref = info["image"] + (":" + info["version"] if info.get("version") else "")
         script_facts.append(("Image", f'<code class="scripts-image-ref">{image_ref(ref)}</code>'))
     if e.get("test_version"):
         script_facts.append(("Tested product version" if en else "Getestete Produktversion", esc(e["test_version"])))
-    if archiv:
-        script_facts.append(("Archive SHA-256" if en else "SHA-256 des Archivs",
-                             f'<code class="scripts-checksum">{esc(e["download_sha256"])}</code>'))
     architecture = e.get("architektur") or ("x86-64 / ARM64" if e["typ"] == "docker" else
                                           ("Template for the node architecture" if en else "Vorlage passend zum Knoten"))
     install_requirements = [where.removesuffix(".")]
@@ -1192,19 +1025,19 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     testverlauf = testverlauf_html(e, en)
     notes = "".join(f'<li>{zeit(item["datum"], en)} <span>{esc(item[L])}</span></li>' for item in changes_list)
     commits = "".join(f'<li>{zeit(tag, en)} {esc(titel)} '
-                      f'<a href="{SCRIPT_REPO}{esc(commit)}"><code>{esc(commit[:12])}</code></a></li>'
+                      f'<a href="{SCRIPT_REPO}{commit}"><code>{commit[:12]}</code></a></li>'
                       for commit, tag, titel in e.get("verlauf", []))
     history_html = f'<ul class="scripts-changelog">{notes}</ul>' if notes else ""
     if commits:
         history_html += f'<h3>{"Script history" if en else "Skriptverlauf"}</h3><ol class="scripts-changelog">{commits}</ol>'
-    history_section = (f'<section class="scripts-detail-panel scripts-changes" id="changes"><h2>{aenderungstitel[en]}</h2>'
+    history_section = (f'<section class="scripts-detail-panel scripts-changes" id="changes"><h2>{changes_title}</h2>'
                        f'{history_html}</section>') if history_html else ""
     v = e.get("vorgaben") or {}
     defaults = [("Ports", esc(ports_text(e)) or "—"), ("System", esc(target(e, en))),
                 ("Architecture" if en else "Architektur", esc(architecture)),
-                ("CPU cores" if en else "CPU-Kerne", esc(v.get("cores", "—"))),
-                ("RAM", f'{esc(v["memory"])} MiB' if v.get("memory") else "—"),
-                ("Disk" if en else "Platte", f'{esc(v["disk"])} GiB' if v.get("disk") else "—")]
+                ("CPU cores" if en else "CPU-Kerne", esc(v.get("cores") or "—")),
+                ("RAM", f'{v["memory"]} MiB' if v.get("memory") else "—"),
+                ("Disk" if en else "Platte", f'{v["disk"]} GiB' if v.get("disk") else "—")]
 
     issue_title = f"[Scripts] {name}"
     issue_body = (f"Script: {sid}\nGuide: {BASE}{'en/' if en else ''}scripts/{sid}.html\n\n"
@@ -1253,9 +1086,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         <p>{changes}</p>
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
-        {starter_pruefen(e, en, starter_sha256)}
-        {setup}
-        {signed}
+        {install_views(quick, steps, en)}
       </section>
       {wartungsabschnitte(e, en)}
       {hinweise_html}
@@ -1275,15 +1106,17 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
 </main>"""
 
 
-def command(sid, key, heading, value, en, *, primary=False):
-    cid = esc(f"cmd-{sid}-{key}")
+def command(sid, key, heading, value, en, *, primary=False, docker=False):
+    cid = f"cmd-{sid}-{key}"
     copy, done = ("Copy", "Copied") if en else ("Kopieren", "Kopiert")
+    value = value.replace(" | sha256sum ", " \\\n  | sha256sum ")
+    value = re.sub(r"(?m)^(curl -fsSL -o \S+) ", lambda m: m[1] + " \\\n", value)
     assignment = r'(?:NS|DECK)_[A-Z0-9_]+=(?:"[^"\n]*"|[^ "\n]+)'
     value = re.sub(rf"(?m)^(?:{assignment} )+", lambda m: re.sub(
         rf"({assignment}) ", lambda part: part[1] + " \\\n  ", m[0]), value)
     return f"""<div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">{esc(heading)}</span><span class="sr" role="status"></span>
-        <span class="scripts-prompt" aria-hidden="true">{'root@docker:~#' if key != 'setup' and sid.endswith('-compose') else 'root@pve:~#'}</span>
+        <span class="scripts-prompt" aria-hidden="true">{'$' if docker else 'root@pve:~#'}</span>
         <button type="button"{' class="scripts-primary"' if primary else ''} aria-label="{copy} – {esc(heading)}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
       <pre tabindex="0"><code id="{cid}"{" data-live-command" if sid == "generator" else ""}>{esc(value)}</code></pre>
     </div>"""
@@ -1316,7 +1149,7 @@ def outcome(e, en):
     else:
         info = e.get("echttest") or {}
         if info:
-            port = esc(info["port"])
+            port = info["port"]
             proto = info.get("protokoll", "http")
             if info.get("ziel") == "loopback":
                 host = "127.0.0.1"
@@ -1379,11 +1212,24 @@ def generator(eintraege, en):
                  "Enter a host address. Network and broadcast addresses are reserved for prefixes below /31."),
     }
     messages = " ".join(f'data-{key}="{label[en]}"' for key, label in network_msg.items())
-    start = command("generator", "start", "Starter command" if en else "Starter-Befehl", "", en, primary=True)
-    dry = command("generator", "dry", "Dry run" if en else "Trockenlauf", "", en)
-    quick = f'<div data-step="start">{start}</div>'
-    steps = (f'<p><a data-generator-source href="./">{"Source and checksums" if en else "Quelltext und Prüfsummen"}</a></p>'
-             f'<div data-step="dry">{dry}</div>')
+    steps = []
+    step_labels = {
+        "download": ("1 Herunterladen", "1 Download"),
+        "verify": ("2 Datei lesen und prüfen", "2 Review and verify"),
+        "dry": ("3 Vorschau", "3 Preview"),
+        "start": ("4 Starten", "4 Start"),
+    }
+    for key, label in step_labels.items():
+        extra = ""
+        if key == "verify":
+            extra = (f'<p><a data-generator-source href="./">{"View source file" if en else "Quelldatei ansehen"}</a></p>'
+                     + command("generator", "review", "Read the downloaded file" if en else "Heruntergeladene Datei lesen", "", en))
+        dry_label = ' data-dry-label="' + ("4 Start (dry run)" if en else "4 Starten (Trockenlauf)") + '"' if key == "start" else ""
+        heading = ("Verify SHA-256" if en else "SHA-256 prüfen") if key == "verify" else label[en].split(" ", 1)[1]
+        steps.append(f'<li data-step="{key}"{dry_label}><h3>{label[en]}</h3>{extra}'
+                     f'{command("generator", key, heading, "", en)}</li>')
+    quick = command("generator", "quick", "Quick start" if en else "Schnellstart", "", en, primary=True)
+    steps_html = f'<ol class="script-command-list">{"".join(steps)}</ol>'
     optional = ("NS_CTID", "NS_STORAGE", "NS_TEMPLATE_STORAGE")
     aktionen = "".join(f'<button type="button" class="scripts-action" data-aktion="{key}" '
                        f'aria-pressed="{"true" if key == "install" else "false"}">{label[en]}</button>'
@@ -1443,7 +1289,7 @@ def generator(eintraege, en):
         <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
       </dl>
       <p data-standard hidden>{'This entry uses the standard commands from its guide.' if en else 'Dieser Eintrag verwendet die Standardbefehle aus der Anleitung.'}</p>
-      <a data-generator-detail href="./">{'Guide and advanced steps' if en else 'Anleitung und Einzelschritte'}</a>
+      <a data-generator-detail href="./">{'Guide and checksum' if en else 'Anleitung und Prüfsumme'}</a>
       {testband(en)}
       <div class="script-action-tabs" data-action-tabs role="group" aria-label="{'Script action' if en else 'Skriptaktion'}" hidden>{aktionen}</div>
     </section>
@@ -1454,11 +1300,9 @@ def generator(eintraege, en):
     <div class="script-output" id="generator-befehle" tabindex="-1">
       <h2>{'Installation commands' if en else 'Installationsbefehle'}</h2>
       <p data-proxmox><strong>{'Run on the Proxmox node as root.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</strong></p>
-      <p data-docker hidden><strong>{'Run as root on the Docker host.' if en else 'Auf dem Docker-Host als root ausführen.'}</strong></p>
+      <p data-docker hidden><strong>{'Run on the Docker host in a shell with Docker Compose access.' if en else 'Auf dem Docker-Host in einer Shell mit Docker-Compose-Zugriff ausführen.'}</strong></p>
       <p data-invalid-command role="status" hidden>{'Correct the highlighted fields to see the dry run and start commands.' if en else 'Korrigiere die markierten Felder, um Probelauf und Startbefehl zu sehen.'}</p>
-      <p data-release-unavailable role="status">{freigabe_fehlt(en)}</p>
-      <p data-release-ready hidden>{starter_hinweis(en)} <a data-generator-starter-check href="./">{"Verify the starter" if en else "Starter prüfen"}</a></p>
-      <div data-release-commands hidden>{install_views(quick, steps, en)}</div>
+      {install_views(quick, steps_html, en)}
       <p class="script-share"><a data-share href="./">{'Link to these settings' if en else 'Link zu diesen Einstellungen'}</a>
       <span>{'The address contains these settings. Share it only if the values can be public.' if en else 'Die Adresse enthält diese Einstellungen. Teile sie nur, wenn die Werte öffentlich sein dürfen.'}</span></p>
     </div>
@@ -1524,7 +1368,6 @@ def generator(eintraege, en):
     </form>
     </details>
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
-      <p data-maintenance-unavailable role="status">{freigabe_fehlt(en)}</p>
       <h2 data-action-title></h2>
       <p><strong>{'Run on the Proxmox node as root.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</strong></p>
       {wartungstexte}
@@ -1536,7 +1379,7 @@ def generator(eintraege, en):
           <input id="maintenance-storage" required pattern="[a-zA-Z0-9][a-zA-Z0-9_.\\-]*" aria-describedby="maintenance-storage-help">
           <small id="maintenance-storage-help">{'Proxmox storage ID with backup content enabled.' if en else 'ID eines Proxmox-Speichers mit aktivierten Sicherungen.'}</small></div>
       </div>
-      <div data-maintenance-command hidden>{command('generator', 'maintenance', 'Start command' if en else 'Startbefehl', '', en)}</div>
+      <div data-maintenance-command hidden>{command('generator', 'maintenance', 'Verified command' if en else 'Befehl mit Prüfsumme', '', en)}</div>
     </section>
   </div>
   <p class="script-generator-docs"><a href="{'docs/#dry-run' if en else 'docs/#trockenlauf'}">{'Variables and dry run in the docs' if en else 'Variablen und Trockenlauf in der Doku'}</a></p>
@@ -1545,68 +1388,28 @@ def generator(eintraege, en):
 
 
 
-def restrisiken(en):
-    if en:
-        return """    <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
-    <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running, so a changed command could already run any code as root the moment you paste it. Whoever controls the website can also point the download link and the comparison value to a different repository.</p>
-    <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge. Whoever controls the accepted repository state can change installers and their checksums together, and the test runs the installer as root on the Proxmox host before the test container exists.</p>
-    <p>The website, the README and the release notes with the starter fingerprint all live in the same GitHub repository. Checking the starter yourself protects you if only the website or the domain is taken over, not if the repository itself is. Keep a starter you have checked once, and compare new versions with the fingerprint we also post on X (@Nodvard) for every release.</p>"""
-    return """    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
-    <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
-    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>
-    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen alle im selben GitHub-Repository. Die eigene Prüfung des Starters schützt dich deshalb, wenn nur die Webseite oder die Domain übernommen wird, nicht aber, wenn das Repository selbst übernommen wird. Hebe einen einmal geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release zusätzlich auf X (@Nodvard) veröffentlichen.</p>"""
-
-
-def sicherheitsseite(en):
-    einrichtung = ("Open “One-time setup (first use only)” under Install on the detail page. Run the block as root in "
-                   "the Proxmox shell. It downloads the starter from the fixed GitHub release commit, checks its SHA-256 "
-                   f"fingerprint and installs it at <code>{STARTER_PATH}</code>. It creates "
-                   "<code>/etc/nodvard-scripts/minimum-release</code> or raises it to the signed release number." if en else
-                   "Öffne auf der Detailseite unter Installieren „Einmal einrichten (nur beim ersten Mal)“. Führe den Block "
-                   "als root in der Proxmox-Shell aus. Er lädt den Starter vom festen GitHub-Release-Commit, prüft seinen "
-                   f"SHA-256-Fingerabdruck und legt ihn unter <code>{STARTER_PATH}</code> ab. "
-                   "Er legt <code>/etc/nodvard-scripts/minimum-release</code> an oder hebt die Nummer auf den signierten Release-Stand an.")
-    return f"""<main id="{'content' if en else 'inhalt'}">
-<div class="wrap script-guide">
-  <header class="page-head"><h1>{'Security' if en else 'Sicherheit'}</h1></header>
-  <article class="prose docs">
-    <h2>{'One-time setup' if en else 'Einmal-Einrichtung'}</h2>
-    <p>{einrichtung}</p>
-{restrisiken(en)}
-    <p>{'Anyone who takes over the website could also change the “One-time setup” block. Before running the starter, follow “Verify the starter yourself” under Install on the detail page and compare the download with the release fingerprint on X (@Nodvard).' if en else 'Wer die Webseite übernimmt, könnte auch den Block „Einmal einrichten“ ändern. Prüfe den Starter vor dem Ausführen wie unter Installieren bei „Starter selbst prüfen“ beschrieben und vergleiche die Datei mit dem Release-Fingerabdruck auf X (@Nodvard).'}</p>
-  </article>
-</div>
-</main>"""
-
-
-def doku(en, example=None):
+def doku(en):
     sprache = "en" if en else "de"
-    inhalt = rd(f"tools/scripts_doku.{sprache}.inc").rstrip().replace("    <!-- restrisiken -->", restrisiken(en))
-    dry = maintenance = ""
-    if example and starter_befehl(example):
-        dry = command("docs", "dry", "Pi-hole dry run" if en else "Pi-hole im Trockenlauf",
-                      "NS_CTID=123 NS_HOSTNAME=pihole NS_CORES=1 NS_MEMORY=1024 NS_DISK=8 "
-                      "NS_BRIDGE=vmbr0 NS_STORAGE=local-lvm NS_TEMPLATE_STORAGE=local "
-                      + starter_befehl(example, trocken=True), en)
-        maintenance = "\n".join(
-            command("docs", action, AKTIONEN[action][en],
-                    "NS_CTID=123 " + ("NS_BACKUP_STORAGE=backup " if action == "sichern" else "")
-                    + starter_befehl(example, action), en)
-            for action in WARTUNG
-        )
-    inhalt = inhalt.replace("<!-- starter-trockenlauf -->", dry).replace("<!-- starter-wartung -->", maintenance)
+    body = rd(f"tools/scripts_doku.{sprache}.inc").rstrip()
+    labels = {**AKTIONEN, "dry": ("Trockenlauf", "Dry run")}
+
+    def terminal(match):
+        key, value = match.groups()
+        return command("docs", key, labels[key][en], html.unescape(value), en)
+
+    body = re.sub(r'<pre data-command="(\w+)"><code>(.*?)</code></pre>', terminal, body, flags=re.S)
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-guide">
-{inhalt}
+{body}
 </div>
 </main>"""
 
 
 def sitemap_eintrag(sm, url):
-    loc = f"<loc>{esc(url)}</loc>"
+    loc = f"<loc>{url}</loc>"
     if loc in sm:
         return sm
-    return sm.replace("</urlset>", f"  <url>\n    {loc}\n  </url>\n</urlset>")
+    return sm.replace("</urlset>", f"  <url>\n    {loc}\n    <lastmod>{date.today().isoformat()}</lastmod>\n  </url>\n</urlset>")
 
 
 def startseiten_aktualisieren(anzahl):
@@ -1631,33 +1434,12 @@ def main(refresh=False, app_data_file=None):
         logos_ok = apps_ok = True
     katalog = json.loads(rd("scripts/katalog.json"))
     skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
-    katalogschema(skripte)
-    eintraege = [e for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
+    eintraege = [vervollstaendigen(e) for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
     validiere(eintraege)
-    release_commit, manifest = freigaben(R, git)
-    starter_sha256 = hashlib.sha256((R / "scripts/start.sh").read_bytes()).hexdigest()
-    release_sha256, starter_release = starter_sha256, None
-    if release_commit:
-        release_starter = git("show", f"{release_commit}:scripts/start.sh")
-        if not release_starter:
-            raise ValueError("Der Starter fehlt im Release-Commit.")
-        release_sha256 = hashlib.sha256(release_starter).hexdigest()
-        starter_release = release_commit, manifest["release"], release_sha256
-    release_entries = manifest.get("entries", {})
-    starter_publikationen(starter_sha256, release_commit, release_sha256)
-    for eintrag in eintraege:
-        vervollstaendigen(eintrag)
-        release = release_entries.get(eintrag["id"], {})
-        if (eintrag.get("ct") and release.get("kind") == "lxc"
-                and release.get("sha256") == eintrag["sha256"]):
-            eintrag["release_commit"] = release_commit
-        elif not eintrag.get("ct") and release.get("kind") == "compose" and eintrag["typ"] == "docker":
-            eintrag["release_commit"] = release_commit
     beliebt = katalog.get("beliebte_einstiege", []) if isinstance(katalog, dict) else []
     cache = app_data_file or R / "scripts/app-daten.json"
     app_daten = read_json(cache, {"apps": {}})["apps"]
     kategorien = {kat: [e for e in eintraege if e["kategorie"] == kat] for kat in KATEGORIEN}
-    example = next((e for e in eintraege if e["id"] == "pihole"), None)
     sm = rd("sitemap.xml")
     for en in (False, True):
         pre = "en/" if en else ""
@@ -1668,9 +1450,9 @@ def main(refresh=False, app_data_file=None):
         desc = ("Install scripts for Nodvard Deck, Dock and homelab apps with a command to copy, requirements, ports and the date of the last real test."
                 if en else "Installationsskripte für Nodvard Deck, Dock und Homelab-Apps mit Befehl zum Kopieren, Anforderungen, Ports und Datum des letzten Echttests.")
         crumbs = [("Nodvard Deck", BASE + pre), ("Nodvard Scripts", url)]
-        seiten_index(eintraege, en, pre, beliebt)
         seite_rahmen(pre + "scripts/index.html", url, alt, title, desc, crumbs,
                      uebersicht(eintraege, en), en, abschnitt="")
+        seiten_index(eintraege, en, pre, beliebt)
         wr(pre + "scripts/neu.xml", rss(eintraege, en, BASE, display_name))
         for kat, entries in kategorien.items():
             ziel = f"kategorie/{kat}.html"
@@ -1693,7 +1475,7 @@ def main(refresh=False, app_data_file=None):
              ("Befehlsgenerator", "Command generator"),
              ("Bereite die Installationsbefehle für dein Homelab vor.",
               "Prepare installation commands for your homelab.")),
-            ("docs/", "docs/index.html", doku(en, example),
+            ("docs/", "docs/index.html", doku(en),
              ("Doku zu Nodvard Scripts", "Nodvard Scripts documentation"),
              ("Voraussetzungen, Variablen, Trockenlauf, Updates und Fehlersuche für die LXC-Installer.",
               "Requirements, variables, dry runs, updates and troubleshooting for the LXC installers.")),
@@ -1705,14 +1487,6 @@ def main(refresh=False, app_data_file=None):
             seite_rahmen(pre + "scripts/" + datei, url + ziel, alt + ziel, f"{titel[en]} | Nodvard Scripts",
                          beschreibung[en], crumbs + [(ABSCHNITTE[ziel][en], url + ziel)], inhalt, en, abschnitt=ziel)
             sm = sitemap_eintrag(sm, url + ziel)
-        ziel = "docs/sicherheit.html"
-        titel = "Security" if en else "Sicherheit"
-        beschreibung = ("What we cannot prevent when you copy commands and when we run nightly tests." if en else
-                        "Was wir beim Kopieren der Befehle und beim nächtlichen Echttest nicht verhindern können.")
-        seite_rahmen(pre + "scripts/" + ziel, url + ziel, alt + ziel, f"{titel} | Nodvard Scripts",
-                     beschreibung, crumbs + [(ABSCHNITTE["docs/"][en], url + "docs/"), (titel, url + ziel)],
-                     sicherheitsseite(en), en, abschnitt="docs/")
-        sm = sitemap_eintrag(sm, url + ziel)
         ids = {e["id"] for e in eintraege}
         for datei in sorted((R / pre / "scripts").glob("*.html")):
             if datei.name != "index.html" and datei.name not in ABSCHNITTE and datei.stem not in ids:
@@ -1731,7 +1505,7 @@ def main(refresh=False, app_data_file=None):
                              key=lambda other: display_name(other, en).casefold())[:4]
             seite_rahmen(f"{pre}scripts/{e['id']}.html", durl, dalt, dtitle, ddesc,
                          crumbs + [(KATEGORIEN[kat][en], f"{url}kategorie/{kat}.html"), (name, durl)],
-                         detail(e, en, related, app_daten, release_sha256, starter_release), en, abschnitt="")
+                         detail(e, en, related, app_daten), en, abschnitt="")
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
     wr("sitemap.xml", sm)
@@ -1746,8 +1520,6 @@ if __name__ == "__main__":
     parser.add_argument("root", nargs="?", type=pathlib.Path, default=R)
     parser.add_argument("--aktualisieren", action="store_true", help="App-Daten und Logos aus dem Netz aktualisieren")
     parser.add_argument("--app-daten", type=pathlib.Path, help="Alternativer lokaler App-Datenstand für Tests")
-    parser.add_argument("--git-basis", type=pathlib.Path, help="Git-Historie aus einem geschützten Checkout")
     args = parser.parse_args()
     R = args.root.resolve()
-    GIT_WURZEL = args.git_basis.resolve() if args.git_basis else None
     raise SystemExit(0 if main(args.aktualisieren, args.app_daten) else 1)
