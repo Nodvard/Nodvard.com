@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=1ac27eb2a38d" defer></script>
+<script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
 <script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
@@ -131,7 +131,7 @@ config=/etc/nodvard-scripts
 state=/var/lib/nodvard-scripts
 lock=&quot;$state/lock&quot;
 policy=&quot;$config/minimum-release&quot;
-minimum=2
+minimum=3
 
 fail() { printf &#x27;%s\n&#x27; &#x27;Unsafe directory, release lock or minimum release file.&#x27; &gt;&amp;2; exit 1; }
 pruefe_rechte() {
@@ -165,7 +165,7 @@ trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; 
 trap &#x27;exit 1&#x27; HUP INT TERM
 download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
 curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
-  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/c3632830c67a52f107de4e72f08f97efbd124c4a/scripts/start.sh&#x27;
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/8cca86f9452c41574a7b82ccb9e626a7a6b6984b/scripts/start.sh&#x27;
 printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
   | sha256sum --check --strict &gt;/dev/null
 
@@ -207,7 +207,7 @@ NODVARD_SETUP</code></pre>
       <div class="cmd-head"><span class="scripts-command-label">Start installation</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="scripts-primary" aria-label="Copy – Start installation" data-done="Copied" hidden data-copy="cmd-audiobookshelf-signed">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-audiobookshelf-signed">NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+      <pre tabindex="0"><code id="cmd-audiobookshelf-signed">NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf</code></pre>
     </div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a href="#details">Source and checksums</a></p><div class="cmd scripts-terminal">
@@ -215,7 +215,7 @@ NODVARD_SETUP</code></pre>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-audiobookshelf-signed-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-audiobookshelf-signed-dry">NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf</code></pre>
     </div></div>
         </fieldset>
@@ -230,7 +230,7 @@ NODVARD_SETUP</code></pre>
         <button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-audiobookshelf-update">Copy</button></div>
       <pre tabindex="0"><code id="cmd-audiobookshelf-update">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf update</code></pre>
     </div>
       </section>
@@ -246,7 +246,7 @@ NS_CTID=&quot;$ctid&quot; \
 read -r -p &#x27;Backup storage &#x27; storage &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_BACKUP_STORAGE=&quot;$storage&quot; \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf sichern</code></pre>
     </div>
       </section>
@@ -260,7 +260,7 @@ NS_CTID=&quot;$ctid&quot; \
         <button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-audiobookshelf-entfernen">Copy</button></div>
       <pre tabindex="0"><code id="cmd-audiobookshelf-entfernen">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf entfernen</code></pre>
     </div>
       </section>

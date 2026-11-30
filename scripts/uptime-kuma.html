@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=5683fff7ec0a" defer></script>
+<script src="/scripts/index-data.js?v=b302fd8b52b4" defer></script>
 <script src="/assets/scripts.js?v=f8fe6742c4f5" defer></script>
 </head>
 <body class="scripts-app">
@@ -131,7 +131,7 @@ config=/etc/nodvard-scripts
 state=/var/lib/nodvard-scripts
 lock=&quot;$state/lock&quot;
 policy=&quot;$config/minimum-release&quot;
-minimum=2
+minimum=3
 
 fail() { printf &#x27;%s\n&#x27; &#x27;Unsicheres Verzeichnis, ungültige Release-Sperre oder ungültige Mindestnummer.&#x27; &gt;&amp;2; exit 1; }
 pruefe_rechte() {
@@ -165,7 +165,7 @@ trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; 
 trap &#x27;exit 1&#x27; HUP INT TERM
 download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
 curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
-  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/c3632830c67a52f107de4e72f08f97efbd124c4a/scripts/start.sh&#x27;
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/8cca86f9452c41574a7b82ccb9e626a7a6b6984b/scripts/start.sh&#x27;
 printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
   | sha256sum --check --strict &gt;/dev/null
 
@@ -207,7 +207,7 @@ NODVARD_SETUP</code></pre>
       <div class="cmd-head"><span class="scripts-command-label">Installation starten</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="scripts-primary" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-signed">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-uptime-kuma-signed">NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+      <pre tabindex="0"><code id="cmd-uptime-kuma-signed">NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh uptime-kuma</code></pre>
     </div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a href="#details">Quelltext und Prüfsummen</a></p><div class="cmd scripts-terminal">
@@ -215,7 +215,7 @@ NODVARD_SETUP</code></pre>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Kopieren – Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-signed-dry">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-uptime-kuma-signed-dry">NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh uptime-kuma</code></pre>
     </div></div>
         </fieldset>
@@ -230,7 +230,7 @@ NODVARD_SETUP</code></pre>
         <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-update">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-uptime-kuma-update">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh uptime-kuma update</code></pre>
     </div>
       </section>
@@ -246,7 +246,7 @@ NS_CTID=&quot;$ctid&quot; \
 read -r -p &#x27;Sicherungsspeicher &#x27; storage &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_BACKUP_STORAGE=&quot;$storage&quot; \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh uptime-kuma sichern</code></pre>
     </div>
       </section>
@@ -260,7 +260,7 @@ NS_CTID=&quot;$ctid&quot; \
         <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-uptime-kuma-entfernen">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-uptime-kuma-entfernen">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=c3632830c67a52f107de4e72f08f97efbd124c4a \
+  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
   bash /usr/local/lib/nodvard-scripts/start.sh uptime-kuma entfernen</code></pre>
     </div>
       </section>
