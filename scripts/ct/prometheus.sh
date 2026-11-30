@@ -38,6 +38,8 @@ scrape_configs:
     static_configs:
       - targets: ["127.0.0.1:9090"]
 YAML
+# Prometheus läuft im Container nicht als root und muss die Konfiguration lesen können
+chmod 0644 prometheus.yml
 SETUP
 )
 
