@@ -49,12 +49,12 @@
 @media (prefers-reduced-motion:reduce){.pk-knopf,.pk-knopf:hover{transform:none}}
 .pk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.9fr);gap:36px;padding:36px!important}
 .pk .pk-lab{margin-bottom:16px!important}.pk img{margin-bottom:20px}
-.pk-fakten{border-left:1px solid rgba(255,255,255,.1);padding-left:32px;align-self:center}
-.pk-fakten h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin:0 0 14px}
+.pk-fakten{border-left:1px solid rgba(255,255,255,.1);padding-left:32px;align-self:stretch}
+.pk-fakten h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#b6c2d4;margin:0 0 14px}
 .pk-fakten dl{margin:0;display:grid;gap:14px}.pk-fakten dt{font-weight:600;color:#fff;font-size:.95rem}.pk-fakten dd{margin:2px 0 0;color:#cbd5e1;font-size:.92rem}
 .pw{margin:72px 0 24px;padding:28px 32px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
-.pw h2{margin-top:0}.pw .pk-aktionen{margin-top:18px}
-.pd{margin:40px 0 64px;color:#94a3b8;font-size:.92rem}.pd strong{color:#e2e8f0}
+.pw h2{margin-top:0;word-spacing:.12em}.pw .pk-aktionen{margin-top:18px}
+.pd{margin:40px 0 64px;color:#b6c2d4;font-size:.92rem}.pd strong{color:#e2e8f0}
 @media (max-width:900px){.pk{grid-template-columns:1fr;gap:24px;padding:24px!important}.pk-fakten{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}}
 @media (max-width:480px){.pk-aktionen{flex-direction:column}.pk-knopf{justify-content:center;min-height:44px}.pw{padding:22px 20px}}
 </style>
@@ -77,7 +77,7 @@
 <div class="wrap">
   <header class="page-head">
     <h1>Partners</h1>
-    <p class="lead">Providers and projects we work with. No money changes hands, we recommend each other.</p>
+    <p class="lead">Providers and projects we work with. No money changes hands. We recommend each other.</p>
   </header>
 
   <div class="partner-inhalt">
@@ -86,16 +86,16 @@
         <p class="pk-lab" style="margin:0;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8">&#10003; Official partner</p>
         <img src="../assets/partner/vaultscope.png" alt="VaultScope" width="1562" height="245" style="display:block;height:2.6rem;width:auto">
         <p class="pk-satz" style="font-size:1.05rem;font-weight:600;margin:0 0 .75rem">Infrastructure from Germany, with full control over your own data.</p>
-        <p>VaultScope shares what Nodvard stands for: infrastructure that belongs to you and that you control yourself. If you would rather not run Nodvard Deck at home, VaultScope has servers that run Deck.</p>
-        <div class="pk-aktionen"><a class="pk-knopf pk-haupt" href="https://vaultscope.de/" target="_blank" rel="noopener"><span>vaultscope.de</span><span class="pk-pfeil" aria-hidden="true">&#8599;</span></a><a class="pk-knopf pk-neben" href="https://discord.gg/kN8CP75rjp" target="_blank" rel="noopener"><span>VaultScope Discord</span></a></div>
+        <p>VaultScope shares what Nodvard stands for: infrastructure you own and control yourself. If you would rather not run Nodvard Deck at home, VaultScope has servers that run Deck.</p>
+        <div class="pk-aktionen"><a class="pk-knopf pk-haupt" href="https://vaultscope.de/" target="_blank" rel="noopener"><span>vaultscope.de</span><span class="pk-pfeil" aria-hidden="true">&#8599;</span></a><a class="pk-knopf pk-neben" href="https://discord.gg/kN8CP75rjp" target="_blank" rel="noopener"><span>VaultScope Discord</span><span class="pk-pfeil" aria-hidden="true">&#8599;</span></a></div>
       </div>
-      <aside class="pk-fakten" aria-label="At a glance"><h3>At a glance</h3><dl><div><dt>Location</dt><dd>Developed in Germany, servers in European data centres</dd></div><div><dt>Services</dt><dd>Cloud servers, dedicated root servers and storage for backups</dd></div><div><dt>Network</dt><dd>Unmetered bandwidth</dd></div></dl></aside>
+      <aside class="pk-fakten" aria-label="At a glance"><h3>At a glance</h3><dl><div><dt>Location</dt><dd>Developed in Germany, servers in European data centers</dd></div><div><dt>Services</dt><dd>Cloud servers, dedicated root servers and storage for backups</dd></div><div><dt>Network</dt><dd>Unmetered bandwidth</dd></div></dl></aside>
     </div>
 
     <section class="pw">
       <h2 id="partner-werden">Become a partner</h2>
       <p>Do you run a project or service that fits Nodvard? Get in touch.</p>
-      <div class="pk-aktionen"><a class="pk-knopf pk-neben" href="https://discord.gg/gTTs7qMabt">Write on Discord</a><!--email_off--><a class="pk-knopf pk-neben" href="mailto:kontakt@nodvard.com">Send an email</a><!--/email_off--></div>
+      <div class="pk-aktionen"><a class="pk-knopf pk-neben" href="https://discord.gg/gTTs7qMabt">Message us on Discord</a><!--email_off--><a class="pk-knopf pk-neben" href="mailto:kontakt@nodvard.com">Send an email</a><!--/email_off--></div>
     </section>
     <p class="pd">Thanks to <strong>yosuke.ae</strong> for the Discord community and the bot.</p>
   </div>
@@ -104,7 +104,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="docs/">Guides</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Guides</p><ul><li><a href="docs/">Guides</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>All guides</summary><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 </body>
