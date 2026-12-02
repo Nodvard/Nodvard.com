@@ -985,3 +985,16 @@ html { scroll-padding-top: 112px; }
 }
 .pw-aktion .pk-aktionen { margin-bottom: 10px; }
 .pw-aktion .pw-mail { margin: 0; }
+
+/* Startseite am Handy: Tab-Leiste ohne Scrollbalken mit weichem Rand, Installationsknöpfe vollbreit */
+@media (max-width: 700px) {
+  .ansicht-tabs:not([hidden]) { scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 24px; }
+  .ansicht-tabs:not([hidden])::-webkit-scrollbar { display: none; }
+  .section .btns { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .section .btns .btn { width: 100%; justify-content: center; text-align: center; }
+  .guide-groups a, .facts + p a, .more a { display: inline-block; min-height: 44px; padding-block: 10px; }
+}
+.scripts-entry .btn > span::after { content: " \2192"; }
+.section p, .lead { text-wrap: pretty; }
+
+.facts { max-width: 52rem; }
