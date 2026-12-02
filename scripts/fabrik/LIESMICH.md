@@ -1,6 +1,6 @@
 # Nodvard-Scripts-Fabrik
 
-Der PC-Selbstlauf ist aus. Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung.
+Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung.
 
 1. Maintainer prüfen die Einreichung und mergen sie nach bestandenem Pflichtcheck. Die Prüfung im Pull Request erfolgt mit den Werkzeugen des Basisstands.
 2. Für vorhandene Skripte erzeugt die Versionsprüfung Vorschläge für neue Image-Versionen. Maintainer prüfen die Versionsupdates und übernehmen die ausgewählten Kandidaten.

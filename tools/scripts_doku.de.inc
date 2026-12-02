@@ -21,7 +21,7 @@
   <article class="prose docs">
 
     <!-- restrisiken -->
-    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der PC-Selbstlauf ist aus. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
+    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
     <p><a href="sicherheit.html">Sicherheitsseite von Nodvard Scripts</a></p>
 
     <h2 id="voraussetzungen">Voraussetzungen</h2>

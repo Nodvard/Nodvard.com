@@ -48,7 +48,7 @@ Der Runner räumt den von ihm angelegten CT nach jedem Test auf. Bei einer beleg
 
 ## Nachttest von CT 121
 
-Der PC-Selbstlauf ist aus. Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung. Einreichungen werden geprüft und gemergt, bevor sie nachts auf dem Testhost laufen. Die wöchentliche Versionsprüfung liefert Vorschläge für vorhandene Skripte. Nach Prüfung kommen die Versionsupdates zusammen mit den gemergten Einreichungen in das freigegebene Inventar auf `web/fabrik`. [Ablauf der Fabrik](../fabrik/LIESMICH.md)
+Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung. Einreichungen werden geprüft und gemergt, bevor sie nachts auf dem Testhost laufen. Die wöchentliche Versionsprüfung liefert Vorschläge für vorhandene Skripte. Nach Prüfung kommen die Versionsupdates zusammen mit den gemergten Einreichungen in das freigegebene Inventar auf `web/fabrik`. [Ablauf der Fabrik](../fabrik/LIESMICH.md)
 
 CT 121 startet den nächtlichen Echttest per SSH und holt die Ergebnisdatei zurück. Die Remote-Tracking-Refs müssen auf Power und CT 121 vorher aktualisiert sein. Das folgende Beispiel übergibt die vollständige ID des zuvor geprüften Inventars. `/srv/Nodvard.com` ist der Checkout und `power` der SSH-Host.
 
