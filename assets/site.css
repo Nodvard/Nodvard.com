@@ -967,3 +967,13 @@ html { scroll-padding-top: 112px; }
   .mobile-scripts { padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--text); text-decoration: none; }
 }
 .foot ul a { padding-inline: 10px; margin-inline: -10px; }
+
+/* Aufklapp-Zeilen in Kopf und Fußzeile: ein einheitlicher Pfeil nach dem Text, das Menü mit drei Strichen */
+.nav-scripts summary, .foot-guides summary, .mobile-menu summary { list-style: none; }
+.nav-scripts summary::-webkit-details-marker, .foot-guides summary::-webkit-details-marker, .mobile-menu summary::-webkit-details-marker { display: none; }
+.nav-scripts summary::after, .foot-guides summary::after { content: ""; display: inline-block; width: 0.4em; height: 0.4em; margin-left: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.18em) rotate(45deg); transition: transform 0.15s; }
+.nav-scripts details[open] > summary::after, .foot-guides details[open] > summary::after, details[open].nav-scripts > summary::after { transform: translateY(0.05em) rotate(225deg); }
+@media (max-width: 700px) {
+  .mobile-menu summary { display: flex; align-items: center; gap: 10px; }
+  .mobile-menu summary::before { content: ""; width: 18px; height: 2px; background: currentColor; box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor; flex: none; }
+}
