@@ -977,3 +977,11 @@ html { scroll-padding-top: 112px; }
   .mobile-menu summary { display: flex; align-items: center; gap: 10px; }
   .mobile-menu summary::before { content: ""; width: 18px; height: 2px; background: currentColor; box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor; flex: none; }
 }
+
+.foot-guides summary { display: block; min-height: 44px; margin-block: 0; padding-block: 10px; }
+.foot ul a { display: inline-block; min-height: 44px; padding-block: 10px; }
+@media (max-width: 700px) {
+  .mobile-scripts { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; }
+}
+.pw-aktion .pk-aktionen { margin-bottom: 10px; }
+.pw-aktion .pw-mail { margin: 0; }
