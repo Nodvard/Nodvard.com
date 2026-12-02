@@ -998,3 +998,7 @@ html { scroll-padding-top: 112px; }
 .section p, .lead { text-wrap: pretty; }
 
 .facts { max-width: 52rem; }
+
+.bildhinweis { display: block; margin: 6px 2px 0; text-align: right; font-size: 0.8125rem; line-height: 1.3; color: var(--soft); }
+.bild-mit-hinweis { min-width: 0; }
+.bild-mit-hinweis > picture, .bild-mit-hinweis > img { display: block; }

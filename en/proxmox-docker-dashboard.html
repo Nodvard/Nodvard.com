@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=seite10">
+<link rel="stylesheet" href="../assets/site.css?v=seite12">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Proxmox and Docker","item":"https://nodvard.com/en/proxmox-docker-dashboard.html"}]}</script>
 </head>
 <body>
@@ -55,12 +55,12 @@
   </header>
 
   <figure class="wide">
-    <picture><source media="(max-width: 600px)" srcset="../assets/img/0150-uebersicht-handy.jpg" width="780" height="980"><img src="../assets/img/0150-uebersicht.jpg" width="1440" height="690" fetchpriority="high" alt="Nodvard Deck 0.15.0 with sample data: servers, running services, backups and unread notifications."></picture>
+    <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-uebersicht-handy.jpg" width="780" height="980"><img src="../assets/img/0150-uebersicht.jpg" width="1440" height="690" fetchpriority="high" alt="Nodvard Deck 0.15.0 with sample data: servers, running services, backups and unread notifications."></picture><span class="bildhinweis">Interface currently in German</span></div>
     <figcaption>Nodes, VMs and LXC in one list. Sample data.</figcaption>
   </figure>
 
   <div class="show">
-    <figure><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-server-handy.jpg" width="780" height="1160"><img src="../assets/img/0150-server.jpg" width="1440" height="610" loading="lazy" decoding="async" alt="Sample NAS details with its server address, SSH access and tools."></picture></figure>
+    <figure><div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-server-handy.jpg" width="780" height="1160"><img src="../assets/img/0150-server.jpg" width="1440" height="610" loading="lazy" decoding="async" alt="Sample NAS details with its server address, SSH access and tools."></picture><span class="bildhinweis">Interface currently in German</span></div></figure>
     <div class="show-text">
       <h2 id="proxmox">Proxmox</h2>
       <p>You start and stop nodes, VMs and LXC in Deck, and the console runs in your browser. Snapshots, hardware, storage and updates are shown for each guest, plus disk health, ZFS and temperature of the nodes. You connect Proxmox directly in the interface. For Docker in guests, terminal, system updates and antivirus, SSH is added for each server.</p>
@@ -68,7 +68,7 @@
     </div>
   </div>
   <div class="show show-flip">
-    <figure><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0150-docker.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Docker with sample data: container status, image updates and tabs for stacks, registries and events."></picture></figure>
+    <figure><div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0150-docker.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Docker with sample data: container status, image updates and tabs for stacks, registries and events."></picture><span class="bildhinweis">Interface currently in German</span></div></figure>
     <div class="show-text">
       <h2 id="docker-guests">Docker in your guests</h2>
       <p>If Docker runs in a VM or an LXC, Deck connects over SSH and shows you that guest’s containers and Compose stacks. Deck needs SSH access on the guest. You don’t need to install an agent inside the guest. If an update goes wrong, you go back to the old version. You edit stacks as text or in a form.</p>
@@ -76,7 +76,7 @@
     </div>
   </div>
   <div class="show">
-    <figure><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-backups-handy.jpg" width="780" height="1360"><img src="../assets/img/0150-backups.jpg" width="1440" height="600" loading="lazy" decoding="async" alt="Proxmox backups with sample data: scheduled jobs for the sample web server, status and history."></picture></figure>
+    <figure><div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-backups-handy.jpg" width="780" height="1360"><img src="../assets/img/0150-backups.jpg" width="1440" height="600" loading="lazy" decoding="async" alt="Proxmox backups with sample data: scheduled jobs for the sample web server, status and history."></picture><span class="bildhinweis">Interface currently in German</span></div></figure>
     <div class="show-text">
       <h2 id="backups">Keep an eye on Proxmox backups</h2>
       <p>Deck shows all backup jobs with their last run and existing backups. If a guest has no job or a run has failed, it says so at the top. Restoring works as a copy, and the original stays as it is.</p>
