@@ -123,15 +123,25 @@ class CatalogDataTests(unittest.TestCase):
     def test_ohne_freigabe_nur_gepinnte_rohdatei_als_quelltext(self):
         for sid in ("jellyfin", "deck-lxc", "deck-compose", "dock-compose"):
             entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == sid)))
-            page = detail(entry, False, [], {}, STARTER_SHA256)
-            self.assertIn("noch nicht freigegeben", page)
-            self.assertIn("Quelltext ansehen", page)
-            self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
-            self.assertNotIn(f"bash {STARTER_PATH}", page)
-            self.assertNotIn(" up -d", page)
-            self.assertNotIn("mktemp -d", page)
-            self.assertNotIn("sha256sum --check --strict", page)
-            self.assertNotIn("docker compose --env-file", page)
+            for en in (False, True):
+                with self.subTest(sid=sid, en=en):
+                    page = detail(entry, en, [], {}, STARTER_SHA256)
+                    if sid == "jellyfin":
+                        self.assertIn("not yet approved" if en else "noch nicht freigegeben", page)
+                    else:
+                        target = {
+                            "deck-lxc": "docs/",
+                            "deck-compose": "get-started.html#befehl" if en else "loslegen.html#befehl",
+                            "dock-compose": "dock.html#install" if en else "dock.html#installieren",
+                        }[sid]
+                        self.assertIn(f'href="{BASE}{"en/" if en else ""}{target}"', page)
+                    self.assertIn("View source" if en else "Quelltext ansehen", page)
+                    self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
+                    self.assertNotIn(f"bash {STARTER_PATH}", page)
+                    self.assertNotIn(" up -d", page)
+                    self.assertNotIn("mktemp -d", page)
+                    self.assertNotIn("sha256sum --check --strict", page)
+                    self.assertNotIn("docker compose --env-file", page)
 
     def test_starter_fingerabdruck_und_restrisiken(self):
         for name in ("README.md", "scripts/RELEASE-NOTES.md"):

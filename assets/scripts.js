@@ -1129,7 +1129,23 @@ function initGenerator(data) {
       prompt.textContent = entry.kind === "docker" ? "$" : "root@pve:~#";
     }
     const hasRelease = Boolean(starterCommand(entry));
-    layout.querySelector("[data-release-unavailable]").hidden = hasRelease;
+    const unavailable = layout.querySelector("[data-release-unavailable]");
+    if (!unavailable.dataset.defaultText) unavailable.dataset.defaultText = unavailable.textContent;
+    unavailable.textContent = unavailable.dataset.defaultText;
+    const english = document.documentElement.lang === "en";
+    const published = {
+      "deck-lxc": "docs/",
+      "deck-compose": english ? "get-started.html#befehl" : "loslegen.html#befehl",
+      "dock-compose": english ? "dock.html#install" : "dock.html#installieren",
+    }[entry.id];
+    if (published) {
+      const link = document.createElement("a");
+      link.href = (english ? "/en/" : "/") + published;
+      link.textContent = english ? "Open installation instructions" : "Zur Installationsanleitung";
+      unavailable.textContent = english ? "Follow the published installation instructions. " : "Nutze die veröffentlichte Installationsanleitung. ";
+      unavailable.append(link);
+    }
+    unavailable.hidden = hasRelease;
     layout.querySelector("[data-release-ready]").hidden = !hasRelease;
     layout.querySelector("[data-release-commands]").hidden = !hasRelease;
     layout.querySelector("[data-maintenance-unavailable]").hidden = hasRelease;

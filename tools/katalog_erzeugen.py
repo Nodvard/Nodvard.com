@@ -1026,6 +1026,21 @@ def testverlauf_html(e, en):
     return f'<h3>{"Recent real tests" if en else "Letzte Echttests"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
 
 
+def veroeffentlichte_installation(sid, en):
+    ziele = {
+        "deck-lxc": ("docs/", "docs/"),
+        "deck-compose": ("loslegen.html#befehl", "get-started.html#befehl"),
+        "dock-compose": ("dock.html#installieren", "dock.html#install"),
+    }
+    if sid not in ziele:
+        return ""
+    ziel = BASE + ("en/" if en else "") + ziele[sid][en]
+    text = ("Follow the published installation instructions." if en else
+            "Nutze die veröffentlichte Installationsanleitung.")
+    label = "Open installation instructions" if en else "Zur Installationsanleitung"
+    return f'<p>{text} <a href="{ziel}">{label}</a></p>'
+
+
 def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     sid = e["id"]
     name = display_name(e, en)
@@ -1042,7 +1057,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         changes = ("Downloads a Compose file and starts the container with a persistent data volume."
                    if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
     signed_start = starter_befehl(e)
-    signed = f'<p role="status">{freigabe_fehlt(en)}</p>'
+    signed = veroeffentlichte_installation(sid, en) or f'<p role="status">{freigabe_fehlt(en)}</p>'
     setup = ""
     if starter_release:
         release_commit, minimum, release_sha256 = starter_release

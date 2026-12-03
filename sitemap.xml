@@ -65,7 +65,14 @@
   </url>
   <url>
     <loc>https://nodvard.com/partner.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/partner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/partner.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/partner.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/partner.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/partner.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/partner.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/partner.html"/>
@@ -245,11 +252,11 @@
   </url>
   <url>
     <loc>https://nodvard.com/homelab-vom-handy.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/homelab-from-your-phone.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/nginx-proxy-manager-dashboard.html</loc>
@@ -317,11 +324,11 @@
   </url>
   <url>
     <loc>https://nodvard.com/docker-compose-mehrere-server-ssh.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/docker-compose-multiple-servers-ssh.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/linux-updates-mehrere-server.html</loc>
@@ -341,19 +348,19 @@
   </url>
   <url>
     <loc>https://nodvard.com/scripts/deck-lxc.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/scripts/deck-compose.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/scripts/deck-lxc.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/scripts/deck-compose.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/scripts/pihole.html</loc>
@@ -389,7 +396,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/scripts/dock-compose.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/scripts/pihole.html</loc>
@@ -425,11 +432,11 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/scripts/dock-compose.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/scripts/generator.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/scripts/docs/</loc>
@@ -437,7 +444,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/scripts/generator.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/scripts/docs/</loc>
