@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Forgejo | Nodvard Scripts</title>
-<meta name="description" content="Git hosting with issues, pull requests and code reviews. Command, requirements, ports and checksum.">
+<title>Install Forgejo on Proxmox: LXC with Docker</title>
+<meta name="description" content="Set up Forgejo with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git hosting with issues, pull requests and code reviews.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/forgejo.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/forgejo.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/forgejo.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Forgejo | Nodvard Scripts">
-<meta property="og:description" content="Git hosting with issues, pull requests and code reviews. Command, requirements, ports and checksum.">
+<meta property="og:title" content="Install Forgejo on Proxmox: LXC with Docker">
+<meta property="og:description" content="Set up Forgejo with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git hosting with issues, pull requests and code reviews.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/forgejo.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Forgejo | Nodvard Scripts">
+<meta property="og:image:alt" content="Preview image: Install Forgejo on Proxmox: LXC with Docker">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Forgejo | Nodvard Scripts">
-<meta name="twitter:description" content="Git hosting with issues, pull requests and code reviews. Command, requirements, ports and checksum.">
+<meta name="twitter:title" content="Install Forgejo on Proxmox: LXC with Docker">
+<meta name="twitter:description" content="Set up Forgejo with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git hosting with issues, pull requests and code reviews.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
-<script src="/assets/scripts.js?v=6c54ad4b99c0" defer></script>
+<script src="/assets/scripts.js?v=eb57b216bc47" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -75,7 +75,7 @@
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FO</span><img src="/assets/scripts/logos/forgejo.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
-      <h1>Forgejo</h1>
+      <h1>Install Forgejo on Proxmox: LXC with Docker</h1>
       <p class="scripts-detail-type">Proxmox LXC</p>
     </div>
     <div class="scripts-detail-actions">
@@ -92,6 +92,7 @@
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>About</h2>
+        <p>This installer sets up Forgejo with Docker Compose in an unprivileged Debian 13 LXC on Proxmox VE. Run it as root on the Proxmox node and choose the container resources and network.</p>
         <p>Forgejo hosts Git repositories for projects and teams. Issues and pull requests keep development work alongside the code. Repositories can be cloned over HTTPS or SSH.</p>
 
     </section>
@@ -108,6 +109,7 @@
         <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>2 cores, 2 GiB RAM, 20 GiB disk</li><li>Web 3000 (TCP), SSH 2222 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
+        <h3>Installation overview</h3><ol><li>Check the requirements, storage and network bridge.</li><li>Verify and configure the starter, then run the installation command as root on the Proxmox node.</li><li>Answer the questions about container ID, resources, storage and network.</li><li>Open the service address printed by the installer and follow the first setup step below.</li></ol>
         <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>Verify the starter yourself</summary>
           <ol>
@@ -285,6 +287,7 @@ NS_CTID=&quot;$ctid&quot; \
 </details>
       <p><a href="docs/#how-it-works">LXC installer docs</a></p>
 
+      <p>After installation, see how to <a href="/en/docker-on-proxmox.html">view the Docker host in Nodvard Deck</a>.</p>
     </div>
   </div>
 </div>

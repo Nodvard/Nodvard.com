@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Audiobookshelf | Nodvard Scripts</title>
-<meta name="description" content="Audiobook and podcast server with listening progress. Command, requirements, ports and checksum.">
+<title>Install Audiobookshelf on Proxmox: LXC with Docker</title>
+<meta name="description" content="Set up Audiobookshelf with Docker in a Proxmox LXC: command, requirements, ports, first steps. Audiobook and podcast server with listening progress.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/audiobookshelf.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/audiobookshelf.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/audiobookshelf.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Audiobookshelf | Nodvard Scripts">
-<meta property="og:description" content="Audiobook and podcast server with listening progress. Command, requirements, ports and checksum.">
+<meta property="og:title" content="Install Audiobookshelf on Proxmox: LXC with Docker">
+<meta property="og:description" content="Set up Audiobookshelf with Docker in a Proxmox LXC: command, requirements, ports, first steps. Audiobook and podcast server with listening progress.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/audiobookshelf.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Audiobookshelf | Nodvard Scripts">
+<meta property="og:image:alt" content="Preview image: Install Audiobookshelf on Proxmox: LXC with Docker">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Audiobookshelf | Nodvard Scripts">
-<meta name="twitter:description" content="Audiobook and podcast server with listening progress. Command, requirements, ports and checksum.">
+<meta name="twitter:title" content="Install Audiobookshelf on Proxmox: LXC with Docker">
+<meta name="twitter:description" content="Set up Audiobookshelf with Docker in a Proxmox LXC: command, requirements, ports, first steps. Audiobook and podcast server with listening progress.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
-<script src="/assets/scripts.js?v=6c54ad4b99c0" defer></script>
+<script src="/assets/scripts.js?v=eb57b216bc47" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -75,7 +75,7 @@
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AU</span><img src="/assets/scripts/logos/audiobookshelf.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
-      <h1>Audiobookshelf</h1>
+      <h1>Install Audiobookshelf on Proxmox: LXC with Docker</h1>
       <p class="scripts-detail-type">Proxmox LXC</p>
     </div>
     <div class="scripts-detail-actions">
@@ -92,6 +92,7 @@
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>About</h2>
+        <p>This installer sets up Audiobookshelf with Docker Compose in an unprivileged Debian 13 LXC on Proxmox VE. Run it as root on the Proxmox node and choose the container resources and network.</p>
         <p>Audiobookshelf organizes audiobooks and podcasts into libraries. You can resume playback in a browser or client. The server saves playback progress for each account.</p>
 
     </section>
@@ -108,6 +109,7 @@
         <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>2 cores, 2 GiB RAM, 24 GiB disk</li><li>Web 13378 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
+        <h3>Installation overview</h3><ol><li>Check the requirements, storage and network bridge.</li><li>Verify and configure the starter, then run the installation command as root on the Proxmox node.</li><li>Answer the questions about container ID, resources, storage and network.</li><li>Open the service address printed by the installer and follow the first setup step below.</li></ol>
         <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>Verify the starter yourself</summary>
           <ol>
@@ -285,6 +287,7 @@ NS_CTID=&quot;$ctid&quot; \
 </details>
       <p><a href="docs/#how-it-works">LXC installer docs</a></p>
       <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="jellyfin.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="28" height="28" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox LXC</small></span></a></li><li><a href="navidrome.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NA</span><img src="/assets/scripts/logos/navidrome.svg" width="28" height="28" alt=""></span><span><strong>Navidrome</strong><small>Proxmox LXC</small></span></a></li></ul></section>
+      <p>After installation, see how to <a href="/en/docker-on-proxmox.html">view the Docker host in Nodvard Deck</a>.</p>
     </div>
   </div>
 </div>

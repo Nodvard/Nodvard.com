@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deck with Docker Compose | Nodvard Scripts</title>
-<meta name="description" content="Homelab dashboard on a Docker host with a persistent volume. Command, requirements, ports and checksum.">
+<title>Install Nodvard Deck on Proxmox: Docker Compose</title>
+<meta name="description" content="Set up Nodvard Deck with Docker Compose on an existing host: command, requirements, ports and first steps. Homelab dashboard.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/deck-compose.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/deck-compose.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/deck-compose.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Deck with Docker Compose | Nodvard Scripts">
-<meta property="og:description" content="Homelab dashboard on a Docker host with a persistent volume. Command, requirements, ports and checksum.">
+<meta property="og:title" content="Install Nodvard Deck on Proxmox: Docker Compose">
+<meta property="og:description" content="Set up Nodvard Deck with Docker Compose on an existing host: command, requirements, ports and first steps. Homelab dashboard.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/deck-compose.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Deck with Docker Compose | Nodvard Scripts">
+<meta property="og:image:alt" content="Preview image: Install Nodvard Deck on Proxmox: Docker Compose">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deck with Docker Compose | Nodvard Scripts">
-<meta name="twitter:description" content="Homelab dashboard on a Docker host with a persistent volume. Command, requirements, ports and checksum.">
+<meta name="twitter:title" content="Install Nodvard Deck on Proxmox: Docker Compose">
+<meta name="twitter:description" content="Set up Nodvard Deck with Docker Compose on an existing host: command, requirements, ports and first steps. Homelab dashboard.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
-<script src="/assets/scripts.js?v=6c54ad4b99c0" defer></script>
+<script src="/assets/scripts.js?v=eb57b216bc47" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -75,7 +75,7 @@
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DC</span><img src="/assets/favicon.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
-      <h1>Deck with Docker Compose</h1>
+      <h1>Install Nodvard Deck on Proxmox: Docker Compose</h1>
       <p class="scripts-detail-type">Docker Compose</p>
     </div>
     <div class="scripts-detail-actions">
@@ -92,6 +92,7 @@
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>About</h2>
+        <p>These instructions set up Nodvard Deck with Docker Compose on an existing Docker host. For use on Proxmox, prepare that host first and run the commands there as root.</p>
         <p>Deck summarizes the state of multiple homelab services. The Compose file runs Deck on an existing Docker host and creates a data volume. Add servers through the web interface after starting it.</p>
         <p class="lang-note">The Deck and Dock app interfaces are currently in German.</p>
     </section>
@@ -108,6 +109,7 @@
         <p>Downloads a Compose file and starts the container with a persistent data volume.</p>
         <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root on the Docker host with Docker Compose</li><li>x86-64 / ARM64</li><li>Web 8080 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Docker with Docker Compose</li><li>Architecture: x86-64 or arm64 (Raspberry Pi 4 or 5 with a 64-bit system)</li><li>Port 8080 free</li></ul></details>
+        <h3>Installation overview</h3><ol><li>Check the requirements listed below.</li><li>Open the linked installation instructions and run the commands on the specified host.</li><li>Use the address and first setup step described below.</li></ol>
         <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>Verify the starter yourself</summary>
           <ol>
@@ -210,6 +212,7 @@ NODVARD_SETUP</code></pre>
 
 
       <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="deck-lxc.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DL</span><img src="/assets/favicon.svg" width="28" height="28" alt=""></span><span><strong>Deck in a Proxmox container</strong><small>Proxmox LXC</small></span></a></li><li><a href="dock-compose.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DC</span><img src="/assets/favicon.svg" width="28" height="28" alt=""></span><span><strong>Dock with Docker Compose</strong><small>Docker Compose</small></span></a></li></ul></section>
+      <p>After installation, see how to <a href="/en/docker-on-proxmox.html">view the Docker host in Nodvard Deck</a>.</p>
     </div>
   </div>
 </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Syncthing | Nodvard Scripts</title>
-<meta name="description" content="Direkter Ordnerabgleich zwischen gekoppelten Geräten. Befehl, Anforderungen, Ports und Prüfsumme.">
+<title>Syncthing auf Proxmox installieren: LXC mit Docker</title>
+<meta name="description" content="Syncthing mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Direkter Ordnerabgleich zwischen gekoppelten Geräten.">
 <link rel="canonical" href="https://nodvard.com/scripts/syncthing.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/syncthing.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/syncthing.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Syncthing | Nodvard Scripts">
-<meta property="og:description" content="Direkter Ordnerabgleich zwischen gekoppelten Geräten. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta property="og:title" content="Syncthing auf Proxmox installieren: LXC mit Docker">
+<meta property="og:description" content="Syncthing mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Direkter Ordnerabgleich zwischen gekoppelten Geräten.">
 <meta property="og:url" content="https://nodvard.com/scripts/syncthing.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vorschaubild: Syncthing | Nodvard Scripts">
+<meta property="og:image:alt" content="Vorschaubild: Syncthing auf Proxmox installieren: LXC mit Docker">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Syncthing | Nodvard Scripts">
-<meta name="twitter:description" content="Direkter Ordnerabgleich zwischen gekoppelten Geräten. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta name="twitter:title" content="Syncthing auf Proxmox installieren: LXC mit Docker">
+<meta name="twitter:description" content="Syncthing mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Direkter Ordnerabgleich zwischen gekoppelten Geräten.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=b302fd8b52b4" defer></script>
-<script src="/assets/scripts.js?v=6c54ad4b99c0" defer></script>
+<script src="/assets/scripts.js?v=eb57b216bc47" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -75,7 +75,7 @@
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">SY</span><img src="/assets/scripts/logos/syncthing.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
-      <h1>Syncthing</h1>
+      <h1>Syncthing auf Proxmox installieren: LXC mit Docker</h1>
       <p class="scripts-detail-type">Proxmox-LXC</p>
     </div>
     <div class="scripts-detail-actions">
@@ -92,6 +92,7 @@
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>Über</h2>
+        <p>Dieser Installer richtet Syncthing mit Docker Compose in einem unprivilegierten Debian-13-LXC auf Proxmox VE ein. Du startest ihn als root auf dem Proxmox-Knoten und wählst Ressourcen und Netzwerk des Containers.</p>
         <p>Syncthing gleicht ausgewählte Ordner zwischen verbundenen Geräten ab. Die Geräte werden paarweise hinzugefügt, bevor du einen Ordner freigibst. Die Einstellungen bestimmen, welche Geräte Änderungen senden oder empfangen.</p>
 
     </section>
@@ -108,6 +109,7 @@
         <p>Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
         <ul class="scripts-install-requirements" aria-label="Voraussetzungen"><li>Auf dem Proxmox-Knoten als root ausführen</li><li>Debian 13 im Container</li><li>1 Kern, 1 GiB RAM, 16 GiB Platte</li><li>Web 8384 (TCP), Sync 22000 (TCP), QUIC 22000 (UDP), Lokale Erkennung 21027 (UDP)</li></ul>
         <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul></details>
+        <h3>Ablauf im Überblick</h3><ol><li>Prüfe Voraussetzungen, Speicher und Netzwerkbrücke.</li><li>Prüfe den Starter und richte ihn ein. Führe dann den Installationsbefehl als root auf dem Proxmox-Knoten aus.</li><li>Beantworte die Fragen zu Container-ID, Ressourcen, Speicher und Netzwerk.</li><li>Öffne die ausgegebene Dienstadresse und folge dem ersten Einrichtungsschritt weiter unten.</li></ol>
         <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>Starter selbst prüfen</summary>
           <ol>
@@ -285,6 +287,7 @@ NS_CTID=&quot;$ctid&quot; \
 </details>
       <p><a href="docs/#ablauf">Doku zu den LXC-Installern</a></p>
       <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="nextcloud.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NE</span><img src="/assets/scripts/logos/nextcloud.svg" width="28" height="28" alt=""></span><span><strong>Nextcloud</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
+      <p>Nach der Installation erfährst du hier, wie du <a href="/docker-auf-proxmox.html">den Docker-Host in Nodvard Deck sehen</a> kannst.</p>
     </div>
   </div>
 </div>

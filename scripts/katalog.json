@@ -82,7 +82,25 @@
       "erster_schritt_de": "Setze das Webpasswort im Container mit docker compose exec pihole pihole setpassword im Compose-Verzeichnis. DNS läuft auf Port 53 (TCP und UDP).",
       "erster_schritt_en": "Set the web password by running docker compose exec pihole pihole setpassword from the Compose directory inside the container. DNS uses port 53 over TCP and UDP.",
       "test_proxmox": "9.3.1",
-      "test_arch": "amd64"
+      "test_arch": "amd64",
+      "nach_installation_de": [
+        "Öffne die LXC-Konsole und wechsle nach /opt/pihole. Setze mit docker compose exec pihole pihole setpassword dein Webpasswort.",
+        "Öffne http://<container-ip>:80/admin/ und melde dich mit dem gesetzten Passwort an.",
+        "Sorge für eine dauerhaft erreichbare IP-Adresse des LXC. Trage sie zunächst auf einem Testgerät als DNS-Server ein. Pi-hole nutzt Port 53 über TCP und UDP.",
+        "Rufe auf dem Testgerät eine Webseite auf und prüfe im Abfrageprotokoll, ob dessen DNS-Anfragen ankommen.",
+        "Wähle eine Domain aus deinen aktiven Sperrlisten und frage sie auf dem Testgerät mit nslookup ab. Prüfe im Abfrageprotokoll, ob Pi-hole die Anfrage blockiert.",
+        "Aktualisiere die Sperrlisten über die Weboberfläche. Prüfe danach den Listenstatus und wiederhole deinen Test.",
+        "Wenn der Test klappt, trage die LXC-Adresse im Router als DNS-Server für deine Geräte ein. Folge der Router-Doku und prüfe danach weitere Geräte. Die Pi-hole-Konfiguration liegt unter /opt/pihole/config."
+      ],
+      "nach_installation_en": [
+        "Open the LXC console and change to /opt/pihole. Set your web password with docker compose exec pihole pihole setpassword.",
+        "Open http://<container-ip>:80/admin/ and sign in with the password you set.",
+        "Give the LXC a stable, reachable IP address. First enter it as the DNS server on a test device. Pi-hole uses port 53 over TCP and UDP.",
+        "Open a website on the test device and check the query log for its DNS requests.",
+        "Choose a domain from your active blocklists and query it with nslookup on the test device. Check the query log to confirm that Pi-hole blocks it.",
+        "Update the blocklists through the web interface. Check their status and repeat your test.",
+        "Once the test works, enter the LXC address in your router as the DNS server for your devices. Follow the router documentation and check additional devices afterwards. Pi-hole configuration is stored in /opt/pihole/config."
+      ]
     },
     {
       "id": "adguard-home",
@@ -342,7 +360,23 @@
       "erster_schritt_de": "Öffne die Verwaltung auf Port 81 und richte das Admin-Konto ein. Proxy-Verbindungen laufen auf Port 80 und 443.",
       "erster_schritt_en": "Open the admin interface on port 81 and set up the admin account. Proxy connections use ports 80 and 443.",
       "test_proxmox": "9.3.1",
-      "test_arch": "amd64"
+      "test_arch": "amd64",
+      "nach_installation_de": [
+        "Öffne http://<container-ip>:81/ für die Verwaltung. Richte das Admin-Konto ein. Falls eine erste Anmeldung verlangt wird, nutze die Hinweise in der App-Doku.",
+        "Falls du dich mit einem vorgegebenen Passwort anmeldest, ändere es sofort. Prüfe auch die E-Mail-Adresse des Admin-Kontos.",
+        "Lege einen ersten Proxy-Host an. Trage deinen Domainnamen, das Protokoll sowie die erreichbare Zieladresse und den Port deiner Anwendung ein.",
+        "Lass den Domainnamen auf die passende Adresse zeigen. Für öffentlichen Zugriff leite TCP-Port 80 und 443 im Router an den LXC weiter. Port 81 bleibt für die Verwaltung im lokalen Netz.",
+        "Fordere für den Proxy-Host ein Zertifikat an oder hinterlege ein vorhandenes. Prüfe die Voraussetzungen der gewählten Zertifikatsprüfung in der App-Doku.",
+        "Öffne deine Domain über HTTPS und prüfe Zertifikat und Zielanwendung. Sichere /opt/nginx-proxy-manager/data und /opt/nginx-proxy-manager/certificates mit deiner Konfiguration."
+      ],
+      "nach_installation_en": [
+        "Open http://<container-ip>:81/ for administration. Set up the admin account. If an initial login is required, follow the app documentation.",
+        "If you sign in with a preset password, change it immediately. Also check the admin email address.",
+        "Create your first proxy host. Enter your domain name, protocol, reachable application address and application port.",
+        "Point the domain name to the appropriate address. For public access, forward TCP ports 80 and 443 from your router to the LXC. Keep port 81 for administration on your local network.",
+        "Request a certificate for the proxy host or provide an existing one. Check the app documentation for the requirements of your chosen certificate challenge.",
+        "Open your domain over HTTPS and check the certificate and target application. Back up /opt/nginx-proxy-manager/data and /opt/nginx-proxy-manager/certificates with your configuration."
+      ]
     },
     {
       "id": "jellyfin",
@@ -468,7 +502,23 @@
       "erster_schritt_de": "Lege im Browser das Besitzerkonto an und richte deine erste Integration ein.",
       "erster_schritt_en": "Create the owner account in the browser and set up your first integration.",
       "test_proxmox": "9.3.1",
-      "test_arch": "amd64"
+      "test_arch": "amd64",
+      "nach_installation_de": [
+        "Hier läuft Home Assistant Container mit Docker Compose im Proxmox-LXC. Diese Installation bietet keine Add-ons wie Home Assistant OS.",
+        "Öffne http://<container-ip>:8123/ und starte den Einrichtungsassistenten. Lege dein Besitzerkonto an und bewahre die Zugangsdaten sicher auf.",
+        "Prüfe im Assistenten Standort, Zeitzone und Einheiten für dein Zuhause.",
+        "Prüfe die gefundenen Geräte und richte eine passende Integration ein. Der Container nutzt das Netzwerk des LXC; Geräte müssen von dort erreichbar sein.",
+        "Falls ein Gerät nicht gefunden wird, prüfe seine Erreichbarkeit aus dem LXC und folge der Anleitung der jeweiligen Integration in der App-Doku.",
+        "Plane eine Sicherung von /opt/home-assistant/config, das im Container als /config eingebunden ist, und der Compose-Datei. Folge der Sicherungsanleitung in der App-Doku und teste die Wiederherstellung."
+      ],
+      "nach_installation_en": [
+        "This is Home Assistant Container with Docker Compose inside a Proxmox LXC. This installation does not provide add-ons like Home Assistant OS.",
+        "Open http://<container-ip>:8123/ and start the setup wizard. Create your owner account and store its credentials safely.",
+        "Check your home location, time zone and units in the wizard.",
+        "Review discovered devices and set up a suitable integration. The container uses the LXC network; devices must be reachable from there.",
+        "If a device is not discovered, check its reachability from the LXC and follow the instructions for that integration in the app documentation.",
+        "Plan a backup of /opt/home-assistant/config, mounted as /config in the container, and the Compose file. Follow the backup instructions in the app documentation and test restoration."
+      ]
     },
     {
       "id": "forgejo",
@@ -727,7 +777,23 @@
       "erster_schritt_de": "Führe in /opt/paperless-ngx docker compose exec paperless createsuperuser aus. Melde dich an und lade das erste Dokument hoch.",
       "erster_schritt_en": "Run docker compose exec paperless createsuperuser in /opt/paperless-ngx. Sign in and upload your first document.",
       "test_proxmox": "9.3.1",
-      "test_arch": "amd64"
+      "test_arch": "amd64",
+      "nach_installation_de": [
+        "Öffne die Konsole des LXC. Wechsle nach /opt/paperless-ngx und führe docker compose exec paperless createsuperuser aus. Lege damit dein Admin-Konto an.",
+        "Öffne http://<container-ip>:8000/ und melde dich mit diesem Konto an.",
+        "Lade ein erstes Dokument über die Weboberfläche hoch. Prüfe danach, ob Inhalt und OCR-Text stimmen.",
+        "Für den Import über einen Ablageordner lege Dokumente im LXC unter /opt/paperless-ngx/consume ab. Dieser Ordner ist nach /usr/src/paperless/consume eingebunden.",
+        "Prüfe die Ablage nach dem Import: Originale und verarbeitete Dokumente liegen im Volume media. Das Volume data enthält weitere Anwendungsdaten.",
+        "Plane eine konsistente Sicherung der Volumes data, media, database und redis sowie von consume, compose.yml und .env in /opt/paperless-ngx. Folge dafür der Sicherungsanleitung in der App-Doku und teste die Wiederherstellung."
+      ],
+      "nach_installation_en": [
+        "Open the LXC console. Change to /opt/paperless-ngx and run docker compose exec paperless createsuperuser to create your admin account.",
+        "Open http://<container-ip>:8000/ and sign in with that account.",
+        "Upload your first document through the web interface. Check its contents and OCR text afterwards.",
+        "To import from a drop folder, place documents in /opt/paperless-ngx/consume inside the LXC. It is mounted at /usr/src/paperless/consume.",
+        "Check storage after import: originals and processed documents are stored in the media volume. The data volume holds additional application data.",
+        "Plan a consistent backup of the data, media, database and redis volumes plus consume, compose.yml and .env in /opt/paperless-ngx. Follow the backup instructions in the app documentation and test restoration."
+      ]
     },
     {
       "id": "nextcloud",

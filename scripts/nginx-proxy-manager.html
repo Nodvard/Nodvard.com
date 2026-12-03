@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nginx Proxy Manager | Nodvard Scripts</title>
-<meta name="description" content="Reverse Proxy mit Weboberfläche für Weiterleitungen und TLS. Befehl, Anforderungen, Ports und Prüfsumme.">
+<title>Nginx Proxy Manager auf Proxmox installieren: LXC mit Docker</title>
+<meta name="description" content="Nginx Proxy Manager mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Anmeldung. App für Proxy.">
 <link rel="canonical" href="https://nodvard.com/scripts/nginx-proxy-manager.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/nginx-proxy-manager.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/nginx-proxy-manager.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Nginx Proxy Manager | Nodvard Scripts">
-<meta property="og:description" content="Reverse Proxy mit Weboberfläche für Weiterleitungen und TLS. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta property="og:title" content="Nginx Proxy Manager auf Proxmox installieren: LXC mit Docker">
+<meta property="og:description" content="Nginx Proxy Manager mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Anmeldung. App für Proxy.">
 <meta property="og:url" content="https://nodvard.com/scripts/nginx-proxy-manager.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vorschaubild: Nginx Proxy Manager | Nodvard Scripts">
+<meta property="og:image:alt" content="Vorschaubild: Nginx Proxy Manager auf Proxmox installieren: LXC mit Docker">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nginx Proxy Manager | Nodvard Scripts">
-<meta name="twitter:description" content="Reverse Proxy mit Weboberfläche für Weiterleitungen und TLS. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta name="twitter:title" content="Nginx Proxy Manager auf Proxmox installieren: LXC mit Docker">
+<meta name="twitter:description" content="Nginx Proxy Manager mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Anmeldung. App für Proxy.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=b302fd8b52b4" defer></script>
-<script src="/assets/scripts.js?v=6c54ad4b99c0" defer></script>
+<script src="/assets/scripts.js?v=eb57b216bc47" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -75,7 +75,7 @@
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NPM</span><img src="/assets/scripts/logos/nginx-proxy-manager.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
-      <h1>Nginx Proxy Manager</h1>
+      <h1>Nginx Proxy Manager auf Proxmox installieren: LXC mit Docker</h1>
       <p class="scripts-detail-type">Proxmox-LXC</p>
     </div>
     <div class="scripts-detail-actions">
@@ -92,6 +92,7 @@
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>Über</h2>
+        <p>Dieser Installer richtet Nginx Proxy Manager mit Docker Compose in einem unprivilegierten Debian-13-LXC auf Proxmox VE ein. Du startest ihn als root auf dem Proxmox-Knoten und wählst Ressourcen und Netzwerk des Containers.</p>
         <p>Nginx Proxy Manager ordnet Hostnamen internen Webdiensten zu. Du pflegst Weiterleitungen und Zertifikate in der Verwaltungsoberfläche. Die App trennt die Verwaltung vom HTTP- und HTTPS-Verkehr der eingerichteten Dienste.</p>
 
     </section>
@@ -108,6 +109,7 @@
         <p>Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
         <ul class="scripts-install-requirements" aria-label="Voraussetzungen"><li>Auf dem Proxmox-Knoten als root ausführen</li><li>Debian 13 im Container</li><li>1 Kern, 1 GiB RAM, 10 GiB Platte</li><li>HTTP 80 (TCP), Admin 81 (TCP), HTTPS 443 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Aktiver Speicher für Debian-13-Vorlagen und für Container</li><li>Netzwerkbrücke mit IPv4-DHCP oder statischer IPv4-Konfiguration</li></ul></details>
+        <h3>Ablauf im Überblick</h3><ol><li>Prüfe Voraussetzungen, Speicher und Netzwerkbrücke.</li><li>Prüfe den Starter und richte ihn ein. Führe dann den Installationsbefehl als root auf dem Proxmox-Knoten aus.</li><li>Beantworte die Fragen zu Container-ID, Ressourcen, Speicher und Netzwerk.</li><li>Öffne die ausgegebene Dienstadresse und folge dem ersten Einrichtungsschritt weiter unten.</li></ol>
         <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>Starter selbst prüfen</summary>
           <ol>
@@ -266,7 +268,7 @@ NS_CTID=&quot;$ctid&quot; \
       </section>
 
       <section class="scripts-detail-panel scripts-outcome">
-        <h2>Nach der Installation</h2><p>Dienstadresse <code>http://&lt;container-ip&gt;:81/</code>. Öffne die Verwaltung auf Port 81 und richte das Admin-Konto ein. Proxy-Verbindungen laufen auf Port 80 und 443.</p>
+        <h2>Nach der Installation</h2><ol><li>Öffne http://&lt;container-ip&gt;:81/ für die Verwaltung. Richte das Admin-Konto ein. Falls eine erste Anmeldung verlangt wird, nutze die Hinweise in der App-Doku.</li><li>Falls du dich mit einem vorgegebenen Passwort anmeldest, ändere es sofort. Prüfe auch die E-Mail-Adresse des Admin-Kontos.</li><li>Lege einen ersten Proxy-Host an. Trage deinen Domainnamen, das Protokoll sowie die erreichbare Zieladresse und den Port deiner Anwendung ein.</li><li>Lass den Domainnamen auf die passende Adresse zeigen. Für öffentlichen Zugriff leite TCP-Port 80 und 443 im Router an den LXC weiter. Port 81 bleibt für die Verwaltung im lokalen Netz.</li><li>Fordere für den Proxy-Host ein Zertifikat an oder hinterlege ein vorhandenes. Prüfe die Voraussetzungen der gewählten Zertifikatsprüfung in der App-Doku.</li><li>Öffne deine Domain über HTTPS und prüfe Zertifikat und Zielanwendung. Sichere /opt/nginx-proxy-manager/data und /opt/nginx-proxy-manager/certificates mit deiner Konfiguration.</li></ol><p><a href="https://nginxproxymanager.com/guide/">Doku der App</a></p>
       </section>
     </div>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
@@ -285,6 +287,7 @@ NS_CTID=&quot;$ctid&quot; \
 </details>
       <p><a href="docs/#ablauf">Doku zu den LXC-Installern</a></p>
       <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="traefik.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">TR</span><img src="/assets/scripts/logos/traefik.svg" width="28" height="28" alt=""></span><span><strong>Traefik</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
+      <p>Nach der Installation erfährst du hier, wie du <a href="/nginx-proxy-manager-dashboard.html">die App in Nodvard Deck einbinden</a> kannst.</p>
     </div>
   </div>
 </div>

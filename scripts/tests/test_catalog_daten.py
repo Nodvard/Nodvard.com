@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from app_daten_holen import aktualisieren, project
 from katalog_erzeugen import (BASE, STARTER_PATH, app_logo, detail, display_name, doku, git, seite_rahmen, sicherheitsseite,
-                              starter_befehl, testnachweis, uebersicht, vervollstaendigen)
+                              starter_befehl, testnachweis, uebersicht, vervollstaendigen,
+                              detail_title, detail_description, detail_intro, installation_overview)
 from scripts_daten import katalogschema, rss, validiere
 
 ENTRIES = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))["skripte"]
@@ -25,6 +26,39 @@ STARTER_SHA256 = sha256((ROOT / "scripts/start.sh").read_bytes()).hexdigest()
 
 
 class CatalogDataTests(unittest.TestCase):
+    def test_installation_copy_matches_target_and_metadata_in_both_languages(self):
+        for raw in VISIBLE:
+            entry = {**raw, "ct": raw["skript"].startswith("/scripts/ct/")}
+            for en in (False, True):
+                with self.subTest(id=entry["id"], en=en):
+                    title = detail_title(entry, en)
+                    self.assertIn("Proxmox", title)
+                    self.assertIn("Install " if en else " installieren:", title)
+                    self.assertLessEqual(len(title), 60)
+                    description = detail_description(entry, en)
+                    self.assertTrue(120 <= len(description) <= 155, (len(description), description))
+                    intro = detail_intro(entry, en)
+                    self.assertEqual(len(re.split(r"(?<=[.!?])\s+", intro)), 2)
+                    overview = installation_overview(entry, en)
+                    self.assertTrue(3 <= overview.count("<li>") <= 5)
+                    if entry["typ"] == "docker":
+                        self.assertIn("existing" if en else "vorhandenen", intro)
+
+    def test_first_setup_steps_are_bilingual_and_validated(self):
+        ids = {"paperless-ngx", "pihole", "nginx-proxy-manager", "home-assistant"}
+        for entry in ENTRIES:
+            if entry["id"] not in ids:
+                continue
+            for suffix in ("de", "en"):
+                self.assertTrue(5 <= len(entry["nach_installation_" + suffix]) <= 8)
+            broken = deepcopy(entry)
+            broken.pop("nach_installation_en")
+            with self.assertRaisesRegex(ValueError, "zweisprachig"):
+                validiere([broken])
+            broken = {**entry, "nach_installation_de": ["Nur ein Schritt."]}
+            with self.assertRaisesRegex(ValueError, "fünf bis acht"):
+                validiere([broken])
+
     def test_test_proof_links_exact_revision_and_reports_missing_metadata(self):
         entry = deepcopy(next(e for e in ENTRIES if e["id"] == "jellyfin"))
         entry.pop("test_proxmox", None)

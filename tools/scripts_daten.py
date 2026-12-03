@@ -83,6 +83,15 @@ def validiere(entries):
                 raise ValueError(f"{sid}: hinweise_{suffix} braucht Text oder eine Liste mit Texten.")
         if ("hinweise_de" in entry) != ("hinweise_en" in entry):
             raise ValueError(f"{sid}: Hinweise müssen zweisprachig sein.")
+        if ("nach_installation_de" in entry) != ("nach_installation_en" in entry):
+            raise ValueError(f"{sid}: Einrichtungsschritte müssen zweisprachig sein.")
+        for suffix in ("de", "en"):
+            field = "nach_installation_" + suffix
+            if field in entry:
+                steps = entry[field]
+                if (not isinstance(steps, list) or not 5 <= len(steps) <= 8
+                        or any(not isinstance(step, str) or not step.strip() for step in steps)):
+                    raise ValueError(f"{sid}: {field} braucht fünf bis acht Schritte.")
         value = entry.get("hinzugefuegt", "")
         if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
             raise ValueError(f"{sid}: hinzugefuegt braucht ein ISO-Datum.")

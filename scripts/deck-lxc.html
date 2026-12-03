@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deck im Proxmox-Container | Nodvard Scripts</title>
-<meta name="description" content="Homelab-Cockpit als unprivilegierter Debian-LXC auf Proxmox. Befehl, Anforderungen, Ports und Prüfsumme.">
+<title>Nodvard Deck auf Proxmox installieren: Proxmox-LXC</title>
+<meta name="description" content="Nodvard Deck im Proxmox-LXC einrichten: Anleitung, Anforderungen, Ports und erste Schritte. Homelab-Cockpit als unprivilegierter Debian-LXC auf Proxmox.">
 <link rel="canonical" href="https://nodvard.com/scripts/deck-lxc.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/deck-lxc.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/deck-lxc.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Deck im Proxmox-Container | Nodvard Scripts">
-<meta property="og:description" content="Homelab-Cockpit als unprivilegierter Debian-LXC auf Proxmox. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta property="og:title" content="Nodvard Deck auf Proxmox installieren: Proxmox-LXC">
+<meta property="og:description" content="Nodvard Deck im Proxmox-LXC einrichten: Anleitung, Anforderungen, Ports und erste Schritte. Homelab-Cockpit als unprivilegierter Debian-LXC auf Proxmox.">
 <meta property="og:url" content="https://nodvard.com/scripts/deck-lxc.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vorschaubild: Deck im Proxmox-Container | Nodvard Scripts">
+<meta property="og:image:alt" content="Vorschaubild: Nodvard Deck auf Proxmox installieren: Proxmox-LXC">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Deck im Proxmox-Container | Nodvard Scripts">
-<meta name="twitter:description" content="Homelab-Cockpit als unprivilegierter Debian-LXC auf Proxmox. Befehl, Anforderungen, Ports und Prüfsumme.">
+<meta name="twitter:title" content="Nodvard Deck auf Proxmox installieren: Proxmox-LXC">
+<meta name="twitter:description" content="Nodvard Deck im Proxmox-LXC einrichten: Anleitung, Anforderungen, Ports und erste Schritte. Homelab-Cockpit als unprivilegierter Debian-LXC auf Proxmox.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=b302fd8b52b4" defer></script>
-<script src="/assets/scripts.js?v=6c54ad4b99c0" defer></script>
+<script src="/assets/scripts.js?v=eb57b216bc47" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -75,7 +75,7 @@
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DL</span><img src="/assets/favicon.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
-      <h1>Deck im Proxmox-Container</h1>
+      <h1>Nodvard Deck auf Proxmox installieren: Proxmox-LXC</h1>
       <p class="scripts-detail-type">Proxmox-LXC</p>
     </div>
     <div class="scripts-detail-actions">
@@ -92,6 +92,7 @@
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>Über</h2>
+        <p>Diese Anleitung richtet Nodvard Deck in einem LXC auf Proxmox VE ein. Folge der verlinkten Installationsanleitung auf deinem Proxmox-Knoten.</p>
         <p>Deck zeigt Server, Container und Backups in einer gemeinsamen Oberfläche. Diese Installationsart legt dafür einen Container auf deinem Proxmox-Knoten an. Nach der Einrichtung bindest du deine Server in Deck ein.</p>
 
     </section>
@@ -108,6 +109,7 @@
         <p>Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.</p>
         <ul class="scripts-install-requirements" aria-label="Voraussetzungen"><li>Auf dem Proxmox-Knoten als root ausführen</li><li>Debian 13 im Container</li><li>2 Kerne, 2 GiB RAM, 16 GiB Platte</li><li>Web 8080 (TCP)</li></ul>
         <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Proxmox VE, als root in der Shell des Knotens</li><li>Internetzugang des Knotens</li><li>Architektur: die des Knotens, die Debian-Vorlage wird dazu gewählt</li></ul></details>
+        <h3>Ablauf im Überblick</h3><ol><li>Prüfe die unten genannten Voraussetzungen.</li><li>Öffne die verlinkte Installationsanleitung und führe die Befehle auf dem dort genannten Host aus.</li><li>Nutze die unten beschriebene Adresse und den ersten Einrichtungsschritt.</li></ol>
         <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
           <summary>Starter selbst prüfen</summary>
           <ol>
@@ -210,6 +212,7 @@ NODVARD_SETUP</code></pre>
 
 
       <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="deck-compose.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DC</span><img src="/assets/favicon.svg" width="28" height="28" alt=""></span><span><strong>Deck mit Docker Compose</strong><small>Docker Compose</small></span></a></li><li><a href="dock-compose.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DC</span><img src="/assets/favicon.svg" width="28" height="28" alt=""></span><span><strong>Dock allein</strong><small>Docker Compose</small></span></a></li></ul></section>
+      <p>Nach der Installation erfährst du hier, wie du <a href="/docker-auf-proxmox.html">den Docker-Host in Nodvard Deck sehen</a> kannst.</p>
     </div>
   </div>
 </div>

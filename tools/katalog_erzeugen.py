@@ -20,6 +20,8 @@ from scripts_freigabe import COMMIT, freigaben
 from scripts_einreichen import einreichen
 
 R = pathlib.Path(".").resolve()
+CHANGED_PAGES = set()
+DETAIL_PATHS = None
 GIT_WURZEL = None
 BASE = "https://nodvard.com/"
 GITHUB_REPO = "https://github.com/Nodvard/Nodvard.com"
@@ -97,7 +99,10 @@ def rd(f):
 def wr(f, s):
     p = R / f
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(re.sub(r"(?m)^[ \t]+$", "", s), encoding="utf-8", newline="\n")
+    s = re.sub(r"(?m)^[ \t]+$", "", s)
+    if p.suffix == ".html" and (not p.exists() or p.read_text(encoding="utf-8") != s):
+        CHANGED_PAGES.add(p.relative_to(R).as_posix())
+    p.write_text(s, encoding="utf-8", newline="\n")
 
 
 def esc(t):
@@ -441,6 +446,8 @@ def vorgaben_text(e, en, include_disk=True):
 
 
 def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=None):
+    if DETAIL_PATHS is not None and dst not in DETAIL_PATHS:
+        return
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
     s = rd(src)
     s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
@@ -482,7 +489,8 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     prefix = "/en/scripts/" if en else "/scripts/"
     feed_title = "New Nodvard Scripts" if en else "Neue Nodvard Scripts"
     daten_version = hashlib.sha256((R / prefix.strip("/") / "index-data.js").read_bytes()).hexdigest()[:12]
-    skript_version = hashlib.sha256((R / "assets/scripts.js").read_bytes()).hexdigest()[:12]
+    # Git checkouts on Windows may use CRLF; cache keys must stay reproducible.
+    skript_version = hashlib.sha256(rd("assets/scripts.js").encode("utf-8")).hexdigest()[:12]
     head = ('<script>document.documentElement.classList.add("scripts-js")</script>\n'
             f'<link rel="alternate" type="application/rss+xml" href="{prefix}neu.xml" title="{feed_title}">\n'
             f'<script src="{prefix}index-data.js?v={daten_version}" defer></script>\n'
@@ -516,6 +524,96 @@ def install_type(e, en):
         "lxc": ("Proxmox-LXC", "Proxmox LXC"),
         "docker": ("Docker Compose", "Docker Compose"),
     }.get(e["typ"], TYPEN[e["typ"]])[en]
+
+
+def detail_title(e, en):
+    name = installation_name(e, en)
+    kind = ("LXC with Docker" if en else "LXC mit Docker") if e.get("ct") else install_type(e, en)
+    title = f"Install {name} on Proxmox: {kind}" if en else f"{name} auf Proxmox installieren: {kind}"
+    if len(title) > 60 and e.get("ct"):
+        title = title.replace(kind, "Docker LXC" if en else "Docker-LXC")
+    return title + " | Nodvard Scripts" if len(title) + len(" | Nodvard Scripts") <= 60 else title
+
+
+def detail_description(e, en):
+    name = installation_name(e, en)
+    if e.get("ct"):
+        text = (f"Set up {name} with Docker in a Proxmox LXC: command, requirements, ports, first login. " if en else
+                f"{name} mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Anmeldung. ")
+    elif e["typ"] == "docker":
+        text = (f"Set up {name} with Docker Compose on an existing host: command, requirements, ports and first login. " if en else
+                f"{name} mit Docker Compose auf vorhandenem Host einrichten: Befehl, Anforderungen, Ports und erste Anmeldung. ")
+    else:
+        text = (f"Set up {name} in a Proxmox LXC: instructions, requirements, ports and first login. " if en else
+                f"{name} im Proxmox-LXC einrichten: Anleitung, Anforderungen, Ports und erste Anmeldung. ")
+    if e["id"] not in {"paperless-ngx", "pihole", "nginx-proxy-manager", "home-assistant"}:
+        text = text.replace("first login", "first steps").replace("erste Anmeldung", "erste Schritte")
+    summary = e["beschreibung_" + ("en" if en else "de")]
+    if len(text + summary) <= 155:
+        return text + summary
+    subject = KATEGORIEN[e["kategorie"]][en]
+    summary = f"App for {subject.lower()}." if en else f"App für {subject}."
+    if e["id"].startswith("deck-"):
+        summary = "Homelab dashboard." if en else "Homelab-Cockpit."
+    elif e["id"] == "dock-compose":
+        summary = "Docker management." if en else "Docker-Verwaltung."
+    if len(text + summary) < 120:
+        summary += " Includes setup instructions." if en else " Mit Einrichtungsanleitung."
+    return text + summary
+
+
+def installation_name(e, en):
+    if e["id"].startswith("deck-"):
+        return "Nodvard Deck"
+    if e["id"] == "dock-compose":
+        return "Nodvard Dock"
+    return display_name(e, en)
+
+
+def detail_intro(e, en):
+    name = installation_name(e, en)
+    if e.get("ct"):
+        return (f"This installer sets up {name} with Docker Compose in an unprivileged Debian 13 LXC on Proxmox VE. "
+                "Run it as root on the Proxmox node and choose the container resources and network." if en else
+                f"Dieser Installer richtet {name} mit Docker Compose in einem unprivilegierten Debian-13-LXC auf Proxmox VE ein. "
+                "Du startest ihn als root auf dem Proxmox-Knoten und wählst Ressourcen und Netzwerk des Containers.")
+    if e["typ"] == "docker":
+        return (f"These instructions set up {name} with Docker Compose on an existing Docker host. "
+                "For use on Proxmox, prepare that host first and run the commands there as root." if en else
+                f"Diese Anleitung richtet {name} mit Docker Compose auf einem vorhandenen Docker-Host ein. "
+                "Für den Betrieb auf Proxmox bereitest du diesen Host zuerst vor und führst die Befehle dort als root aus.")
+    return (f"These instructions set up {name} in an LXC on Proxmox VE. Follow the linked installation instructions on your Proxmox node." if en else
+            f"Diese Anleitung richtet {name} in einem LXC auf Proxmox VE ein. Folge der verlinkten Installationsanleitung auf deinem Proxmox-Knoten.")
+
+
+def installation_overview(e, en):
+    if e.get("ct"):
+        steps = (["Check the requirements, storage and network bridge.",
+                  "Verify and configure the starter, then run the installation command as root on the Proxmox node.",
+                  "Answer the questions about container ID, resources, storage and network.",
+                  "Open the service address printed by the installer and follow the first setup step below."] if en else
+                 ["Prüfe Voraussetzungen, Speicher und Netzwerkbrücke.",
+                  "Prüfe den Starter und richte ihn ein. Führe dann den Installationsbefehl als root auf dem Proxmox-Knoten aus.",
+                  "Beantworte die Fragen zu Container-ID, Ressourcen, Speicher und Netzwerk.",
+                  "Öffne die ausgegebene Dienstadresse und folge dem ersten Einrichtungsschritt weiter unten."])
+    else:
+        steps = (["Check the requirements listed below.", "Open the linked installation instructions and run the commands on the specified host.",
+                  "Use the address and first setup step described below."] if en else
+                 ["Prüfe die unten genannten Voraussetzungen.", "Öffne die verlinkte Installationsanleitung und führe die Befehle auf dem dort genannten Host aus.",
+                  "Nutze die unten beschriebene Adresse und den ersten Einrichtungsschritt."])
+    return '<h3>' + ('Installation overview' if en else 'Ablauf im Überblick') + '</h3><ol>' + ''.join(f'<li>{esc(step)}</li>' for step in steps) + '</ol>'
+
+
+def deck_hinweis(e, en):
+    page = {"pihole": "pihole-synology-docker.html", "nginx-proxy-manager": "nginx-proxy-manager-dashboard.html"}.get(e["id"])
+    page = page or ("docker-on-proxmox.html" if en else "docker-auf-proxmox.html")
+    if e["id"] in {"pihole", "nginx-proxy-manager"}:
+        label = "connect the app to Nodvard Deck" if en else "die App in Nodvard Deck einbinden"
+    else:
+        label = "view the Docker host in Nodvard Deck" if en else "den Docker-Host in Nodvard Deck sehen"
+    text = "After installation, see how to" if en else "Nach der Installation erfährst du hier, wie du"
+    ending = "." if en else " kannst."
+    return f'<p>{text} <a href="/{"en/" if en else ""}{page}">{label}</a>{ending}</p>'
 
 
 def target(e, en):
@@ -1235,7 +1333,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
   <header class="scripts-detail-head">
     {app_logo(sid, 72)}
     <div class="scripts-detail-title">
-      <h1>{esc(name)}</h1>
+      <h1>{esc(detail_title(e, en).removesuffix(" | Nodvard Scripts"))}</h1>
       <p class="scripts-detail-type">{esc(install_type(e, en))}</p>
     </div>
     <div class="scripts-detail-actions">
@@ -1252,6 +1350,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
         <h2>{'About' if en else 'Über'}</h2>
+        <p>{esc(detail_intro(e, en))}</p>
         <p>{esc(e["beschreibung_lang_" + L])}</p>
         {note}
     </section>
@@ -1268,6 +1367,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         <p>{changes}</p>
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
+        {installation_overview(e, en)}
         {starter_pruefen(e, en, starter_sha256)}
         {setup}
         {signed}
@@ -1284,6 +1384,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
       {f'<details class="scripts-requirements"><summary>{"How the script works" if en else "So arbeitet das Skript"}</summary>{ablauf}</details>' if ablauf else ''}
       {f'<p><a href="docs/#{("how-it-works" if en else "ablauf")}">{"LXC installer docs" if en else "Doku zu den LXC-Installern"}</a></p>' if ablauf else ''}
       {related_links}
+      {deck_hinweis(e, en)}
     </div>
   </div>
 </div>
@@ -1307,6 +1408,9 @@ def command(sid, key, heading, value, en, *, primary=False):
 def outcome(e, en):
     heading = "<h2>After installation</h2>" if en else "<h2>Nach der Installation</h2>"
     sid = e["id"]
+    if steps := e.get("nach_installation_" + ("en" if en else "de")):
+        docs = "App documentation" if en else "Doku der App"
+        return heading + "<ol>" + "".join(f"<li>{esc(step)}</li>" for step in steps) + f'</ol><p><a href="{esc(e["doku"])}">{docs}</a></p>'
     if sid == "pihole":
         items = (('Web interface <code>http://&lt;container-ip&gt;:80/admin/</code>',
                   'Set the web password inside the container. In <code>/opt/pihole</code>, run <code>docker compose exec pihole pihole setpassword</code>.',
@@ -1638,7 +1742,9 @@ def startseiten_aktualisieren(anzahl):
             wr(pfad, nachher)
 
 
-def main(refresh=False, app_data_file=None):
+def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
+    global DETAIL_PATHS
+    CHANGED_PAGES.clear()
     if refresh:
         logos_ok = logos_holen(R)
         apps_ok = app_daten_holen(R)
@@ -1648,6 +1754,7 @@ def main(refresh=False, app_data_file=None):
     skripte = katalog["skripte"] if isinstance(katalog, dict) else katalog
     katalogschema(skripte)
     eintraege = [e for e in skripte if e.get("getestet") or e.get("veroeffentlicht") is True]
+    DETAIL_PATHS = {f"{prefix}scripts/{e['id']}.html" for prefix in ("", "en/") for e in eintraege} if details_only else None
     validiere(eintraege)
     release_commit, manifest = freigaben(R, git)
     starter_sha256 = hashlib.sha256((R / "scripts/start.sh").read_bytes()).hexdigest()
@@ -1735,10 +1842,8 @@ def main(refresh=False, app_data_file=None):
                 sm = re.sub(r"\s*<url>\s*<loc>" + re.escape(url + datei.name) + r"</loc>.*?</url>", "", sm, flags=re.S)
         for e in eintraege:
             name = display_name(e, en)
-            dtitle = f"{name} | Nodvard Scripts"
-            if len(dtitle) > 60:
-                dtitle = name
-            ddesc = (e["beschreibung_" + ("en" if en else "de")] + (" Command, requirements, ports and checksum." if en else " Befehl, Anforderungen, Ports und Prüfsumme."))[:155]
+            dtitle = detail_title(e, en)
+            ddesc = detail_description(e, en)
             durl = f"{url}{e['id']}.html"
             dalt = f"{alt}{e['id']}.html"
             kat = e["kategorie"]
@@ -1749,8 +1854,20 @@ def main(refresh=False, app_data_file=None):
                          detail(e, en, related, app_daten, release_sha256, starter_release), en, abschnitt="")
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
-    wr("sitemap.xml", sm)
     startseiten_aktualisieren(sum(bool(e.get("getestet")) for e in eintraege))
+    if lastmod:
+        def update_lastmod(match):
+            block = match[0]
+            loc = re.search(r"<loc>(.*?)</loc>", block)[1]
+            path = loc.removeprefix(BASE)
+            path += "index.html" if path.endswith("/") else ""
+            if path not in CHANGED_PAGES:
+                return block
+            if "<lastmod>" in block:
+                return re.sub(r"<lastmod>.*?</lastmod>", f"<lastmod>{lastmod}</lastmod>", block)
+            return block.replace("</loc>", f"</loc>\n    <lastmod>{lastmod}</lastmod>", 1)
+        sm = re.sub(r"<url>.*?</url>", update_lastmod, sm, flags=re.S)
+    wr("sitemap.xml", sm)
     anzahl = len(eintraege)
     print(f"{anzahl} {'Skript' if anzahl == 1 else 'Skripte'}, Seiten erzeugt")
     return logos_ok and apps_ok
@@ -1762,7 +1879,9 @@ if __name__ == "__main__":
     parser.add_argument("--aktualisieren", action="store_true", help="App-Daten und Logos aus dem Netz aktualisieren")
     parser.add_argument("--app-daten", type=pathlib.Path, help="Alternativer lokaler App-Datenstand für Tests")
     parser.add_argument("--git-basis", type=pathlib.Path, help="Git-Historie aus einem geschützten Checkout")
+    parser.add_argument("--lastmod", type=date.fromisoformat, help="Sitemap-Datum nur für tatsächlich geänderte HTML-Seiten")
+    parser.add_argument("--nur-details", action="store_true", help="Nur App-Detailseiten neu rendern")
     args = parser.parse_args()
     R = args.root.resolve()
     GIT_WURZEL = args.git_basis.resolve() if args.git_basis else None
-    raise SystemExit(0 if main(args.aktualisieren, args.app_daten) else 1)
+    raise SystemExit(0 if main(args.aktualisieren, args.app_daten, args.lastmod, args.nur_details) else 1)
