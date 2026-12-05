@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Docker-Updates einspielen mit automatischem Rückweg</title>
-<meta name="description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei Fehlstart zur alten Version zurückgeht.">
+<title>Docker-Updates mit Rollback: Ablauf und Grenzen</title>
+<meta name="description" content="Docker-Updates mit Rollback in Nodvard Deck und Dock: altes Image behalten, Ergebnis prüfen und bei Startfehlern zurückkehren. Mit Grenzen und Anleitung.">
 <link rel="canonical" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/docker-updates-with-rollback.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Docker-Updates einspielen mit automatischem Rückweg">
-<meta property="og:description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei Fehlstart zur alten Version zurückgeht.">
+<meta property="og:title" content="Docker-Updates mit Rollback: Ablauf und Grenzen">
+<meta property="og:description" content="Docker-Updates mit Rollback in Nodvard Deck und Dock: altes Image behalten, Ergebnis prüfen und bei Startfehlern zurückkehren. Mit Grenzen und Anleitung.">
 <meta property="og:url" content="https://nodvard.com/docker-updates-mit-rueckweg.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/dock-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vorschaubild: Docker-Updates einspielen mit automatischem Rückweg | Nodvard Deck">
+<meta property="og:image:alt" content="Vorschaubild: Docker-Updates mit Rollback: Ablauf und Grenzen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docker-Updates einspielen mit automatischem Rückweg">
-<meta name="twitter:description" content="Docker-Container und Stacks aktualisieren: Was du vorher prüfst, wie Nodvard Deck Updates freigibt und bei Fehlstart zur alten Version zurückgeht.">
+<meta name="twitter:title" content="Docker-Updates mit Rollback: Ablauf und Grenzen">
+<meta name="twitter:description" content="Docker-Updates mit Rollback in Nodvard Deck und Dock: altes Image behalten, Ergebnis prüfen und bei Startfehlern zurückkehren. Mit Grenzen und Anleitung.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/dock-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -48,8 +48,8 @@
 <main id="inhalt">
 <div class="wrap">
   <header class="page-head">
-    <h1>Docker-Updates einspielen, mit automatischem Rückweg</h1>
-    <p class="lead">Ein neues Image kann einen laufenden Dienst lahmlegen. Hier steht, was du vor einem Update prüfst und was Nodvard Deck dabei übernimmt: nach neuen Versionen suchen, das Update freigeben lassen und bei einem Fehlstart zur alten Version zurückgehen. Bei Datenbanken und bei Containern, die lediglich „ungesund“ melden, greift der automatische Rückweg nicht.</p>
+    <h1>Docker-Updates mit Rollback: Ablauf und Grenzen</h1>
+    <p class="lead">Ein neues Image kann einen laufenden Dienst lahmlegen. Hier erfährst du, wie du Updates prüfst, freigibst und das Ergebnis in Nodvard Deck kontrollierst. Die Option „Bei Fehlstart automatisch zurück“ ist ab Werk eingeschaltet und lässt sich abschalten. Bei einem Absturz während des Starts oder einem gescheiterten Neuerstellen versucht Deck, das gesicherte alte Image wieder einzusetzen. Das gilt nicht bei bloß „ungesund“ und nicht bei erkannten Datenbanken oder anderen Datenspeichern wie Redis und MinIO. Deren Updates brauchen eine Freigabe mit hohem Risiko. Der Image-Rückweg setzt keine Anwendungsdaten zurück.</p>
   </header>
   <figure class="wide">
     <picture><source media="(max-width: 600px)" srcset="assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="assets/img/0150-docker.jpg" width="1440" height="590" loading="lazy" decoding="async" alt="Docker mit Beispieldaten: Containerzustand, Image-Updates und Reiter für Stacks, Registries und Ereignisse."></picture>
@@ -67,19 +67,14 @@
 
     <h2>So läuft es mit Nodvard Deck</h2>
     <ul>
-      <li><strong>Suchen:</strong> Auf Wunsch fragt Deck einmal am Tag bei den Registries, ob es für laufende Container neuere Images gibt, und schickt bei Neuigkeiten genau eine Nachricht. Dabei wird nichts heruntergeladen oder neu gestartet. Die Einstellung ist ab Werk aus.</li>
+      <li><strong>Suchen:</strong> Die Spalte „Image-Update“ zeigt, für welche Container ein neueres Image vorliegt.</li>
       <li><strong>Einspielen:</strong> Das Update ist eine Aktion. Du siehst, was passieren soll, und gibst es frei.</li>
-      <li><strong>Rückweg:</strong> Das alte Image bleibt als Rückweg erhalten. Stürzt ein Container nach dem Update beim Start ab oder lässt er sich nicht neu erstellen, stellt Deck sofort die alte Version wieder her. Die Einstellung „Bei Fehlstart automatisch zurück“ ist ab Werk an.</li>
+      <li><strong>Rückweg:</strong> Die Option „Bei Fehlstart automatisch zurück“ ist ab Werk eingeschaltet und lässt sich abschalten. Bei einem Absturz während des Starts oder einem gescheiterten Neuerstellen versucht Deck, das gesicherte alte Image wieder einzusetzen. Das gilt nicht bei bloß „ungesund“ und nicht bei erkannten Datenbanken oder anderen Datenspeichern wie Redis und MinIO. Deren Updates brauchen eine Freigabe mit hohem Risiko. Der Image-Rückweg setzt keine Anwendungsdaten zurück.</li>
       <li><strong>Ganze Stacks:</strong> Ein Stack aktualisierst du als Ganzes und gehst mit „Zurück zur vorigen Version“ wieder zurück. Auf Wunsch sichert Deck vorher die Volumes.</li>
-      <li><strong>Datenspeicher:</strong> Das Update eines einzelnen Containers mit einem Datenspeicher wie Redis verlangt wie ein Stack-Update eine Freigabe mit hohem Risiko. Deck erkennt Datenspeicher am Namen von Image oder Dienst.</li>
     </ul>
 
-    <h2>Wo der automatische Rückweg nicht greift</h2>
-    <ul>
-      <li>Nicht bei Datenbanken und anderen Datenspeichern wie Redis oder MinIO. Die neue Version kann ihre Dateien schon umgestellt haben, dann hilft nur die Sicherung.</li>
-      <li>Nicht bei einem Container, der nur „ungesund“ meldet. Die Anwendung stellt vielleicht gerade ihre Daten um.</li>
-      <li>Nicht auf Servern im Modus „Nur bedienen“. Dort sucht Deck weder nach Updates noch spielt es Images ein.</li>
-    </ul>
+    <h2>Grenzen des Rückwegs</h2>
+    <p>Die Option „Bei Fehlstart automatisch zurück“ ist ab Werk eingeschaltet und lässt sich abschalten. Bei einem Absturz während des Starts oder einem gescheiterten Neuerstellen versucht Deck, das gesicherte alte Image wieder einzusetzen. Das gilt nicht bei bloß „ungesund“ und nicht bei erkannten Datenbanken oder anderen Datenspeichern wie Redis und MinIO. Deren Updates brauchen eine Freigabe mit hohem Risiko. Der Image-Rückweg setzt keine Anwendungsdaten zurück. Eine neue Version kann das Datenformat verändert haben. Halte eine eigene Sicherung der Anwendungsdaten bereit. Der Modus „Nur bedienen“ ist auf Ansicht, Logs, Starten, Stoppen und Neustarten beschränkt. Für die Update-Verwaltung brauchst du den vollen Docker-Zugang.</p>
     <p>Der Rückweg ersetzt keine Sicherung. Wie du Deck selbst und die Proxmox-Gäste sicherst, steht unter <a href="sicherung-nas-nfs.html">Sicherungen auf ein NAS oder NFS</a> und <a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a>. Die Container-Verwaltung gibt es auch einzeln als <a href="dock.html">Nodvard Dock</a>. Alle Funktionen stehen in der <a href="funktionen.html#docker">Funktionsübersicht</a>. Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch.</p>
     <h2>Schritt für Schritt: ein Update mit Deck</h2>
     <ol>
@@ -93,10 +88,9 @@
 
     <h2>Häufige Fragen</h2>
     <ul>
-      <li><strong>Spielt Deck Updates von selbst ein?</strong> Nein. Deck sucht auf Wunsch einmal am Tag nach neuen Images und schickt eine Nachricht. Das Einspielen gibst du frei.</li>
-      <li><strong>Und wenn der Container nur „ungesund“ ist?</strong> Dann geht Deck nicht automatisch zurück, weil die Anwendung gerade ihre Daten umstellen kann. Unter „Zurück zur alten Version“ findest du im Update-Dialog den vorgesehenen Befehl für den manuellen Rückweg.</li>
-      <li><strong>Wie gehe ich mit Datenbanken um?</strong> Sichere vorher die Daten. Für den Update-Vorgang selbst verlangt Deck bei Datenspeichern eine Freigabe mit hohem Risiko, und einen automatischen Rückweg gibt es dort nicht.</li>
-      <li><strong>Gilt das auch für Nodvard Dock?</strong> Ja, die Container-Verwaltung ist dieselbe. Dock ist die Fassung nur für Docker.</li>
+      <li><strong>Wer gibt das Update frei?</strong> Du prüfst die vorgeschlagene Aktion und gibst sie frei. Aktionen stehen im Protokoll. Automatische Freigaben hängen von deinen Einstellungen ab.</li>
+      <li><strong>Wie gehe ich mit Datenbanken um?</strong> Sichere vorher die Daten. Deck setzt Datenbanken nicht automatisch zurück.</li>
+      <li><strong>Bietet Dock Updates mit Rückweg?</strong> Die Dock-Seite beschreibt Image-Updates nach Freigabe und den Rückweg zum alten Image.</li>
     </ul>
   </div>
 </div>

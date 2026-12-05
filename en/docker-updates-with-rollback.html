@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Docker updates with an automatic way back | Nodvard Deck</title>
-<meta name="description" content="Updating Docker containers and stacks: what to check first, how Nodvard Deck approves updates and goes back to the old version if a start fails.">
+<title>Docker container updates: rollback and its limits</title>
+<meta name="description" content="Update Docker containers with a way back: keep the previous image, inspect logs and approve updates in Nodvard Deck or Dock. Learn the rollback limits.">
 <link rel="canonical" href="https://nodvard.com/en/docker-updates-with-rollback.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/docker-updates-mit-rueckweg.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/docker-updates-with-rollback.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Docker updates with an automatic way back | Nodvard Deck">
-<meta property="og:description" content="Updating Docker containers and stacks: what to check first, how Nodvard Deck approves updates and goes back to the old version if a start fails.">
+<meta property="og:title" content="Docker container updates: rollback and its limits">
+<meta property="og:description" content="Update Docker containers with a way back: keep the previous image, inspect logs and approve updates in Nodvard Deck or Dock. Learn the rollback limits.">
 <meta property="og:url" content="https://nodvard.com/en/docker-updates-with-rollback.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/dock-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Docker updates with an automatic way back | Nodvard Deck">
+<meta property="og:image:alt" content="Preview image: Docker container updates: rollback and its limits">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docker updates with an automatic way back | Nodvard Deck">
-<meta name="twitter:description" content="Updating Docker containers and stacks: what to check first, how Nodvard Deck approves updates and goes back to the old version if a start fails.">
+<meta name="twitter:title" content="Docker container updates: rollback and its limits">
+<meta name="twitter:description" content="Update Docker containers with a way back: keep the previous image, inspect logs and approve updates in Nodvard Deck or Dock. Learn the rollback limits.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/dock-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -48,8 +48,8 @@
 <main id="content">
 <div class="wrap">
   <header class="page-head">
-    <h1>Docker updates with an automatic way back</h1>
-    <p class="lead">A new image can take down a running service. Here is what to check before an update and what Nodvard Deck takes over: looking for new versions, having the update approved and going back to the old version if the container fails to start. Automatic rollback does not apply to databases or containers that only report “unhealthy”.</p>
+    <h1>Docker container updates: rollback and its limits</h1>
+    <p class="lead">A new image can stop a working service. Learn how to inspect updates, approve them and review the result in Nodvard Deck. “Bei Fehlstart automatisch zurück” is enabled by default and can be disabled. If the container crashes during startup or recreation fails, Deck attempts to restore the saved image. This does not apply to a container that only reports “unhealthy”, or to recognized databases and other data stores such as Redis or MinIO. Their updates require high-risk approval. Restoring an image does not restore application data.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
   <figure class="wide">
@@ -68,19 +68,14 @@
 
     <h2>How it works with Nodvard Deck</h2>
     <ul>
-      <li><strong>Looking:</strong> If you like, Deck asks the registries once a day whether newer images exist for running containers, and sends exactly one message when there is news. Nothing is downloaded or restarted. The setting is off by default.</li>
+      <li><strong>Looking:</strong> The “Image-Update” column shows which containers have a newer image available.</li>
       <li><strong>Applying:</strong> The update is an action. You see what is going to happen and approve it.</li>
-      <li><strong>Way back:</strong> The old image is kept as the way back. If a container crashes on start after the update or cannot be recreated, Deck restores the old version right away. The setting “Bei Fehlstart automatisch zurück” (go back automatically on a failed start) is on by default.</li>
+      <li><strong>Way back:</strong> “Bei Fehlstart automatisch zurück” is enabled by default and can be disabled. If the container crashes during startup or recreation fails, Deck attempts to restore the saved image. This does not apply to a container that only reports “unhealthy”, or to recognized databases and other data stores such as Redis or MinIO. Their updates require high-risk approval. Restoring an image does not restore application data.</li>
       <li><strong>Whole stacks:</strong> You update a stack as a whole and go back with “Zurück zur vorigen Version” (back to the previous version). If you like, Deck backs up the volumes first.</li>
-      <li><strong>Data stores:</strong> Updating a single container with a data store such as Redis needs an approval at high risk, like a stack update. Deck recognizes data stores by the name of the image or service.</li>
     </ul>
 
-    <h2>Where the automatic way back does not apply</h2>
-    <ul>
-      <li>Not for databases and other data stores such as Redis or MinIO. The new version may already have converted its files, and then only the backup helps.</li>
-      <li>Not for a container that only reports “unhealthy”. The application may be converting its data right now.</li>
-      <li>Not on servers in “Nur bedienen” (operate only) mode. Deck neither looks for updates nor applies images there.</li>
-    </ul>
+    <h2>Limits of rollback</h2>
+    <p>“Bei Fehlstart automatisch zurück” is enabled by default and can be disabled. If the container crashes during startup or recreation fails, Deck attempts to restore the saved image. This does not apply to a container that only reports “unhealthy”, or to recognized databases and other data stores such as Redis or MinIO. Their updates require high-risk approval. Restoring an image does not restore application data. A new version may have changed the data format. Keep a separate backup of application data. The “Nur bedienen” (operate only) mode is limited to viewing, logs, start, stop and restart. Use full Docker access to manage updates.</p>
     <p>The way back is no replacement for a backup. How to back up Deck itself and your Proxmox guests is described in <a href="backup-nas-nfs.html">Backups to a NAS or NFS</a> and <a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a>. The container management is also available on its own as <a href="dock.html">Nodvard Dock</a>. All features are listed in the <a href="features.html#docker">feature overview</a>. Deck is beta, and the interface is German only for now.</p>
     <h2>Step by step: an update with Deck</h2>
     <ol>
@@ -94,10 +89,9 @@
 
     <h2>Frequently asked questions</h2>
     <ul>
-      <li><strong>Does Deck apply updates by itself?</strong> No. If you like, Deck looks for new images once a day and sends a message. You approve the applying.</li>
-      <li><strong>What if the container is only “unhealthy”?</strong> Then Deck does not go back automatically, because the application may be converting its data. In the update dialog, “Zurück zur alten Version” shows the command for a manual rollback.</li>
-      <li><strong>How do I handle databases?</strong> Back up the data first. For the update itself, Deck asks for an approval at high risk for data stores, and there is no automatic way back there.</li>
-      <li><strong>Does this apply to Nodvard Dock?</strong> Yes, the container management is the same. Dock is the Docker-only edition.</li>
+      <li><strong>Who approves the update?</strong> You review the proposed action and approve it. Actions are logged; automatic approvals depend on the settings you choose.</li>
+      <li><strong>How do I handle databases?</strong> Back up the data first. Deck does not automatically roll back databases.</li>
+      <li><strong>Does Dock offer updates with rollback?</strong> The Dock page describes image updates after approval and a way back to the old image.</li>
     </ul>
   </div>
 </div>

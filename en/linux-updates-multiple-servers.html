@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Keeping track of Linux updates on several servers</title>
-<meta name="description" content="See and apply open package updates, security updates and required reboots of several Linux servers in one place with the update center of Nodvard Shield.">
+<title>Manage Linux updates across multiple servers</title>
+<meta name="description" content="Manage updates on a Debian and an Ubuntu server with Nodvard Deck: add SSH access, inspect pending packages, approve updates and check reboot needs.">
 <link rel="canonical" href="https://nodvard.com/en/linux-updates-multiple-servers.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/linux-updates-mehrere-server.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-updates-multiple-servers.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Keeping track of Linux updates on several servers">
-<meta property="og:description" content="See and apply open package updates, security updates and required reboots of several Linux servers in one place with the update center of Nodvard Shield.">
+<meta property="og:title" content="Manage Linux updates across multiple servers">
+<meta property="og:description" content="Manage updates on a Debian and an Ubuntu server with Nodvard Deck: add SSH access, inspect pending packages, approve updates and check reboot needs.">
 <meta property="og:url" content="https://nodvard.com/en/linux-updates-multiple-servers.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Keeping track of Linux updates on several servers">
+<meta property="og:image:alt" content="Preview image: Manage Linux updates across multiple servers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Keeping track of Linux updates on several servers">
-<meta name="twitter:description" content="See and apply open package updates, security updates and required reboots of several Linux servers in one place with the update center of Nodvard Shield.">
+<meta name="twitter:title" content="Manage Linux updates across multiple servers">
+<meta name="twitter:description" content="Manage updates on a Debian and an Ubuntu server with Nodvard Deck: add SSH access, inspect pending packages, approve updates and check reboot needs.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -48,51 +48,43 @@
 <main id="content">
 <div class="wrap">
   <header class="page-head">
-    <h1>Keeping track of Linux updates on several servers</h1>
-    <p class="lead">With one server a missing update is noticed quickly. With five or ten it is not. Here is what to look for and how to see open updates, security updates and required reboots in one place with the update center of Nodvard Shield.</p>
+    <h1>Manage Linux updates across multiple servers</h1>
+    <p class="lead">This example follows two servers, debian-lab and ubuntu-lab, from SSH setup to checking the result after an update. Nodvard Shield, part of Deck, shows pending packages in one place. You approve the update for each server.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
   <div class="prose">
-    <h2>The problem with many servers</h2>
-    <p>Every Linux server collects updates. On Debian and Ubuntu, <code>apt list --upgradable</code> shows what is open, and a kernel update requires a reboot afterwards. If you check this by hand on every server, you will forget one sooner or later. Typical questions: Which server has open security updates? Which one waits for a reboot? When did I last check?</p>
-
-    <h2>The update center of Nodvard Shield</h2>
-    <p>Shield checks your Linux servers over SSH. No agent is needed. For tasks that need root, the setup adds small helper scripts with a sudo rule of their own.</p>
-    <ul>
-      <li><strong>One overview:</strong> The update center shows the open security updates per server, also required reboots. A shared overview leads to Deck, package and container updates.</li>
-      <li><strong>Honest about gaps:</strong> It points out unchecked servers, unsupported package managers and container results that cannot be checked or are out of date. If the server does not answer, the search ends with a timeout.</li>
-      <li><strong>Looking daily:</strong> The setting “Täglich nach Updates suchen” (look for updates daily) checks all servers for pending package updates, security updates and required reboots.</li>
-      <li><strong>Applying with an approval:</strong> You apply updates yourself. That is an action you approve, and every action is in the log.</li>
-      <li><strong>Proxmox guests:</strong> The Updates tab also shows the Proxmox guests: whether they run, how Deck would reach them and which have no access. For a guest with its own SSH access you choose “Mit Snapshot aktualisieren” (update with snapshot), and Shield takes a snapshot before the update. If something goes wrong, you roll the guest back with one click and an approval of its own, or discard the snapshot.</li>
-      <li><strong>Guests that Deck has never checked</strong> show as “noch nicht geprüft” (not yet checked) and not as up to date.</li>
-      <li><strong>Weekly report:</strong> It contains the saved reboot requirement and shows “unknown” for servers without a supported package manager.</li>
-    </ul>
-
-    <h2>Automation, if you want it</h2>
-    <p>Everything below is off by default and your decision:</p>
-    <ul>
-      <li><strong>Apply updates automatically:</strong> On a schedule and without asking, one server after another. Every run is in the log.</li>
-      <li><strong>Restart automatically afterwards:</strong> Only if an update requires a reboot and the last update ran cleanly. Be careful with servers that run other services. You exclude single servers from rebooting, and they still get the updates.</li>
-      <li><strong>Only servers with a tag:</strong> You decide which servers are updated automatically, for example with “auto-update”.</li>
-      <li><strong>Proxmox:</strong> For “Alle Updates” (all updates), which you trigger and approve yourself, Proxmox servers run <code>apt-get dist-upgrade</code>, as Proxmox requires for updates. You turn this on in the Shield settings.</li>
-    </ul>
-
-    <h2>Step by step</h2>
+<h2>What you need and which systems are covered</h2>
+    <p>Use one Debian server named <code>debian-lab</code> and one Ubuntu server named <code>ubuntu-lab</code>. Both need to be reachable from Deck over SSH. Enable Nodvard Shield. For tasks requiring root, setup installs small helper scripts with their own sudo rule. Follow the <a href="docs/first-setup.html">setup guide</a>.</p>
+    <p>The documentation describes Shield for <strong>Linux servers with SSH access</strong>. It does not provide a complete list of supported distributions and versions for package updates. Check each server's result. An unsupported package manager must not be interpreted as “up to date”.</p>
+    <p>CVE matching is a separate check: the <a href="features.html#shield">feature overview</a> names public security advisories from <strong>Debian, Ubuntu and Red Hat, with Fedora through Bodhi</strong>. Those are the data sources for matching installed packages, not a promise that every distribution supports every update operation. Matching installs no updates.</p>
+    <h2>1. Add debian-lab and ubuntu-lab</h2>
     <ol>
-      <li>Add your Linux servers in Deck and set them up with the command from Deck.</li>
-      <li>Open Nodvard Shield and turn on “Täglich nach Updates suchen” if it is off.</li>
-      <li>Look at the update center. It lists open updates and reboots per server.</li>
-      <li>Apply the updates of one server and approve the action. Afterwards check whether a reboot is needed.</li>
-      <li>After a few weeks, decide whether you want to turn on the automation for single servers.</li>
+      <li>Open <strong>Einstellungen → Server &amp; Zugänge</strong> (settings, servers and access). Add <code>debian-lab</code> with its actual address.</li>
+      <li>Set up its SSH user and key or password. If you generate a key in Deck, run the setup command shown by Deck on the server. It sets up access and the permissions required by the enabled modules.</li>
+      <li>Repeat for <code>ubuntu-lab</code> using that server's address and credentials.</li>
     </ol>
+    <h2>2. Check both SSH connections</h2>
+    <p>Open each server and choose <strong>Verbindung prüfen</strong> (check connection). Compare its host key fingerprint with the one shown directly on that server before confirming it. The check must confirm an actual login, not just that the host responds. Fix access or permission errors before continuing.</p>
+    <h2>3. Inspect pending updates</h2>
+    <p>Open Shield and its “Updates” tab. Choose “Prüfen” for <code>debian-lab</code> and <code>ubuntu-lab</code> and wait for the results. Then compare the packages and security updates shown with a current check on each host.</p>
+    <p>For a comparison on either host, the following commands refresh APT's package lists and show available upgrades. They do not install those upgrades. The actual list depends on your server and repository state.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>On each example server</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-apt">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-apt">sudo apt update
+apt list --upgradable</code></pre>
+    </div>
+    <p>If no updates are available, do not force an old package into the example. If a check fails or is unsupported, leave it unresolved until you have checked the cause. A missing check does not establish that a server is up to date.</p>
+    <h2>4. Approve an update for one server</h2>
+    <p>For the server, choose “Alle einspielen” or “Sicherheitsupdates einspielen”. Review and confirm the dialog. If you cannot approve the action yourself, it waits under “Aktionen” for an authorized user. Then review the result.</p>
+    <h2>5. Check the result and reboot requirement</h2>
+    <p>After updating, open Shield → Updates and choose “Prüfen” for the server. Deck displays a detected reboot requirement as “Neustart nötig”, with a reason where available. If the result is unclear, also check directly in the operating system.</p>
+    <p>On <code>debian-lab</code>, use <code>sudo needrestart -r l</code> to check affected services and an obsolete kernel. If the tool is missing, deliberately install it first with <code>sudo apt install needrestart</code>. This check uses list-only mode. See the <a href="https://manpages.debian.org/bookworm/needrestart/needrestart.1.en.html">Debian needrestart manual</a>.</p>
+    <p>On <code>ubuntu-lab</code>, run <code>if [ -f /run/reboot-required ]; then cat /run/reboot-required; else echo 'No reboot notice present'; fi</code> to check whether a package has requested a reboot. The <a href="https://ubuntu.com/server/docs/upgrade-introduction/">Ubuntu documentation</a> describes this marker. Its absence alone does not prove that every service already runs the new code. The needrestart check is useful here too.</p>
+    <p>If a reboot is needed, plan it around the services on that host. Check the connection and operating system notice again afterwards. The result is verifiable when the update result is in the action log and you have reviewed remaining packages and reboot requirements on both hosts. A failed or unsupported check stays unresolved.</p>
+    <h2>What to do next</h2>
+    <p>For a Proxmox guest with its own SSH access, Shield also offers <strong>Mit Snapshot aktualisieren</strong> (update with snapshot). It takes a snapshot first. Returning to it requires a separate approval. This example uses the ordinary package update workflow.</p>
+    <p>Read about <a href="linux-servers-central-protection.html">Fail2ban management</a> and <a href="linux-antivirus.html">ClamAV scans</a> separately. Deck is beta; the interface is currently German only. See the <a href="features.html#shield">Shield feature overview</a> for the documented scope.</p>
 
-    <h2>Frequently asked questions</h2>
-    <ul>
-      <li><strong>Which systems does Shield support?</strong> Linux servers with SSH access. For servers with an unsupported package manager, Deck says so instead of reporting “up to date”.</li>
-      <li><strong>Does Deck apply updates by itself?</strong> Only if you turn the automation on. It is off by default.</li>
-      <li><strong>What about vulnerabilities?</strong> CVE matching compares the installed packages locally with public security data. It installs no updates, and a failed check does not mean nothing is open. More is on <a href="linux-servers-central-protection.html">Fail2ban and antivirus for several Linux servers</a>.</li>
-    </ul>
-    <p>Deck is beta, and the interface is German only for now. All Shield features are listed in the <a href="features.html#shield">feature overview</a>.</p>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

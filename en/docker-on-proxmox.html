@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Docker on Proxmox: VM or LXC and how to manage it</title>
-<meta name="description" content="Where Docker runs on Proxmox, what the Proxmox documentation says about VMs and LXC, and how to manage containers, stacks and backups in one place.">
+<title>Docker in a Debian VM on Proxmox: install and test</title>
+<meta name="description" content="Install Docker and Compose in a Debian VM on Proxmox, test a small stack with curl, clean up and connect the VM to Nodvard Deck.">
 <link rel="canonical" href="https://nodvard.com/en/docker-on-proxmox.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/docker-auf-proxmox.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/docker-on-proxmox.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Docker on Proxmox: VM or LXC and how to manage it">
-<meta property="og:description" content="Where Docker runs on Proxmox, what the Proxmox documentation says about VMs and LXC, and how to manage containers, stacks and backups in one place.">
+<meta property="og:title" content="Docker in a Debian VM on Proxmox: install and test">
+<meta property="og:description" content="Install Docker and Compose in a Debian VM on Proxmox, test a small stack with curl, clean up and connect the VM to Nodvard Deck.">
 <meta property="og:url" content="https://nodvard.com/en/docker-on-proxmox.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/start-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Docker on Proxmox: VM or LXC, and how to keep an eye on everything">
+<meta property="og:image:alt" content="Preview image: Docker in a Debian VM on Proxmox: install and test">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docker on Proxmox: VM or LXC and how to manage it">
-<meta name="twitter:description" content="Where Docker runs on Proxmox, what the Proxmox documentation says about VMs and LXC, and how to manage containers, stacks and backups in one place.">
+<meta name="twitter:title" content="Docker in a Debian VM on Proxmox: install and test">
+<meta name="twitter:description" content="Install Docker and Compose in a Debian VM on Proxmox, test a small stack with curl, clean up and connect the VM to Nodvard Deck.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/start-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -48,34 +48,99 @@
 <main id="content">
 <div class="wrap">
   <header class="page-head">
-    <h1>Managing Docker on Proxmox</h1>
-    <p class="lead">Proxmox VE does not ship with Docker. You install it yourself, and the question is where: in a VM or in an LXC container. Here is what the Proxmox documentation says, how to set it up, and how to keep an eye on containers, stacks and backups afterwards.</p>
+    <h1>Docker in a Debian VM on Proxmox</h1>
+    <p class="lead">Create a Debian VM, install Docker from its official package repository and test a Compose stack. You run every command below inside the VM. Then connect the VM to Nodvard Deck.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
   <div class="prose">
+<h2>1. Prepare the Debian VM</h2>
+    <p>In Proxmox, create a VM with a Debian 12 or Debian 13 installation image. As a starting recommendation for this test, use 2 virtual CPU cores, 2 GB RAM and 20 GB disk space. These are recommendations, not minimum requirements. Your applications and volumes may need more.</p>
+    <p>Install Debian, connect its network adapter to your LAN bridge and note the VM address. You need internet access, a regular user with sudo rights and SSH access if you want to use a terminal from another machine. Use a fresh VM without an existing Docker installation. For existing systems, first follow the conflicting-package instructions in the <a href="https://docs.docker.com/engine/install/debian/">official Docker guide for Debian</a>.</p>
+    <h2>2. Install Docker and the Compose plugin</h2>
+    <p>Set up Docker's signing key and package repository. Then install the Engine, CLI, containerd, Buildx and Compose plugin using Docker's Debian commands.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Inside the Debian VM</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-docker">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-docker">sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;)
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</code></pre>
+    </div>
+    <p>Check that Docker runs and that Compose is installed. If the service is stopped, start it with <code>sudo systemctl start docker</code>.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Check installation</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-check">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-check">sudo systemctl status docker
+sudo docker run --rm hello-world
+docker compose version</code></pre>
+    </div>
+    <p>The test container prints <code>Hello from Docker!</code>. The last command prints the installed Compose version.</p>
+    <h2>3. Allow your user to run Docker</h2>
+    <p>The <code>docker</code> group grants root-level privileges on the VM. Only add trusted users. Run the following as your regular user. If the group does not exist yet, create it first with <code>sudo groupadd docker</code>. See <a href="https://docs.docker.com/engine/install/linux-postinstall/">Docker's post-installation instructions</a>.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Add the current user</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-group">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-group">sudo usermod -aG docker $USER</code></pre>
+    </div>
+    <p>Log out completely and log back in. In the new session, <code>docker ps</code> must work without sudo. A VM restart may be needed for the group change to take effect.</p>
+    <h2>4. Start and test a Compose stack</h2>
+    <p>Use a new folder for this example. Port 8081 must be free. The <code>whoami</code> service returns request and container information. Binding to <code>127.0.0.1</code> keeps this test reachable only inside the VM.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Create compose.yml, start and test</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-stack">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-stack">mkdir -p ~/whoami-test
+cd ~/whoami-test
+cat &gt; compose.yml &lt;&lt;'EOF'
+services:
+  whoami:
+    image: traefik/whoami
+    ports:
+      - &quot;127.0.0.1:8081:80&quot;
+EOF
+docker compose config
+docker compose up -d
+docker compose ps
+curl -fsS http://127.0.0.1:8081/</code></pre>
+    </div>
+    <p><code>docker compose config</code> must accept the file. <code>docker compose ps</code> must show the service running. The curl response contains lines like these. Hostname and IP addresses depend on the container:</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Example response</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-result">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-result">Hostname: &lt;container-hostname&gt;
+IP: 127.0.0.1
+...
+GET / HTTP/1.1
+Host: 127.0.0.1:8081</code></pre>
+    </div>
+    <p>If curl fails, check <code>docker compose ps</code> and <code>docker compose logs whoami</code> in the same folder. If the port is occupied, choose another local port in the file and in the curl command.</p>
+    <h2>5. Clean up the test</h2>
+    <p>In this example folder only, remove the containers, network, service image and Compose file. Then remove the empty folder. If Docker reports that an image is still in use, it leaves that image in place.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Remove the example</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-clean">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-clean">cd ~/whoami-test
+docker compose down --rmi all
+rm compose.yml
+cd ~
+rmdir whoami-test</code></pre>
+    </div>
+    <p>A new <code>curl -fsS http://127.0.0.1:8081/</code> should now fail to connect. For real applications, plan backups of Compose files and application data before relying on them.</p>
     <h2>VM or LXC?</h2>
     <p>The Proxmox documentation calls nesting containers inside a QEMU VM a recommended practice when you need strong isolation. Application containers in the style of Docker inside LXC are described there as a technology preview. An LXC is lighter but shares the kernel of the Proxmox host. A VM has its own kernel and separates Docker more cleanly from the host.</p>
-    <p>To get started, create a small Debian or Ubuntu VM and run Docker in it. If you choose LXC, read the notes in the <a href="https://pve.proxmox.com/pve-docs/chapter-pct.html">Proxmox documentation on containers</a> first.</p>
+    <p>To get started, create a small Debian or Ubuntu VM and run Docker in it. Consider LXC if you deliberately accept the shared kernel and want to maintain the additional configuration yourself. If you choose LXC, read the notes in the <a href="https://pve.proxmox.com/pve-docs/chapter-pct.html">Proxmox documentation on containers</a> first.</p>
 
-    <h2>Setting up Docker in the VM</h2>
-    <ol>
-      <li>Create the VM and install a Linux. Give it enough space for the images and volumes of your containers.</li>
-      <li>Install Docker and the Compose plugin following the <a href="https://docs.docker.com/engine/install/">Docker installation guide</a>.</li>
-      <li>Give every stack its own folder with a <code>compose.yml</code>. That way each stack is easy to find, back up and move.</li>
-      <li>Add the VM to a Proxmox backup job. A backup of the whole VM then also contains its Compose files and volumes.</li>
-    </ol>
 
-    <h2>How to manage containers</h2>
-    <p>On the command line you use <code>docker compose</code>. If you want a web interface, there are several tools: Portainer and Dockge usually connect additional servers through an agent of their own, while Nodvard Dock and Nodvard Deck reach your servers over SSH without an agent. A comparison is on the <a href="dock.html#comparison">Nodvard Dock</a> page.</p>
+    <h2>See the VM in Nodvard Deck</h2>
+    <p>With the Proxmox VE module connected, Deck lists nodes, VMs and LXC guests. Docker access is separate: give this VM its own SSH access under server settings and the <code>docker</code> tag. Follow <a href="docs/first-setup.html">the setup guide</a>, including setup on the server and checking the SSH host key fingerprint.</p>
+    <p>Deck then shows container state and resource use. You can open logs and edit Compose stacks. The <a href="features.html">feature overview</a> documents those functions. The Proxmox backup module shows guests without a backup job, as described in <a href="monitor-proxmox-backups.html">monitoring Proxmox backups</a>. Deck does not install Docker for you. It is beta and its interface is currently German only.</p>
 
-    <h2>With Nodvard Deck: Proxmox and Docker in one place</h2>
-    <ul>
-      <li>The Proxmox page shows nodes, VMs and LXC with their load. You start and stop guests, open the console in the browser, take snapshots and change the hardware.</li>
-      <li>You add the Docker VM as a server over SSH, even with just a username and password. After that you see its containers and stacks, edit Compose files and update images, with a way back if the new image does not start.</li>
-      <li>The Proxmox-Backups module shows guests that are in no backup job. That way you notice if the Docker VM has no backup. How this works is described in <a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a>.</li>
-      <li>Whatever changes something, you either start it yourself or approve it under “Aktionen” (actions). Exceptions are an automation you turn on yourself and, on installations that used Shield before 0.15, the quarantine of Shield, which can be turned off.</li>
-    </ul>
-    <p>Deck does not install Docker or your applications for you, and it is in beta. The interface is German only for now. More is on <a href="proxmox-docker-dashboard.html">Proxmox and Docker in one dashboard</a> and in the <a href="features.html">feature overview</a>.</p>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

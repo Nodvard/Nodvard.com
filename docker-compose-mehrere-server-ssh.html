@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Docker Compose auf mehreren Servern per SSH verwalten</title>
-<meta name="description" content="Container und Compose-Stacks auf mehreren Servern an einem Ort verwalten, per SSH und ohne Agent: Einrichtung Schritt für Schritt mit Nodvard Dock.">
+<meta name="description" content="Starte denselben Compose-Beispielstack auf zwei SSH-Hosts mit Nodvard Dock: Hosts anbinden, Stack anlegen, starten und Status sowie curl-Ausgabe prüfen.">
 <link rel="canonical" href="https://nodvard.com/docker-compose-mehrere-server-ssh.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/docker-compose-mehrere-server-ssh.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/docker-compose-multiple-servers-ssh.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
 <meta property="og:title" content="Docker Compose auf mehreren Servern per SSH verwalten">
-<meta property="og:description" content="Container und Compose-Stacks auf mehreren Servern an einem Ort verwalten, per SSH und ohne Agent: Einrichtung Schritt für Schritt mit Nodvard Dock.">
+<meta property="og:description" content="Starte denselben Compose-Beispielstack auf zwei SSH-Hosts mit Nodvard Dock: Hosts anbinden, Stack anlegen, starten und Status sowie curl-Ausgabe prüfen.">
 <meta property="og:url" content="https://nodvard.com/docker-compose-mehrere-server-ssh.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Vorschaubild: Docker Compose auf mehreren Servern per SSH verwalten">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docker Compose auf mehreren Servern per SSH verwalten">
-<meta name="twitter:description" content="Container und Compose-Stacks auf mehreren Servern an einem Ort verwalten, per SSH und ohne Agent: Einrichtung Schritt für Schritt mit Nodvard Dock.">
+<meta name="twitter:description" content="Starte denselben Compose-Beispielstack auf zwei SSH-Hosts mit Nodvard Dock: Hosts anbinden, Stack anlegen, starten und Status sowie curl-Ausgabe prüfen.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -49,40 +49,44 @@
 <div class="wrap">
   <header class="page-head">
     <h1>Docker Compose auf mehreren Servern per SSH verwalten, ohne Agent</h1>
-    <p class="lead">Wer Docker auf zwei, drei oder zehn Servern betreibt, will Container und Stacks nicht auf jedem Server einzeln per Terminal pflegen. Hier steht, wie das mit Nodvard Dock an einem Ort geht, ohne dass auf den Servern ein Agent läuft.</p>
+    <p class="lead">Dieses Beispiel nutzt docker-a und docker-b. Du bindest beide Hosts per SSH an Nodvard Dock an, legst auf jedem einen whoami-Stack an und prüfst die Antwort. Die Compose-Datei bleibt auf dem jeweiligen Host.</p>
   </header>
   <div class="prose">
-    <h2>Das Problem mit mehreren Docker-Servern</h2>
-    <p>Auf einem Server reicht <code>docker compose</code> im Terminal. Mit mehreren Servern wird es unübersichtlich: Du weißt nicht, wo welcher Stack läuft, wo ein Container ausgefallen ist und welche Compose-Datei zuletzt geändert wurde. Weboberflächen lösen das auf zwei Wegen. Die einen brauchen auf jedem weiteren Server einen eigenen Dienst, den Agent. Die anderen, wie Dock, verbinden sich per SSH mit dem Server.</p>
-
-    <h2>So arbeitet Dock mit mehreren Servern</h2>
-    <ul>
-      <li><strong>Per SSH, ohne Agent:</strong> Dock redet per SSH mit deinen Docker-Servern. Einen Agent musst du dort nicht installieren.</li>
-      <li><strong>Eine Seite für alle Server:</strong> Die Container aller Server stehen auf einer Seite, mit Zustand, Starten, Stoppen, Neustarten, Konsole, Details und Logs.</li>
-      <li><strong>Compose-Dateien auf dem Server:</strong> Stacks liegen als Dateien in einem Ordner auf dem jeweiligen Server, die Vorgabe ist <code>/opt/stacks</code>. Dock bewahrt sie nicht in einer eigenen Datenbank auf.</li>
-      <li><strong>Bearbeiten mit Prüfung:</strong> Du bearbeitest Stacks als Text oder im Formular. Vor dem Speichern prüft Docker Compose die Datei auf dem Server, die letzten Stände bleiben im Verlauf.</li>
-      <li><strong>Vorlagen:</strong> Neue Stacks legst du je Server in einem Ordner an, auch aus Vorlagen für Uptime Kuma, Vaultwarden, Nginx Proxy Manager und Gitea.</li>
-      <li><strong>Nur bedienen:</strong> Willst du dem Zugang keine vollen Docker-Rechte geben, gibt es den Modus „Nur bedienen“. Damit darf Dock per sudo nur ein festes Hilfsskript aufrufen, und das prüft jeden Aufruf selbst.</li>
-    </ul>
-
-    <h2>Schritt für Schritt</h2>
+<h2>Zwei Docker-Hosts vorbereiten</h2>
+    <p>Installiere <a href="dock.html#installieren">Nodvard Dock</a>. Auf <code>docker-a</code> und <code>docker-b</code> müssen Docker und das Compose-Plugin bereits funktionieren. Die Namen sind Beispiele: Nutze deine echten Host-Adressen. Beide Hosts brauchen SSH-Zugang von Dock aus, Internetzugang zum Laden des Images und einen freien lokalen Port 8081. Der SSH-Benutzer braucht volle Docker-Rechte, um diesen Stack anzulegen. Docker-Rechte entsprechen praktisch Root-Rechten. Der eingeschränkte Modus <strong>Nur bedienen</strong> ist für Ansicht, Logs, Starten, Stoppen und Neustarten gedacht, nicht zum Anlegen von Stacks.</p>
+    <p>Fehlt Docker noch, siehe <a href="docker-auf-proxmox.html">Docker in einer Debian-VM installieren</a>. Dock verbindet sich ohne Agent per SSH. Der Standardordner für Stacks ist <code>/opt/stacks</code>, wie auf der <a href="dock.html">Dock-Seite</a> beschrieben.</p>
+    <h2>1. docker-a per SSH anbinden</h2>
     <ol>
-      <li><strong>Installiere Dock</strong> auf einem Rechner mit Docker und Docker Compose. Die Startbefehle stehen auf der Seite <a href="dock.html#installieren">Nodvard Dock</a>.</li>
-      <li><strong>Trag den ersten Docker-Server ein.</strong> Du brauchst die Adresse des Servers und einen Benutzer für SSH. Benutzer und Passwort reichen für den Anfang, später richtest du einen Schlüssel ein.</li>
-      <li><strong>Prüfe die Verbindung</strong> und vergleiche den Fingerabdruck des Server-Schlüssels, bevor du ihn bestätigst.</li>
-      <li><strong>Öffne den Reiter Stacks.</strong> Dort legst du Stacks an oder holst vorhandene herein. Stacks, die Portainer angelegt hat, übernimmst du per Knopf (<a href="portainer-zu-dock-umziehen.html">Anleitung</a>).</li>
-      <li><strong>Wiederhole das für jeden weiteren Server.</strong> Danach stehen alle Container in einer Liste, und du filterst nach Server, Stack oder Zustand.</li>
-      <li><strong>Schau in den Reiter Ereignisse</strong> (neu in 0.15). Er zeigt je Server, was Docker zuletzt getan hat, etwa gestartet, mit Fehler beendet, wegen vollem Speicher abgebrochen oder ungesund. Er liest nur.</li>
+      <li>Füge <code>docker-a</code> als Server hinzu und trage Adresse, SSH-Port und Benutzer ein. Richte einen Schlüssel ein oder nutze das Passwort des vorhandenen Benutzers.</li>
+      <li>Führe bei einem in der App erzeugten Schlüssel den angezeigten Einrichtungsbefehl aus. Schalte für dieses Beispiel den vollen Docker-Zugang ein.</li>
+      <li>Prüfe die Verbindung. Vergleiche den Fingerabdruck direkt auf dem Host, bevor du ihn bestätigst. Fahre erst fort, wenn SSH-Anmeldung und Docker-Zugang funktionieren.</li>
     </ol>
+    <h2>2. whoami-test auf docker-a anlegen und starten</h2>
+    <p>Öffne „Stacks“, wähle den Server und klicke auf „Neuer Stack“. Trage „whoami-test“ ein und füge die Compose-Datei ein.</p>
+    <p>Der SSH-Benutzer braucht außerdem Schreibrecht im Stack-Ordner. Für dieses Beispiel kannst du unter „Neuer Stack“ beim Ordner „Ändern“, dann „Im Heimatordner“ und „Übernehmen“ wählen. Wiederhole das auf beiden Hosts.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>compose.yaml auf jedem Host</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-compose">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-compose">services:
+  whoami:
+    image: traefik/whoami
+    ports:
+      - &quot;127.0.0.1:8081:80&quot;</code></pre>
+    </div>
+    <p>Wähle „Anlegen und starten“, prüfe die Rückfrage und bestätige. Compose prüft die Datei vor dem Schreiben. Falls die Aktion auf Freigabe wartet, gibt ein berechtigter Nutzer sie unter „Aktionen“ frei. Prüfe einen Fehler, bevor du fortfährst. Die Portfreigabe bindet an <code>127.0.0.1</code>. Führe die curl-Prüfung per SSH auf dem jeweiligen Host aus.</p>
+    <h2>3. Denselben Stack auf docker-b starten</h2>
+    <p>Füge <code>docker-b</code> getrennt mit seinen eigenen SSH-Zugangsdaten hinzu. Wiederhole die Verbindungsprüfung und den Vergleich des Fingerabdrucks. Wähle unter „Stacks“ jetzt <code>docker-b</code> und wiederhole dort die Stack-Anlage mit „Neuer Stack“, der Ordnerwahl „Ändern“ → „Im Heimatordner“ → „Übernehmen“, „whoami-test“ und derselben Compose-Datei. Wähle „Anlegen und starten“, prüfe die Rückfrage und bestätige. Falls die Aktion auf Freigabe wartet, gibt ein berechtigter Nutzer sie unter „Aktionen“ frei. Du hast jetzt auf jedem Host einen eigenen Stack. Dieser Ablauf kopiert keine Volumes und verschiebt keinen laufenden Container zwischen Hosts.</p>
+    <h2>4. Zustand und tatsächliche Antwort prüfen</h2>
+    <p>Prüfe in der Containerliste den Dienst <code>whoami</code> für jeden Host. Er muss auf beiden Hosts laufen. Öffne bei Fehlern seine Logs. Der nur lesende Reiter <strong>Ereignisse</strong> zeigt die letzten Docker-Aktivitäten je Server. Siehe die <a href="funktionen.html#docker">Docker-Funktionsübersicht</a>.</p>
+    <p>Melde dich auf jedem Host per SSH an und führe dieselbe Anfrage aus:</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Auf docker-a, dann docker-b</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-curl">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-curl">curl -fsS http://127.0.0.1:8081/</code></pre>
+    </div>
+    <p>Beide Antworten müssen <code>Hostname:</code>, <code>GET / HTTP/1.1</code> und <code>Host: 127.0.0.1:8081</code> enthalten. Hostname und Container-IP-Adressen können sich unterscheiden. Der laufende Zustand in der App und eine erfolgreiche HTTP-Antwort machen das Ergebnis zusammen überprüfbar. Scheitert curl, prüfe Container-Logs und Port-Bindung auf diesem Host.</p>
+    <h2>5. Beispiel nach dem Test entfernen</h2>
+    <p>Stoppe <code>whoami-test</code> in Dock auf jedem Host und wähle, dass seine Container entfernt werden. Beim dokumentierten Stoppen bleiben Volumes erhalten. Dieses Beispiel definiert keine. Prüfe, dass die curl-Anfrage auf beiden Hosts keine Verbindung mehr bekommt.</p>
+    <p>Dock ist Beta, die Oberfläche ist auf Deutsch. Für Image-Updates lies <a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rollback</a>. Für Proxmox, Backups und Shield neben Docker gibt es <a href="./">Nodvard Deck</a>.</p>
 
-    <h2>Häufige Fragen</h2>
-    <ul>
-      <li><strong>Brauche ich root?</strong> Für die vollen Funktionen braucht der Zugang Docker-Rechte, praktisch Root-Rechte. Mit „Nur bedienen“ geht es ohne, dann aber nur Ansehen, Logs, Starten, Stoppen und Neustarten.</li>
-      <li><strong>Wo liegen meine Compose-Dateien?</strong> Als Dateien in einem Ordner auf dem jeweiligen Server. Du kannst sie auch ohne Dock mit <code>docker compose</code> benutzen.</li>
-      <li><strong>Wie unterscheidet sich das von Portainer oder Dockge?</strong> Beide binden weitere Server in der Regel über einen eigenen Agent an. Einen Vergleich findest du auf der Seite <a href="dock.html#vergleich">Dock im Vergleich</a>.</li>
-      <li><strong>Gibt es das auch mit Proxmox und Backups?</strong> Ja, in <a href="./">Nodvard Deck</a>. Dock ist die Fassung nur für Docker.</li>
-    </ul>
-    <p>Dock ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch. Updates mit Rückweg beschreibt die Seite <a href="docker-updates-mit-rueckweg.html">Docker-Updates einspielen</a>.</p>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

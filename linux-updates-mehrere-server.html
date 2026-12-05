@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Linux-Updates auf mehreren Servern im Blick behalten</title>
-<meta name="description" content="Offene Paket-Updates, Sicherheitsupdates und Neustarts mehrerer Linux-Server an einem Ort sehen und einspielen, mit der Update-Zentrale von Shield.">
+<meta name="description" content="Verwalte Updates für Debian und Ubuntu mit Nodvard Deck: SSH-Zugang einrichten, offene Pakete prüfen, Updates freigeben und Neustartbedarf erkennen.">
 <link rel="canonical" href="https://nodvard.com/linux-updates-mehrere-server.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/linux-updates-mehrere-server.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-updates-multiple-servers.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
 <meta property="og:title" content="Linux-Updates auf mehreren Servern im Blick behalten">
-<meta property="og:description" content="Offene Paket-Updates, Sicherheitsupdates und Neustarts mehrerer Linux-Server an einem Ort sehen und einspielen, mit der Update-Zentrale von Shield.">
+<meta property="og:description" content="Verwalte Updates für Debian und Ubuntu mit Nodvard Deck: SSH-Zugang einrichten, offene Pakete prüfen, Updates freigeben und Neustartbedarf erkennen.">
 <meta property="og:url" content="https://nodvard.com/linux-updates-mehrere-server.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Vorschaubild: Linux-Updates auf mehreren Servern im Blick behalten">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linux-Updates auf mehreren Servern im Blick behalten">
-<meta name="twitter:description" content="Offene Paket-Updates, Sicherheitsupdates und Neustarts mehrerer Linux-Server an einem Ort sehen und einspielen, mit der Update-Zentrale von Shield.">
+<meta name="twitter:description" content="Verwalte Updates für Debian und Ubuntu mit Nodvard Deck: SSH-Zugang einrichten, offene Pakete prüfen, Updates freigeben und Neustartbedarf erkennen.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/backups-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -49,49 +49,41 @@
 <div class="wrap">
   <header class="page-head">
     <h1>Linux-Updates auf mehreren Servern im Blick behalten</h1>
-    <p class="lead">Bei einem Server fällt ein fehlendes Update schnell auf. Bei fünf oder zehn Servern nicht mehr. Hier steht, worauf du achtest und wie du offene Updates, Sicherheitsupdates und nötige Neustarts mit der Update-Zentrale von Nodvard Shield an einem Ort siehst.</p>
+    <p class="lead">Dieses Beispiel führt zwei Server, debian-lab und ubuntu-lab, vom SSH-Zugang bis zur Kontrolle nach dem Update. Nodvard Shield als Teil von Deck zeigt offene Pakete an einem Ort. Du gibst das Update je Server frei.</p>
   </header>
   <div class="prose">
-    <h2>Das Problem mit vielen Servern</h2>
-    <p>Jeder Linux-Server sammelt Updates an. Auf Debian und Ubuntu zeigt <code>apt list --upgradable</code>, was offen ist, und ein Kernel-Update verlangt danach einen Neustart. Wer das von Hand auf jedem Server prüft, vergisst irgendwann einen. Typische Fragen: Welcher Server hat offene Sicherheitsupdates? Welcher wartet auf einen Neustart? Wann habe ich zuletzt geprüft?</p>
-
-    <h2>Die Update-Zentrale von Nodvard Shield</h2>
-    <p>Shield prüft deine Linux-Server per SSH. Ein Agent ist nicht nötig. Für Aufgaben, die root brauchen, legt die Einrichtung kleine Hilfsskripte mit einer eigenen sudo-Regel an.</p>
-    <ul>
-      <li><strong>Eine Übersicht:</strong> Die Update-Zentrale zeigt die offenen Sicherheitsupdates je Server, auch nötige Neustarts. Eine gemeinsame Übersicht führt zu Deck-, Paket- und Container-Updates.</li>
-      <li><strong>Ehrlich bei Lücken:</strong> Sie weist auf ungeprüfte Server, nicht unterstützte Paketmanager und nicht prüfbare oder veraltete Container-Ergebnisse hin. Findet die Suche keine Antwort vom Server, endet sie mit einem Zeitlimit.</li>
-      <li><strong>Täglich nachsehen:</strong> Die Einstellung „Täglich nach Updates suchen“ prüft alle Server auf anstehende Paket-Updates, Sicherheitsupdates und nötige Neustarts.</li>
-      <li><strong>Einspielen mit Freigabe:</strong> Updates spielst du selbst ein. Das ist eine Aktion, die du freigibst, und jede Aktion steht im Protokoll.</li>
-      <li><strong>Proxmox-Gäste:</strong> Der Reiter Updates zeigt auch die Proxmox-Gäste: ob sie laufen, wie Deck sie erreichen würde und welche ohne Zugang sind. Für einen Gast mit eigenem SSH-Zugang wählst du „Mit Snapshot aktualisieren“, dann legt Shield vor dem Update einen Snapshot an. Geht etwas schief, setzt du den Gast mit einem Klick und eigener Freigabe darauf zurück oder verwirfst den Snapshot.</li>
-      <li><strong>Gäste, die Deck nie geprüft hat,</strong> stehen als „noch nicht geprüft“ da und nicht als „aktuell“.</li>
-      <li><strong>Wochenbericht:</strong> Er enthält den gespeicherten Neustartbedarf und zeigt bei Servern ohne unterstützten Paketmanager „unbekannt“.</li>
-    </ul>
-
-    <h2>Automatik, wenn du sie willst</h2>
-    <p>Alles Folgende ist ab Werk aus und eine Entscheidung von dir:</p>
-    <ul>
-      <li><strong>Updates automatisch einspielen:</strong> Nach Zeitplan und ohne Rückfrage, Server für Server nacheinander. Jeder Lauf steht im Protokoll.</li>
-      <li><strong>Danach automatisch neu starten:</strong> Nur wenn ein Update einen Neustart verlangt und das letzte Update sauber durchgelaufen ist. Mit Vorsicht bei Servern, auf denen andere Dienste laufen. Einzelne Server schließt du vom Neustart aus, sie bekommen die Updates trotzdem.</li>
-      <li><strong>Nur Server mit einer Markierung:</strong> Du legst fest, welche Server automatisch aktualisiert werden, zum Beispiel mit „auto-update“.</li>
-      <li><strong>Proxmox:</strong> Für „Alle Updates“, das du selbst auslöst und freigibst, läuft auf Proxmox-Servern <code>apt-get dist-upgrade</code>, wie Proxmox es für Updates verlangt. Das schaltest du in den Shield-Einstellungen ein.</li>
-    </ul>
-
-    <h2>Schritt für Schritt</h2>
+<h2>Voraussetzungen und unterstützte Systeme</h2>
+    <p>Nutze einen Debian-Server namens <code>debian-lab</code> und einen Ubuntu-Server namens <code>ubuntu-lab</code>. Beide müssen von Deck aus per SSH erreichbar sein. Schalte Nodvard Shield ein. Für Aufgaben mit Root-Rechten legt die Einrichtung kleine Hilfsskripte mit eigener sudo-Regel an. Folge der <a href="docs/erst-einrichtung.html#3-den-ersten-server-verbinden">Einrichtungsanleitung</a>.</p>
+    <p>Die Dokumentation beschreibt Shield für <strong>Linux-Server mit SSH-Zugang</strong>. Sie nennt keine vollständige Liste unterstützter Distributionen und Versionen für Paketupdates. Prüfe deshalb das Ergebnis je Server. Ein nicht unterstützter Paketmanager darf nicht als „aktuell“ gelten.</p>
+    <p>Der CVE-Abgleich ist eine eigene Prüfung: Die <a href="funktionen.html#shield">Funktionsübersicht</a> nennt öffentliche Sicherheitsmeldungen von <strong>Debian, Ubuntu und Red Hat, Fedora über Bodhi</strong>. Das sind die Datenquellen für den Abgleich installierter Pakete, keine Zusage für jede Update-Aktion auf jeder Distribution. Der Abgleich spielt keine Updates ein.</p>
+    <h2>1. debian-lab und ubuntu-lab hinzufügen</h2>
     <ol>
-      <li>Trag deine Linux-Server in Deck ein und richte sie mit dem Befehl aus Deck ein.</li>
-      <li>Öffne Nodvard Shield und schalte „Täglich nach Updates suchen“ ein, falls es aus ist.</li>
-      <li>Schau in die Update-Zentrale. Dort stehen offene Updates und Neustarts je Server.</li>
-      <li>Spiel die Updates eines Servers ein und gib die Aktion frei. Danach prüfst du, ob ein Neustart nötig ist.</li>
-      <li>Entscheide nach ein paar Wochen, ob du für einzelne Server die Automatik einschalten willst.</li>
+      <li>Öffne <strong>Einstellungen → Server &amp; Zugänge</strong>. Füge <code>debian-lab</code> mit seiner tatsächlichen Adresse hinzu.</li>
+      <li>Richte SSH-Benutzer und Schlüssel oder Passwort ein. Erzeugst du den Schlüssel in Deck, führe den angezeigten Einrichtungsbefehl auf dem Server aus. Er richtet den Zugang und die Rechte ein, die deine eingeschalteten Module brauchen.</li>
+      <li>Wiederhole das für <code>ubuntu-lab</code> mit dessen Adresse und Zugangsdaten.</li>
     </ol>
+    <h2>2. Beide SSH-Verbindungen prüfen</h2>
+    <p>Öffne jeden Server und wähle <strong>Verbindung prüfen</strong>. Vergleiche den Fingerabdruck des Server-Schlüssels mit der Ausgabe direkt auf diesem Server, bevor du ihn bestätigst. Die Prüfung muss eine echte Anmeldung bestätigen. Dass der Host antwortet, reicht nicht. Behebe Zugangs- oder Rechtefehler, bevor du fortfährst.</p>
+    <h2>3. Anstehende Updates ansehen</h2>
+    <p>Öffne Shield und den Reiter „Updates“. Wähle bei <code>debian-lab</code> und <code>ubuntu-lab</code> jeweils „Prüfen“ und warte auf das Ergebnis. Vergleiche anschließend die angezeigten Pakete und Sicherheitsupdates mit einer aktuellen Prüfung auf dem jeweiligen Host.</p>
+    <p>Zum Vergleich aktualisieren diese Befehle auf dem jeweiligen Host die Paketlisten von APT und zeigen verfügbare Updates. Sie installieren diese Updates noch nicht. Die konkrete Liste hängt vom Server und vom Stand seiner Paketquellen ab.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Auf jedem Beispielserver</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-apt">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-apt">sudo apt update
+apt list --upgradable</code></pre>
+    </div>
+    <p>Sind keine Updates offen, brauchst du für das Beispiel kein altes Paket zu erzwingen. Schlägt eine Prüfung fehl oder wird sie nicht unterstützt, bleibt das Ergebnis offen, bis du die Ursache geprüft hast. Eine fehlende Prüfung ist kein Nachweis für einen aktuellen Server.</p>
+    <h2>4. Update für einen Server freigeben</h2>
+    <p>Wähle beim Server „Alle einspielen“ oder „Sicherheitsupdates einspielen“. Prüfe den Bestätigungsdialog und bestätige. Darfst du die Aktion nicht selbst freigeben, wartet sie unter „Aktionen“ auf einen berechtigten Nutzer. Kontrolliere anschließend das Ergebnis.</p>
+    <h2>5. Ergebnis und Neustartbedarf prüfen</h2>
+    <p>Öffne nach dem Update Shield → Updates und wähle beim Server „Prüfen“. Deck zeigt einen erkannten Neustartbedarf als „Neustart nötig“ an, gegebenenfalls mit dem Grund. Prüfe bei unklarem Ergebnis zusätzlich direkt im Betriebssystem.</p>
+    <p>Auf <code>debian-lab</code> kannst du mit <code>sudo needrestart -r l</code> betroffene Dienste und einen veralteten Kernel prüfen. Fehlt das Werkzeug, installiere es vorher bewusst mit <code>sudo apt install needrestart</code>. Der Prüfaufruf verwendet den Modus „nur auflisten“. Siehe die <a href="https://manpages.debian.org/bookworm/needrestart/needrestart.1.en.html">Debian-Anleitung zu needrestart</a>.</p>
+    <p>Auf <code>ubuntu-lab</code> prüfst du mit <code>if [ -f /run/reboot-required ]; then cat /run/reboot-required; else echo 'Kein Neustarthinweis vorhanden'; fi</code>, ob ein Paket einen Neustart angefordert hat. Die <a href="https://ubuntu.com/server/docs/upgrade-introduction/">Ubuntu-Dokumentation</a> beschreibt diese Markierung. Fehlt sie, ist das allein kein Beweis, dass alle Dienste schon mit dem neuen Stand laufen. Auch hier hilft die Prüfung mit needrestart.</p>
+    <p>Ist ein Neustart nötig, plane ihn passend zu den Diensten auf diesem Host. Prüfe danach erneut die Verbindung und den Betriebssystemhinweis. Das Ergebnis ist überprüfbar, wenn das Update-Ergebnis im Aktionsprotokoll steht und du auf beiden Hosts die restlichen Pakete und den Neustartbedarf geprüft hast. Eine fehlgeschlagene oder nicht unterstützte Prüfung bleibt offen.</p>
+    <h2>Wie es weitergeht</h2>
+    <p>Für einen Proxmox-Gast mit eigenem SSH-Zugang bietet Shield auch <strong>Mit Snapshot aktualisieren</strong> an. Dabei entsteht vorher ein Snapshot. Die Rückkehr darauf braucht eine eigene Freigabe. Dieses Beispiel nutzt den normalen Ablauf für Paketupdates.</p>
+    <p>Lies zu <a href="linux-server-schutz-zentral.html">Fail2ban verwalten</a> und <a href="linux-virenschutz.html">ClamAV-Scans</a> die eigenen Anleitungen. Deck ist Beta, die Oberfläche gibt es bisher nur auf Deutsch. Den belegten Umfang zeigt die <a href="funktionen.html#shield">Funktionsübersicht von Shield</a>.</p>
 
-    <h2>Häufige Fragen</h2>
-    <ul>
-      <li><strong>Welche Systeme unterstützt Shield?</strong> Linux-Server mit SSH-Zugang. Bei Servern mit einem nicht unterstützten Paketmanager sagt Deck das, statt „aktuell“ zu melden.</li>
-      <li><strong>Spielt Deck von selbst Updates ein?</strong> Nur, wenn du die Automatik einschaltest. Ab Werk ist sie aus.</li>
-      <li><strong>Was ist mit Sicherheitslücken?</strong> Der CVE-Abgleich gleicht die installierten Pakete lokal mit öffentlichen Sicherheitsmeldungen ab. Er spielt keine Updates ein, und ein fehlgeschlagener Abgleich heißt nicht, dass nichts offen ist. Mehr dazu steht auf der Seite <a href="linux-server-schutz-zentral.html">Fail2ban und Virenschutz für mehrere Linux-Server</a>.</li>
-    </ul>
-    <p>Deck ist Beta, und die Oberfläche gibt es bisher nur auf Deutsch. Alle Funktionen von Shield stehen in der <a href="funktionen.html#shield">Funktionsübersicht</a>.</p>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

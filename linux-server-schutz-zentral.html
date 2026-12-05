@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fail2ban und Virenschutz für mehrere Linux-Server</title>
-<meta name="description" content="Fail2ban, ClamAV und Updates auf mehreren Linux-Servern an einem Ort einstellen und im Blick behalten: Sperrdauer je Server, Funde, Wochenbericht.">
+<title>Fail2ban auf mehreren Linux-Servern zentral verwalten</title>
+<meta name="description" content="Verwalte Fail2ban je Linux-Server mit Nodvard Shield: Sperrdauer, Versuche und Ausnahmen einstellen, gesperrte Adressen prüfen und Änderungen freigeben.">
 <link rel="canonical" href="https://nodvard.com/linux-server-schutz-zentral.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/linux-server-schutz-zentral.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-servers-central-protection.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Fail2ban und Virenschutz für mehrere Linux-Server">
-<meta property="og:description" content="Fail2ban, ClamAV und Updates auf mehreren Linux-Servern an einem Ort einstellen und im Blick behalten: Sperrdauer je Server, Funde, Wochenbericht.">
+<meta property="og:title" content="Fail2ban auf mehreren Linux-Servern zentral verwalten">
+<meta property="og:description" content="Verwalte Fail2ban je Linux-Server mit Nodvard Shield: Sperrdauer, Versuche und Ausnahmen einstellen, gesperrte Adressen prüfen und Änderungen freigeben.">
 <meta property="og:url" content="https://nodvard.com/linux-server-schutz-zentral.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/start-de.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vorschaubild: Fail2ban und Virenschutz für mehrere Linux-Server zentral | Nodvard Deck">
+<meta property="og:image:alt" content="Vorschaubild: Fail2ban auf mehreren Linux-Servern zentral verwalten">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fail2ban und Virenschutz für mehrere Linux-Server">
-<meta name="twitter:description" content="Fail2ban, ClamAV und Updates auf mehreren Linux-Servern an einem Ort einstellen und im Blick behalten: Sperrdauer je Server, Funde, Wochenbericht.">
+<meta name="twitter:title" content="Fail2ban auf mehreren Linux-Servern zentral verwalten">
+<meta name="twitter:description" content="Verwalte Fail2ban je Linux-Server mit Nodvard Shield: Sperrdauer, Versuche und Ausnahmen einstellen, gesperrte Adressen prüfen und Änderungen freigeben.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/start-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -48,50 +48,30 @@
 <main id="inhalt">
 <div class="wrap">
   <header class="page-head">
-    <h1>Fail2ban und Virenschutz für mehrere Linux-Server zentral</h1>
-    <p class="lead">Wer mehrere Linux-Server betreibt, stellt Fail2ban und einen Virenscanner schnell überall ein bisschen anders ein. Hier steht, worauf es dabei ankommt und wie du es mit Nodvard Shield an einem Ort einstellst und beobachtest.</p>
+    <h1>Fail2ban auf mehreren Linux-Servern zentral verwalten</h1>
+    <p class="lead">Behalte Fail2ban-Einstellungen und gesperrte Adressen auf deinen Linux-Servern im Blick. Mit Nodvard Shield in Deck richtest du jeden Server per SSH ein, prüfst die Einstellungen und siehst Sperren an einem Ort.</p>
   </header>
   <div class="prose">
-    <h2>Das Problem mit vielen Servern</h2>
-    <p>Fail2ban sperrt Adressen, die sich zu oft falsch anmelden. Seine Einstellungen liegen je Server in Dateien, meist in <code>/etc/fail2ban/jail.local</code>. ClamAV prüft Dateien auf Schadsoftware, auch das richtest du je Server ein. Bei drei Servern ist das noch machbar. Bei zehn weißt du kaum noch, wo welche Sperrdauer gilt und wo der Scan zuletzt lief.</p>
-    <p>Eine kleine Ordnung hilft auch von Hand: gleiche Vorgaben für alle Server, Ausnahmen für deine eigenen Adressen und ein fester Zeitpunkt, an dem du die Sperrlisten ansiehst.</p>
-
-    <h2>Mit Nodvard Shield an einem Ort</h2>
-    <p>Shield läuft im Modul Nodvard Shield von Nodvard Deck. Es verbindet sich per SSH mit deinen Linux-Servern, ein Agent ist nicht nötig. Für Aufgaben, die root brauchen, legt die Einrichtung kleine Hilfsskripte mit eigener sudo-Regel an.</p>
-    <ul>
-      <li><strong>Fail2ban je Server:</strong> Du stellst Sperrdauer, Fundzeit, Versuche, Ausnahmen und die Schutzregeln für jeden Server einzeln ein. Vor dem Aktivieren prüft Deck die Einstellung und schützt davor, dass du dich selbst aussperrst. Bestehende Server richtest du dafür einmal neu ein.</li>
-      <li><strong>Sperren ansehen:</strong> Du siehst die gesperrten Adressen je Server, entsperrst sie oder sperrst eine Adresse von Hand.</li>
-      <li><strong>Virenscan mit ClamAV:</strong> Schnellscan, Tiefenscan oder nach Zeitplan. Neue Dateien in typischen Ordnern wie <code>/tmp</code> oder <code>/home</code> prüft Shield standardmäßig alle 10 Minuten. Die echte Echtzeit-Prüfung braucht auf dem Server rund 1 GB RAM.</li>
-      <li><strong>Funde:</strong> Ab Werk bleibt ein Fund offen, du bekommst eine Meldung und verschiebst ihn selbst in die Quarantäne. Auf Wunsch sperrt Shield Funde sofort weg, und das lässt sich rückgängig machen. Hat ein Ordner viele Fehlalarme, nimmst du ihn von künftigen Scans aus.</li>
-      <li><strong>Nur bestimmte Server:</strong> Mit einer Markierung legst du fest, welche Server Shield betreut.</li>
-      <li><strong>Fehlende Programme:</strong> Fehlen ClamAV, Lynis oder Fail2ban, installiert Shield sie per Knopf, sobald du es freigibst.</li>
-      <li><strong>Wochenbericht:</strong> Zwölf Wochen Verlauf je Server mit Updates, Virenscan, Fail2ban-Sperren und Lynis-Wert, dazu eine Kurzfassung über deine Meldungskanäle.</li>
-    </ul>
-
-    <h2>Weitere Prüfungen im selben Modul</h2>
-    <ul>
-      <li>Die Update-Zentrale zeigt die offenen Sicherheitsupdates je Server.</li>
-      <li>Der CVE-Abgleich gleicht die installierten Pakete lokal mit öffentlichen Sicherheitsmeldungen ab. Er spielt keine Updates ein, und ein fehlgeschlagener Abgleich heißt nicht, dass nichts offen ist.</li>
-      <li>Die Außenprüfung zeigt neu offene Ports und bald ablaufende HTTPS-Zertifikate, vom Rechner mit Deck aus und nicht aus dem Internet.</li>
-    </ul>
-    <p>Deck ist Beta, Scans und Warnungen helfen beim Prüfen, ersetzen aber keine eigene Pflege der Server. Mehr zum Virenschutz steht unter <a href="linux-virenschutz.html">Virenschutz für Linux-Server</a>, alle Funktionen in der <a href="funktionen.html#shield">Funktionsübersicht</a>. Die Oberfläche gibt es bisher nur auf Deutsch.</p>
-    <h2>Schritt für Schritt: einen Server aufnehmen</h2>
+<h2>Was du mit Fail2ban verwaltest</h2>
+    <p>Fail2ban sperrt Adressen anhand fehlgeschlagener Anmeldungen und der Regeln auf dem jeweiligen Server. In Shield stellst du Sperrdauer, Fundzeit, Versuche, Ausnahmen und ausgewählte Schutzregeln je Server ein. Du siehst gesperrte Adressen, entsperrst eine Adresse oder sperrst sie von Hand. Die <a href="funktionen.html#shield">Funktionsübersicht</a> belegt diese Funktionen.</p>
+    <h2>1. Server anbinden</h2>
+    <p>Trage deinen Linux-Server mit SSH-Zugang in Deck ein und schalte Nodvard Shield ein. Folge der <a href="docs/erst-einrichtung.html#3-den-ersten-server-verbinden">Server-Einrichtung</a> und prüfe den Fingerabdruck. Für Aufgaben mit Root-Rechten legt die Einrichtung kleine Hilfsskripte mit eigener sudo-Regel an. Führe die Einrichtung auf bestehenden Servern erneut aus, damit die Fail2ban-Einstellungen nutzbar sind.</p>
+    <h2>2. Fail2ban bei Bedarf installieren</h2>
+    <p>Öffne Shield für diesen Server. Fehlt Fail2ban, bietet Shield die Installation an. Prüfe die Aktion, gib sie frei und sieh dir danach das Ergebnis an.</p>
+    <h2>3. Regeln einstellen und prüfen</h2>
     <ol>
-      <li>Trag den Server in Deck ein. Das geht per SSH, auch nur mit Benutzer und Passwort. Eine Schlüssel-Anmeldung brauchst du erst für die SSH-Härtung.</li>
-      <li>Richte den Server mit dem Befehl aus Deck ein. Er legt die kleinen Hilfsskripte und die sudo-Regel an, mit denen Shield arbeitet. Bei Servern, die du schon vor 0.14 eingerichtet hast, führst du ihn für Fail2ban einmal erneut aus.</li>
-      <li>Öffne Nodvard Shield. Fehlen ClamAV, Lynis oder Fail2ban, bietet Shield an, sie zu installieren. Du gibst das frei.</li>
-      <li>Stell Fail2ban für diesen Server ein: Sperrdauer, Fundzeit, Versuche, Ausnahmen für deine eigenen Adressen und die Schutzregeln. Deck prüft die Einstellung vor dem Aktivieren.</li>
-      <li>Starte einen ersten Scan und leg bei Bedarf einen Zeitplan fest. Funde bleiben offen, bis du sie in die Quarantäne verschiebst oder schließt.</li>
-      <li>Schau nach einer Woche in den Wochenbericht. Er zeigt je Server, was sich getan hat.</li>
+      <li>Wähle den Server, dessen Fail2ban-Einstellungen du ändern willst.</li>
+      <li>Lege Sperrdauer, Fundzeit und Versuche passend zum Dienst dieses Servers fest.</li>
+      <li>Trage deine Verwaltungsadressen als Ausnahmen ein und wähle die benötigten Schutzregeln.</li>
+      <li>Prüfe deine Eingaben und klicke auf „Einstellungen übernehmen“. Mit Freigaberecht gibt die Oberfläche die Änderung direkt frei. Deck prüft die Konfiguration vor dem Aktivieren. Erscheint „Wartet auf Freigabe“, öffne „Aktionen“ zur Freigabe.</li>
     </ol>
+    <p>Wiederhole das bewusst für jeden Server. Prüfe nach der Änderung deinen eigenen Verwaltungszugang. Erzeuge zum Test keine Fehlanmeldungen gegen deinen einzigen SSH-Zugang.</p>
+    <h2>4. Ergebnis kontrollieren</h2>
+    <p>Sieh dir die gesperrten Adressen des gewählten Servers und das Aktionsprotokoll an. Eine leere Sperrliste bedeutet, dass keine Sperren angezeigt werden, nicht dass jeder mögliche Angriff abgedeckt ist. Erkennst du eine falsch gesperrte Adresse, entsperre sie und prüfe die Ausnahmen. Der Wochenbericht enthält die Fail2ban-Sperren im Verlauf je Server.</p>
+    <h2>ClamAV und Paketupdates</h2>
+    <p>Dateiscans haben eine eigene Anleitung: <a href="linux-virenschutz.html">ClamAV einrichten und den ersten Scan prüfen</a>. Für offene Pakete lies <a href="linux-updates-mehrere-server.html">Linux-Updates auf mehreren Servern verwalten</a>.</p>
+    <p>Deck ist Beta, die Oberfläche gibt es bisher nur auf Deutsch. Prüfe Serverzugang und Regelauswahl selbst. Eine zentrale Übersicht ersetzt diese Prüfung nicht.</p>
 
-    <h2>Häufige Fragen</h2>
-    <ul>
-      <li><strong>Muss auf jedem Server ein Agent laufen?</strong> Nein. Shield arbeitet per SSH und mit kleinen Hilfsskripten.</li>
-      <li><strong>Wie viel Arbeitsspeicher braucht der Virenscanner?</strong> Die echte Echtzeit-Prüfung braucht auf dem Server rund 1 GB RAM. Ohne sie prüft Shield neue Dateien in typischen Ordnern standardmäßig alle 10 Minuten.</li>
-      <li><strong>Sperrt Fail2ban mich selbst aus?</strong> Deck prüft die Einstellung vor dem Aktivieren und warnt, wenn du dich aussperren würdest. Trag trotzdem deine eigenen Adressen als Ausnahme ein.</li>
-      <li><strong>Was, wenn ein Ordner viele Fehlalarme liefert?</strong> Ab 10 offenen Funden im selben Ordner bietet der Reiter Quarantäne an, den Ordner von Scans auszunehmen und die Funde zu schließen. Die Ausnahme gilt für alle Server, und du bestätigst sie gesondert.</li>
-    </ul>
   </div>
 </div>
 <section class="section cta" aria-labelledby="cta">

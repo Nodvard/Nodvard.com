@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Central ClamAV antivirus for Linux servers | Nodvard Deck</title>
-<meta name="description" content="Nodvard Shield scans your Linux servers with ClamAV, shows you findings and quarantine from all servers together and checks hardening, updates and logins.">
+<title>ClamAV for Linux servers: setup, first scan and findings</title>
+<meta name="description" content="Set up ClamAV with Nodvard Shield, run your first scan and inspect the result. Review findings and move files to quarantine when needed.">
 <link rel="canonical" href="https://nodvard.com/en/linux-antivirus.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Deck">
-<meta property="og:title" content="Central ClamAV antivirus for Linux servers | Nodvard Deck">
-<meta property="og:description" content="Nodvard Shield scans your Linux servers with ClamAV, shows you findings and quarantine from all servers together and checks hardening, updates and logins.">
+<meta property="og:title" content="ClamAV for Linux servers: setup, first scan and findings">
+<meta property="og:description" content="Set up ClamAV with Nodvard Shield, run your first scan and inspect the result. Review findings and move files to quarantine when needed.">
 <meta property="og:url" content="https://nodvard.com/en/linux-antivirus.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/virenschutz-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Preview image: Central ClamAV antivirus for Linux servers | Nodvard Deck">
+<meta property="og:image:alt" content="Preview image: ClamAV for Linux servers: setup, first scan and findings">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Central ClamAV antivirus for Linux servers | Nodvard Deck">
-<meta name="twitter:description" content="Nodvard Shield scans your Linux servers with ClamAV, shows you findings and quarantine from all servers together and checks hardening, updates and logins.">
+<meta name="twitter:title" content="ClamAV for Linux servers: setup, first scan and findings">
+<meta name="twitter:description" content="Set up ClamAV with Nodvard Shield, run your first scan and inspect the result. Review findings and move files to quarantine when needed.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/virenschutz-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -48,8 +48,8 @@
 <main id="content">
 <div class="wrap">
   <header class="page-head">
-    <h1>Antivirus for all your Linux servers</h1>
-    <p class="lead">Nodvard Shield runs ClamAV on your servers, shows you the findings from all of them together and tells you what to do next. It also checks the settings with Lynis, shows pending security updates and flags unusual logins. Shield is part of Nodvard Deck.</p>
+    <h1>ClamAV for Linux servers: setup and first scan</h1>
+    <p class="lead">Nodvard Shield, part of Deck, runs ClamAV on your Linux servers over SSH. This guide takes you from connecting a server to its first scan and handling a finding.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
     <div class="btns"><a class="btn btn-main" href="get-started.html">Get started</a><a class="btn btn-alt" href="features.html#shield">Shield at a glance</a></div>
   </header>
@@ -60,26 +60,27 @@
   </figure>
 
   <div class="prose">
-    <h2 id="features">What Shield does</h2>
-    <ul>
-      <li><strong>Virus scans with ClamAV</strong> as a quick scan, deep scan or on a schedule, for all servers from one place.</li>
-      <li><strong>Watcher for new files</strong> that regularly checks new and changed files in typical folders such as <code>/tmp</code> or <code>/home</code>, every 10 minutes by default. If you like, you switch a server to real-time scanning (ClamAV <code>clamonacc</code>) when there is enough memory, because <code>clamd</code> needs about 1 GB for it.</li>
-      <li><strong>Quarantine:</strong> By default, a finding stays open: you get a message and move it to quarantine yourself. If you turn the automation on, Shield locks findings away right away, and that can be undone. Where Shield already checked before 0.15, the previous setting stays.</li>
-      <li><strong>Hardening check</strong> with Lynis, with the hints in plain words.</li>
-      <li><strong>Update center</strong> with the pending security updates for each server.</li>
-      <li><strong>Intrusion checks:</strong> Unusual SSH logins and newly opened ports. You see the addresses Fail2ban has banned on each server, unban them or ban an address by hand. Since 0.14 you set up Fail2ban per server: ban time, find time, retries, exceptions and jails. For this, you set up existing servers once more. For programs such as a game server, you add port ranges of your own.</li>
-      <li><strong>File watcher</strong> for important system files.</li>
-      <li><strong>Morning briefing</strong> with what happened overnight, sent to your phone if you like.</li>
-      <li><strong>Weekly report</strong> with twelve weeks of history per server: updates, virus scan, Fail2ban bans and the Lynis score. A short summary goes over your notification channels.</li>
-    </ul>
+<h2 id="requirements">1. Prepare the server and access</h2>
+    <p>You need a Linux server reachable from Deck over SSH and the Nodvard Shield module enabled. Set up the server using the <a href="docs/first-setup.html">setup guide</a>. Verify its host key fingerprint and complete the connection check. Shield sees the most with the helper script or sudo rights on the server.</p>
+    <h2>2. Install ClamAV</h2>
+    <p>Open Shield’s overview. If the server offers “ClamAV installieren”, review and approve the action. On an immutable system using rpm-ostree, Shield instead shows a manual installation command followed by a reboot.</p>
+    <h2 id="features">3. Start the first scan</h2>
+    <ol>
+      <li>Open Shield and its <strong>Scans</strong> tab.</li>
+      <li>Select the connected server and start a ClamAV quick scan. Wait until it has completed.</li>
+      <li>Inspect the result for that server. A running, failed or incomplete scan is not a clean result.</li>
+      <li>Use a deep scan when you need the broader scan option. Set a schedule if you want repeated scans.</li>
+    </ol>
+    <p>Shield offers quick scans, deep scans and scheduled scans. It also checks new files in typical folders such as <code>/tmp</code> and <code>/home</code> regularly. Real-time checking with <code>clamonacc</code> is a separate option that needs about 1 GB RAM on the server. It is not required for this first scan.</p>
+    <h2>4. Read the result</h2>
+    <p>Under “Scans”, inspect the completed run and its output. Then open “Quarantäne”, which contains both open and quarantined findings. Review the server, path and signature. Use “In Quarantäne” to quarantine an open finding.</p>
+    <h2>5. Handle a finding</h2>
+    <p>By default, a finding stays open: Shield sends a notification and you move the file under “Quarantäne” using “In Quarantäne”. Review what the file belongs to and whether a service needs it. Quarantine can be undone. Do not restore a file until you have checked the reason for the finding.</p>
+    <p>Automatic quarantine is optional. On installations that used Shield before 0.15, the previous setting remains, so check it before the first scan. With at least 10 open findings in one folder, the quarantine tab offers to exclude that folder from scans and close its findings. That exception applies to all servers and needs separate confirmation. System folders cannot be excluded this way. Do not use this as a shortcut for an unexplained finding.</p>
+    <h2 id="limitations">What the result establishes</h2>
+    <p>You have completed the example when ClamAV is installed, a scan of the selected server has finished and you have reviewed its result. If it found something, also check whether the finding is still open or the file is in quarantine. No scanner finds everything. Deck is beta and the interface is currently German only.</p>
+    <p>For other tasks, read <a href="linux-updates-multiple-servers.html">Linux package updates</a> and <a href="linux-servers-central-protection.html">Fail2ban across multiple servers</a>.</p>
 
-    <h2 id="limitations">What Shield does not promise</h2>
-    <p>No scanner finds everything, ClamAV included. Shield shows you what’s going on on your servers and tells you what you can do. How much of it happens automatically is up to you.</p>
-
-    <h2 id="requirements">What you need</h2>
-    <p>Linux servers that Nodvard Deck can reach over SSH. With the helper script or sudo rights, Shield sees the most. Without those rights it can only partly read things like the SSH log, Fail2ban and the processes behind open ports. When ClamAV, Lynis or Fail2ban are still missing, Shield installs them with a button. It asks you first.</p>
-    <p>Findings and warnings end up in the <a href="features.html#meldungen">notifications</a> and, if you like, on your phone via ntfy, Telegram, Discord or other channels.</p>
-    <p>Shield checks your servers, whether standalone machines or <a href="proxmox-docker-dashboard.html">Proxmox nodes with Docker</a>. Keep track of everything in the <a href="homelab-dashboard.html">homelab dashboard</a>.</p>
   </div>
 </div>
 
