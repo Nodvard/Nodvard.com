@@ -453,7 +453,11 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', s)
-    s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*"', lambda m: m.group(1) + ("Preview image: " if en else "Vorschaubild: ") + esc(title) + '"', s)
+    bild = "https://nodvard.com/assets/og/scripts-" + ("en" if en else "de") + ".jpg?v=1"
+    s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"', lambda m: m.group(1) + bild + '"', s)
+    s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*"', lambda m: m.group(1) + (
+        "Nodvard Scripts – Installers for Proxmox VE and Docker Compose. With Vard, the blue Nodvard robot." if en else
+        "Nodvard Scripts – Installer für Proxmox VE und Docker Compose. Mit Vard, dem blauen Nodvard-Roboter.") + '"', s)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: f'<link rel="canonical" href="{esc(url)}">', s)
     s = s.replace('<meta property="og:site_name" content="Nodvard Deck">', '<meta property="og:site_name" content="Nodvard Scripts">')
     s = re.sub(r'<meta property="og:url" content="[^"]*">', lambda _: f'<meta property="og:url" content="{esc(url)}">', s)
@@ -1803,18 +1807,20 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
                     sm = re.sub(r"\s*<url>\s*<loc>" + re.escape(url + ziel) + r"</loc>.*?</url>", "", sm, flags=re.S)
                 continue
             name = KATEGORIEN[kat][en]
-            seite_rahmen(pre + "scripts/" + ziel, url + ziel, alt + ziel, f"{name} | Nodvard Scripts",
-                         KATEGORIE_INTRO[kat][en], crumbs + [(name, url + ziel)],
+            seite_rahmen(pre + "scripts/" + ziel, url + ziel, alt + ziel,
+                         f"{name}: " + ("Apps in Proxmox installieren" if not en else "install apps on Proxmox") + " | Nodvard Scripts",
+                         KATEGORIE_INTRO[kat][en] + (" Je App Installationsbefehl, Anforderungen und Ports." if not en else
+                                                     " Each app lists its install command, requirements and ports."), crumbs + [(name, url + ziel)],
                          uebersicht(eintraege, en, kat), en, abschnitt="kategorien.html")
             sm = sitemap_eintrag(sm, url + ziel)
         for ziel, datei, inhalt, titel, beschreibung in (
             ("kategorien.html", "kategorien.html", kategorien_seite(eintraege, en),
              ("Skriptkategorien", "Script categories"),
-             ("Alle Kategorien mit ihren Skripten.", "All categories and their scripts.")),
+             ("Alle Kategorien der Nodvard Scripts: Netzwerk, Medien, Smart Home, Backup und mehr, jeweils mit den Installationsskripten für Proxmox.", "All Nodvard Scripts categories: networking, media, smart home, backup and more, each with its installation scripts for Proxmox.")),
             ("generator.html", "generator.html", generator(eintraege, en),
-             ("Befehlsgenerator", "Command generator"),
-             ("Bereite die Installationsbefehle für dein Homelab vor.",
-              "Prepare installation commands for your homelab.")),
+             ("Befehlsgenerator für Proxmox-Skripte", "Command generator for Proxmox scripts"),
+             ("Installationsbefehle für Nodvard Scripts mit eigenem Netzwerk, Speicher und Ressourcen vorbereiten und in der Proxmox-Shell einfügen.",
+              "Prepare Nodvard Scripts installation commands with your own network, storage and resources, then paste them into the Proxmox shell.")),
             ("docs/", "docs/index.html", doku(en, example),
              ("Doku zu Nodvard Scripts", "Nodvard Scripts documentation"),
              ("Voraussetzungen, Variablen, Trockenlauf, Updates und Fehlersuche für die LXC-Installer.",
@@ -1829,8 +1835,8 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
             sm = sitemap_eintrag(sm, url + ziel)
         ziel = "docs/sicherheit.html"
         titel = "Security" if en else "Sicherheit"
-        beschreibung = ("What we cannot prevent when you copy commands and when we run nightly tests." if en else
-                        "Was wir beim Kopieren der Befehle und beim nächtlichen Echttest nicht verhindern können.")
+        beschreibung = ("Nodvard Scripts security: what we cannot prevent when you copy commands and when we run nightly tests." if en else
+                        "Sicherheit der Nodvard Scripts: was wir beim Kopieren der Befehle und beim nächtlichen Echttest nicht verhindern können.")
         seite_rahmen(pre + "scripts/" + ziel, url + ziel, alt + ziel, f"{titel} | Nodvard Scripts",
                      beschreibung, crumbs + [(ABSCHNITTE["docs/"][en], url + "docs/"), (titel, url + ziel)],
                      sicherheitsseite(en), en, abschnitt="docs/")
