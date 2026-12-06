@@ -445,7 +445,7 @@ def vorgaben_text(e, en, include_disk=True):
     return ", ".join(teile)
 
 
-def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=None):
+def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=None, extra_ld=()):
     if DETAIL_PATHS is not None and dst not in DETAIL_PATHS:
         return
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
@@ -470,8 +470,13 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).translate(
         str.maketrans({"<": r"\u003c", ">": r"\u003e", "&": r"\u0026"})
     )
+    ld_tags = f'<script type="application/ld+json">{ld_json}</script>'
+    for zusatz in extra_ld:
+        zusatz_json = json.dumps(zusatz, ensure_ascii=False, separators=(",", ":")).translate(
+            str.maketrans({"<": r"\u003c", ">": r"\u003e", "&": r"\u0026"}))
+        ld_tags += "\n" + f'<script type="application/ld+json">{zusatz_json}</script>'
     s = re.sub(r'<script type="application/ld\+json">.*?</script>',
-               lambda _: f'<script type="application/ld+json">{ld_json}</script>', s, count=1, flags=re.S)
+               lambda _: ld_tags, s, count=1, flags=re.S)
     if abschnitt in ("docs/", "kategorien.html"):
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     else:
@@ -590,7 +595,7 @@ def detail_intro(e, en):
             f"Diese Anleitung richtet {name} in einem LXC auf Proxmox VE ein. Folge der verlinkten Installationsanleitung auf deinem Proxmox-Knoten.")
 
 
-def installation_overview(e, en):
+def installation_steps(e, en):
     if e.get("ct"):
         steps = (["Check the requirements, storage and network bridge.",
                   "Verify and configure the starter, then run the installation command as root on the Proxmox node.",
@@ -605,7 +610,27 @@ def installation_overview(e, en):
                   "Use the address and first setup step described below."] if en else
                  ["Prüfe die unten genannten Voraussetzungen.", "Öffne die verlinkte Installationsanleitung und führe die Befehle auf dem dort genannten Host aus.",
                   "Nutze die unten beschriebene Adresse und den ersten Einrichtungsschritt."])
+    return steps
+
+
+def installation_overview(e, en):
+    steps = installation_steps(e, en)
     return '<h3>' + ('Installation overview' if en else 'Ablauf im Überblick') + '</h3><ol>' + ''.join(f'<li>{esc(step)}</li>' for step in steps) + '</ol>'
+
+
+def detail_ld(e, en, url, title, desc):
+    name = installation_name(e, en)
+    betriebssystem = "Proxmox VE" if e["typ"] != "docker" else "Linux (Docker)"
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name,
+           "applicationCategory": "DeveloperApplication" if e["kategorie"] in ("entwicklung", "container") else "MultimediaApplication"
+           if e["kategorie"] in ("medien", "downloads") else "UtilitiesApplication",
+           "operatingSystem": betriebssystem, "description": e["beschreibung_" + ("en" if en else "de")],
+           "url": url, "inLanguage": "en" if en else "de"}
+    anleitung = {"@context": "https://schema.org", "@type": "HowTo", "name": title.removesuffix(" | Nodvard Scripts"),
+                 "description": desc, "inLanguage": "en" if en else "de",
+                 "step": [{"@type": "HowToStep", "position": i + 1, "text": text}
+                          for i, text in enumerate(installation_steps(e, en))]}
+    return [app, anleitung]
 
 
 def deck_hinweis(e, en):
@@ -1857,7 +1882,8 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
                              key=lambda other: display_name(other, en).casefold())[:4]
             seite_rahmen(f"{pre}scripts/{e['id']}.html", durl, dalt, dtitle, ddesc,
                          crumbs + [(KATEGORIEN[kat][en], f"{url}kategorie/{kat}.html"), (name, durl)],
-                         detail(e, en, related, app_daten, release_sha256, starter_release), en, abschnitt="")
+                         detail(e, en, related, app_daten, release_sha256, starter_release), en, abschnitt="",
+                         extra_ld=detail_ld(e, en, durl, dtitle, ddesc))
             sm = sitemap_eintrag(sm, durl)
         sm = sitemap_eintrag(sm, url)
     startseiten_aktualisieren(sum(bool(e.get("getestet")) for e in eintraege))
