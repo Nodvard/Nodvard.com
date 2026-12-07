@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install homelab services on Proxmox with one command</title>
+<meta name="description" content="Set up apps such as Paperless-ngx, Pi-hole or Jellyfin in a Proxmox LXC: requirements, six steps and what to do afterwards.">
+<link rel="canonical" href="https://nodvard.com/en/install-homelab-services-one-command.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/install-homelab-services-one-command.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Install homelab services on Proxmox with one command">
+<meta property="og:description" content="Set up apps such as Paperless-ngx, Pi-hole or Jellyfin in a Proxmox LXC: requirements, six steps and what to do afterwards.">
+<meta property="og:url" content="https://nodvard.com/en/install-homelab-services-one-command.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/start-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Install homelab services on Proxmox with one command">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install homelab services on Proxmox with one command">
+<meta name="twitter:description" content="Set up apps such as Paperless-ngx, Pi-hole or Jellyfin in a Proxmox LXC: requirements, six steps and what to do afterwards.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/start-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=seite12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Install services with one command","item":"https://nodvard.com/en/install-homelab-services-one-command.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="scripts/">Catalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Docs</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Script generator</a></li><li><a href="scripts/docs/">Script docs</a></li><li><a class="lang" href="../homelab-dienste-mit-einem-befehl.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
+    </details>
+    <a class="lang" href="../homelab-dienste-mit-einem-befehl.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Install homelab services with one command</h1>
+    <p class="lead">How to set up apps in a Proxmox container: choose an app, run the command, answer the questions and update and back up afterwards.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose">
+<h2>What "with one command" means</h2>
+    <p>An installation command for Proxmox saves the manual work: it creates a container, installs Docker, writes the app's Compose file, starts it and tells you the address at the end. You need the shell of your Proxmox node. Nodvard Scripts set up apps this way in an unprivileged Debian 13 LXC with Docker Compose.</p>
+    <p>A command does not replace understanding. It runs as root on the host. So read the checklist in <a href="using-proxmox-helper-scripts-safely.html">Using Proxmox scripts safely</a> and check what a script does before you start it.</p>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>A Proxmox VE node where you can work as root.</li>
+      <li>Internet access for the node, so the template and packages can be downloaded.</li>
+      <li>A network bridge, usually <code>vmbr0</code>, and free storage for the container.</li>
+      <li>Different values for cores, memory and disk per app. They are on the app page.</li>
+    </ul>
+
+    <h2>In six steps</h2>
+    <ol>
+      <li><strong>Choose an app.</strong> In the <a href="scripts/">script catalog</a> you search for the app or browse by category, for example documents, media, networking or smart home.</li>
+      <li><strong>Read the page.</strong> At the top you see the test status, and the "At a glance" box shows defaults, port and the first step.</li>
+      <li><strong>Set up the starter.</strong> The first time, you set up the starter on the node. The page shows the command and checksum for it.</li>
+      <li><strong>Run the install command.</strong> You copy the app's command and run it in the Proxmox shell. A dry run first shows only the planned steps.</li>
+      <li><strong>Answer the questions.</strong> The installer asks for container ID, name, storage, cores, memory, disk and network. Enter accepts the suggestion.</li>
+      <li><strong>Open the app.</strong> At the end the installer shows the address. The first sign-in step is on the app page.</li>
+    </ol>
+
+    <h2>Examples</h2>
+    <p>These apps can be set up this way, each with its own instructions:</p>
+    <ul>
+      <li><a href="scripts/paperless-ngx.html">Paperless-ngx</a>, a document archive with text recognition</li>
+      <li><a href="scripts/pihole.html">Pi-hole</a>, a DNS filter for your home network</li>
+      <li><a href="scripts/nginx-proxy-manager.html">Nginx Proxy Manager</a>, a reverse proxy with a web interface</li>
+      <li><a href="scripts/home-assistant.html">Home Assistant</a>, as a container installation</li>
+      <li><a href="scripts/jellyfin.html">Jellyfin</a> for films, shows and music</li>
+    </ul>
+    <p>All apps are in the <a href="scripts/">script catalog</a>. The <a href="scripts/generator.html">generator</a> prepares commands with your own network and resource values.</p>
+
+    <h2>After the installation</h2>
+    <p>Each app page has its own commands to update, back up and remove. Also plan a backup job for the container and keep an eye on whether all guests are backed up, as described in <a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a>. If you run many services, <a href="homelab-dashboard.html">a homelab dashboard</a> shows what is running.</p>
+
+    <h2>When one command is not enough</h2>
+    <p>For a Docker host with many or important containers, a VM is often the better foundation, see <a href="proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a> and <a href="docker-on-proxmox.html">Docker on Proxmox</a>.</p>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Try it with sample data</h2>
+    <p class="intro">After setup in your browser, you can explore Deck with sample data. Source code viewable, free for personal use.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-start">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Then open <code>http://&lt;your-server&gt;:8080</code> in your browser. Run <code>docker compose logs nodvard-deck</code> to get your setup code (look for the line starting with “Einrichtungscode”).</p>
+    <div class="btns"><a class="btn btn-main" href="get-started.html">All ways to install</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Ask on Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="docs/">Guides</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="using-proxmox-helper-scripts-safely.html">Using Proxmox scripts safely</a></li><li><a href="install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>

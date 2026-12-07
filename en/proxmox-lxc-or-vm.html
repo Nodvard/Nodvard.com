@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proxmox LXC or VM: which one and when</title>
+<meta name="description" content="LXC or VM on Proxmox: differences in kernel, resources, Docker and hardware, plus a four-question decision guide.">
+<link rel="canonical" href="https://nodvard.com/en/proxmox-lxc-or-vm.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-lxc-oder-vm.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-lxc-or-vm.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-lxc-oder-vm.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Proxmox LXC or VM: which one and when">
+<meta property="og:description" content="LXC or VM on Proxmox: differences in kernel, resources, Docker and hardware, plus a four-question decision guide.">
+<meta property="og:url" content="https://nodvard.com/en/proxmox-lxc-or-vm.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/start-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Proxmox LXC or VM: which one and when">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proxmox LXC or VM: which one and when">
+<meta name="twitter:description" content="LXC or VM on Proxmox: differences in kernel, resources, Docker and hardware, plus a four-question decision guide.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/start-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=seite12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Proxmox: LXC or VM","item":"https://nodvard.com/en/proxmox-lxc-or-vm.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="scripts/">Catalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Docs</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Dock</a></li><li><a href="why-nodvard-deck.html">Why Deck</a></li><li><a href="get-started.html">Get started</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Script generator</a></li><li><a href="scripts/docs/">Script docs</a></li><li><a class="lang" href="../proxmox-lxc-oder-vm.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a></li></ul></nav>
+    </details>
+    <a class="lang" href="../proxmox-lxc-oder-vm.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen">Deutsch</a><a class="btn-top" href="get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Proxmox: LXC or VM?</h1>
+    <p class="lead">When a container is enough and when a virtual machine is the better choice, with a comparison table and decision guide.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose">
+<h2>The core difference</h2>
+    <p>An <strong>LXC container</strong> shares the Linux kernel with the Proxmox host. It starts quickly and needs little memory because no separate operating system boots. A <strong>VM</strong> (QEMU/KVM) brings its own kernel and sees virtual hardware, so it behaves almost like a separate computer.</p>
+    <p>Almost every practical difference follows from that. The table summarizes the main ones.</p>
+    <div class="table-wrap"><table class="vergleich">
+      <thead><tr><th>Question</th><th>LXC</th><th>VM</th></tr></thead>
+      <tbody>
+        <tr><td>Guest operating system</td><td>Linux only, using the host kernel</td><td>any, for example Linux, Windows or BSD</td></tr>
+        <tr><td>Resource use</td><td>low, memory is used flexibly</td><td>higher, a full operating system runs</td></tr>
+        <tr><td>Start</td><td>seconds</td><td>like a computer, usually longer</td></tr>
+        <tr><td>Separation from the host</td><td>weaker, the kernel is shared</td><td>stronger, own kernel</td></tr>
+        <tr><td>Passing hardware through</td><td>limited, some devices need manual work</td><td>PCI and GPU passthrough possible</td></tr>
+        <tr><td>Moving while running</td><td>restart required</td><td>live migration in a cluster possible</td></tr>
+        <tr><td>Backup</td><td>vzdump, snapshots on suitable storage</td><td>vzdump, snapshots on suitable storage</td></tr>
+      </tbody>
+    </table></div>
+    <p>For LXC, choose an <strong>unprivileged</strong> container. Its user IDs are mapped to unused numbers on the host, so root inside the container is not root on the host. This is the default in the Proxmox interface.</p>
+
+    <h2>When an LXC fits</h2>
+    <ul>
+      <li>A single Linux service that also runs without Docker, such as a DNS filter or a monitoring service.</li>
+      <li>Little memory and many small services on one node.</li>
+      <li>You need neither custom kernel modules nor hardware passthrough.</li>
+      <li>Quick tests where you can throw the container away.</li>
+    </ul>
+
+    <h2>When a VM fits</h2>
+    <ul>
+      <li>A Docker host that runs several or important containers.</li>
+      <li>Windows, BSD or another Linux with its own kernel.</li>
+      <li>Services that need kernel modules, a graphics card or USB and PCI devices directly.</li>
+      <li>You want the strongest separation from the Proxmox host.</li>
+      <li>Home Assistant as a complete operating system (HAOS) runs in a VM.</li>
+    </ul>
+
+    <h2>Docker: in an LXC or in a VM?</h2>
+    <p>Docker in an LXC works, but needs at least the <em>nesting</em> feature in the container options, and some applications also need <em>keyctl</em>. The Proxmox documentation recommends running application containers such as Docker in a QEMU VM: this separates them more strongly from the host and allows live migration. Since Proxmox VE 9.1, OCI images can also be started directly as LXC containers; this is still a technology preview. If you want a simple and robust Docker host on Proxmox, use a small Debian VM. A step-by-step guide is at <a href="docker-on-proxmox.html">Docker on Proxmox</a>.</p>
+    <p>An LXC with Docker is still a common choice for single, well-contained apps when you knowingly accept the shared kernel. Nodvard Scripts set up apps exactly this way: an unprivileged Debian 13 LXC with Docker Compose, tested on Proxmox VE. The requirements of each app are on its page in the <a href="scripts/">script catalog</a>.</p>
+
+    <h2>Four questions to decide</h2>
+    <ol>
+      <li>Do you need Windows, BSD, your own kernel or hardware passthrough? Use a <strong>VM</strong>.</li>
+      <li>Should Docker run several or important containers? Use a <strong>VM</strong>.</li>
+      <li>Is it a single Linux service or app, and memory is tight? Use an <strong>LXC</strong>.</li>
+      <li>Not sure? Start with a small LXC to try things out, and take a backup first. If the service grows, move it to a VM later.</li>
+    </ol>
+
+    <h2>Do not forget backups</h2>
+    <p>You back up both guest types with Proxmox backup jobs. Nodvard Deck shows whether every guest has a job, see <a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a>. Before bigger changes inside a guest, a snapshot helps if the storage supports it.</p>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Try it with sample data</h2>
+    <p class="intro">After setup in your browser, you can explore Deck with sample data. Source code viewable, free for personal use.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-start">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Then open <code>http://&lt;your-server&gt;:8080</code> in your browser. Run <code>docker compose logs nodvard-deck</code> to get your setup code (look for the line starting with “Einrichtungscode”).</p>
+    <div class="btns"><a class="btn btn-main" href="get-started.html">All ways to install</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Ask on Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div><p class="foot-h">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="get-started.html">Get started</a></li><li><a href="scripts/">Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="license.html">License</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="docs/">Guides</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab dashboard</a></li><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="using-proxmox-helper-scripts-safely.html">Using Proxmox scripts safely</a></li><li><a href="install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="move-from-portainer-to-dock.html">From Portainer to Dock</a></li><li><a href="docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="linux-antivirus.html">Linux antivirus</a></li><li><a href="backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>
