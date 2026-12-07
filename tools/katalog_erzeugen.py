@@ -1856,7 +1856,7 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
     app_daten = read_json(cache, {"apps": {}})["apps"]
     kategorien = {kat: [e for e in eintraege if e["kategorie"] == kat] for kat in KATEGORIEN}
     example = next((e for e in eintraege if e["id"] == "pihole"), None)
-    sm = rd("sitemap.xml")
+    sm = rd("sitemap-scripts.xml")
     for en in (False, True):
         pre = "en/" if en else ""
         alt_pre = "" if en else "en/"
@@ -1946,7 +1946,7 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
                 return re.sub(r"<lastmod>.*?</lastmod>", f"<lastmod>{lastmod}</lastmod>", block)
             return block.replace("</loc>", f"</loc>\n    <lastmod>{lastmod}</lastmod>", 1)
         sm = re.sub(r"<url>.*?</url>", update_lastmod, sm, flags=re.S)
-    wr("sitemap.xml", sm)
+    wr("sitemap-scripts.xml", sm)
     anzahl = len(eintraege)
     print(f"{anzahl} {'Skript' if anzahl == 1 else 'Skripte'}, Seiten erzeugt")
     return logos_ok and apps_ok
