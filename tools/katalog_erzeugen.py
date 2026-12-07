@@ -1485,7 +1485,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     v = e.get("vorgaben") or {}
     defaults = [("Ports", esc(ports_text(e)) or "—"), ("System", esc(target(e, en))),
                 ("Architecture" if en else "Architektur", esc(architecture)),
-                ("CPU cores" if en else "CPU-Kerne", esc(v.get("cores", "—"))),
+                ("CPU cores" if en else "CPU-Kerne", esc(v["cores"]) if v.get("cores") else "—"),
                 ("RAM", f'{esc(v["memory"])} MiB' if v.get("memory") else "—"),
                 ("Disk" if en else "Platte", f'{esc(v["disk"])} GiB' if v.get("disk") else "—")]
 

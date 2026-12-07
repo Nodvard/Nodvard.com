@@ -188,19 +188,19 @@ finde ich den Code?“) unfolds the same help.</p>
 <ul>
 <li><strong>In a terminal</strong> (in the folder with <code>compose.yml</code>):</li>
 </ul>
-<p><code>bash
-  sudo docker compose logs nodvard-deck | grep -A1 Einrichtungscode
-  # Einrichtungscode: K7MQ-X2VD-H9PA (im Browser eingeben)</code></p>
+<pre tabindex="0"><code>sudo docker compose logs nodvard-deck | grep -A1 Einrichtungscode
+# Einrichtungscode: K7MQ-X2VD-H9PA (im Browser eingeben)</code></pre>
 <p>(The log line is in German: "Einrichtungscode" = setup code, "im Browser eingeben" = enter in the browser.) Windows
   PowerShell has no <code>grep</code>; there use
   <code>docker compose logs nodvard-deck | Select-String -Context 0,4 Einrichtungscode</code>. It also works without any filter:
-  <code>docker compose logs nodvard-deck</code> shows the whole log, and the code is in the frame.
-- <strong>Docker Desktop:</strong> on the left <strong>Containers</strong> → select the Nodvard Deck container → <strong>Logs</strong> tab.
-- <strong>Portainer:</strong> <strong>Containers</strong> → <code>nodvard-deck-nodvard-deck-1</code> (in general <code>&lt;stack-name&gt;-nodvard-deck-1</code>) → <strong>Logs</strong>.
-- <strong>Synology Container Manager:</strong> <strong>Container</strong> → select the Nodvard Deck container → <strong>Action</strong> → <strong>Details</strong> →
-  <strong>Log</strong>.
-- <strong>Unraid:</strong> container icon → <strong>Logs</strong>.
-- <strong>Other NAS systems and interfaces:</strong> see the matching way in <a href="https://github.com/nodvard/deck/blob/main/docs/en/INSTALLATION.md">Installation per platform</a>.</p>
+  <code>docker compose logs nodvard-deck</code> shows the whole log, and the code is in the frame.</p>
+<ul>
+<li><strong>Docker Desktop:</strong> on the left <strong>Containers</strong> → select the Nodvard Deck container → <strong>Logs</strong> tab.</li>
+<li><strong>Portainer:</strong> <strong>Containers</strong> → <code>nodvard-deck-nodvard-deck-1</code> (in general <code>&lt;stack-name&gt;-nodvard-deck-1</code>) → <strong>Logs</strong>.</li>
+<li><strong>Synology Container Manager:</strong> <strong>Container</strong> → select the Nodvard Deck container → <strong>Action</strong> → <strong>Details</strong> → <strong>Log</strong>.</li>
+<li><strong>Unraid:</strong> container icon → <strong>Logs</strong>.</li>
+<li><strong>Other NAS systems and interfaces:</strong> see the matching way in <a href="https://github.com/nodvard/deck/blob/main/docs/en/INSTALLATION.md">Installation per platform</a>.</li>
+</ul>
 <p>The automatically generated code stays the same across restarts. While no account exists, it appears in the box
 again at every startup. Once the first account has been created, the code becomes invalid and its file is deleted.
 Old entries remain visible in the container log.</p>

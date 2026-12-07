@@ -184,18 +184,18 @@ dieselbe Hilfe auf.</p>
 <ul>
 <li><strong>Im Terminal</strong> (im Ordner mit der <code>compose.yml</code>):</li>
 </ul>
-<p><code>bash
-  sudo docker compose logs nodvard-deck | grep -A1 Einrichtungscode
-  # Einrichtungscode: K7MQ-X2VD-H9PA (im Browser eingeben)</code></p>
+<pre tabindex="0"><code>sudo docker compose logs nodvard-deck | grep -A1 Einrichtungscode
+# Einrichtungscode: K7MQ-X2VD-H9PA (im Browser eingeben)</code></pre>
 <p>Windows PowerShell hat kein <code>grep</code>, dort:
   <code>docker compose logs nodvard-deck | Select-String -Context 0,4 Einrichtungscode</code>. Es geht auch ganz ohne Filter:
-  <code>docker compose logs nodvard-deck</code> zeigt das ganze Protokoll, der Code steht im Rahmen.
-- <strong>Docker Desktop:</strong> links <strong>Containers</strong> → den Container von Nodvard Deck auswählen → Reiter <strong>Logs</strong>.
-- <strong>Portainer:</strong> <strong>Containers</strong> → <code>nodvard-deck-nodvard-deck-1</code> (allgemein <code>&lt;Stack-Name&gt;-nodvard-deck-1</code>) → <strong>Logs</strong>.
-- <strong>Synology Container Manager:</strong> <strong>Container</strong> → den Container von Nodvard Deck auswählen → <strong>Action</strong> → <strong>Details</strong> →
-  <strong>Log</strong>.
-- <strong>Unraid:</strong> Symbol des Containers → <strong>Logs</strong>.
-- <strong>Andere NAS und Oberflächen:</strong> steht beim jeweiligen Weg in <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Installation je Plattform</a>.</p>
+  <code>docker compose logs nodvard-deck</code> zeigt das ganze Protokoll, der Code steht im Rahmen.</p>
+<ul>
+<li><strong>Docker Desktop:</strong> links <strong>Containers</strong> → den Container von Nodvard Deck auswählen → Reiter <strong>Logs</strong>.</li>
+<li><strong>Portainer:</strong> <strong>Containers</strong> → <code>nodvard-deck-nodvard-deck-1</code> (allgemein <code>&lt;Stack-Name&gt;-nodvard-deck-1</code>) → <strong>Logs</strong>.</li>
+<li><strong>Synology Container Manager:</strong> <strong>Container</strong> → den Container von Nodvard Deck auswählen → <strong>Action</strong> → <strong>Details</strong> → <strong>Log</strong>.</li>
+<li><strong>Unraid:</strong> Symbol des Containers → <strong>Logs</strong>.</li>
+<li><strong>Andere NAS und Oberflächen:</strong> steht beim jeweiligen Weg in <a href="https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md">Installation je Plattform</a>.</li>
+</ul>
 <p>Der automatisch erzeugte Code bleibt über Neustarts gleich. Solange kein Konto existiert, steht er bei jedem Start
 erneut in der Box. Sobald das erste Konto angelegt ist, wird der Code ungültig und seine Datei gelöscht.
 Alte Einträge im Container-Protokoll bleiben sichtbar.</p>
@@ -279,23 +279,20 @@ alles gefüllt aussieht (<a href="https://github.com/nodvard/deck/blob/main/docs
    Einrichtungsbefehl und keine Rechte-Prüfung. Einen Windows-Server (etwa einen Gameserver) wirklich als Windows
    eintragen: Lange Befehle schickt Nodvard Deck sonst auf Linux-Art, und die scheitern unter Windows.</li>
 <li><strong>Markierungen:</strong> Die festen Auswahlkästchen erklären, wofür die jeweilige Markierung verwendet wird:
-   - <strong>Docker verwalten</strong> (<code>docker</code>): voller Zugang zum Modul Docker, etwa für Container, Stacks und
-     Image-Updates. Auch die Container-Wache von Nodvard Shield nimmt ab Werk diese Server.
-   - <strong>Docker nur bedienen</strong> (<code>docker-bedienen</code>): Container und ihre Logs ansehen sowie Container starten,
-     stoppen und neu starten. Die Einrichtung verwendet dafür ein begrenztes Hilfsskript statt der Gruppe <code>docker</code>.
-     Sind beide Docker-Haken gesetzt, gilt der volle Zugang.
-   - <strong>Gameserver</strong> (<code>gameserver</code>): Der Server erscheint im Modul Gameserver.
-   - <strong>Nodvard Deck läuft hier</strong> (<code>dashboard</code>): Das Modul System sperrt hier Neustarts von Docker und
-     containerd. Nodvard Shield plant diesen Server bei automatischen Updates zuletzt ein und verschiebt
-     seinen Neustart hinter die Zusammenfassung.
-   - <strong>NAS</strong> (<code>nas</code>): Kennzeichnet den Server als NAS und schaltet keine zusätzlichen Funktionen frei.</li>
-</ol>
-<p>Unter <strong>Eigene Markierungen</strong> bleiben eigene Namen möglich, mit Komma oder Leerzeichen getrennt.
+<ul>
+<li><strong>Docker verwalten</strong> (<code>docker</code>): voller Zugang zum Modul Docker, etwa für Container, Stacks und Image-Updates. Auch die Container-Wache von Nodvard Shield nimmt ab Werk diese Server.</li>
+<li><strong>Docker nur bedienen</strong> (<code>docker-bedienen</code>): Container und ihre Logs ansehen sowie Container starten, stoppen und neu starten. Die Einrichtung verwendet dafür ein begrenztes Hilfsskript statt der Gruppe <code>docker</code>. Sind beide Docker-Haken gesetzt, gilt der volle Zugang.</li>
+<li><strong>Gameserver</strong> (<code>gameserver</code>): Der Server erscheint im Modul Gameserver.</li>
+<li><strong>Nodvard Deck läuft hier</strong> (<code>dashboard</code>): Das Modul System sperrt hier Neustarts von Docker und containerd. Nodvard Shield plant diesen Server bei automatischen Updates zuletzt ein und verschiebt seinen Neustart hinter die Zusammenfassung.</li>
+<li><strong>NAS</strong> (<code>nas</code>): Kennzeichnet den Server als NAS und schaltet keine zusätzlichen Funktionen frei.</li>
+</ul>
+Unter <strong>Eigene Markierungen</strong> bleiben eigene Namen möglich, mit Komma oder Leerzeichen getrennt.
    Die Kästchen setzen die Standard-Markierungen. Hast du die Server-Markierung in einem Modul geändert,
    trägst du den passenden Namen dort als eigene Markierung ein. Die Markierungen lassen sich später ändern,
    auch bei Proxmox-VMs. Von Erweiterungen verwaltete Markierungen bleiben erhalten und sind nicht änderbar;
-   ein passendes Auswahlkästchen ist bereits angehakt und gesperrt.
-6. <strong>Anlegen.</strong> Die Seite des neuen Servers öffnet sich und bietet gleich den nächsten Schritt an.</p>
+   ein passendes Auswahlkästchen ist bereits angehakt und gesperrt.</li>
+<li><strong>Anlegen.</strong> Die Seite des neuen Servers öffnet sich und bietet gleich den nächsten Schritt an.</li>
+</ol>
 <p>Falsche Eingaben meldet die Seite direkt am Feld auf Deutsch (z. B. „Kurzname: nur
 Kleinbuchstaben, Ziffern, - und _ …“).</p>
 <p>Adresse später korrigieren (etwa bei Proxmox-VMs ohne Gast-Agent): <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e3-adresse-korrigieren">Anhang E.3</a>.</p>
