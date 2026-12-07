@@ -2,6 +2,7 @@
 
 from collections import Counter
 from html.parser import HTMLParser
+import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
@@ -46,6 +47,16 @@ def local_target(base, link):
     return path.resolve(), unquote(url.fragment)
 
 
+def letztes_datum(path):
+    """Datum des letzten Commits der Datei, leer ohne Git oder bei nicht eingecheckten Dateien."""
+    try:
+        ergebnis = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path.relative_to(ROOT).as_posix()],
+                                  cwd=ROOT, capture_output=True, text=True, timeout=10, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return ergebnis.stdout.strip()
+
+
 def main():
     pages = {
         path: Page(path)
@@ -72,14 +83,30 @@ def main():
             elif fragment and target in pages and fragment not in pages[target].ids:
                 issues.add(f"{name}: Sprungziel fehlt ({link})")
 
-    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
-    urls = [node.text for node in sitemap.iterfind(".//{*}loc")]
+    index = ElementTree.parse(ROOT / "sitemap.xml")
+    teile = [node.text for node in index.iterfind(".//{*}sitemap/{*}loc")]
+    urls = []
+    for teil_url in teile:
+        name = teil_url.removeprefix(ORIGIN + "/")
+        teil_datei = ROOT / name
+        if not teil_datei.is_file():
+            issues.add(f"sitemap.xml: Teil-Sitemap fehlt ({name})")
+            continue
+        for block in ElementTree.parse(teil_datei).iterfind(".//{*}url"):
+            url = block.findtext("{*}loc")
+            urls.append(url)
+            lastmod = block.findtext("{*}lastmod")
+            path, _ = local_target(ORIGIN, url)
+            if path is not None and lastmod:
+                letzter = letztes_datum(path)
+                if letzter and lastmod < letzter:
+                    issues.add(f"{name}: lastmod {lastmod} ist älter als der letzte Commit ({letzter}) von {url}")
     for url, count in Counter(urls).items():
         path, _ = local_target(ORIGIN, url)
         if path is None or path not in pages:
-            issues.add(f"sitemap.xml: Seite fehlt ({url})")
+            issues.add(f"sitemap: Seite fehlt ({url})")
         if count > 1:
-            issues.add(f"sitemap.xml: URL mehrfach vorhanden ({url})")
+            issues.add(f"sitemap: URL mehrfach vorhanden ({url})")
 
     for issue in sorted(issues):
         print(issue)

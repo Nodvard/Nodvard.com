@@ -14,7 +14,7 @@ from einreichung_pruefen import kandidaten_pruefen, repo_datei
 COMMIT = re.compile(r"[a-f0-9]{40}")
 EINREICHUNG = re.compile(r"scripts/(?:einreichungen/[a-z0-9]+(?:-[a-z0-9]+)*\.json|"
                          r"ct/[a-z0-9]+(?:-[a-z0-9]+)*\.sh|katalog\.json)")
-WEB_AUSGABE = re.compile(r"sitemap\.xml|(?:en/)?scripts/(?:"
+WEB_AUSGABE = re.compile(r"sitemap-scripts\.xml|(?:en/)?scripts/(?:"
                          r"(?:kategorie/)?[a-z0-9]+(?:-[a-z0-9]+)*\.html|"
                          r"docs/(?:index|sicherheit)\.html|index-data\.js|neu\.xml)")
 
@@ -33,7 +33,7 @@ def einreichungspfade(diff):
 
 
 def web_dateien(wurzel):
-    dateien = {Path("sitemap.xml")}
+    dateien = {Path("sitemap-scripts.xml")}
     for pre in ("scripts", "en/scripts"):
         ordner = repo_datei(wurzel, Path(pre))
         dateien.update(p.relative_to(wurzel) for p in ordner.rglob("*.html"))

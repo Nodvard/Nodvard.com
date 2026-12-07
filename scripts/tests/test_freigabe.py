@@ -128,7 +128,7 @@ class ReleaseTests(unittest.TestCase):
     def test_pr_erlaubt_einreichungsdaten_und_erzeugte_veroeffentlichungspfade(self):
         erlaubte = ("scripts/einreichungen/app.json", "scripts/ct/app.sh", "scripts/katalog.json",
                     "scripts/app.html", "en/scripts/app.html", "scripts/kategorie/medien.html",
-                    "en/scripts/index-data.js", "scripts/neu.xml", "sitemap.xml")
+                    "en/scripts/index-data.js", "scripts/neu.xml", "sitemap-scripts.xml")
         self.assertEqual(einreichungspfade(("\0".join(erlaubte) + "\0").encode()), list(map(Path, erlaubte)))
         for pfad in ("scripts/docs/app.html", "en/scripts/anders/app.html", "assets/copy.js", "scripts/start.sh",
                      ".github/workflows/scripts-pruefen.yml", "tools/katalog_erzeugen.py", "scripts/lib/lxc.sh",
@@ -138,7 +138,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_pr_vergleicht_bytes_und_fehlende_dateien(self):
         pfade = ("scripts/index-data.js", "en/scripts/index-data.js", "scripts/neu.xml", "en/scripts/neu.xml",
-                 "scripts/app.html", "en/scripts/app.html", "assets/scripts.js", "sitemap.xml")
+                 "scripts/app.html", "en/scripts/app.html", "assets/scripts.js", "sitemap-scripts.xml")
         with tempfile.TemporaryDirectory() as tmp:
             freigabe, kandidat = (Path(tmp) / name for name in ("freigabe", "kandidat"))
             for wurzel in (freigabe, kandidat):

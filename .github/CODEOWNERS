@@ -16,3 +16,4 @@
 /scripts/neu.xml @nicobenks2006-lgtm
 /en/scripts/neu.xml @nicobenks2006-lgtm
 /sitemap.xml @nicobenks2006-lgtm
+/sitemap-*.xml @nicobenks2006-lgtm

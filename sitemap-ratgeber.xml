@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nodvard.com/homelab-dashboard.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/homelab-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/homelab-dashboard.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/homelab-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/proxmox-docker-dashboard.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-docker-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/proxmox-docker-dashboard.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-docker-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/linux-virenschutz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-virenschutz.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/linux-antivirus.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-virenschutz.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/sicherung-nas-nfs.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/sicherung-nas-nfs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/backup-nas-nfs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/sicherung-nas-nfs.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/backup-nas-nfs.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/sicherung-nas-nfs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/backup-nas-nfs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/sicherung-nas-nfs.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/proxmox-backups-ueberwachen.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/monitor-proxmox-backups.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/docker-auf-proxmox.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/docker-on-proxmox.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/pihole-synology-docker.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/pihole-synology-docker.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/docker-updates-mit-rueckweg.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/docker-updates-with-rollback.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/linux-server-schutz-zentral.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/linux-servers-central-protection.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/homelab-vom-handy.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/homelab-from-your-phone.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/nginx-proxy-manager-dashboard.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/nginx-proxy-manager-dashboard.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/portainer-zu-dock-umziehen.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/move-from-portainer-to-dock.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/docker-compose-mehrere-server-ssh.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/docker-compose-multiple-servers-ssh.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/linux-updates-mehrere-server.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/linux-updates-multiple-servers.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+</urlset>
