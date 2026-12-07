@@ -147,4 +147,5 @@
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
     <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Über das <a href="../einreichen.html">Formular für Skriptwünsche und Einreichungen</a> kannst du mitmachen.</p>
     <section id="app-logos"><h2>App-Logos</h2><p>Die Logos externer Apps stammen aus Dashboard Icons (Apache 2.0). Logos gehören ihren Inhabern. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
+  </article>
 </div>
