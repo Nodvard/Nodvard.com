@@ -483,7 +483,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=design3"')
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=start1">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=faq1">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=design3">\n</head>', 1)
@@ -1127,6 +1127,56 @@ def install_views(quick, steps, en):
         </fieldset>"""
 
 
+def faq_block(e, en):
+    """Häufige Fragen je App, nur aus Katalogdaten und den Texten der Seite abgeleitet."""
+    name = installation_name(e, en)
+    pre = "/en/" if en else "/"
+    ratgeber = f'<a href="{pre}{"docker-on-proxmox" if en else "docker-auf-proxmox"}.html">' + (
+        "Docker on Proxmox" if en else "Docker auf Proxmox") + "</a>"
+    fragen = []
+    if e.get("ct"):
+        fragen.append((
+            f"How do I install {name} in a Proxmox LXC?" if en else f"Wie installiere ich {name} im Proxmox-LXC?",
+            (f'Run the installer as root in the shell of the Proxmox node. It creates an unprivileged Debian 13 container, installs Docker and starts {esc(name)} in it. '
+             'The commands and checks are under <a href="#install">Install</a>.') if en else
+            (f'Du startest den Installer als root in der Shell des Proxmox-Knotens. Er legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin {esc(name)}. '
+             'Befehle und Prüfungen stehen oben unter <a href="#install">Installieren</a>.')))
+    elif e["typ"] == "docker":
+        fragen.append((
+            f"How do I install {name} with Docker Compose?" if en else f"Wie installiere ich {name} mit Docker Compose?",
+            (f'Run the command as root on a Docker host. It downloads a Compose file and starts {esc(name)} with a persistent data volume. See <a href="#install">Install</a>.') if en else
+            (f'Führe den Befehl als root auf einem Docker-Host aus. Er lädt eine Compose-Datei herunter und startet {esc(name)} mit einem persistenten Daten-Volume. Siehe <a href="#install">Installieren</a>.')))
+    if vt := vorgaben_text(e, en):
+        fragen.append((
+            f"How much memory and disk does {name} need?" if en else f"Wie viel Arbeitsspeicher und Platz braucht {name}?",
+            (f'The installer suggests {esc(vt)}. It asks for these values, and Enter accepts the suggestion.') if en else
+            (f'Der Installer schlägt {esc(vt)} vor. Er fragt diese Werte ab, Enter übernimmt den Vorschlag.')))
+    if ports := ports_text(e):
+        first = e.get("erster_schritt_" + ("en" if en else "de"))
+        fragen.append((
+            f"How do I open {name} after the installation?" if en else f"Wie öffne ich {name} nach der Installation?",
+            (f'The installer prints the address at the end. The service listens on: {esc(ports)}.' if en else
+             f'Der Installer zeigt am Ende die Adresse an. Der Dienst lauscht auf: {esc(ports)}.')
+            + (f' {esc(first)}' if first else '')))
+    if e.get("ct"):
+        fragen.append((
+            f"How do I update, back up or remove {name}?" if en else f"Wie aktualisiere, sichere oder entferne ich {name}?",
+            (f'Each has its own command on this page: <a href="#update">Update</a> {esc(WARTUNG["update"][1][0].lower() + WARTUNG["update"][1][1:])} '
+             f'<a href="#sichern">Back up</a> {esc(WARTUNG["sichern"][1][0].lower() + WARTUNG["sichern"][1][1:])} '
+             f'<a href="#entfernen">Remove</a> {esc(WARTUNG["entfernen"][1][0].lower() + WARTUNG["entfernen"][1][1:])}') if en else
+            (f'Für jeden Schritt gibt es einen eigenen Befehl auf dieser Seite. <a href="#update">Aktualisieren:</a> {esc(WARTUNG["update"][0])} '
+             f'<a href="#sichern">Sichern:</a> {esc(WARTUNG["sichern"][0])} '
+             f'<a href="#entfernen">Entfernen:</a> {esc(WARTUNG["entfernen"][0])}')))
+        fragen.append((
+            "Should Docker run in an LXC or in a VM?" if en else "Docker im LXC oder in einer VM?",
+            (f'This installer uses an unprivileged LXC with Docker. For a general Docker host, see {ratgeber}.') if en else
+            (f'Dieser Installer nutzt einen unprivilegierten LXC mit Docker. Einen allgemeinen Docker-Host richtest du mit der Anleitung {ratgeber} ein.')))
+    if len(fragen) < 3:
+        return ""
+    items = "".join(f"<h3>{esc(q)}</h3><p>{a}</p>" for q, a in fragen)
+    return f'<section class="scripts-faq" aria-labelledby="faq-{esc(e["id"])}"><h2 id="faq-{esc(e["id"])}">{"Frequently asked questions" if en else "Häufige Fragen"}</h2>{items}</section>'
+
+
 def wartungsabschnitte(e, en):
     if not e.get("ct"):
         return ""
@@ -1456,6 +1506,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     </div>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
       {messung_html(e, en)}
+      {faq_block(e, en)}
       {history_section}
       {f'<details class="scripts-requirements"><summary>{"How the script works" if en else "So arbeitet das Skript"}</summary>{ablauf}</details>' if ablauf else ''}
       {f'<p><a href="docs/#{("how-it-works" if en else "ablauf")}">{"LXC installer docs" if en else "Doku zu den LXC-Installern"}</a></p>' if ablauf else ''}

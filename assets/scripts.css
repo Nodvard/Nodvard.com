@@ -986,3 +986,6 @@
 .scripts-news .script-highlight { padding-bottom: 8px; }
 @media (max-width: 720px) { .scripts-news { grid-template-columns: 1fr; } }
 .scripts-news .script-highlight:only-child { grid-column: 1 / -1; }
+.scripts-faq { margin-top: 24px; }
+.scripts-faq h3 { margin: 14px 0 4px; font-size: 1rem; }
+.scripts-faq p { margin: 0; color: var(--soft); }
