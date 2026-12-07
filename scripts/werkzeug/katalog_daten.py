@@ -41,7 +41,7 @@ def katalog_text(katalog):
     text = json.dumps(katalog, indent=2, ensure_ascii=False)
     # Die kompakten Port- und Ressourcengruppen des Katalogs beibehalten.
     return re.sub(
-        r'\{\n +("(?:port|cores)": [^{}\[\]\n]+,\n(?: +[^{}\[\]\n]+\n)+?) +\}',
+        r'\{\n +("(?:port|cores)": [^{}\[\]\n]+,\n(?: *[^{}\[\]\s][^{}\[\]\n]*\n)+?) +\}',
         lambda match: "{ " + " ".join(line.strip() for line in match[1].splitlines()) + " }",
         text,
     ) + "\n"
