@@ -178,18 +178,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/install-homelab-services-one-command.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
   </url>
-  <url>
-    <loc>https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/nodvard-scripts-vs-proxmox-helper-scripts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html"/>
-  </url>
-  <url>
-    <loc>https://nodvard.com/en/nodvard-scripts-vs-proxmox-helper-scripts.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/nodvard-scripts-vs-proxmox-helper-scripts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html"/>
-  </url>
 </urlset>
