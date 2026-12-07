@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proxmox-Skripte sicher nutzen: Checkliste vor dem Start</title>
+<meta name="description" content="Worauf du bei Installationsskripten für Proxmox achtest: Quelle, Prüfsumme, feste Fassung, Testlauf und Kontrolle nach dem Lauf, mit Beispiel.">
+<link rel="canonical" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/using-proxmox-helper-scripts-safely.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Proxmox-Skripte sicher nutzen: Checkliste vor dem Start">
+<meta property="og:description" content="Worauf du bei Installationsskripten für Proxmox achtest: Quelle, Prüfsumme, feste Fassung, Testlauf und Kontrolle nach dem Lauf, mit Beispiel.">
+<meta property="og:url" content="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Proxmox-Skripte sicher nutzen: Checkliste vor dem Start">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proxmox-Skripte sicher nutzen: Checkliste vor dem Start">
+<meta name="twitter:description" content="Worauf du bei Installationsskripten für Proxmox achtest: Quelle, Prüfsumme, feste Fassung, Testlauf und Kontrolle nach dem Lauf, mit Beispiel.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=seite12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Proxmox-Skripte sicher nutzen","item":"https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><details class="nav-scripts"><summary>Skripte</summary><ul><li><a href="scripts/">Katalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Doku</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="scripts/">Skripte</a>
+    <details class="mobile-menu">
+      <summary>Menü</summary>
+      <nav aria-label="Hauptmenü"><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Skriptgenerator</a></li><li><a href="scripts/docs/">Skript-Doku</a></li><li><a class="lang" href="en/using-proxmox-helper-scripts-safely.html" hreflang="en" lang="en" title="Read the English start page">English</a></li></ul></nav>
+    </details>
+    <a class="lang" href="en/using-proxmox-helper-scripts-safely.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Proxmox-Skripte sicher nutzen</h1>
+    <p class="lead">Installationsskripte laufen meist als root auf dem Proxmox-Host. Diese Checkliste hilft dir, jede Skriptsammlung vor dem ersten Lauf nüchtern zu prüfen.</p>
+  </header>
+  <div class="prose">
+<h2>Was ein Installationsskript auf Proxmox tut</h2>
+    <p>Fertige Skripte sparen viel Handarbeit: Sie legen einen Container an, installieren Pakete, schreiben Konfigurationen und starten die App. Dafür laufen sie meist als <strong>root auf dem Proxmox-Host</strong>. Dort können sie Container und VMs anlegen oder löschen, Paketquellen ändern und Netzwerk und Speicher verwenden. Dieselben Prüfungen gelten für jede Skriptsammlung, auch für beliebte Gemeinschaftsprojekte wie die Proxmox VE Helper-Scripts, und ebenso für Nodvard Scripts.</p>
+
+    <h2>Die Checkliste vor dem ersten Lauf</h2>
+    <ol>
+      <li><strong>Quelle prüfen.</strong> Stammt das Skript vom Projekt, das du kennst? Prüfe die Adresse genau, nicht nur den Anfang. Sieh nach, wer das Repository pflegt, wie aktuell es ist und was in den offenen Meldungen steht.</li>
+      <li><strong>Lesen statt blind einfügen.</strong> Lade das Skript zuerst herunter und sieh es dir an. Ein Befehl, der direkt aus dem Netz in die Shell läuft, gibt dir diese Chance nicht.</li>
+      <li><strong>Prüfsumme vergleichen.</strong> Nennt die Seite eine SHA-256-Prüfsumme, vergleiche sie mit der heruntergeladenen Datei. So siehst du, dass du genau die beschriebene Fassung ausführst.</li>
+      <li><strong>Feste Fassung nutzen.</strong> Ein Verweis auf einen Zweig wie <code>main</code> liefert morgen anderen Inhalt als heute. Besser ist ein bestimmter Commit oder ein Release.</li>
+      <li><strong>Erst testen.</strong> Probiere neue Skripte auf einem Testknoten oder zumindest nach einer frischen Sicherung. Gibt es einen Trockenlauf, nutze ihn, dann zeigt das Skript nur die geplanten Befehle.</li>
+      <li><strong>Prüfen, was sich geändert hat.</strong> Sieh nach dem Lauf nach: neue Container (<code>pct list</code>), geänderte Paketquellen, neue Timer und Cron-Einträge, geöffnete Ports.</li>
+      <li><strong>Zugangsdaten nicht in Befehle schreiben.</strong> Passwörter und Tokens landen sonst im Verlauf der Shell. Gib sie nur ein, wenn das Skript danach fragt.</li>
+      <li><strong>Protokoll führen.</strong> Notiere, welches Skript du wann in welcher Fassung ausgeführt hast. Das hilft bei Fehlern und beim späteren Aktualisieren.</li>
+    </ol>
+
+    <h2>So sieht das in der Praxis aus</h2>
+    <p>Statt einen Befehl aus dem Netz direkt auszuführen, trennst du Herunterladen, Prüfen und Ausführen. Die Adresse im Beispiel ist ein Platzhalter.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In der Proxmox-Shell, Beispiel</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-pruefen">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-pruefen">curl -fsSL -o skript.sh https://beispiel.example/skript.sh
+sha256sum skript.sh
+less skript.sh
+bash skript.sh</code></pre>
+    </div>
+    <p>Die Ausgabe von <code>sha256sum</code> vergleichst du mit dem Wert auf der Seite des Projekts. Mit <code>less</code> liest du, was das Skript tut. Erst dann startest du es.</p>
+
+    <h2>Was bei Nodvard Scripts auf der Seite steht</h2>
+    <p>Auf jeder App-Seite stehen der Quelltext, die SHA-256-Prüfsumme und die Fassung, auf die sich die Seite bezieht. Ein Trockenlauf zeigt die geplanten Befehle, bevor etwas passiert. Wie der Starter ausgeführt und geprüft wird, steht auf der <a href="scripts/docs/sicherheit.html">Sicherheitsseite der Skripte</a>, einschließlich der Dinge, die wir nicht verhindern können. Auch das ersetzt nicht dein eigenes Lesen. Der <a href="scripts/">Skriptkatalog</a> zeigt je App Anforderungen, Ports und das Datum des letzten Echttests.</p>
+
+    <h2>Updates und Rückweg</h2>
+    <p>Führe ein Skript nicht einfach erneut aus, um eine App zu aktualisieren, wenn die Anleitung dafür keinen eigenen Befehl nennt. Lies die Hinweise zur neuen Fassung und sichere vorher den Gast. Wie du einen Container sicherst, aktualisierst und wieder entfernst, steht bei jeder App im Skriptkatalog. Wie du Sicherungen im Blick behältst, zeigt <a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a>.</p>
+
+    <h2>LXC oder VM?</h2>
+    <p>Viele Skripte legen LXC-Container an. Wann das passt und wann eine VM die bessere Wahl ist, erklärt der Artikel <a href="proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a>.</p>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Probier es mit Beispieldaten aus</h2>
+    <p class="intro">Nach der Einrichtung im Browser kannst du Deck mit Beispieldaten erkunden. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Danach öffnest du <code>http://&lt;dein-server&gt;:8080</code> im Browser. Den Einrichtungscode zeigt <code>docker compose logs nodvard-deck</code>.</p>
+    <div class="btns"><a class="btn btn-main" href="loslegen.html">Alle Wege zur Installation</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Fragen auf Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="docs/">Anleitungen</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="proxmox-helper-scripts-sicher-nutzen.html">Proxmox-Skripte sicher nutzen</a></li><li><a href="homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="assets/copy.js" defer></script>
+</body>
+</html>

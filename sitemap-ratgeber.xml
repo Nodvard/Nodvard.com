@@ -136,4 +136,46 @@
     <loc>https://nodvard.com/en/linux-updates-multiple-servers.html</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
+  <url>
+    <loc>https://nodvard.com/proxmox-lxc-oder-vm.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-lxc-or-vm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/proxmox-lxc-or-vm.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-lxc-or-vm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/using-proxmox-helper-scripts-safely.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/using-proxmox-helper-scripts-safely.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/using-proxmox-helper-scripts-safely.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/homelab-dienste-mit-einem-befehl.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/install-homelab-services-one-command.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/install-homelab-services-one-command.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/install-homelab-services-one-command.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
+  </url>
 </urlset>

@@ -903,6 +903,15 @@ def highlights(entries, heading, en):
     return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{"".join(links)}</ul></section>'
 
 
+def ratgeber_zeile(en):
+    seiten = (("proxmox-lxc-or-vm.html", "LXC or VM"), ("using-proxmox-helper-scripts-safely.html", "Using scripts safely"),
+              ("install-homelab-services-one-command.html", "Services with one command")) if en else (
+              ("proxmox-lxc-oder-vm.html", "LXC oder VM"), ("proxmox-helper-scripts-sicher-nutzen.html", "Skripte sicher nutzen"),
+              ("homelab-dienste-mit-einem-befehl.html", "Dienste mit einem Befehl"))
+    links = " · ".join(f'<a href="../{href}">{label}</a>' for href, label in seiten)
+    return f'<p class="scripts-guides">{"Guides" if en else "Ratgeber"}: {links}</p>'
+
+
 def kategorie_links(eintraege, en):
     return [(key, labels[en], count) for key, labels in KATEGORIEN.items()
             if (count := sum(e["kategorie"] == key for e in eintraege))]
@@ -1036,6 +1045,7 @@ def uebersicht(eintraege, en, kategorie=""):
     <div class="script-category-title">{symbol(kategorie) if kategorie else ''}<h1>{esc(name)}</h1></div>
     <p>{intro}</p>
     <p class="scripts-catalog-count">{count} {all_scripts}</p>
+    {ratgeber_zeile(en) if not kategorie else ''}
   </header>
   <div class="scripts-catalog-layout">
     <aside class="scripts-rail">
