@@ -483,7 +483,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=design3"')
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=ueberblick1">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=start1">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=design3">\n</head>', 1)
@@ -922,6 +922,19 @@ def kategorien_seite(eintraege, en):
 </main>"""
 
 
+def neuheiten(eintraege, en):
+    """Zwei kurze Listen auf der Startseite: neu hinzugekommen und zuletzt echt getestet."""
+    def liste(heading, feld):
+        treffer = sorted((e for e in eintraege if e.get(feld)),
+                         key=lambda e: (e[feld], display_name(e, en).casefold()), reverse=True)[:4]
+        items = "".join(f'<li><a href="{esc(e["id"])}.html">{app_logo(e["id"], 28)}<span><strong>{esc(display_name(e, en))}</strong>'
+                        f'<small>{zeit(e[feld], en)}</small></span></a></li>' for e in treffer)
+        return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{items}</ul></section>' if items else ""
+    neu = liste("New scripts" if en else "Neu im Katalog", "hinzugefuegt")
+    getestet = liste("Recently tested" if en else "Zuletzt echt getestet", "getestet")
+    return f'<div class="scripts-news" data-neuheiten>{neu}{getestet}</div>' if neu or getestet else ""
+
+
 def bibliothek(en):
     return f"""<section class="scripts-library" data-library hidden
       data-recent-empty="{'Opened scripts will appear here.' if en else 'Geöffnete Skripte erscheinen hier.'}"
@@ -1024,6 +1037,7 @@ def uebersicht(eintraege, en, kategorie=""):
     </aside>
     <div class="scripts-catalog-body">
       {bibliothek(en) if not kategorie else ''}
+      {neuheiten(eintraege, en) if not kategorie else ''}
       <div class="script-tools" data-werkzeuge hidden>
         <div class="scripts-toolbar">
           <div class="script-search">

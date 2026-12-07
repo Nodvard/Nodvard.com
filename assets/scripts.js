@@ -233,6 +233,8 @@ function initCatalog(data, updateStar) {
       return item;
     }));
     active.hidden = !selected.length && !hasQuery;
+    const news = catalog.querySelector("[data-neuheiten]");
+    if (news) news.hidden = Boolean(selected.length || hasQuery);
 
     const compact = view === "list";
     const grouped = view === "grouped";
