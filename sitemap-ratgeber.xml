@@ -151,18 +151,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
   </url>
   <url>
-    <loc>https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html</loc>
+    <loc>https://nodvard.com/installationsskripte-proxmox-pruefen.html</loc>
     <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/using-proxmox-helper-scripts-safely.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/checking-install-scripts-for-proxmox.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
   </url>
   <url>
-    <loc>https://nodvard.com/en/using-proxmox-helper-scripts-safely.html</loc>
+    <loc>https://nodvard.com/en/checking-install-scripts-for-proxmox.html</loc>
     <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/using-proxmox-helper-scripts-safely.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-helper-scripts-sicher-nutzen.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/checking-install-scripts-for-proxmox.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/homelab-dienste-mit-einem-befehl.html</loc>
