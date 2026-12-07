@@ -22,17 +22,17 @@ git apply /var/tmp/nodvard-versionen.patch
 
 ## Auf Proxmox testen
 
-Auf Power in einer von root kontrollierten Arbeitskopie mit der offiziellen Nodvard.com-Remote als `origin` ausführen. Aktualisiere vor dem Lauf beide Remote-Tracking-Refs mit `git fetch origin`. `HEAD` muss in der Historie von `origin/main` liegen und der Runner muss bytegenau aus diesem Stand stammen. Die Hilfsprogramme kommen direkt aus demselben Git-Commit.
+Auf dem Proxmox-Host in einer von root kontrollierten Arbeitskopie mit der offiziellen Nodvard.com-Remote als `origin` ausführen. Aktualisiere vor dem Lauf beide Remote-Tracking-Refs mit `git fetch origin`. `HEAD` muss in der Historie von `origin/main` liegen und der Runner muss bytegenau aus diesem Stand stammen. Die Hilfsprogramme kommen direkt aus demselben Git-Commit.
 
-Ein Maintainer prüft vorab die Kandidaten und hinterlegt `scripts/echttest-inventar.json` mit `"schema": 1`, `"lib_sha256"` und einem Objekt `"installer"`, das jede freigegebene App-ID ihrem SHA-256-Wert zuordnet. Der Commit auf `origin/web/fabrik` enthält das Inventar, den dazu passenden Katalog, die Installer und die Bibliothek. Übergib die vollständige ID dieses Commits. Der Runner prüft die Branch-Historie und die Dateihashes. Ohne App-IDs testet er alle Installer des Inventars.
+Ein Maintainer prüft vorab die Kandidaten und hinterlegt `scripts/echttest-inventar.json` mit `"schema": 1`, `"lib_sha256"` und einem Objekt `"installer"`, das jede freigegebene App-ID ihrem SHA-256-Wert zuordnet. Der Commit auf dem freigegebenen Fabrik-Zweig enthält das Inventar, den dazu passenden Katalog, die Installer und die Bibliothek. Übergib die vollständige ID dieses Commits. Der Runner prüft die Branch-Historie und die Dateihashes. Ohne App-IDs testet er alle Installer des Inventars.
 
-Power ist der einzige Proxmox-Knoten. Der Installer selbst läuft als root auf Power, um den unprivilegierten Wegwerf-CT 198 anzulegen. Ein kompromittierter Werkzeugstand, ein kompromittiertes Maintainer-Konto oder ein übersehener Fehler im freigegebenen Installer kann daher Power und seine anderen Gäste betreffen. Der CT isoliert die Anwendung. Die Freigabe auf `web/fabrik` begrenzt, welcher Installer auf dem Host gestartet werden darf.
+Der Proxmox-Host ist ein einzelner Knoten. Der Installer selbst läuft als root auf diesem Host, um den unprivilegierten Wegwerf-Container anzulegen. Ein kompromittierter Werkzeugstand, ein kompromittiertes Maintainer-Konto oder ein übersehener Fehler im freigegebenen Installer kann daher den Proxmox-Host und seine anderen Gäste betreffen. Der CT isoliert die Anwendung. Die Freigabe im Fabrik-Zweig begrenzt, welcher Installer auf dem Host gestartet werden darf.
 
 ```bash
 bash scripts/werkzeug/echttest.sh "$INVENTAR_COMMIT" /var/tmp/nodvard-echttests pihole mosquitto
 ```
 
-CT 198 muss clusterweit frei sein. Der Test legt für jede App einen unprivilegierten LXC neu an. Dafür braucht er Internet, aktive Speicher und eine Netzwerkbrücke mit IPv4-DHCP oder einer statischen IPv4-Adresse. Standardwerte sind `local` für Vorlagen, `local-lvm` für Container und `vmbr0` als Bridge. Die Variablen `NS_TEMPLATE_STORAGE`, `NS_STORAGE` und `NS_BRIDGE` können diese Werte überschreiben. Für den statischen Betrieb übergib eine freie, für CT 198 reservierte Adresse über `NS_IP` (mit CIDR), `NS_GATEWAY` und bei Bedarf `NS_DNS`, wie beim manuellen Installer. Jeder Test verwendet dieselbe Testadresse nacheinander.
+Die ID des Wegwerf-Containers muss clusterweit frei sein. Der Test legt für jede App einen unprivilegierten LXC neu an. Dafür braucht er Internet, aktive Speicher und eine Netzwerkbrücke mit IPv4-DHCP oder einer statischen IPv4-Adresse. Standardwerte sind `local` für Vorlagen, `local-lvm` für Container und `vmbr0` als Bridge. Die Variablen `NS_TEMPLATE_STORAGE`, `NS_STORAGE` und `NS_BRIDGE` können diese Werte überschreiben. Für den statischen Betrieb übergib eine freie, für den Wegwerf-Container reservierte Adresse über `NS_IP` (mit CIDR), `NS_GATEWAY` und bei Bedarf `NS_DNS`, wie beim manuellen Installer. Jeder Test verwendet dieselbe Testadresse nacheinander.
 
 Der Test installiert die gegen das Inventar geprüften Kopien aus dem übergebenen Commit. Er prüft den Dienst aus dem Katalog vor und nach einem CT-Neustart. Bei HTTP und HTTPS gelten Antworten mit 2xx, 3xx oder 401 als erreichbar. Der HTTPS-Test für Kopia akzeptiert das selbstsignierte Zertifikat und sendet keine Zugangsdaten. Die Probe für PostgreSQL, MariaDB und Minecraft öffnet eine TCP-Verbindung. Das Traefik-Dashboard und die Mosquitto-Diagnose prüft der Runner im LXC auf 127.0.0.1. Bei Zigbee2MQTT prüft der Lauf den Einrichtungsassistenten. Für die Geräteanbindung sind ein Ethernet-Koordinator und ein MQTT-Broker erforderlich.
 
@@ -46,19 +46,19 @@ Wenn der Lauf Minecraft enthält, gilt die Minecraft-EULA auch für den Testcont
 
 Der Runner räumt den von ihm angelegten CT nach jedem Test auf. Bei einer belegten CT-ID oder fehlgeschlagenen Bereinigung hält der Lauf an. Pro Durchlauf gibt es ein eigenes Verzeichnis mit App-Logs sowie ergebnis.json. Der Pfad zur JSON-Datei erscheint auf stdout. Sobald ein App-Test fehlschlägt, ist der abschließende Exitcode 1. Die JSON-Datei kann dennoch bestandene Tests enthalten.
 
-## Nachttest von CT 121
+## Nachttest vom Prüfrechner
 
-Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung. Einreichungen werden geprüft und gemergt, bevor sie nachts auf dem Testhost laufen. Die wöchentliche Versionsprüfung liefert Vorschläge für vorhandene Skripte. Nach Prüfung kommen die Versionsupdates zusammen mit den gemergten Einreichungen in das freigegebene Inventar auf `web/fabrik`. [Ablauf der Fabrik](../fabrik/LIESMICH.md)
+Neue Skripte kommen über [Community-Einreichungen](../CONTRIBUTING.md) in die Sammlung. Einreichungen werden geprüft und gemergt, bevor sie nachts auf dem Testhost laufen. Die wöchentliche Versionsprüfung liefert Vorschläge für vorhandene Skripte. Nach Prüfung kommen die Versionsupdates zusammen mit den gemergten Einreichungen in das freigegebene Inventar im Fabrik-Zweig. [Ablauf der Fabrik](../fabrik/LIESMICH.md)
 
-CT 121 startet den nächtlichen Echttest per SSH und holt die Ergebnisdatei zurück. Die Remote-Tracking-Refs müssen auf Power und CT 121 vorher aktualisiert sein. Das folgende Beispiel übergibt die vollständige ID des zuvor geprüften Inventars. `/srv/Nodvard.com` ist der Checkout und `power` der SSH-Host.
+Der Prüfrechner startet den nächtlichen Echttest per SSH und holt die Ergebnisdatei zurück. Die Remote-Tracking-Refs müssen auf dem Proxmox-Host und dem Prüfrechner vorher aktualisiert sein. Das folgende Beispiel übergibt die vollständige ID des zuvor geprüften Inventars. `/pfad/zum/Checkout` ist der Checkout und `proxmox-host` der SSH-Host.
 
 ```bash
-cd /srv/Nodvard.com || exit 1
+cd /pfad/zum/Checkout || exit 1
 lauf=$(mktemp -d /var/tmp/nodvard-scripts.XXXXXXXX) || exit 1
 rc=0
-ergebnis=$(ssh root@power "cd /srv/Nodvard.com && bash scripts/werkzeug/echttest.sh '$INVENTAR_COMMIT' /var/tmp/nodvard-echttests") || rc=1
+ergebnis=$(ssh root@proxmox-host "cd /pfad/zum/Checkout && bash scripts/werkzeug/echttest.sh '$INVENTAR_COMMIT' /var/tmp/nodvard-echttests") || rc=1
 if [[ -n $ergebnis ]]; then
-  scp "root@power:$ergebnis" "$lauf/ergebnis.json" &&
+  scp "root@proxmox-host:$ergebnis" "$lauf/ergebnis.json" &&
     python3 -B scripts/werkzeug/katalog_testdatum.py "$lauf/ergebnis.json" || rc=1
 else
   rc=1
@@ -66,7 +66,7 @@ fi
 exit "$rc"
 ```
 
-`aufnehmen.py` übernimmt Messungen und den Verlauf passender Tests anhand der SHA-256-Werte für Installer und Bibliothek. Der ältere Aufruf `katalog_testdatum.py` startet denselben Import. Ältere Messungen überschreiben keine neueren. Für die Übernahme müssen die lokalen Installer und die Bibliothek auf CT 121 zu den getesteten Hashes passen. Nach der Übernahme erzeugt `python3 -B tools/katalog_erzeugen.py` die Seiten neu.
+`aufnehmen.py` übernimmt Messungen und den Verlauf passender Tests anhand der SHA-256-Werte für Installer und Bibliothek. Der ältere Aufruf `katalog_testdatum.py` startet denselben Import. Ältere Messungen überschreiben keine neueren. Für die Übernahme müssen die lokalen Installer und die Bibliothek auf dem Prüfrechner zu den getesteten Hashes passen. Nach der Übernahme erzeugt `python3 -B tools/katalog_erzeugen.py` die Seiten neu.
 
 Für die Veröffentlichung kopiere das WebP oder PNG neben die zugehörige `ergebnis.json`. Öffne es und prüfe, ob es die unveränderte Einstiegsseite zeigt und frei von echten Daten, Zugangsdaten und Heimnetz-Adressen ist. Gib anschließend die geprüfte App-ID frei. Wiederhole die Option für jedes geprüfte Bild.
 
