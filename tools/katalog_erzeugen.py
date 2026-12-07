@@ -903,11 +903,47 @@ def highlights(entries, heading, en):
     return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{"".join(links)}</ul></section>'
 
 
+def kategorie_text(eintraege, en):
+    """Zwei bis drei Sätze zur Kategorie, nur aus den Katalogdaten der enthaltenen Apps."""
+    namen = [display_name(e, en) for e in sorted(eintraege, key=lambda e: display_name(e, en).casefold())]
+    mehrere = len(namen) > 1
+    und = " and " if en else " und "
+    liste = namen[0] if not mehrere else ", ".join(namen[:-1]) + und + namen[-1]
+    if en:
+        saetze = [f"This category has {len(namen)} apps: {liste}." if mehrere else f"This category has {liste}."]
+    else:
+        saetze = [f"Hier stehen {len(namen)} Apps zur Wahl: {liste}." if mehrere else f"Hier steht {liste}."]
+    if not all(e["typ"] == "lxc" for e in eintraege):
+        return " ".join(saetze)
+    versionen = sorted({e.get("test_proxmox") for e in eintraege})
+    getestet = "" if None in versionen else (
+        f" and is tested on Proxmox VE {' / '.join(versionen)}" if en else f" und ist auf Proxmox VE {' / '.join(versionen)} getestet")
+    if en:
+        saetze.append(("Each installer sets" if mehrere else "The installer sets")
+                      + " the app up in an unprivileged Debian 13 LXC with Docker Compose" + getestet + ".")
+    else:
+        saetze.append(("Jeder Installer richtet" if mehrere else "Der Installer richtet")
+                      + " die App in einem unprivilegierten Debian-13-LXC mit Docker Compose ein" + getestet + ".")
+    rams = [e["vorgaben"]["memory"] / 1024 for e in eintraege if (e.get("vorgaben") or {}).get("memory")]
+    disks = [e["vorgaben"]["disk"] for e in eintraege if (e.get("vorgaben") or {}).get("disk")]
+    if rams and disks:
+        def spanne(werte):
+            klein, gross = min(werte), max(werte)
+            zahl = (lambda x: f"{x:g}" if en else f"{x:g}".replace(".", ","))
+            return zahl(klein) if klein == gross else (f"{zahl(klein)} to {zahl(gross)}" if en else f"{zahl(klein)} bis {zahl(gross)}")
+        saetze.append(f"Defaults: {spanne(rams)} GiB RAM and {spanne(disks)} GiB disk. Ports and the first step are on the page of each app."
+                      if en else
+                      f"Die Vorgaben liegen bei {spanne(rams)} GiB RAM und {spanne(disks)} GiB Platte. Ports und erster Schritt stehen auf der Seite jeder App.")
+    return " ".join(saetze)
+
+
 def ratgeber_zeile(en):
     seiten = (("proxmox-lxc-or-vm.html", "LXC or VM"), ("using-proxmox-helper-scripts-safely.html", "Using scripts safely"),
-              ("install-homelab-services-one-command.html", "Services with one command")) if en else (
+              ("install-homelab-services-one-command.html", "Services with one command"),
+              ("nodvard-scripts-vs-proxmox-helper-scripts.html", "Compared with Helper-Scripts")) if en else (
               ("proxmox-lxc-oder-vm.html", "LXC oder VM"), ("proxmox-helper-scripts-sicher-nutzen.html", "Skripte sicher nutzen"),
-              ("homelab-dienste-mit-einem-befehl.html", "Dienste mit einem Befehl"))
+              ("homelab-dienste-mit-einem-befehl.html", "Dienste mit einem Befehl"),
+              ("nodvard-scripts-und-proxmox-helper-scripts.html", "Im Vergleich zu Helper-Scripts"))
     links = " · ".join(f'<a href="../{href}">{label}</a>' for href, label in seiten)
     return f'<p class="scripts-guides">{"Guides" if en else "Ratgeber"}: {links}</p>'
 
@@ -1032,6 +1068,7 @@ def uebersicht(eintraege, en, kategorie=""):
     anzahl = len(sichtbar)
     if kategorie:
         intro = KATEGORIE_INTRO[kategorie][en]
+        intro += f'</p><p class="scripts-category-text">{esc(kategorie_text(sichtbar, en))}'
         count = f"{anzahl} " + (("Skript", "script") if anzahl == 1 else ("Skripte", "scripts"))[en]
         crumbs = brotkrumen(en, [("Nodvard Scripts", "../"), (name, "")])
     else:

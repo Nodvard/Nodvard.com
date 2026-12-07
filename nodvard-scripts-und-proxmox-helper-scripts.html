@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nodvard Scripts und Proxmox VE Helper-Scripts: Unterschiede</title>
+<meta name="description" content="Zwei Sammlungen von Installationsskripten für Proxmox im sachlichen Vergleich: Umfang, Start, Prüfung, Aktualisieren und Voraussetzungen, mit Quellen.">
+<link rel="canonical" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/nodvard-scripts-vs-proxmox-helper-scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Nodvard Scripts und Proxmox VE Helper-Scripts: Unterschiede">
+<meta property="og:description" content="Zwei Sammlungen von Installationsskripten für Proxmox im sachlichen Vergleich: Umfang, Start, Prüfung, Aktualisieren und Voraussetzungen, mit Quellen.">
+<meta property="og:url" content="https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorschaubild: Nodvard Scripts und Proxmox VE Helper-Scripts: Unterschiede">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nodvard Scripts und Proxmox VE Helper-Scripts: Unterschiede">
+<meta name="twitter:description" content="Zwei Sammlungen von Installationsskripten für Proxmox im sachlichen Vergleich: Umfang, Start, Prüfung, Aktualisieren und Voraussetzungen, mit Quellen.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/start-de.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=seite12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts und Helper-Scripts","item":"https://nodvard.com/nodvard-scripts-und-proxmox-helper-scripts.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Hauptmenü"><ul class="nav"><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><details class="nav-scripts"><summary>Skripte</summary><ul><li><a href="scripts/">Katalog</a></li><li><a href="scripts/generator.html">Generator</a></li><li><a href="scripts/docs/">Doku</a></li></ul></details></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="scripts/">Skripte</a>
+    <details class="mobile-menu">
+      <summary>Menü</summary>
+      <nav aria-label="Hauptmenü"><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Dock</a></li><li><a href="warum-nodvard-deck.html">Warum Deck</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="community.html">Community</a></li><li><a href="faq.html">FAQ</a></li><li><a href="scripts/generator.html">Skriptgenerator</a></li><li><a href="scripts/docs/">Skript-Doku</a></li><li><a class="lang" href="en/nodvard-scripts-vs-proxmox-helper-scripts.html" hreflang="en" lang="en" title="Read the English start page">English</a></li></ul></nav>
+    </details>
+    <a class="lang" href="en/nodvard-scripts-vs-proxmox-helper-scripts.html" hreflang="en" lang="en" title="Read the English start page">English</a><a class="btn-top" href="loslegen.html">Installieren</a>
+  </div>
+</header>
+<main id="inhalt">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Nodvard Scripts und Proxmox VE Helper-Scripts</h1>
+    <p class="lead">Zwei Wege, Dienste mit einem Befehl in Proxmox einzurichten, mit Belegen und ohne Wertung.</p>
+  </header>
+  <div class="prose">
+    <p>Beide Projekte richten Dienste mit einem Befehl in Proxmox ein. Die <strong>Proxmox VE Helper-Scripts</strong> (community-scripts) sind eine große, von der Gemeinschaft gepflegte Sammlung. <strong>Nodvard Scripts</strong> ist ein kleinerer Katalog, bei dem jede Seite Quelltext, Prüfsumme und das Datum des letzten Echttests zeigt. Diese Seite zeigt, worin sie sich unterscheiden, damit du das Passende wählst. Du kannst auch beide nutzen.</p>
+    <p><em>Stand: 07.12.2026. Beide Projekte ändern sich, prüfe die Angaben bei der jeweiligen Quelle.</em></p>
+
+    <h2>Die wichtigsten Unterschiede</h2>
+    <div class="table-wrap"><table class="vergleich">
+      <thead><tr><th>Frage</th><th>Proxmox VE Helper-Scripts</th><th>Nodvard Scripts</th></tr></thead>
+      <tbody>
+        <tr><td>Umfang</td><td>laut README mehr als 700 Skripte</td><td>31 Einträge (Stand 07.12.2026), die aktuelle Zahl steht im <a href="scripts/">Skriptkatalog</a></td></tr>
+        <tr><td>Lizenz der Skripte</td><td>MIT</td><td>MIT</td></tr>
+        <tr><td>Start</td><td>Ein Befehl in der Proxmox-Shell als root, danach Standard- oder Advanced-Menü</td><td>Einmal den Starter einrichten und prüfen, danach ein Befehl je App mit Fragen und Trockenlauf</td></tr>
+        <tr><td>Hinweis zum Prüfen</td><td>Das Projekt rät, ein Skript vor dem Einfügen zu lesen</td><td>Quelltext, SHA-256-Prüfsumme und eine Anleitung „Starter selbst prüfen“ auf jeder App-Seite</td></tr>
+        <tr><td>Aktualisieren</td><td>Befehl <code>update</code> in der Konsole des Containers</td><td>Eigener Befehl „Aktualisieren“ auf der App-Seite, ausgeführt auf dem Proxmox-Knoten</td></tr>
+        <tr><td>Proxmox-Versionen</td><td>8.0 bis 8.4 und 9.0 bis 9.3</td><td>Echttest auf Proxmox VE 9.3.1, Testdatum je App</td></tr>
+        <tr><td>Befehlsgenerator</td><td>vorhanden</td><td>vorhanden, siehe <a href="scripts/generator.html">Generator</a></td></tr>
+      </tbody>
+    </table></div>
+    <p>Wie ein einzelnes Skript installiert, sichert oder entfernt, steht beim jeweiligen Skript.</p>
+
+    <h2>Was Nodvard Scripts festlegt</h2>
+    <p>Bei Nodvard Scripts sind diese Punkte für alle LXC-Apps gleich, du musst sie also nicht je App neu klären:</p>
+    <ul>
+      <li><strong>Installationsart:</strong> ein unprivilegierter Debian-13-LXC mit Docker Compose. Warum und wann eine VM besser passt, steht unter <a href="proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a>.</li>
+      <li><strong>Trockenlauf:</strong> Mit <code>NS_DRY_RUN=1</code> zeigt der Installer nur die geplanten Befehle, ohne etwas zu ändern.</li>
+      <li><strong>Aktualisieren:</strong> Der Befehl legt vorher einen Snapshot des Containers an, wenn der Speicher Snapshots unterstützt. Andernfalls sagt er das und läuft ohne. Schlägt die Aktualisierung fehl, nennt er den Befehl <code>pct rollback</code> für den Rückweg.</li>
+      <li><strong>Sichern:</strong> Ein eigener Befehl erstellt mit <code>vzdump</code> eine Sicherung des Containers im gewählten Speicher.</li>
+      <li><strong>Entfernen:</strong> Der Container wird erst gelöscht, wenn du seine ID eingibst.</li>
+      <li><strong>Nachweis:</strong> Jede App-Seite zeigt das Datum des letzten Echttests, die getestete Proxmox-Version und die Prüfsumme des Installers.</li>
+    </ul>
+
+    <h2>Wann passt was</h2>
+    <p>Suchst du ein Skript für eine bestimmte, seltene App, ist der größere Katalog eher fündig. Willst du dagegen für die enthaltenen Apps alles gleich geregelt haben, also Prüfsumme, Testdatum, Trockenlauf und je einen Befehl zum Aktualisieren, Sichern und Entfernen, passt Nodvard Scripts. Für beide gilt die Checkliste unter <a href="proxmox-helper-scripts-sicher-nutzen.html">Proxmox-Skripte sicher nutzen</a>. Eine Übersicht, wie so ein Befehl abläuft, findest du unter <a href="homelab-dienste-mit-einem-befehl.html">Homelab-Dienste mit einem Befehl installieren</a>.</p>
+
+    <h2>Quellen</h2>
+    <ul>
+      <li>Proxmox VE Helper-Scripts: <a href="https://github.com/community-scripts/ProxmoxVE">README im Repository</a> (Abschnitte License, Getting started, How scripts work, Requirements, What is this?) und <a href="https://community-scripts.org/docs/ct/readme">Dokumentation zum Starten eines Skripts</a>.</li>
+      <li>Nodvard Scripts: die Seiten im <a href="scripts/">Skriptkatalog</a>, die <a href="scripts/docs/">Doku</a> und <a href="scripts/docs/sicherheit.html">Sicherheit der Skripte</a>.</li>
+    </ul>
+  </div>
+</div>
+<section class="section cta" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">Probier es mit Beispieldaten aus</h2>
+    <p class="intro">Nach der Einrichtung im Browser kannst du Deck mit Beispieldaten erkunden. Quelltext einsehbar, kostenlos für den privaten Gebrauch.</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-start">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-start">mkdir ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/main/deploy/compose.standalone.yml
+docker compose up -d</code></pre>
+    </div>
+    <p class="intro">Danach öffnest du <code>http://&lt;dein-server&gt;:8080</code> im Browser. Den Einrichtungscode zeigt <code>docker compose logs nodvard-deck</code>.</p>
+    <div class="btns"><a class="btn btn-main" href="loslegen.html">Alle Wege zur Installation</a><a class="btn btn-alt" href="https://discord.gg/gTTs7qMabt">Fragen auf Discord</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="scripts/">Skripte</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="docs/">Anleitungen</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="proxmox-helper-scripts-sicher-nutzen.html">Proxmox-Skripte sicher nutzen</a></li><li><a href="homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Von Portainer zu Dock</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="assets/copy.js" defer></script>
+</body>
+</html>
