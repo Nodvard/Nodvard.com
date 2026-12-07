@@ -34,7 +34,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Zigbee2MQTT auf Proxmox installieren: LXC mit Docker","description":"Zigbee2MQTT mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. App für Smart Home. Mit Einrichtungsanleitung.","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Prüfe Voraussetzungen, Speicher und Netzwerkbrücke."},{"@type":"HowToStep","position":2,"text":"Prüfe den Starter und richte ihn ein. Führe dann den Installationsbefehl als root auf dem Proxmox-Knoten aus."},{"@type":"HowToStep","position":3,"text":"Beantworte die Fragen zu Container-ID, Ressourcen, Speicher und Netzwerk."},{"@type":"HowToStep","position":4,"text":"Öffne die ausgegebene Dienstadresse und folge dem ersten Einrichtungsschritt weiter unten."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
+<link rel="stylesheet" href="/assets/scripts.css?v=ueberblick1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=b302fd8b52b4" defer></script>
@@ -90,6 +90,7 @@
     </div>
   </header>
   <dl class="scripts-proof"><div><dt>Prüfstatus</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Echt getestet am <time datetime="2026-11-29">29.11.2026</time></span></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Getestete Architektur</dt><dd data-proof="architecture">amd64</dd></div></dl>
+  <section class="scripts-glance" aria-label="Auf einen Blick"><h2>Auf einen Blick</h2><dl><div><dt>Container-Vorgaben</dt><dd>1 Kern, 1 GiB RAM, 10 GiB Platte</dd></div><div><dt>Port</dt><dd>Web 8080 (TCP)</dd></div><div><dt>Erster Schritt</dt><dd>Wähle im Assistenten den Adaptertyp und den Ethernet-Koordinator mit tcp://IP:PORT. Trage den MQTT-Broker und seine Zugangsdaten ein.</dd></div><div><dt>Update und Rückweg</dt><dd><a href="#update">Aktualisieren</a> · <a href="#sichern">Sichern</a> · <a href="#entfernen">Entfernen</a></dd></div></dl></section>
   <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#install" data-detail-tab>Installieren</a></li><li><a href="#update" data-detail-tab>Aktualisieren</a></li><li><a href="#sichern" data-detail-tab>Sichern</a></li><li><a href="#entfernen" data-detail-tab>Entfernen</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Skriptstand</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">

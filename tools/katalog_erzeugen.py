@@ -483,7 +483,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=design3"')
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=ueberblick1">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=design3">\n</head>', 1)
@@ -686,6 +686,30 @@ def testnachweis(e, en):
     return dict(date=date_label, status=(("Tested on " if en else "Echt getestet am ") + date_label) if tested else date_label,
                 environment=environment if tested else "", architecture=(e.get("test_arch") or unavailable) if tested else "",
                 image=" · ".join(refs) if tested else "", stand=stand, commit=stand.rsplit("/", 1)[-1][:12], tested=bool(tested))
+
+
+def auf_einen_blick(e, en, actions):
+    """Kurzüberblick unter dem Prüfstatus: Ressourcen, Port, erster Schritt, Update und Rückweg."""
+    zeilen = []
+    if vt := vorgaben_text(e, en):
+        zeilen.append(("Container-Vorgaben" if not en else "Container defaults", esc(vt)))
+    if ports := ports_text(e):
+        zeilen.append(("Port", esc(ports)))
+    if first := e.get("erster_schritt_" + ("en" if en else "de")):
+        zeilen.append(("Erster Schritt" if not en else "First step", esc(first)))
+    if "update" in actions:
+        links = [("#update", "Aktualisieren" if not en else "Update")]
+        if "sichern" in actions:
+            links.append(("#sichern", "Sichern" if not en else "Back up"))
+        if "entfernen" in actions:
+            links.append(("#entfernen", "Entfernen" if not en else "Remove"))
+        zeilen.append(("Update und Rückweg" if not en else "Update and way back",
+                       " · ".join(f'<a href="{href}">{label}</a>' for href, label in links)))
+    if len(zeilen) < 2:
+        return ""
+    rows = "".join(f"<div><dt>{titel}</dt><dd>{wert}</dd></div>" for titel, wert in zeilen)
+    heading = "At a glance" if en else "Auf einen Blick"
+    return f'<section class="scripts-glance" aria-label="{heading}"><h2>{heading}</h2><dl>{rows}</dl></section>'
 
 
 def testband(en, e=None):
@@ -1375,6 +1399,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     </div>
   </header>
   {testband(en, e)}
+  {auf_einen_blick(e, en, actions)}
   <nav class="scripts-detail-tabs" aria-label="{'On this page' if en else 'Auf dieser Seite'}"><ul>{tabs}</ul></nav>
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">

@@ -34,7 +34,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Install PostgreSQL on Proxmox: LXC with Docker","description":"Set up PostgreSQL with Docker in a Proxmox LXC: command, requirements, ports, first steps. App for databases. Includes setup instructions.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"text":"Check the requirements, storage and network bridge."},{"@type":"HowToStep","position":2,"text":"Verify and configure the starter, then run the installation command as root on the Proxmox node."},{"@type":"HowToStep","position":3,"text":"Answer the questions about container ID, resources, storage and network."},{"@type":"HowToStep","position":4,"text":"Open the service address printed by the installer and follow the first setup step below."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=einmal-einrichten">
+<link rel="stylesheet" href="/assets/scripts.css?v=ueberblick1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
@@ -90,6 +90,7 @@
     </div>
   </header>
   <dl class="scripts-proof"><div><dt>Test status</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Tested on <time datetime="2026-11-29">29 November 2026</time></span></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Tested architecture</dt><dd data-proof="architecture">amd64</dd></div></dl>
+  <section class="scripts-glance" aria-label="At a glance"><h2>At a glance</h2><dl><div><dt>Container defaults</dt><dd>2 cores, 2 GiB RAM, 16 GiB disk</dd></div><div><dt>Port</dt><dd>PostgreSQL 5432 (TCP)</dd></div><div><dt>First step</dt><dd>Connect to the nodvard database as postgres. Find the initial password in /opt/postgres/credentials.env inside the container. Create separate roles with appropriate permissions for your applications.</dd></div><div><dt>Update and way back</dt><dd><a href="#update">Update</a> · <a href="#sichern">Back up</a> · <a href="#entfernen">Remove</a></dd></div></dl></section>
   <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#install" data-detail-tab>Install</a></li><li><a href="#update" data-detail-tab>Update</a></li><li><a href="#sichern" data-detail-tab>Back up</a></li><li><a href="#entfernen" data-detail-tab>Remove</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Script revision</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
