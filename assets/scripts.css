@@ -985,3 +985,4 @@
 .scripts-news[hidden] { display: none; }
 .scripts-news .script-highlight { padding-bottom: 8px; }
 @media (max-width: 720px) { .scripts-news { grid-template-columns: 1fr; } }
+.scripts-news .script-highlight:only-child { grid-column: 1 / -1; }

@@ -924,14 +924,22 @@ def kategorien_seite(eintraege, en):
 
 def neuheiten(eintraege, en):
     """Zwei kurze Listen auf der Startseite: neu hinzugekommen und zuletzt echt getestet."""
+    def auswahl(feld):
+        return sorted((e for e in eintraege if e.get(feld)),
+                      key=lambda e: (e[feld], display_name(e, en).casefold()), reverse=True)[:4]
+
     def liste(heading, feld):
-        treffer = sorted((e for e in eintraege if e.get(feld)),
-                         key=lambda e: (e[feld], display_name(e, en).casefold()), reverse=True)[:4]
+        treffer = auswahl(feld)
         items = "".join(f'<li><a href="{esc(e["id"])}.html">{app_logo(e["id"], 28)}<span><strong>{esc(display_name(e, en))}</strong>'
                         f'<small>{zeit(e[feld], en)}</small></span></a></li>' for e in treffer)
         return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{items}</ul></section>' if items else ""
-    neu = liste("New scripts" if en else "Neu im Katalog", "hinzugefuegt")
-    getestet = liste("Recently tested" if en else "Zuletzt echt getestet", "getestet")
+    if [(e["id"], e.get("hinzugefuegt")) for e in auswahl("hinzugefuegt")] == [(e["id"], e.get("getestet")) for e in auswahl("getestet")]:
+        # Gleiche Einträge am gleichen Tag: eine Liste statt zwei gleicher.
+        neu = liste("New and tested" if en else "Neu und echt getestet", "hinzugefuegt")
+        getestet = ""
+    else:
+        neu = liste("New scripts" if en else "Neu im Katalog", "hinzugefuegt")
+        getestet = liste("Recently tested" if en else "Zuletzt echt getestet", "getestet")
     return f'<div class="scripts-news" data-neuheiten>{neu}{getestet}</div>' if neu or getestet else ""
 
 
