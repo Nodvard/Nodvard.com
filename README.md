@@ -6,6 +6,7 @@ Dort stellen wir **Nodvard Deck** (ein Cockpit für dein Homelab) und **Nodvard 
 
 - Nodvard Deck: https://github.com/Nodvard/deck
 - Nodvard Dock: https://github.com/Nodvard/Dock
+- Nodvard Scripts: Installer für Proxmox VE und Docker Compose, siehe [scripts/README.md](scripts/README.md) und [nodvard.com/scripts](https://nodvard.com/scripts/)
 - Fragen und Ideen: im Discord, der Link steht auf der Webseite
 
 Fehler auf der Webseite gefunden? Schreib uns an kontakt@nodvard.com.
