@@ -938,9 +938,9 @@ def kategorie_text(eintraege, en):
 
 
 def ratgeber_zeile(en):
-    seiten = (("proxmox-lxc-or-vm.html", "LXC or VM"), ("using-proxmox-helper-scripts-safely.html", "Using scripts safely"),
+    seiten = (("proxmox-lxc-or-vm.html", "LXC or VM"), ("checking-install-scripts-for-proxmox.html", "Checking install scripts"),
               ("install-homelab-services-one-command.html", "Services with one command")) if en else (
-              ("proxmox-lxc-oder-vm.html", "LXC oder VM"), ("proxmox-helper-scripts-sicher-nutzen.html", "Skripte sicher nutzen"),
+              ("proxmox-lxc-oder-vm.html", "LXC oder VM"), ("installationsskripte-proxmox-pruefen.html", "Installationsskripte prüfen"),
               ("homelab-dienste-mit-einem-befehl.html", "Dienste mit einem Befehl"))
     links = " · ".join(f'<a href="../{href}">{label}</a>' for href, label in seiten)
     return f'<p class="scripts-guides">{"Guides" if en else "Ratgeber"}: {links}</p>'
