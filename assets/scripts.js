@@ -334,7 +334,11 @@ function initCatalog(data, updateStar) {
     if (event.target.matches("#skripte-test, input[name]")) changeFilter(event.target);
   });
   sort.addEventListener("change", () => change({ sort: sort.value }));
-  categorySelect.addEventListener("change", () => { location.href = categorySelect.value; });
+  categorySelect.addEventListener("change", () => {
+    // Nur Ziele auf dieser Seite öffnen, keine fremden oder Skript-Adressen.
+    const target = new URL(categorySelect.value, location.href);
+    if (target.origin === location.origin) location.href = target.href;
+  });
   search.addEventListener("input", () => {
     change({ query: search.value }, editingSearch ? "replaceState" : "pushState");
     editingSearch = true;
