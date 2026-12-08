@@ -1070,7 +1070,9 @@ def uebersicht(eintraege, en, kategorie=""):
         count = f"{anzahl} " + (("Skript", "script") if anzahl == 1 else ("Skripte", "scripts"))[en]
         crumbs = brotkrumen(en, [("Nodvard Scripts", "../"), (name, "")])
     else:
-        intro = ("Installers for Proxmox VE and Docker Compose." if en else "Installer für Proxmox VE und Docker Compose.")
+        intro = ("Nodvard Scripts are installers for Proxmox VE and Docker Compose. Each page shows the command, the requirements, the checksum and the date of the last real test."
+                 if en else
+                 "Nodvard Scripts sind Installer für Proxmox VE und Docker Compose. Jede Seite zeigt Befehl, Anforderungen, Prüfsumme und das Datum des letzten Echttests.")
         count = f"{anzahl} {'scripts in' if en else 'Skripte in'} {kat_zahl} {'categories' if en else 'Kategorien'}"
         crumbs = ""
     return f"""<main id="{'content' if en else 'inhalt'}">
@@ -1963,7 +1965,11 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
         crumbs = [("Nodvard Deck", BASE + pre), ("Nodvard Scripts", url)]
         seiten_index(eintraege, en, pre, beliebt)
         seite_rahmen(pre + "scripts/index.html", url, alt, title, desc, crumbs,
-                     uebersicht(eintraege, en), en, abschnitt="")
+                     uebersicht(eintraege, en), en, abschnitt="",
+                     extra_ld=[{"@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#seite",
+                                "name": "Nodvard Scripts", "url": url, "description": desc, "inLanguage": "en" if en else "de",
+                                "isPartOf": {"@id": BASE + ("en/" if en else "") + "#website"},
+                                "publisher": {"@id": "https://nodvard.com/#organization"}}])
         wr(pre + "scripts/neu.xml", rss(eintraege, en, BASE, display_name))
         for kat, entries in kategorien.items():
             ziel = f"kategorie/{kat}.html"
