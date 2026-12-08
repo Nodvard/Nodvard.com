@@ -47,5 +47,6 @@ def freigaben(wurzel, git):
         roh = git("show", f"{commit}:scripts/manifest.json")
         signatur_pruefen(roh, git("show", f"{commit}:scripts/manifest.json.sig"), pub[1] + b"\n")
         return commit, manifest_lesen(roh)
-    except (OSError, ValueError, KeyError, TypeError):
-        return None, {}
+    except (OSError, ValueError, KeyError, TypeError) as fehler:
+        # Ein eingetragener Release-Commit muss prüfbar sein. Stilles Weitermachen würde die Seiten ohne Freigabe erzeugen.
+        raise ValueError(f"Freigabe {commit} lässt sich nicht prüfen: {fehler}") from fehler
