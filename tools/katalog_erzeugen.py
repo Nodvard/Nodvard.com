@@ -1864,7 +1864,6 @@ def sicherheitsseite(en):
     <h2>{'One-time setup' if en else 'Einmal-Einrichtung'}</h2>
     <p>{einrichtung}</p>
 {restrisiken(en)}
-    <p>{'Anyone who takes over the website could also change the “One-time setup” block. Before running the starter, follow “Verify the starter yourself” under Install on the detail page and compare the download with the release fingerprint on X (@Nodvard).' if en else 'Wer die Webseite übernimmt, könnte auch den Block „Einmal einrichten“ ändern. Prüfe den Starter vor dem Ausführen wie unter Installieren bei „Starter selbst prüfen“ beschrieben und vergleiche die Datei mit dem Release-Fingerabdruck auf X (@Nodvard).'}</p>
   </article>
 </div>
 </main>"""

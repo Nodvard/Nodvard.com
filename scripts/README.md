@@ -27,8 +27,6 @@ NS_RELEASE_COMMIT="$RELEASE_COMMIT" bash /usr/local/lib/nodvard-scripts/start.sh
 
 ## Was wir nicht verhindern können
 
-Wer die Webseite übernimmt, könnte auch den Block „Einmal einrichten“ ändern. Prüfe den Starter vor dem Ausführen wie auf der Detailseite unter „Starter selbst prüfen“ beschrieben und vergleiche die Datei mit dem Release-Fingerabdruck auf X (@Nodvard).
-
 Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen, und Download-Link und Vergleichswert ließen sich auf ein anderes Repository umlenken. Unter „Starter selbst prüfen“ auf jeder Detailseite steht, wie du den heruntergeladenen Starter mit dem Fingerabdruck im [GitHub-README](../README.md#starter-fingerabdruck) oder in den [Release-Notizen](https://github.com/Nodvard/Nodvard.com/releases) vergleichst. README, Webseite und Release-Notizen liegen im selben Repository; gegen dessen Übernahme schützt der Vergleich nicht. Hebe einen geprüften `start.sh` auf und vergleiche neue Versionen auch mit dem Fingerabdruck, den wir zu jedem Release auf X (@Nodvard) veröffentlichen.
 
 Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern; der Test führt den Installer als root auf dem Proxmox-Host aus. Neue Skripte kommen über [Community-Einreichungen](CONTRIBUTING.md) in die Sammlung. Der Nachttest prüft auch Versionsupdates vorhandener Skripte. [Ablauf der Fabrik](fabrik/LIESMICH.md)

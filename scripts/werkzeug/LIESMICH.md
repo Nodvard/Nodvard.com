@@ -36,7 +36,7 @@ Die ID des Wegwerf-Containers muss clusterweit frei sein. Der Test legt für jed
 
 Der Test installiert die gegen das Inventar geprüften Kopien aus dem übergebenen Commit. Er prüft den Dienst aus dem Katalog vor und nach einem CT-Neustart. Bei HTTP und HTTPS gelten Antworten mit 2xx, 3xx oder 401 als erreichbar. Der HTTPS-Test für Kopia akzeptiert das selbstsignierte Zertifikat und sendet keine Zugangsdaten. Die Probe für PostgreSQL, MariaDB und Minecraft öffnet eine TCP-Verbindung. Das Traefik-Dashboard und die Mosquitto-Diagnose prüft der Runner im LXC auf 127.0.0.1. Bei Zigbee2MQTT prüft der Lauf den Einrichtungsassistenten. Für die Geräteanbindung sind ein Ethernet-Koordinator und ein MQTT-Broker erforderlich.
 
-Der Runner stoppt die Zeit vom Installerstart bis zur ersten erfolgreichen Dienstprobe und vom Beginn des Neustarts bis zur erneuten Antwort. Nach zwei Minuten Leerlauf liest er den RAM-Verbrauch aus dem CT-cgroup-Zähler, ersatzweise aus `free -m`. `df` misst die Belegung der CT-Platte. Die Containerzählung erfasst den LXC und die laufenden Container seines Compose-Projekts.
+Der Runner stoppt die Zeit vom Installerstart bis zur ersten erfolgreichen Dienstprobe und vom Beginn des Neustarts bis zur erneuten Antwort. `df` misst die Belegung der CT-Platte. Die Containerzählung erfasst den LXC und die laufenden Container seines Compose-Projekts.
 
 Der Runner misst nach zwei Minuten Leerlauf den belegten Arbeitsspeicher ohne Datei-Cache. Unter cgroup v2 addiert er `anon` und `kernel` aus `memory.stat`. Als Ausweichmethode verwendet er im CT die Spalte `used` von `free -m`.
 
