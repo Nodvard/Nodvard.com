@@ -80,7 +80,7 @@
           <div class="cmd">
               <div class="cmd-head"><span>Linux, macOS, WSL or Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-install">Copy</button></div>
             <pre tabindex="0"><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml &amp;&amp; docker compose up -d</code></pre>
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/compose.standalone.yml &amp;&amp; docker compose up -d</code></pre>
           </div>
         </div>
         <div id="powershell" role="tabpanel" aria-labelledby="shell-powershell">
@@ -88,14 +88,14 @@ curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f75
               <div class="cmd-head"><span>PowerShell</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-powershell">Copy</button></div>
             <pre tabindex="0"><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
 Set-Location "$HOME/nodvard-deck"
-curl.exe -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml
+curl.exe -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/compose.standalone.yml
 if ($LASTEXITCODE -eq 0) { docker compose up -d }</code></pre>
           </div>
         </div>
       </div>
       <details class="compose">
       <summary>What is in compose.yml?</summary>
-      <p>One container, one port, one volume for the data. The container itself needs no Docker socket and no special privileges; Deck connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/deck/blob/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml">on GitHub</a>.</p>
+      <p>One container, one port, one volume for the data. The container itself needs no Docker socket and no special privileges; Deck connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/deck/blob/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/compose.standalone.yml">on GitHub</a>.</p>
       <pre tabindex="0"><code>name: nodvard-deck
 services:
   nodvard-deck:
