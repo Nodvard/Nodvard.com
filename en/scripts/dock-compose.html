@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=faq1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
+<script src="/en/scripts/index-data.js?v=0bf2db58cbba" defer></script>
 <script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
 </head>
 <body class="scripts-app">
@@ -135,7 +135,7 @@ config=/etc/nodvard-scripts
 state=/var/lib/nodvard-scripts
 lock=&quot;$state/lock&quot;
 policy=&quot;$config/minimum-release&quot;
-minimum=3
+minimum=4
 
 fail() { printf &#x27;%s\n&#x27; &#x27;Unsafe directory, release lock or minimum release file.&#x27; &gt;&amp;2; exit 1; }
 pruefe_rechte() {
@@ -169,7 +169,7 @@ trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; 
 trap &#x27;exit 1&#x27; HUP INT TERM
 download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
 curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
-  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/8cca86f9452c41574a7b82ccb9e626a7a6b6984b/scripts/start.sh&#x27;
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a08750e3cfb1af006871b9c2202384f5ee26d1d/scripts/start.sh&#x27;
 printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
   | sha256sum --check --strict &gt;/dev/null
 

@@ -297,6 +297,24 @@ assert_lacks "$scratch/compose.yml" 'api.insecure'
 assert_has "$out" 'http://127.0.0.1:8080/dashboard/'
 cases=$((cases + 1))
 
+# Nextcloud schreibt TRUSTED_DOMAINS in Anführungszeichen in die .env. Die Prüfung beim Update muss das annehmen.
+assert_has "$root/ct/nextcloud.sh" "TRUSTED_DOMAINS='%s %s'"
+env_probe=$(mktemp -d)
+(
+  cd "$env_probe" || exit 1
+  eval "$(sed -n '/^pruefe_env() {/,/^}/p' "$root/lib/lxc.sh")"
+  printf "DB_PASSWORD=%s\nADMIN_PASSWORD=%s\nTRUSTED_DOMAINS='%s %s'\n" abc def 192.0.2.10 test-app.lan > .env
+  pruefe_env .env 'DB_PASSWORD ADMIN_PASSWORD TRUSTED_DOMAINS' > /dev/null
+) || fail 'Update-Prüfung lehnt die .env von Nextcloud ab'
+printf "TRUSTED_DOMAINS='a;b'\n" > "$env_probe/.env"
+(
+  cd "$env_probe" || exit 1
+  eval "$(sed -n '/^pruefe_env() {/,/^}/p' "$root/lib/lxc.sh")"
+  pruefe_env .env 'TRUSTED_DOMAINS' > /dev/null 2>&1
+) && fail 'Update-Prüfung muss Sonderzeichen in TRUSTED_DOMAINS ablehnen'
+rm -rf "$env_probe"
+cases=$((cases + 1))
+
 mkdir -p "$scratch/opt/pihole"
 compose="$scratch/opt/pihole/compose.yml"
 run_app "$fixture" NS_DRY_RUN=0 || fail 'Pi-hole-Compose für Wartungsfälle'

@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=faq1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=b302fd8b52b4" defer></script>
+<script src="/scripts/index-data.js?v=1a313579cb54" defer></script>
 <script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
 </head>
 <body class="scripts-app">
@@ -89,7 +89,7 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <dl class="scripts-proof"><div><dt>Prüfstatus</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Echt getestet am <time datetime="2026-11-29">29.11.2026</time></span></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Getestete Architektur</dt><dd data-proof="architecture">amd64</dd></div></dl>
+  <dl class="scripts-proof"><div><dt>Prüfstatus</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Echt getestet am <time datetime="2026-12-09">9.12.2026</time></span></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Getestete Architektur</dt><dd data-proof="architecture">amd64</dd></div></dl>
   <section class="scripts-glance" aria-label="Auf einen Blick"><h2>Auf einen Blick</h2><dl><div><dt>Container-Vorgaben</dt><dd>2 Kerne, 2 GiB RAM, 24 GiB Platte</dd></div><div><dt>Port</dt><dd>Web 9090 (TCP)</dd></div><div><dt>Erster Schritt</dt><dd>Öffne /targets. Ergänze eigene Ziele in /opt/prometheus/prometheus.yml und lade die Konfiguration mit docker compose restart neu.</dd></div><div><dt>Update und Rückweg</dt><dd><a href="#update">Aktualisieren</a> · <a href="#sichern">Sichern</a> · <a href="#entfernen">Entfernen</a></dd></div></dl></section>
   <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#install" data-detail-tab>Installieren</a></li><li><a href="#update" data-detail-tab>Aktualisieren</a></li><li><a href="#sichern" data-detail-tab>Sichern</a></li><li><a href="#entfernen" data-detail-tab>Entfernen</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Skriptstand</a></li></ul></nav>
   <div class="scripts-detail-layout">
@@ -102,9 +102,9 @@
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Neueste Version laut Projekt</dt><dd><a href="https://github.com/prometheus/prometheus/releases/tag/v3.16.0">v3.16.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Lizenz</dt><dd>Apache-2.0</dd></div><div><dt>Webseite</dt><dd><a href="https://prometheus.io/">prometheus.io <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Doku</dt><dd><a href="https://prometheus.io/docs/">Öffnen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellcode</dt><dd><a href="https://github.com/prometheus/prometheus">prometheus/prometheus <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="68.286 GitHub Sterne"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 68.286</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h3><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/ueberwachung.html">Überwachung</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/e7fc990bc5407ac05319e4cafa36c346026eb17e/scripts/ct/prometheus.sh">Quelltext ansehen (Archiv) <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellstand</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/e7fc990bc5407ac05319e4cafa36c346026eb17e">e7fc990bc540 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Aktueller SHA-256-Wert</dt><dd><code class="scripts-checksum">334de8368df1e622fe7873dd8304487e5561a7273af71471c587d99368a7fdae</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">prom/<wbr>prometheus:<wbr>v3.16.0</code></dd></div><div><dt>SHA-256 des Archivs</dt><dd><code class="scripts-checksum">c497bf3abe64964474cd37c73d0f64df244374d49dfee461562664811aaac4d2</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h3><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/ueberwachung.html">Überwachung</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-12-09">9.12.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/c96b4e015fd1dea0451b8e0ae0ca439d17507912/scripts/ct/prometheus.sh">Quelltext ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellstand</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">c96b4e015fd1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Aktueller SHA-256-Wert</dt><dd><code class="scripts-checksum">1fa2189aa325bec2f812faad7e2b59b08c8a4fbd2d2f2a5e04c23d8b716f0857</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">prom/<wbr>prometheus:<wbr>v3.16.0</code></dd></div></dl></section>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Vorgaben</h3><dl class="script-facts"><div><dt>Ports</dt><dd>Web 9090 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architektur</dt><dd>Vorlage passend zum Knoten</dd></div><div><dt>CPU-Kerne</dt><dd>2</dd></div><div><dt>RAM</dt><dd>2048 MiB</dd></div><div><dt>Platte</dt><dd>24 GiB</dd></div></dl></section>
-      <section><h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>v3.16.0</code> <time datetime="2026-11-29">29.11.2026</time></li></ul></section>
+      <section><h3>Letzte Echttests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Bestanden</strong> <code>v3.16.0</code> <time datetime="2026-12-09">9.12.2026</time></li></ul></section>
     </section>
     <div class="prose docs scripts-detail-main">
       <section class="scripts-detail-panel" id="install" data-detail-action>
@@ -136,7 +136,7 @@ config=/etc/nodvard-scripts
 state=/var/lib/nodvard-scripts
 lock=&quot;$state/lock&quot;
 policy=&quot;$config/minimum-release&quot;
-minimum=3
+minimum=4
 
 fail() { printf &#x27;%s\n&#x27; &#x27;Unsicheres Verzeichnis, ungültige Release-Sperre oder ungültige Mindestnummer.&#x27; &gt;&amp;2; exit 1; }
 pruefe_rechte() {
@@ -170,7 +170,7 @@ trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; 
 trap &#x27;exit 1&#x27; HUP INT TERM
 download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
 curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
-  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/8cca86f9452c41574a7b82ccb9e626a7a6b6984b/scripts/start.sh&#x27;
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a08750e3cfb1af006871b9c2202384f5ee26d1d/scripts/start.sh&#x27;
 printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
   | sha256sum --check --strict &gt;/dev/null
 
@@ -212,7 +212,7 @@ NODVARD_SETUP</code></pre>
       <div class="cmd-head"><span class="scripts-command-label">Installation starten</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="scripts-primary" aria-label="Kopieren – Installation starten" data-done="Kopiert" hidden data-copy="cmd-prometheus-signed">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-prometheus-signed">NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+      <pre tabindex="0"><code id="cmd-prometheus-signed">NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh prometheus</code></pre>
     </div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a href="#details">Quelltext und Prüfsummen</a></p><div class="cmd scripts-terminal">
@@ -220,7 +220,7 @@ NODVARD_SETUP</code></pre>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Kopieren – Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-prometheus-signed-dry">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-prometheus-signed-dry">NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh prometheus</code></pre>
     </div></div>
         </fieldset>
@@ -235,7 +235,7 @@ NODVARD_SETUP</code></pre>
         <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-prometheus-update">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-prometheus-update">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh prometheus update</code></pre>
     </div>
       </section>
@@ -251,7 +251,7 @@ NS_CTID=&quot;$ctid&quot; \
 read -r -p &#x27;Sicherungsspeicher &#x27; storage &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_BACKUP_STORAGE=&quot;$storage&quot; \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh prometheus sichern</code></pre>
     </div>
       </section>
@@ -265,7 +265,7 @@ NS_CTID=&quot;$ctid&quot; \
         <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-prometheus-entfernen">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-prometheus-entfernen">read -r -p &#x27;CT-ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh prometheus entfernen</code></pre>
     </div>
       </section>
@@ -277,7 +277,7 @@ NS_CTID=&quot;$ctid&quot; \
     <div class="prose docs scripts-detail-main scripts-detail-tail">
 
       <section class="scripts-faq" aria-labelledby="faq-prometheus"><h2 id="faq-prometheus">Häufige Fragen</h2><h3>Wie installiere ich Prometheus im Proxmox-LXC?</h3><p>Du startest den Installer als root in der Shell des Proxmox-Knotens. Er legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin Prometheus. Befehle und Prüfungen stehen oben unter <a href="#install">Installieren</a>.</p><h3>Wie viel Arbeitsspeicher und Platz braucht Prometheus?</h3><p>Der Installer schlägt 2 Kerne, 2 GiB RAM, 24 GiB Platte vor. Er fragt diese Werte ab, Enter übernimmt den Vorschlag.</p><h3>Wie öffne ich Prometheus nach der Installation?</h3><p>Der Installer zeigt am Ende die Adresse an. Der Dienst lauscht auf: Web 9090 (TCP). Öffne /targets. Ergänze eigene Ziele in /opt/prometheus/prometheus.yml und lade die Konfiguration mit docker compose restart neu.</p><h3>Wie aktualisiere, sichere oder entferne ich Prometheus?</h3><p>Für jeden Schritt gibt es einen eigenen Befehl auf dieser Seite. <a href="#update">Aktualisieren:</a> Erneuert die Compose-Datei aus dem freigegebenen Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an. <a href="#sichern">Sichern:</a> Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher. <a href="#entfernen">Entfernen:</a> Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.</p><h3>Docker im LXC oder in einer VM?</h3><p>Dieser Installer nutzt einen unprivilegierten LXC mit Docker. Einen allgemeinen Docker-Host richtest du mit der Anleitung <a href="/docker-auf-proxmox.html">Docker auf Proxmox</a> ein.</p></section>
-      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Skriptstand</h2><h3>Skriptverlauf</h3><ol class="scripts-changelog"><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li></ol></section>
+      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Skriptstand</h2><h3>Skriptverlauf</h3><ol class="scripts-changelog"><li><time datetime="2026-12-09">9.12.2026</time> Scripts-Release 4 (Entwurf): Nextcloud-Update, Vaultwarden-DOMAIN, Deck-Commit, neue Pins <a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912"><code>c96b4e015fd1</code></a></li><li><time datetime="2026-11-30">30.11.2026</time> Prometheus: Konfiguration für den Dienst lesbar <a href="https://github.com/Nodvard/Nodvard.com/commit/834d33954c5f44bb2cd13a0411c3e7fb55d69c35"><code>834d33954c5f</code></a></li><li><time datetime="2026-11-30">30.11.2026</time> LXC: Proxmox-Aufrufe mit lesbaren Dateirechten, DNS im Container für apt lesbar <a href="https://github.com/Nodvard/Nodvard.com/commit/4062e2e59672dd194fe8aa5f13b43869533d45e1"><code>4062e2e59672</code></a></li><li><time datetime="2026-11-30">30.11.2026</time> Nodvard Scripts: Sicherheitsrunde 3 – signierte Freigabe, Image-Herkunft, Veröffentlichungsprüfung, CODEOWNERS <a href="https://github.com/Nodvard/Nodvard.com/commit/b2afb6ce0dde6974c16eb26d03c9b772f199d135"><code>b2afb6ce0dde</code></a></li><li><time datetime="2026-11-30">30.11.2026</time> Nodvard Scripts: verifizierender Starter, deklarative Einreichungen, Prüfung aus main, Live-Wächter für Startbefehle <a href="https://github.com/Nodvard/Nodvard.com/commit/df19283a73da2025af4674fad10af29335a94c77"><code>df19283a73da</code></a></li><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Messwerte und Bilder aus dem Echttest, Aktualisieren, Sichern und Entfernen, Änderungs- und Testverlauf <a href="https://github.com/Nodvard/Nodvard.com/commit/b2df1e188d4f3120e69062e323feaf2bf75a1e32"><code>b2df1e188d4f</code></a></li><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts: Echttest reparieren und App-Kategorien erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/0a7077bc3193deba8e9dd8c8368393c84565b40c"><code>0a7077bc3193</code></a></li><li><time datetime="2026-11-29">29.11.2026</time> Nodvard Scripts um Apps, feste IPv4 und Wartungswerkzeuge erweitern <a href="https://github.com/Nodvard/Nodvard.com/commit/411f766cdc73c09fe0083fd358dddaca8c06e4a4"><code>411f766cdc73</code></a></li></ol></section>
       <details class="scripts-requirements"><summary>So arbeitet das Skript</summary>    <ul>
       <li>Es lädt die gemeinsame Bibliothek von <code>nodvard.com/scripts/lib/lxc.sh</code> und prüft ihre SHA-256-Prüfsumme, die im Skript steht. Stimmt sie nicht, bricht es ab.</li>
       <li>Es prüft, dass es als root auf einem Proxmox-VE-Knoten läuft und der Knoten den Debian-Paketserver erreicht.</li>

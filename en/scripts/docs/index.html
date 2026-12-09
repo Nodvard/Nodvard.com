@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=faq1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=da7cc0e0406c" defer></script>
+<script src="/en/scripts/index-data.js?v=0bf2db58cbba" defer></script>
 <script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
 </head>
 <body class="scripts-app">
@@ -201,7 +201,7 @@
   NS_STORAGE=local-lvm \
   NS_TEMPLATE_STORAGE=local \
   NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole</code></pre>
     </div>
 
@@ -215,7 +215,7 @@
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Copy – Update" data-done="Copied" hidden data-copy="cmd-docs-update">Copy</button></div>
       <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
     </div>
 <div class="cmd scripts-terminal">
@@ -224,7 +224,7 @@
         <button type="button" aria-label="Copy – Back up" data-done="Copied" hidden data-copy="cmd-docs-sichern">Copy</button></div>
       <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
   NS_BACKUP_STORAGE=backup \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
     </div>
 <div class="cmd scripts-terminal">
@@ -232,7 +232,7 @@
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" aria-label="Copy – Remove" data-done="Copied" hidden data-copy="cmd-docs-entfernen">Copy</button></div>
       <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
-  NS_RELEASE_COMMIT=8cca86f9452c41574a7b82ccb9e626a7a6b6984b \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
     </div>
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
