@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=faq1">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=bdef143b4c3e" defer></script>
+<script src="/scripts/index-data.js?v=1a313579cb54" defer></script>
 <script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
 </head>
 <body class="scripts-app">
@@ -188,14 +188,53 @@
 
     <h2 id="trockenlauf">Trockenlauf</h2>
     <p>Prüfe den Starter wie auf der Detailseite im <a href="../">Katalog</a> beschrieben. Setze <code>NS_DRY_RUN=1</code> vor den Starter-Aufruf oder wähle den Trockenlauf im Generator. Der Installer prüft den Knoten und liest den vorhandenen Vorlagenkatalog. Änderungen wie <code>pveam update</code>, Downloads von Vorlagen und das Anlegen des Containers gibt er als geplante Befehle aus. Wenn der vorhandene Katalog keine passende Vorlage enthält, aktualisiere ihn am Knoten mit <code>pveam update</code> und wiederhole den Trockenlauf.</p>
-
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Pi-hole im Trockenlauf</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Pi-hole im Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-docs-dry">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-dry">NS_CTID=123 \
+  NS_HOSTNAME=pihole \
+  NS_CORES=1 \
+  NS_MEMORY=1024 \
+  NS_DISK=8 \
+  NS_BRIDGE=vmbr0 \
+  NS_STORAGE=local-lvm \
+  NS_TEMPLATE_STORAGE=local \
+  NS_DRY_RUN=1 \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole</code></pre>
+    </div>
 
     <h2 id="aufraeumen">Aufräumen bei Fehlern</h2>
     <p>Wenn das Skript nach dem erfolgreichen Anlegen eines neuen Containers fehlschlägt, fragt es im Terminal, ob dieser entfernt werden soll. Mit <code>NS_REMOVE_ON_ERROR=1</code> versucht es, den Container zu stoppen und mit <code>pct destroy</code> zu löschen. Mit <code>0</code> bleibt er zur Diagnose erhalten. Schau vor einem erneuten Lauf mit <code>pct status 123</code> nach, ob die verwendete CT-ID noch belegt ist.</p>
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-
+    <div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Aktualisieren</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-docs-update">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
+    </div>
+<div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Sichern</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Sichern" data-done="Kopiert" hidden data-copy="cmd-docs-sichern">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
+  NS_BACKUP_STORAGE=backup \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
+    </div>
+<div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Entfernen</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-docs-entfernen">Kopieren</button></div>
+      <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
+  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
+    </div>
     <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
 
