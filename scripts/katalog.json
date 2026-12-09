@@ -59,11 +59,7 @@
       "skript": "/scripts/ct/pihole.sh",
       "sha256": "3654dc4f109d1c9218d401e724b218ff6a9ae582744e76aa3c0c1842807d4f34",
       "quelle": "https://docs.pi-hole.net/docker/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "141bcba21e69e1b2f78f269fe53178089e8b99688308c6ed3090b77709447994"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 80,
@@ -77,7 +73,7 @@
       ],
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Setze das Webpasswort im Container mit docker compose exec pihole pihole setpassword im Compose-Verzeichnis. DNS läuft auf Port 53 (TCP und UDP).",
       "erster_schritt_en": "Set the web password by running docker compose exec pihole pihole setpassword from the Compose directory inside the container. DNS uses port 53 over TCP and UDP.",
@@ -153,11 +149,7 @@
       "skript": "/scripts/ct/adguard-home.sh",
       "sha256": "f60672bf1824d8d0acde701905937b1e6b896fc31c2e11802917176e45374848",
       "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "1244aabd0a5747ed27a838dc794843695db070a7c51b79983f3fd15af0fb415e"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3000,
@@ -165,7 +157,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Assistenten ein Admin-Konto an und wähle für die Weboberfläche alle Schnittstellen und Port 3000. DNS läuft auf Port 53 (TCP und UDP).",
       "erster_schritt_en": "Create an admin account in the wizard. Bind the web interface to all interfaces on port 3000. DNS uses port 53 over TCP and UDP.",
@@ -213,11 +205,7 @@
       "skript": "/scripts/ct/uptime-kuma.sh",
       "sha256": "66d6b36257bdc4a1265b7e6d548f9aa4002358f877c37099e876d7db19a8f06e",
       "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "81d0833c790cdb736f512e39f1945dc0a3a40c5d9a1a6118c658136b71e643b6"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3001,
@@ -225,7 +213,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Browser ein Admin-Konto an und füge deinen ersten Monitor hinzu.",
       "erster_schritt_en": "Create an admin account in the browser and add your first monitor.",
@@ -273,11 +261,7 @@
       "skript": "/scripts/ct/vaultwarden.sh",
       "sha256": "99589781e954188c5d0fb7c2c3ca2172982c3b65d3cc07668b19b39f03e3fb5c",
       "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "d2fe6c9711a97547e3a497410774891de9eb8f945a7629ee0dec6cf8389b34a7"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 80,
@@ -285,7 +269,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Richte HTTPS über einen Reverse Proxy auf Port 80 dieses LXC ein und trage die HTTPS-Adresse als DOMAIN in /opt/vaultwarden/.env ein und starte mit docker compose up -d neu. Webtresor und Browser-Erweiterungen benötigen HTTPS.",
       "erster_schritt_en": "Set up HTTPS through a reverse proxy pointing to port 80 on this container. Enter the HTTPS address as DOMAIN in /opt/vaultwarden/.env and restart with docker compose up -d. The web vault and browser extensions require HTTPS.",
@@ -343,11 +327,7 @@
       "skript": "/scripts/ct/nginx-proxy-manager.sh",
       "sha256": "1a7ab28cbb4bc3220097ef05f8c3546f4c0ba9953e9bf8ac79f1f3b0e79560f4",
       "quelle": "https://nginxproxymanager.com/setup/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "94d73927f7f05af12e648f65532fac6d5e469cb6b8b4ea9d9296bf2119647a33"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 81,
@@ -355,7 +335,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Öffne die Verwaltung auf Port 81 und richte das Admin-Konto ein. Proxy-Verbindungen laufen auf Port 80 und 443.",
       "erster_schritt_en": "Open the admin interface on port 81 and set up the admin account. Proxy connections use ports 80 and 443.",
@@ -425,11 +405,7 @@
       "skript": "/scripts/ct/jellyfin.sh",
       "sha256": "588c7ec48f9f409a6e7ead95157b393a74990553ca6891ea852fd91720c2943e",
       "quelle": "https://jellyfin.org/docs/general/installation/container/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "c623d4162354dccd610a0ee5d04ab3e11e6de18d95cc8159ef3f0230d78815e2"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8096,
@@ -437,7 +413,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Assistenten ein Admin-Konto an und füge /media als Medienbibliothek hinzu. Die Mediendateien liegen im LXC unter /opt/jellyfin/media.",
       "erster_schritt_en": "Create an admin account in the wizard and add /media as a library. Media files live in /opt/jellyfin/media inside the container.",
@@ -485,11 +461,7 @@
       "skript": "/scripts/ct/home-assistant.sh",
       "sha256": "5b130f1b757cf8bce591b4b3c9513316ee12431205737435797ed64277aadbd1",
       "quelle": "https://www.home-assistant.io/installation/linux/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "1802ede5c6dcc1d49ce48036a9e7f1b5befe988b1c98652bf9a2c2698d9f5c13"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8123,
@@ -497,7 +469,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege im Browser das Besitzerkonto an und richte deine erste Integration ein.",
       "erster_schritt_en": "Create the owner account in the browser and set up your first integration.",
@@ -566,11 +538,7 @@
       "skript": "/scripts/ct/forgejo.sh",
       "sha256": "702985160470e2ec62467e95b501666f334ef08c4a8ea932caddafce4bb64cea",
       "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "fc91ccc6f189219f4a3c96d05efc8f9fbfaf662852c70c72504142a8e04e9a58"
-      },
+      "getestet": "2026-12-09",
       "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3000,
@@ -578,7 +546,7 @@
       },
       "typ": "lxc",
       "herkunft": "nodvard",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Wähle im Assistenten SQLite und lege unter Administratoreinstellungen ein Admin-Konto an. Git über SSH ist auf Port 2222 erreichbar.",
       "erster_schritt_en": "Select SQLite in the wizard and create an admin account in the administration settings. Git over SSH uses port 2222.",
@@ -633,13 +601,9 @@
         "pfad": "/"
       },
       "quelle": "https://gethomepage.dev/installation/docker/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "df9b335cfbe4b60f106547746ef5ed099ee5e5fc97c1b7fc4ff533c667683312"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Bearbeite unter /opt/homepage/config die Datei services.yaml. Ergänze bei DNS-Namen oder geänderter DHCP-Adresse die erlaubten Hosts in /opt/homepage/.env und starte Compose neu.",
       "erster_schritt_en": "Edit services.yaml under /opt/homepage/config. If you use a DNS name or the DHCP address changes, update the allowed hosts in /opt/homepage/.env and restart Compose.",
       "test_proxmox": "9.3.1",
@@ -693,13 +657,9 @@
         "pfad": "/"
       },
       "quelle": "https://github.com/louislam/dockge",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "afa7e11343130d261bbf2f1f7be4f618f31737a8a15682f4dbb97a39024797cc"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Lege im Browser ein Admin-Konto an und erstelle einen Stack. Dockge verwaltet den Docker-Dienst in diesem LXC.",
       "erster_schritt_en": "Create an admin account in the browser and add a stack. Dockge manages Docker in this container.",
       "test_proxmox": "9.3.1",
@@ -767,13 +727,9 @@
         "pfad": "/"
       },
       "quelle": "https://docs.paperless-ngx.com/setup/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "a0f38f4590ba11e79c4934110b525c11f94ee30839953df4044bf7a6ada3768e"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Führe in /opt/paperless-ngx docker compose exec paperless createsuperuser aus. Melde dich an und lade das erste Dokument hoch.",
       "erster_schritt_en": "Run docker compose exec paperless createsuperuser in /opt/paperless-ngx. Sign in and upload your first document.",
       "test_proxmox": "9.3.1",
@@ -852,13 +808,9 @@
         "bild_pfad": "/login"
       },
       "quelle": "https://hub.docker.com/_/nextcloud",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "0532693fed4b14fdae93f123849240010fe555dd4bdcb67a1573147a3496a40c"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Melde dich als admin an. Das Admin-Passwort steht im LXC unter /opt/nextcloud/.env bei ADMIN_PASSWORD.",
       "erster_schritt_en": "Sign in as admin using ADMIN_PASSWORD from /opt/nextcloud/.env inside the container.",
       "test_proxmox": "9.3.1",
@@ -927,13 +879,9 @@
         "pfad": "/"
       },
       "quelle": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "b9457ec9ba6fd79c376fe800caec4df1fcf3e05398b21b783eb409d8e8661ef9"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Setze in den GUI-Einstellungen Benutzername und Passwort. Füge danach ein Gerät und einen Ordner hinzu.",
       "erster_schritt_en": "Set a username and password in the GUI settings, then add a device and a folder.",
       "test_proxmox": "9.3.1",
@@ -988,13 +936,9 @@
         "bild_pfad": "/login"
       },
       "quelle": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "0cb5e5f0c93cf6933c64cd165fcbe6ebb7b766413700ab97ba3acb8ccc7950e3"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Melde dich als admin mit GF_ADMIN_PASSWORD aus /opt/grafana/.env an und füge Prometheus oder eine andere Datenquelle hinzu.",
       "erster_schritt_en": "Sign in as admin using GF_ADMIN_PASSWORD from /opt/grafana/.env, then add Prometheus or another data source.",
       "test_proxmox": "9.3.1",
@@ -1049,13 +993,9 @@
         "bild_pfad": "/query"
       },
       "quelle": "https://prometheus.io/docs/prometheus/latest/installation/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "c497bf3abe64964474cd37c73d0f64df244374d49dfee461562664811aaac4d2"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Öffne /targets. Ergänze eigene Ziele in /opt/prometheus/prometheus.yml und lade die Konfiguration mit docker compose restart neu.",
       "erster_schritt_en": "Open /targets. Add scrape targets in /opt/prometheus/prometheus.yml and run docker compose restart to reload the configuration.",
       "test_proxmox": "9.3.1",
@@ -1111,13 +1051,9 @@
         "bild_pfad": "/"
       },
       "quelle": "https://docs.influxdata.com/influxdb/v2/install/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "03fcfb54228b1c269b0371da277f0275c0daafaccc312157ca2d91e98af8d252"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Lege im Webassistenten Benutzer, Organisation und Bucket an. Erzeuge anschließend ein API-Token für deine Datenquelle.",
       "erster_schritt_en": "Create a user, organization, and bucket in the web wizard. Then generate an API token for your data source.",
       "test_proxmox": "9.3.1",
@@ -1178,13 +1114,9 @@
         "bild_pfad": false
       },
       "quelle": "https://hub.docker.com/_/eclipse-mosquitto",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "d18ddbd6c41ae2232780c716b16efbded7355e5a95ab5b777a5ea477b55f4022"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Verbinde deinen MQTT-Client als nodvard. Das Startpasswort steht im LXC unter /opt/mosquitto/.mqtt-password. Die HTTP-Diagnose ist im LXC auf 127.0.0.1:9883 erreichbar.",
       "erster_schritt_en": "Connect your MQTT client as nodvard. Find the initial password in /opt/mosquitto/.mqtt-password. The HTTP diagnostic service is available inside the container at 127.0.0.1:9883.",
       "test_proxmox": "9.3.1",
@@ -1238,13 +1170,9 @@
         "pfad": "/"
       },
       "quelle": "https://nodered.org/docs/getting-started/docker",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "7d7bb84ff8d4a781c95ec5ca066fba19ca7ea33d5bee128d5d946181e8296166"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Melde dich als admin mit dem Passwort aus /opt/node-red/.admin-password an. Erstelle einen Flow mit Inject und Debug und klicke Deploy.",
       "erster_schritt_en": "Sign in as admin with the password from /opt/node-red/.admin-password. Create a flow with Inject and Debug, then click Deploy.",
       "test_proxmox": "9.3.1",
@@ -1304,13 +1232,9 @@
         "pfad": "/"
       },
       "quelle": "https://www.zigbee2mqtt.io/guide/installation/02_docker.html",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "3c4eb83d2039c9a52e62a1ca59d901edd87d1b50073b5f76eae40a315d8e4d53"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Wähle im Assistenten den Adaptertyp und den Ethernet-Koordinator mit tcp://IP:PORT. Trage den MQTT-Broker und seine Zugangsdaten ein.",
       "erster_schritt_en": "In the wizard, choose the adapter type and set the Ethernet coordinator as tcp://IP:PORT. Enter the MQTT broker and its credentials.",
       "test_proxmox": "9.3.1",
@@ -1364,13 +1288,9 @@
         "pfad": "/"
       },
       "quelle": "https://www.audiobookshelf.org/docs/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "d03d6e66f00a4a841b7048a1bc9ef8ad9f6962dee583657c4b12d3a77a68368f"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Lege ein Admin-Konto an und erstelle eine Bibliothek für /audiobooks. Die Dateien liegen im LXC unter /opt/audiobookshelf/audiobooks.",
       "erster_schritt_en": "Create an admin account and a library for /audiobooks. The files live in /opt/audiobookshelf/audiobooks inside the container.",
       "test_proxmox": "9.3.1",
@@ -1424,13 +1344,9 @@
         "pfad": "/"
       },
       "quelle": "https://www.navidrome.org/docs/installation/docker/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "2fac4092cbce24f1a6823bab4f8bd4ac19f079da1594c9d72a0c0ccf2eb632fe"
-      },
+      "getestet": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "erster_schritt_de": "Lege das Admin-Konto an und kopiere Musik nach /opt/navidrome/music. Der nächste Scan nimmt die Dateien in die Bibliothek auf.",
       "erster_schritt_en": "Create the admin account and copy music to /opt/navidrome/music. Navidrome adds the files on its next scan.",
       "test_proxmox": "9.3.1",
@@ -1638,12 +1554,8 @@
         "bild_pfad": "/"
       },
       "quelle": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "2f4738dc4f4df9580e8605cd07fd18065d932e0920fd552960c82347890dd0c7"
-      },
-      "geaendert": "2026-11-29",
+      "getestet": "2026-12-09",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Lege das erste Admin-Konto an und lade ein zur RAM-Größe passendes Modell. Ollama läuft auf der CPU. GPU-Betrieb erfordert die Gerätefreigabe in Proxmox und eine passende Docker-Konfiguration.",
       "erster_schritt_en": "Create the first admin account and load a model that fits in RAM. Ollama uses the CPU. Using a GPU requires passing through the device in Proxmox and configuring Docker.",
@@ -1708,12 +1620,8 @@
         "pfad": "/"
       },
       "quelle": "https://docs.linuxserver.io/images/docker-qbittorrent/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "e6d85d32e6c78ac98ad3b4a3d231737bea97514d7f0e9ea0c6b0c313e3b1d9e7"
-      },
-      "geaendert": "2026-11-29",
+      "getestet": "2026-12-09",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Melde dich als admin mit dem temporären Passwort aus docker compose logs qbittorrent an und setze ein eigenes Passwort. Downloads liegen im LXC unter /opt/qbittorrent/downloads.",
       "erster_schritt_en": "Sign in as admin with the temporary password from docker compose logs qbittorrent, then set a password. Downloads live in /opt/qbittorrent/downloads inside the container.",
@@ -1786,12 +1694,8 @@
         "protokoll": "https"
       },
       "quelle": "https://kopia.io/docs/repository-server/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "b55a0e7497f00c405f357c417f122d0e8cad7d08ad0062e05d6a8f6648ae3ae7"
-      },
-      "geaendert": "2026-11-29",
+      "getestet": "2026-12-09",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Melde dich in der Weboberfläche als nodvard an. Die Zugangsdaten stehen in /opt/kopia/credentials.env, das selbstsignierte TLS-Zertifikat in /opt/kopia/config/server.crt. Das Repository liegt in /opt/kopia/repository.",
       "erster_schritt_en": "Sign in as nodvard. Find the credentials in /opt/kopia/credentials.env and the self-signed TLS certificate in /opt/kopia/config/server.crt. The repository is in /opt/kopia/repository.",
@@ -1847,12 +1751,8 @@
         "protokoll": "tcp"
       },
       "quelle": "https://hub.docker.com/_/postgres",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "547ff3bc475cb99237f9aa034f19bd3e1e6750a73df773d621698c3ddc327ca6"
-      },
-      "geaendert": "2026-11-29",
+      "getestet": "2026-12-09",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Verbinde dich mit der Datenbank nodvard als postgres. Das Startpasswort steht im LXC unter /opt/postgres/credentials.env. Lege für Anwendungen eigene Rollen mit passenden Rechten an.",
       "erster_schritt_en": "Connect to the nodvard database as postgres. Find the initial password in /opt/postgres/credentials.env inside the container. Create separate roles with appropriate permissions for your applications.",
@@ -1908,12 +1808,8 @@
         "protokoll": "tcp"
       },
       "quelle": "https://hub.docker.com/_/mariadb",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "52e42c652f90fbc1e39ef5c8d21303e511d94b78b9544cda97392f7f2a8433a0"
-      },
-      "geaendert": "2026-11-29",
+      "getestet": "2026-12-09",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Verbinde dich mit der Datenbank nodvard als nodvard. Startpasswörter für nodvard und den lokalen root-Benutzer stehen im LXC unter /opt/mariadb/credentials.env.",
       "erster_schritt_en": "Connect to the nodvard database as nodvard. Initial passwords for nodvard and the local root user are in /opt/mariadb/credentials.env inside the container.",
@@ -1974,7 +1870,7 @@
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "442964a7587977c8d9c6e670f4a59c2c6b147a69a1946a175222dd2f772a5a3c"
       },
-      "geaendert": "2026-11-29",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Füge die IP des LXC mit Port 25565 in Minecraft Java Edition als Mehrspielerserver hinzu. Die Welt bleibt im Docker-Volume world erhalten.",
       "erster_schritt_en": "Add the container IP and port 25565 as a multiplayer server in Minecraft Java Edition. The Docker volume named world stores the world.",
@@ -2054,12 +1950,8 @@
         "ziel": "loopback"
       },
       "quelle": "https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/",
-      "getestet": "2026-11-29",
-      "echttest_stand": {
-        "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
-        "sha256": "8231ab0855cede3b48c5d5133c7752997ba6211a36456321e6af46180bc782c8"
-      },
-      "geaendert": "2026-11-29",
+      "getestet": "2026-12-09",
+      "geaendert": "2026-12-09",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
       "erster_schritt_de": "Rufe das Dashboard im LXC auf 127.0.0.1:8080 auf. Lege eigene Router und TLS-Einstellungen in /opt/traefik/dynamic/ ab. Die öffentlichen Einstiegspunkte heißen web (80) und websecure (443).",
       "erster_schritt_en": "Open the dashboard from inside the container. Add routers and TLS settings under /opt/traefik/dynamic/. The public entry points are web (80) and websecure (443).",
