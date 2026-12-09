@@ -1,4 +1,6 @@
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import sys
 import time
@@ -20,6 +22,69 @@ from veroeffentlichung_pruefen import einreichungspfade, web_vergleichen
 
 PIN = "redis:7.4.1@sha256:" + "a" * 64
 COMPOSE = "services:\n  redis:\n    image: " + PIN + "\n"
+
+
+@unittest.skipUnless(shutil.which("openssl"), "OpenSSL fehlt")
+class SignierenPasswortTests(unittest.TestCase):
+    """Das Schlüsselpasswort wird einmal abgefragt und nur über die Standardeingabe an OpenSSL gegeben."""
+
+    def umgebung(self, ordner, verschluesselt):
+        jetzt = int(time.time())
+        manifest_pfad = ordner / "manifest.json"
+        manifest_pfad.write_text(manifest_text(dict(
+            schema=2, release=1, issued=jetzt - 60, expires=jetzt + 3600, lxc_sha256="a" * 64,
+            entries={"redis": {"kind": "compose", "sha256": "a" * 64, "images": {"redis": PIN}}},
+            image_nachweise={PIN: {"ausnahme": "Testprüfung REF-1"}},
+        )), encoding="utf-8")
+        schluessel = ordner / "wegwerf.pem"
+        befehl = ["openssl", "genpkey", "-algorithm", "ed25519", "-out", str(schluessel)]
+        if verschluesselt:
+            befehl += ["-aes256", "-pass", "pass:test"]
+        subprocess.run(befehl, check=True, capture_output=True)
+        return manifest_pfad, schluessel
+
+    def pruefen(self, ordner, manifest_pfad, schluessel, signatur, verschluesselt):
+        passin = ["-passin", "pass:test"] if verschluesselt else []
+        pub = ordner / "pub.pem"
+        pub.write_bytes(subprocess.run(["openssl", "pkey", "-in", str(schluessel), *passin, "-pubout"],
+                                       check=True, capture_output=True).stdout)
+        subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", str(pub), "-rawin",
+                        "-in", str(manifest_pfad), "-sigfile", str(signatur)], check=True, capture_output=True)
+
+    def test_verschluesselter_schluessel_fragt_einmal_und_nutzt_stdin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ordner = Path(tmp)
+            manifest_pfad, schluessel = self.umgebung(ordner, True)
+            signatur = ordner / "manifest.sig"
+            aufrufe = []
+
+            def aufnehmen(*args, **kwargs):
+                aufrufe.append((args, kwargs))
+                return subprocess.run(["openssl", *map(str, args)], check=True, stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL, input=kwargs.get("eingabe")).stdout
+
+            with patch("signieren.getpass.getpass", return_value="test") as frage, \
+                    patch("signieren.openssl", side_effect=aufnehmen):
+                signieren(manifest_pfad, schluessel, signatur)
+            self.assertEqual(frage.call_count, 1)
+            mit_passwort = [a for a, k in aufrufe if "-passin" in a]
+            self.assertEqual(len(mit_passwort), 2)
+            for args, kwargs in aufrufe:
+                self.assertNotIn("test", map(str, args))
+                if "-passin" in args:
+                    self.assertEqual(args[args.index("-passin") + 1], "stdin")
+                    self.assertEqual(kwargs["eingabe"], b"test\n")
+            self.pruefen(ordner, manifest_pfad, schluessel, signatur, True)
+
+    def test_unverschluesselter_schluessel_fragt_nicht(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ordner = Path(tmp)
+            manifest_pfad, schluessel = self.umgebung(ordner, False)
+            signatur = ordner / "manifest.sig"
+            with patch("signieren.getpass.getpass") as frage:
+                signieren(manifest_pfad, schluessel, signatur)
+            frage.assert_not_called()
+            self.pruefen(ordner, manifest_pfad, schluessel, signatur, False)
 
 
 class ComposeTests(unittest.TestCase):

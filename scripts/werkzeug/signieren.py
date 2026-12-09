@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import getpass
 import os
 from pathlib import Path
 import subprocess
@@ -14,9 +15,15 @@ from freigabe_format import manifest_lesen
 ED25519 = bytes.fromhex("302a300506032b6570032100")
 
 
-def openssl(*args):
+def openssl(*args, eingabe=None):
     return subprocess.run(["openssl", *map(str, args)], check=True, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL).stdout
+                          stderr=subprocess.DEVNULL, input=eingabe).stdout
+
+
+def verschluesselt(schluessel):
+    """Ein verschlüsselter PKCS#8-Schlüssel trägt diese Kopfzeile. Ed25519 kennt kein anderes Format."""
+    with open(schluessel, "rb") as datei:
+        return b"-----BEGIN ENCRYPTED PRIVATE KEY-----" in datei.read(4096)
 
 
 def signieren(manifest, schluessel, ausgabe):
@@ -30,12 +37,22 @@ def signieren(manifest, schluessel, ausgabe):
         work = Path(verzeichnis)
         quelle, pub, signatur = (work / name for name in ("manifest.json", "pub.pem", "manifest.sig"))
         quelle.write_bytes(roh)
-        public = openssl("pkey", "-in", schluessel, "-pubout")
+        # Das Passwort wird einmal abgefragt und beiden openssl-Aufrufen über die Standardeingabe gegeben,
+        # nie als Argument, Umgebungsvariable oder Datei.
+        if verschluesselt(schluessel):
+            passwort = getpass.getpass("Passwort des Signaturschlüssels: ")
+            passin = ("-passin", "stdin")
+            eingabe = passwort.encode("utf-8") + b"\n"
+            del passwort
+        else:
+            passin, eingabe = (), None
+        public = openssl("pkey", "-in", schluessel, *passin, "-pubout", eingabe=eingabe)
         der = base64.b64decode(b"".join(public.splitlines()[1:-1]), validate=True)
         if len(der) != len(ED25519) + 32 or not der.startswith(ED25519):
             raise ValueError("Ein Ed25519-Schlüssel ist erforderlich.")
         pub.write_bytes(public)
-        openssl("pkeyutl", "-sign", "-inkey", schluessel, "-rawin", "-in", quelle, "-out", signatur)
+        openssl("pkeyutl", "-sign", "-inkey", schluessel, *passin, "-rawin", "-in", quelle, "-out", signatur,
+                eingabe=eingabe)
         openssl("pkeyutl", "-verify", "-pubin", "-inkey", pub, "-rawin", "-in", quelle, "-sigfile", signatur)
         with tempfile.NamedTemporaryFile(dir=ausgabe.parent, delete=False) as datei:
             temp = Path(datei.name)
