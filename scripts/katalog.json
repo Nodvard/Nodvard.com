@@ -57,14 +57,14 @@
       "version": "2026.11.0",
       "digest": "sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778",
       "skript": "/scripts/ct/pihole.sh",
-      "sha256": "49c0efe29d8659c07031f6cf79da183afbe02613331829315a15ee2dabf1628a",
+      "sha256": "3654dc4f109d1c9218d401e724b218ff6a9ae582744e76aa3c0c1842807d4f34",
       "quelle": "https://docs.pi-hole.net/docker/",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "141bcba21e69e1b2f78f269fe53178089e8b99688308c6ed3090b77709447994"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 80,
         "pfad": "/admin/"
@@ -151,14 +151,14 @@
       "version": "v1.0.0",
       "digest": "sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2",
       "skript": "/scripts/ct/adguard-home.sh",
-      "sha256": "da48f57dd805615b5792ddb0fe5f7a9e00437b4cf4acbb5fc44e3dc87b559a5e",
+      "sha256": "f60672bf1824d8d0acde701905937b1e6b896fc31c2e11802917176e45374848",
       "quelle": "https://github.com/AdguardTeam/AdGuardHome/wiki/Docker",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "1244aabd0a5747ed27a838dc794843695db070a7c51b79983f3fd15af0fb415e"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3000,
         "pfad": "/"
@@ -211,14 +211,14 @@
       "version": "2.5.12",
       "digest": "sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a",
       "skript": "/scripts/ct/uptime-kuma.sh",
-      "sha256": "c96a63fbb62fb35f6384e673b961a2851180537794cb9dc9b32e7d03c5bdc225",
+      "sha256": "66d6b36257bdc4a1265b7e6d548f9aa4002358f877c37099e876d7db19a8f06e",
       "quelle": "https://github.com/louislam/uptime-kuma/wiki/Docker-Tags",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "81d0833c790cdb736f512e39f1945dc0a3a40c5d9a1a6118c658136b71e643b6"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3001,
         "pfad": "/"
@@ -271,14 +271,14 @@
       "version": "1.37.5",
       "digest": "sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
       "skript": "/scripts/ct/vaultwarden.sh",
-      "sha256": "2d6294f2288d4acc8099be7bbc04838ba127e2c89b7cc1648cbc3b9545342d97",
+      "sha256": "99589781e954188c5d0fb7c2c3ca2172982c3b65d3cc07668b19b39f03e3fb5c",
       "quelle": "https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "d2fe6c9711a97547e3a497410774891de9eb8f945a7629ee0dec6cf8389b34a7"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 80,
         "pfad": "/"
@@ -287,8 +287,8 @@
       "herkunft": "nodvard",
       "geaendert": "2026-11-29",
       "commit": "0a7077bc3193deba8e9dd8c8368393c84565b40c",
-      "erster_schritt_de": "Richte HTTPS über einen Reverse Proxy auf Port 80 dieses LXC ein und setze DOMAIN in Compose auf die HTTPS-Adresse. Webtresor und Browser-Erweiterungen benötigen HTTPS.",
-      "erster_schritt_en": "Set up HTTPS through a reverse proxy pointing to port 80 on this container. Set DOMAIN in Compose to the HTTPS address. The web vault and browser extensions require HTTPS.",
+      "erster_schritt_de": "Richte HTTPS über einen Reverse Proxy auf Port 80 dieses LXC ein und trage die HTTPS-Adresse als DOMAIN in /opt/vaultwarden/.env ein und starte mit docker compose up -d neu. Webtresor und Browser-Erweiterungen benötigen HTTPS.",
+      "erster_schritt_en": "Set up HTTPS through a reverse proxy pointing to port 80 on this container. Enter the HTTPS address as DOMAIN in /opt/vaultwarden/.env and restart with docker compose up -d. The web vault and browser extensions require HTTPS.",
       "test_proxmox": "9.3.1",
       "test_arch": "amd64"
     },
@@ -341,14 +341,14 @@
       "version": "2.17.1",
       "digest": "sha256:04a9d0835560b9719ab577275f84fe1f713298a1c1e2bdefa034b87f10e062e1",
       "skript": "/scripts/ct/nginx-proxy-manager.sh",
-      "sha256": "3b441dd79417a0152a3555290b690a0ca9c25334c85a59af90906328a133f4ba",
+      "sha256": "1a7ab28cbb4bc3220097ef05f8c3546f4c0ba9953e9bf8ac79f1f3b0e79560f4",
       "quelle": "https://nginxproxymanager.com/setup/",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "94d73927f7f05af12e648f65532fac6d5e469cb6b8b4ea9d9296bf2119647a33"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 81,
         "pfad": "/"
@@ -423,14 +423,14 @@
       "version": "12.4",
       "digest": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
       "skript": "/scripts/ct/jellyfin.sh",
-      "sha256": "885c4f69f2f79dc5034243d98848b2f254b4fd252c5de7ba3baafb91b2f6a5b4",
+      "sha256": "588c7ec48f9f409a6e7ead95157b393a74990553ca6891ea852fd91720c2943e",
       "quelle": "https://jellyfin.org/docs/general/installation/container/",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "c623d4162354dccd610a0ee5d04ab3e11e6de18d95cc8159ef3f0230d78815e2"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8096,
         "pfad": "/"
@@ -483,14 +483,14 @@
       "version": "2026.11.3",
       "digest": "sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847",
       "skript": "/scripts/ct/home-assistant.sh",
-      "sha256": "5c017ae32a6102ea98a209c95a831d155de970975bd5aaf9808158dcbcbba6a4",
+      "sha256": "5b130f1b757cf8bce591b4b3c9513316ee12431205737435797ed64277aadbd1",
       "quelle": "https://www.home-assistant.io/installation/linux/",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "1802ede5c6dcc1d49ce48036a9e7f1b5befe988b1c98652bf9a2c2698d9f5c13"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8123,
         "pfad": "/"
@@ -564,14 +564,14 @@
       "version": "17.0.2",
       "digest": "sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c",
       "skript": "/scripts/ct/forgejo.sh",
-      "sha256": "6a4d367017195c8dd30e1f0e92cdd54b454cc58bf5dfac7e394dbbb517ad5cd6",
+      "sha256": "702985160470e2ec62467e95b501666f334ef08c4a8ea932caddafce4bb64cea",
       "quelle": "https://forgejo.org/docs/latest/admin/installation/docker/",
       "getestet": "2026-11-29",
       "echttest_stand": {
         "commit": "e7fc990bc5407ac05319e4cafa36c346026eb17e",
         "sha256": "fc91ccc6f189219f4a3c96d05efc8f9fbfaf662852c70c72504142a8e04e9a58"
       },
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3000,
         "pfad": "/"
@@ -626,8 +626,8 @@
       "version": "v2.8.0",
       "digest": "sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18",
       "skript": "/scripts/ct/homepage.sh",
-      "sha256": "6e13d221450fcf99a2aed2271a9e3e957ee097fe85b97c824007fd647130b0ab",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "371f22ab4e102dff32ee18a77ea356aed35c4015a9f3063eb2b063d60d81e6aa",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3000,
         "pfad": "/"
@@ -686,8 +686,8 @@
       "version": "1.5.0",
       "digest": "sha256:335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf",
       "skript": "/scripts/ct/dockge.sh",
-      "sha256": "8dc3a740131eaf812e052dd63eb18de2fc3660408ecc7028799d95987e809be9",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "aee1056588909b3972af5dac5b80d44baad8e5d50c0e3debbaa1c7db20b216db",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 5001,
         "pfad": "/"
@@ -760,8 +760,8 @@
         }
       ],
       "skript": "/scripts/ct/paperless-ngx.sh",
-      "sha256": "f97843e494351ce36125671c35f769ca3db40f3388f0b39fc732c9984b856444",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "c293e411a63e21acd079e174d11336515f016c45d3c63e9b80a9b1365e48232a",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8000,
         "pfad": "/"
@@ -844,8 +844,8 @@
         }
       ],
       "skript": "/scripts/ct/nextcloud.sh",
-      "sha256": "d3806e6579046a4d6ed6ee5042af6c44b965370fd2118280eabb8fec4f15edc5",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "7fdae094d533a0749969261497ea34528acbe0f541ce134d0420ce97e0ecb5e2",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 80,
         "pfad": "/status.php",
@@ -920,8 +920,8 @@
       "version": "2.1.7",
       "digest": "sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
       "skript": "/scripts/ct/syncthing.sh",
-      "sha256": "9761af9c1f78cf1319417d7f35725db9f51e46462acf0c1d24d5f8ec3cab4e61",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "d3bf7c5cecd57e6bc5d9c517803cda9f276bc11b79002f22f9df5c72d3a869f3",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8384,
         "pfad": "/"
@@ -980,8 +980,8 @@
       "version": "13.3.2",
       "digest": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
       "skript": "/scripts/ct/grafana.sh",
-      "sha256": "e969bbf27a974d78e870a4fe2bdf5f3d60669562ee66eab276b4792739f9a11a",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "144485dba80f9d85166b739f9d52eab2b52713804417fb18c4dffcf875832278",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3000,
         "pfad": "/api/health",
@@ -1041,8 +1041,8 @@
       "version": "v3.16.0",
       "digest": "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
       "skript": "/scripts/ct/prometheus.sh",
-      "sha256": "334de8368df1e622fe7873dd8304487e5561a7273af71471c587d99368a7fdae",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "1fa2189aa325bec2f812faad7e2b59b08c8a4fbd2d2f2a5e04c23d8b716f0857",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 9090,
         "pfad": "/-/ready",
@@ -1103,8 +1103,8 @@
       "digest": "sha256:05d6fb735bc22449c401094d42846123a24e3325d3a6e092242a45bfd68fff21",
       "versionsserie": "2",
       "skript": "/scripts/ct/influxdb.sh",
-      "sha256": "f463c0c46418c32bbe67302e826fd392173ea4220189da01e5d59769b872cdd9",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "a8116154df16fb8d1cf308e0c6ad0f97713bacf3a7332ac532505f70d84c5735",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8086,
         "pfad": "/health",
@@ -1169,8 +1169,8 @@
       "version": "2.1.4-alpine",
       "digest": "sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4",
       "skript": "/scripts/ct/mosquitto.sh",
-      "sha256": "85ec8f6a6d6c5deaf8244b98d114cf04a5b3cb498e69a184f3a00cef4d9b04bf",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "fb8e414fe769bdcb390d10a7bd1274b0e73e14f6aa30b5d47b017f984d177d4e",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 9883,
         "pfad": "/",
@@ -1231,8 +1231,8 @@
       "version": "5.0.10",
       "digest": "sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d",
       "skript": "/scripts/ct/node-red.sh",
-      "sha256": "aaa0f8b391f3db8ebb215cfd5dbb3d91dafcf6a6e180116fe6bbca703793765e",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "8ac9d7ed02e5587c1835f366c87878c2ea631f718a59e4ac889a1b6de095aa13",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 1880,
         "pfad": "/"
@@ -1297,8 +1297,8 @@
       "version": "2.14.3",
       "digest": "sha256:fb4a6b0f6868ad1cd6a9996479802b2420e599c3463b62bbff8c8cd9a908f43a",
       "skript": "/scripts/ct/zigbee2mqtt.sh",
-      "sha256": "3a2ef373a3341abff9b1776b68a62efe07711ee078d0ace9c3b28aec40b22d9b",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "189302d101512a1490d1900c1d62dd5afb9d42f38adefedacd28533ea25957c2",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8080,
         "pfad": "/"
@@ -1357,8 +1357,8 @@
       "version": "2.38.0",
       "digest": "sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
       "skript": "/scripts/ct/audiobookshelf.sh",
-      "sha256": "fd4b5791668a136f8696b17c93dc19e1d777850f6947dd23ed2a14711343b0b1",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "6b529b8be49fe748abadd8981f00ddf11a0b4a0e35e2dc7ca66d5cf44af37aa2",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 13378,
         "pfad": "/"
@@ -1417,8 +1417,8 @@
       "version": "0.64.2",
       "digest": "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52",
       "skript": "/scripts/ct/navidrome.sh",
-      "sha256": "716d9a19395e0776ede66edcedcfba356da63a683c9881f296788cabe937dc8d",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "1bc30bf34d23146438fbe19508928d2420503d465691ee00226df2abc26c76f8",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 4533,
         "pfad": "/"
@@ -1473,7 +1473,7 @@
       },
       "image": "ghcr.io/nodvard/deck",
       "version": null,
-      "skript": "https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/install-proxmox-lxc.sh",
+      "skript": "https://raw.githubusercontent.com/nodvard/deck/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/install-proxmox-lxc.sh",
       "sha256": "a862075e7023821db358ebef2b43451756512eb08016f0e02a4ec050ac781fd2",
       "quelle": "https://github.com/nodvard/deck/blob/main/docs/13-INSTALLATION.md",
       "getestet": "2026-11-29",
@@ -1522,8 +1522,8 @@
       },
       "image": "ghcr.io/nodvard/deck",
       "version": "latest",
-      "skript": "https://raw.githubusercontent.com/nodvard/deck/a478f7546490d42a0ae8ad608190209d19605637/deploy/compose.standalone.yml",
-      "sha256": "b9437cdbb42e36c04ce9320e1ae078b87b1e818dbeb2d206a9b8dbc3e88ef1f8",
+      "skript": "https://raw.githubusercontent.com/nodvard/deck/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/compose.standalone.yml",
+      "sha256": "0f1af6ac1a68e5dfd008dbcfe3581cb247158608243fa0e799c4cdfbf2309edd",
       "quelle": "https://nodvard.com/loslegen.html",
       "getestet": "2026-11-29",
       "name_en": "Deck with Docker Compose",
@@ -1630,8 +1630,8 @@
         }
       ],
       "skript": "/scripts/ct/ollama.sh",
-      "sha256": "184c2fefb142896dda6f69823f139238c977ebc0150e51049884c8bdff337777",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "a82b92f95208f76108e3b7da3e678eef2c8040bac9062348112bb67a9417d836",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8080,
         "pfad": "/health",
@@ -1701,8 +1701,8 @@
       "version": "5.3.1",
       "digest": "sha256:1fa2f9692501f27ce51c4fffd771d63ec38f1163cb648941c324344b7c5a3915",
       "skript": "/scripts/ct/qbittorrent.sh",
-      "sha256": "ef2f85e016d5fd7ea8f7af53cee884f54a2489bcac4d6139f98f08e73d5da2dd",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "fdb1a245fd4a13c7e5436e3d78245cab874174e896e70722316180f570d16b3f",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8080,
         "pfad": "/"
@@ -1778,8 +1778,8 @@
       "version": "0.23.1",
       "digest": "sha256:89fd95ee2942880ca00eae964266958a394421ddbdf69bca62e38afc55f5900e",
       "skript": "/scripts/ct/kopia.sh",
-      "sha256": "670efcf287ceba94f8529ff62a1a96852c8cfdb2c9c83b730c6761dc982bae46",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "4367cb6904b1f58a76b81ca1565fa6332517140138a5577f64eebe2c3880b7d0",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 51515,
         "pfad": "/",
@@ -1840,8 +1840,8 @@
       "digest": "sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1",
       "versionsserie": "19",
       "skript": "/scripts/ct/postgres.sh",
-      "sha256": "a8bd609474e5694608f763d49492441ad94578deebeca23d4448ee0db8589854",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "9ce531d8ba7ce45385465bb0f26204eabf08fdb1083da9c2cec078b398afcd7e",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 5432,
         "protokoll": "tcp"
@@ -1901,8 +1901,8 @@
       "digest": "sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3",
       "versionsserie": "12.3",
       "skript": "/scripts/ct/mariadb.sh",
-      "sha256": "ec5d27baf06e8684e32577a8d2efde1195ea6034001ca3f899521c33cf8b3d16",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "b0680dc6469e3c3149d45fef5162e07d7f970c1e9bc28211914e3934ce16dc24",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 3306,
         "protokoll": "tcp"
@@ -1962,8 +1962,8 @@
       "version": "2026.11.1-java25",
       "digest": "sha256:0634ff76eee896c7e9760a35117d24fad394857d10bc8c1d9bc7f7ff7deef3c2",
       "skript": "/scripts/ct/minecraft.sh",
-      "sha256": "fccd9a26a6e82d6a4fbf0c29df1d89a39eecd37e6519c06c911fd0724407ace4",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "de9f451bf228aaf8051e28ca11ed071bfb3bd50fee2a4a073c66329d3b8410bd",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 25565,
         "protokoll": "tcp"
@@ -2046,8 +2046,8 @@
       "version": "v3.8.0",
       "digest": "sha256:cd3078e07dfe0c551b1df6fca2697c52f35da0a18c7bd81da4d3b1f012405098",
       "skript": "/scripts/ct/traefik.sh",
-      "sha256": "bfb0a356bc21ba881fdc59ee18aba211861fda71465f9ffb0a314e7677c57ae0",
-      "lib_sha256": "457b2c7c77342d847d7dcb4f47263dc4565895ca9c00e1bb6e6c6ec065110411",
+      "sha256": "c0e5afe7ddce6fe160a75c6fb1ba80ba8dbbd313d62ade50d25b5b036f191940",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
       "echttest": {
         "port": 8080,
         "pfad": "/dashboard/",

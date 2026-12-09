@@ -331,7 +331,7 @@ pruefe_env() {
   [[ -f $1 && ! -L $1 ]] && awk -v keys="$2" '
     BEGIN { split(keys, names, " "); for (i in names) allowed[names[i]] = 1 }
     /^[[:blank:]]*(#.*)?$/ { next }
-    !/^[A-Z_][A-Z0-9_]*=[A-Za-z0-9_.:,@ -]*$/ { invalid = 1; next }
+    !/^[A-Z_][A-Z0-9_]*=[A-Za-z0-9_.:,@ -]*$/ && !/^TRUSTED_DOMAINS=\047[A-Za-z0-9_.:,@ -]*\047$/ && !/^DOMAIN=https?:\/\/[A-Za-z0-9_.:-]+$/ { invalid = 1; next }
     {
       name = $0; sub(/=.*/, "", name)
       if (!(name in allowed) || seen[name]++) invalid = 1
@@ -347,8 +347,11 @@ case $1 in
   homepage) keys='HOMEPAGE_ALLOWED_HOSTS' ;;
   nextcloud) keys='DB_PASSWORD ADMIN_PASSWORD TRUSTED_DOMAINS' ;;
   paperless-ngx) keys='DB_PASSWORD APP_SECRET' ;;
+  vaultwarden) keys='DOMAIN' ;;
   *) keys='' ;;
 esac
+# Installationen vor dieser Fassung haben keine .env. Sie liefen mit dem Standardwert von Vaultwarden.
+[[ $1 != vaultwarden || -f .env ]] || (umask 077; printf 'DOMAIN=http://localhost\n' > .env)
 if [[ -n $keys ]]; then
   env_temp=$(mktemp .nodvard-env.XXXXXXXX)
   pruefe_env .env "$keys" > "$env_temp"
