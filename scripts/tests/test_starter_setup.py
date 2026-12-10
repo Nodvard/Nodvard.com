@@ -23,7 +23,8 @@ def release_datei(pfad):
 
 SCRIPT = release_datei("scripts/start.sh")
 FINGERABDRUCK = sha256(SCRIPT).hexdigest()
-MINIMUM = json.loads(release_datei("scripts/manifest.json"))["release"]
+MANIFEST = json.loads(release_datei("scripts/manifest.json"))
+MINIMUM = MANIFEST["release"]
 URL = f"https://raw.githubusercontent.com/Nodvard/Nodvard.com/{COMMIT}/scripts/start.sh"
 KATALOG = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))
 IDS = [e["id"] for e in KATALOG["skripte"] if e.get("getestet") or e.get("veroeffentlicht") is True]
@@ -58,6 +59,10 @@ class StarterSetupTests(unittest.TestCase):
             for sid in IDS:
                 with self.subTest(prefix=prefix, sid=sid):
                     section = install_section(prefix, sid)
+                    if sid in {"deck-lxc", "deck-compose", "dock-compose"} and sid not in MANIFEST["entries"]:
+                        self.assertNotIn(titel, section)
+                        self.assertNotIn(f'data-copy="cmd-{sid}-setup"', section)
+                        continue
                     self.assertIn(titel, section)
                     self.assertEqual(section.count(f'data-copy="cmd-{sid}-setup"'), 1)
                     self.assertEqual(setup_block(section, sid), referenz)
