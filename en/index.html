@@ -66,7 +66,12 @@
     <div class="ansicht-tabs" role="tablist" aria-label="Views from Nodvard Deck" hidden><button type="button" role="tab" id="t-uebersicht" aria-controls="v-uebersicht" aria-selected="true">Overview</button><button type="button" role="tab" id="t-docker" aria-controls="v-docker" aria-selected="false" tabindex="-1">Docker</button><button type="button" role="tab" id="t-shield" aria-controls="v-shield" aria-selected="false" tabindex="-1">Shield</button><button type="button" role="tab" id="t-backups" aria-controls="v-backups" aria-selected="false" tabindex="-1">Proxmox backups</button><button type="button" role="tab" id="t-meldungen" aria-controls="v-meldungen" aria-selected="false" tabindex="-1">Notifications</button><button type="button" role="tab" id="t-apps" aria-controls="v-apps" aria-selected="false" tabindex="-1">Apps</button></div>
     <div class="ansicht-stage">
     <div class="ansicht-panel preview-overview" id="v-uebersicht" role="tabpanel" aria-labelledby="t-uebersicht">
-      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-uebersicht-handy.jpg" width="780" height="980"><img src="../assets/img/0150-uebersicht.jpg" width="1440" height="690" fetchpriority="high" alt="Nodvard Deck with sample data: servers, running services, backups and unread notifications."></picture><span class="bildhinweis">Interface currently in German</span></div>
+      <div class="bild-mit-hinweis"><picture>
+        <source type="image/webp" media="(max-width: 600px)" srcset="../assets/img/0150-uebersicht-handy.webp?v=1" width="780" height="980">
+        <source media="(max-width: 600px)" srcset="../assets/img/0150-uebersicht-handy.jpg" width="780" height="980">
+        <source type="image/webp" srcset="../assets/img/0150-uebersicht.webp?v=1" width="1440" height="690">
+        <img src="../assets/img/0150-uebersicht.jpg" width="1440" height="690" fetchpriority="high" alt="Nodvard Deck with sample data: servers, running services, backups and unread notifications.">
+      </picture><span class="bildhinweis">Interface currently in German</span></div>
       <figure class="nas-example">
         <div class="nas-crop"><img src="../assets/img/0150-speicher-handy.jpg" width="708" height="315" alt=""></div>
         <figcaption>The sample NAS has <strong>8% storage left</strong>. The warning appears under Notifications.</figcaption>

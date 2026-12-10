@@ -537,6 +537,10 @@ def install_type(e, en):
 
 def detail_title(e, en):
     name = installation_name(e, en)
+    if e["typ"] == "docker":
+        return f"Install {name} with Docker Compose" if en else f"{name} mit Docker Compose installieren"
+    if e["id"] == "deck-lxc":
+        return "Install Nodvard Deck in a Proxmox LXC" if en else "Nodvard Deck im Proxmox-LXC installieren"
     kind = ("LXC with Docker" if en else "LXC mit Docker") if e.get("ct") else install_type(e, en)
     title = f"Install {name} on Proxmox: {kind}" if en else f"{name} auf Proxmox installieren: {kind}"
     if len(title) > 60 and e.get("ct"):
@@ -1297,18 +1301,21 @@ def testverlauf_html(e, en):
 
 
 def veroeffentlichte_installation(sid, en):
-    ziele = {
-        "deck-lxc": ("docs/", "docs/"),
-        "deck-compose": ("loslegen.html#befehl", "get-started.html#befehl"),
-        "dock-compose": ("dock.html#installieren", "dock.html#install"),
-    }
-    if sid not in ziele:
-        return ""
-    ziel = BASE + ("en/" if en else "") + ziele[sid][en]
-    text = ("Follow the published installation instructions." if en else
-            "Nutze die veröffentlichte Installationsanleitung.")
-    label = "Open installation instructions" if en else "Zur Installationsanleitung"
-    return f'<p>{text} <a href="{ziel}">{label}</a></p>'
+    if sid == "deck-lxc":
+        ziel = ("https://github.com/Nodvard/deck/blob/v0.15.2/docs/13-INSTALLATION.md"
+                "#proxmox-installation-mit-einem-befehl")
+        label = ("Proxmox installation instructions for Deck 0.15.2 (German)" if en else
+                 "Proxmox-Installationsanleitung für Deck 0.15.2")
+    else:
+        ziele = {
+            "deck-compose": ("loslegen.html#compose-start", "get-started.html#compose-start"),
+            "dock-compose": ("dock.html#installieren", "dock.html#install"),
+        }
+        if sid not in ziele:
+            return ""
+        ziel = BASE + ("en/" if en else "") + ziele[sid][en]
+        label = "Open Docker Compose instructions" if en else "Zur Docker-Compose-Anleitung"
+    return f'<p><a href="{ziel}">{label}</a></p>'
 
 
 def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
@@ -1327,9 +1334,10 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         changes = ("Downloads a Compose file and starts the container with a persistent data volume."
                    if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
     signed_start = starter_befehl(e)
-    signed = veroeffentlichte_installation(sid, en) or f'<p role="status">{freigabe_fehlt(en)}</p>'
+    fallback = veroeffentlichte_installation(sid, en) if not signed_start else ""
+    signed = fallback or f'<p role="status">{freigabe_fehlt(en)}</p>'
     setup = ""
-    if starter_release:
+    if starter_release and not fallback:
         release_commit, minimum, release_sha256 = starter_release
         setup = starter_einrichten(sid, en, release_commit, release_sha256, minimum)
     if signed_start:
@@ -1383,7 +1391,10 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         items = "".join(f"<li>{esc(hinweis)}</li>" for hinweis in hinweise)
         hinweise_html = f'<section class="scripts-detail-panel"><h2>{"Notes" if en else "Hinweise"}</h2><ul>{items}</ul></section>'
     label = "Customize in the generator" if en else "Im Generator anpassen"
-    generator_link = f'<a class="scripts-action" href="generator.html?skript={esc(sid)}">{ui_symbol("code")} {label}</a>'
+    generator_link = ""
+    if not fallback:
+        generator_link = f'<a class="scripts-action" href="generator.html?skript={esc(sid)}">{ui_symbol("code")} {label}</a>'
+    starter_check = "" if fallback else starter_pruefen(e, en, starter_sha256)
     changes_list = e.get("aenderungen", [])
     aenderungstitel = ("Änderungen", "Changes") if changes_list else ("Skriptstand", "Script revision")
     changes_title = aenderungstitel[en]
@@ -1541,7 +1552,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
         <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
         {installation_overview(e, en)}
-        {starter_pruefen(e, en, starter_sha256)}
+        {starter_check}
         {setup}
         {signed}
       </section>
@@ -1959,9 +1970,10 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
         alt_pre = "" if en else "en/"
         url = BASE + pre + "scripts/"
         alt = BASE + alt_pre + "scripts/"
-        title = "Nodvard Scripts: install Deck, Dock and apps" if en else "Nodvard Scripts: Deck, Dock und Apps installieren"
-        desc = ("Install scripts for Nodvard Deck, Dock and homelab apps with a command to copy, requirements, ports and the date of the last real test."
-                if en else "Installationsskripte für Nodvard Deck, Dock und Homelab-Apps mit Befehl zum Kopieren, Anforderungen, Ports und Datum des letzten Echttests.")
+        title = ("Nodvard Scripts: Proxmox LXC installers and Docker Compose" if en else
+                 "Nodvard Scripts: Proxmox-LXC-Installer und Docker Compose")
+        desc = ("Proxmox LXC installers for homelab apps and Docker Compose guides for Deck and Dock. Check requirements, ports and the test status."
+                if en else "Proxmox-LXC-Installer für Homelab-Apps und Docker-Compose-Anleitungen für Deck und Dock. Mit Voraussetzungen, Ports und Teststatus.")
         crumbs = [("Nodvard Deck", BASE + pre), ("Nodvard Scripts", url)]
         seiten_index(eintraege, en, pre, beliebt)
         seite_rahmen(pre + "scripts/index.html", url, alt, title, desc, crumbs,

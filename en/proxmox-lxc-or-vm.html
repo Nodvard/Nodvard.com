@@ -90,6 +90,7 @@
     <h2>Docker: in an LXC or in a VM?</h2>
     <p>Docker in an LXC works, but needs at least the <em>nesting</em> feature in the container options, and some applications also need <em>keyctl</em>. The Proxmox documentation recommends running application containers such as Docker in a QEMU VM: this separates them more strongly from the host and allows live migration. Since Proxmox VE 9.1, OCI images can also be started directly as LXC containers; this is still a technology preview. If you want a simple and robust Docker host on Proxmox, use a small Debian VM. A step-by-step guide is at <a href="docker-on-proxmox.html">Docker on Proxmox</a>.</p>
     <p>An LXC with Docker is still a common choice for single, well-contained apps when you knowingly accept the shared kernel. Nodvard Scripts set up apps exactly this way: an unprivileged Debian 13 LXC with Docker Compose, tested on Proxmox VE. The requirements of each app are on its page in the <a href="scripts/">script catalog</a>.</p>
+    <p>See how to <a href="install-homelab-services-one-command.html">install apps in a Proxmox LXC</a>, from checking the requirements to opening the service.</p>
 
     <h2>Four questions to decide</h2>
     <ol>

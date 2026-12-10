@@ -32,8 +32,10 @@ class CatalogDataTests(unittest.TestCase):
             for en in (False, True):
                 with self.subTest(id=entry["id"], en=en):
                     title = detail_title(entry, en)
-                    self.assertIn("Proxmox", title)
-                    self.assertIn("Install " if en else " installieren:", title)
+                    self.assertIn("Docker Compose" if entry["typ"] == "docker" else "Proxmox", title)
+                    if entry["typ"] == "docker":
+                        self.assertNotIn("Proxmox", title)
+                    self.assertIn("Install " if en else " installieren", title)
                     self.assertLessEqual(len(title), 60)
                     description = detail_description(entry, en)
                     self.assertTrue(120 <= len(description) <= 155, (len(description), description))
@@ -144,15 +146,17 @@ class CatalogDataTests(unittest.TestCase):
     def test_json_ld_bewahrt_text_und_haelt_html_blockgrenze_ein(self):
         name = "App </script> & \\ Zubehör"
         url = BASE + "scripts/test.html"
-        original = (ROOT / "scripts/jellyfin.html").read_text(encoding="utf-8")
         with patch("katalog_erzeugen.wr") as schreiben:
+            seite_rahmen("scripts/test.html", url, url, "App", "Beschreibung",
+                         [("App", url)], "<main></main>", False, abschnitt="")
+            referenz = schreiben.call_args.args[1]
             seite_rahmen("scripts/test.html", url, url, name, "Beschreibung",
                          [(name, url)], "<main></main>", False, abschnitt="")
         page = schreiben.call_args.args[1]
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)[1]
         self.assertEqual(json.loads(block)["itemListElement"][0]["name"], name)
         self.assertNotRegex(block, r"[<>&]")
-        self.assertEqual(page.count("</script>"), original.count("</script>"))
+        self.assertEqual(page.count("</script>"), referenz.count("</script>"))
 
     def test_ohne_freigabe_nur_gepinnte_rohdatei_als_quelltext(self):
         for sid in ("jellyfin", "deck-lxc", "deck-compose", "dock-compose"):
@@ -163,12 +167,17 @@ class CatalogDataTests(unittest.TestCase):
                     if sid == "jellyfin":
                         self.assertIn("not yet approved" if en else "noch nicht freigegeben", page)
                     else:
+                        base = BASE + ("en/" if en else "")
                         target = {
-                            "deck-lxc": "docs/",
-                            "deck-compose": "get-started.html#befehl" if en else "loslegen.html#befehl",
-                            "dock-compose": "dock.html#install" if en else "dock.html#installieren",
+                            "deck-lxc": ("https://github.com/Nodvard/deck/blob/v0.15.2/docs/13-INSTALLATION.md"
+                                         "#proxmox-installation-mit-einem-befehl"),
+                            "deck-compose": base + ("get-started.html" if en else "loslegen.html") + "#compose-start",
+                            "dock-compose": base + ("dock.html#install" if en else "dock.html#installieren"),
                         }[sid]
-                        self.assertIn(f'href="{BASE}{"en/" if en else ""}{target}"', page)
+                        section = re.search(r'<section[^>]+id="install".*?</section>', page, re.S)[0]
+                        self.assertIn(f'href="{target}"', section)
+                        self.assertNotIn('id="starter-pruefen"', section)
+                        self.assertNotIn('href="generator.html?', section)
                     self.assertIn("View source" if en else "Quelltext ansehen", page)
                     self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
                     self.assertNotIn(f"bash {STARTER_PATH}", page)
@@ -192,10 +201,18 @@ class CatalogDataTests(unittest.TestCase):
                 for sid in (item["id"] for item in VISIBLE):
                     rendered = (ROOT / prefix / f"scripts/{sid}.html").read_text(encoding="utf-8")
                     section = re.search(r'<section[^>]+id="install".*?</section>', rendered, re.S)[0]
-                    self.assertIn('<details class="scripts-requirements scripts-starter-check" id="starter-pruefen">', section)
-                    self.assertIn(f"<summary>{label}</summary>", section)
-                    self.assertIn("<code>sha256sum start.sh</code>", section)
-                    self.assertIn(f'<code class="scripts-checksum">{STARTER_SHA256}</code>', section)
+                    with self.subTest(sid=sid):
+                        starter_check = '<details class="scripts-requirements scripts-starter-check" id="starter-pruefen">'
+                        uses_external_guide = sid in {"deck-lxc", "deck-compose", "dock-compose"} and (
+                            f'data-copy="cmd-{sid}-signed"' not in section)
+                        if uses_external_guide:
+                            self.assertNotIn(starter_check, section)
+                            self.assertNotIn(f'data-copy="cmd-{sid}-setup"', section)
+                        else:
+                            self.assertIn(starter_check, section)
+                            self.assertIn(f"<summary>{label}</summary>", section)
+                            self.assertIn("<code>sha256sum start.sh</code>", section)
+                            self.assertIn(f'<code class="scripts-checksum">{STARTER_SHA256}</code>', section)
                 unsigned = detail(entry, en, [], {}, STARTER_SHA256)
                 self.assertNotIn(f"<code>bash {STARTER_PATH} pihole</code>", unsigned)
                 signed = detail({**entry, "release_commit": "a" * 40}, en, [], {}, STARTER_SHA256)
