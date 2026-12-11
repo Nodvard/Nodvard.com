@@ -46,3 +46,11 @@ document.querySelectorAll("[data-ansicht]").forEach(function (box) {
     });
   });
 });
+
+var heroInstall = document.querySelector(".home-hero .btns");
+var homeHeader = document.querySelector(".home-page .top");
+if (heroInstall && homeHeader && "IntersectionObserver" in window) {
+  new IntersectionObserver(function (entries) {
+    homeHeader.toggleAttribute("data-install-visible", entries[0].boundingClientRect.bottom <= 0);
+  }).observe(heroInstall);
+}

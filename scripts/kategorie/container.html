@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Container","item":"https://nodvard.com/scripts/kategorie/container.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1c40757bbfbf" defer></script>
-<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
+<script src="/scripts/index-data.js?v=8d7ad23d1ffd" defer></script>
+<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -49,7 +49,7 @@
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../en/scripts/kategorie/container.html" lang="en" hreflang="en"
          aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
     </div>
   </div>
 </header>
@@ -73,7 +73,7 @@
 <div class="wrap script-catalog" data-base="../" data-category="container">
   <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="../">Nodvard Scripts</a></li><li aria-current="page">Container</li></ol></nav>
   <header class="scripts-heading">
-    <div class="script-category-title"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg><h1>Container</h1></div>
+    <h1>Container</h1>
     <p>Compose-Dateien mit Dockge bearbeiten und die zugehörigen Stacks starten.</p>
     <p class="scripts-catalog-count">1 Skript <a class="scripts-all-link" href="../"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg> Alle Skripte anzeigen</a></p>
   </header>
@@ -102,9 +102,10 @@
               <select id="skripte-sort"><option value="">Standard</option><option value="newest">Neueste</option><option value="updated">Zuletzt aktualisiert</option><option value="tested">Zuletzt getestet</option><option value="name">Name</option></select></label>
             <label for="skripte-ansicht">Ansicht
               <select id="skripte-ansicht"><option value="cards">Raster</option>
-                <option value="list">Kompakte Liste</option></select></label>
+                <option value="list">Liste</option></select></label>
           </div>
         </div>
+
         <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
           <header><h2 id="scripts-filter-heading">Filter</h2>
           <form method="dialog"><button class="scripts-action" aria-label="Filter schließen"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
@@ -120,7 +121,6 @@
           <button type="button" class="scripts-action" data-reset>Alle löschen</button>
         </div>
       </div>
-
       <section class="script-results" aria-label="Skripte">
         <div class="script-results-heading" data-results-heading hidden>
           <p id="skripte-zahl" data-one="1 Treffer"
@@ -135,7 +135,7 @@
       <div class="script-card-copy">
         <h2><a href="../dockge.html" data-entry="dockge" data-card="name">Dockge</a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel">Container</span>
-          <span class="script-badge" data-card="kindLabel">LXC</span></div>
+          <span class="script-badge" data-card="type">Proxmox-LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="dockge" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Weboberfläche für Compose-Stacks im Docker-Dienst des LXC.</p>
@@ -151,7 +151,7 @@
       <div class="script-card-copy">
         <h2><a href="" data-entry="" data-card="name"></a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel"></span>
-          <span class="script-badge" data-card="kindLabel"></span></div>
+          <span class="script-badge" data-card="type"></span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description"></p>

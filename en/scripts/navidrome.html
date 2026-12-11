@@ -28,17 +28,17 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Media","item":"https://nodvard.com/en/scripts/kategorie/medien.html"},{"@type":"ListItem","position":4,"name":"Navidrome","item":"https://nodvard.com/en/scripts/navidrome.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Navidrome","applicationCategory":"MultimediaApplication","operatingSystem":"Proxmox VE","description":"Music server for browsers and compatible Subsonic clients.","url":"https://nodvard.com/en/scripts/navidrome.html","inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Install Navidrome on Proxmox: LXC with Docker","description":"Set up Navidrome with Docker in a Proxmox LXC: command, requirements, ports, first steps. Music server for browsers and compatible Subsonic clients.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"text":"Check the requirements, storage and network bridge."},{"@type":"HowToStep","position":2,"text":"Verify and configure the starter, then run the installation command as root on the Proxmox node."},{"@type":"HowToStep","position":3,"text":"Answer the questions about container ID, resources, storage and network."},{"@type":"HowToStep","position":4,"text":"Open the service address printed by the installer and follow the first setup step below."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=d329f861e700" defer></script>
-<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
+<script src="/en/scripts/index-data.js?v=6ec38bdb14eb" defer></script>
+<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -51,7 +51,7 @@
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../scripts/navidrome.html" lang="de" hreflang="de"
          aria-label="Deutsch">Deutsch</a>
-      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
     </div>
   </div>
 </header>
@@ -115,7 +115,7 @@
         <button type="button" class="btn btn-alt" aria-label="Start installation copy" data-done="Copied" hidden data-copy="cmd-navidrome-signed">Copy</button></div>
       <pre tabindex="0"><code id="cmd-navidrome-signed">NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh navidrome</code></pre>
-    </div><p>First time on this host? <a href="#starter-einrichten">Set up the starter</a> before running this command.</p></div>
+    </div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a href="#details">Source and checksums</a></p><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Dry run</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
@@ -125,7 +125,7 @@
   bash /usr/local/lib/nodvard-scripts/start.sh navidrome</code></pre>
     </div></div>
         </fieldset>
-        <details class="scripts-requirements scripts-starter-setup" id="starter-einrichten"><summary>One-time setup (first use only)</summary>
+        <details class="scripts-requirements scripts-starter-setup" id="starter-einrichten"><summary>First use on this node? Set up the starter</summary>
 <p>Run this block as root in the Proxmox node’s shell.</p><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Proxmox shell</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
@@ -219,9 +219,9 @@ NODVARD_SETUP</code></pre>
       </section>
 
       <section class="scripts-detail-panel scripts-outcome">
-        <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:4533/</code>. Create the admin account and copy music to /opt/navidrome/music. Navidrome adds the files on its next scan.</p>
+        <h2>After installation</h2><p>Use <code>http://&lt;container-ip&gt;:4533/</code> as the service address. Create the admin account and copy music to <code>/opt/navidrome/music</code>. Navidrome adds the files on its next scan.</p>
       </section>
-      <details class="scripts-requirements scripts-maintenance-detail" id="maintenance"><summary>Update, back up and remove</summary><section class="scripts-detail-panel" id="update">
+      <section class="scripts-detail-panel" id="maintenance"><h2>Maintenance</h2><details class="scripts-requirements scripts-maintenance-detail"><summary>Update, back up and remove</summary><section class="scripts-detail-panel" id="update">
         <header class="scripts-install-head"><h2>Update</h2>
           <a class="scripts-action" href="generator.html?skript=navidrome&amp;aktion=update">Open in generator</a></header>
         <p>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
@@ -264,7 +264,8 @@ NS_CTID=&quot;$ctid&quot; \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh navidrome entfernen</code></pre>
     </div>
-      </section></details>
+      </section></details></section>
+
     </div>
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
@@ -272,7 +273,6 @@ NS_CTID=&quot;$ctid&quot; \
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/medien.html">Media</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-09">9 December 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/c96b4e015fd1dea0451b8e0ae0ca439d17507912/scripts/ct/navidrome.sh">View source <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Installer revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">c96b4e015fd1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Starter release revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a08750e3cfb1af006871b9c2202384f5ee26d1d">0a08750e3cfb <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">1bc30bf34d23146438fbe19508928d2420503d465691ee00226df2abc26c76f8</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">deluan/<wbr>navidrome:<wbr>0.64.2</code></dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div></dl></section>
     </section>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
-
 
       <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Script revision</h2><h3>Test history</h3><ul class="scripts-test-history"><li data-result="passed"><time datetime="2026-12-09">9 December 2026</time> · <strong>Passed</strong> · <code class="scripts-image-ref">deluan/<wbr>navidrome:<wbr>0.64.2</code> · Proxmox VE 9.3.1 · <a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">Test revision <code>c96b4e015fd1</code></a></li></ul></section>
       <details class="scripts-requirements"><summary>How the script works</summary>    <ul>
@@ -288,7 +288,7 @@ NS_CTID=&quot;$ctid&quot; \
 </details>
       <p><a href="docs/#how-it-works">LXC installer docs</a></p>
       <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="audiobookshelf.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AU</span><img src="/assets/scripts/logos/audiobookshelf.svg" width="28" height="28" alt=""></span><span><strong>Audiobookshelf</strong><small>Proxmox LXC</small></span></a></li><li><a href="jellyfin.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="28" height="28" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox LXC</small></span></a></li></ul></section>
-      <p>After installation, see how to <a href="/en/docker-on-proxmox.html">view the Docker host in Nodvard Deck</a>.</p>
+      <p><a href="/en/docker-on-proxmox.html">View the new container in Deck</a></p>
     </div>
   </div>
 </div>
@@ -300,6 +300,6 @@ NS_CTID=&quot;$ctid&quot; \
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design3" defer></script>
+<script src="../../assets/copy.js?v=design4" defer></script>
 </body>
 </html>

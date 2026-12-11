@@ -8,12 +8,12 @@
     <ul class="script-doc-links">
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#how-it-works">How it works</a></li>
-      <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#variables">Variables</a></li>
       <li><a href="#dry-run">Dry run</a></li>
       <li><a href="#cleanup">Cleanup</a></li>
       <li><a href="#updates">Updates</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#app-logos">App logos</a></li>
     </ul>
@@ -37,7 +37,6 @@
       <li><code>ns_start_app</code> installs Docker and Docker Compose from Debian packages. It writes <code>/opt/&lt;id&gt;/compose.yml</code> with the specified image tag and starts the Compose service. The installer then prints the web address and next steps.</li>
     </ol>
 
-    <!-- restrisiken -->
     <p><a href="sicherheit.html">Security details</a></p>
 
     <h2 id="variables">Variables</h2>
@@ -92,7 +91,7 @@
         <p><code>1</code> previews the planned changes. <code>0</code> applies them.</p>
       </details>
       <details class="script-variable" id="NS_REMOVE_ON_ERROR">
-        <summary><code>NS_REMOVE_ON_ERROR</code><span>Prompts in a terminal. Keeps the container without a terminal.</span></summary>
+        <summary><code>NS_REMOVE_ON_ERROR</code><span>Interactive (0 without a terminal)</span></summary>
         <p><code>1</code> attempts to remove the container created in this run if it fails. <code>0</code> keeps it.</p>
       </details>
     </div>
@@ -118,6 +117,7 @@
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
+    <p>The examples show the subcommands as accepted by the starter.</p>
     <!-- starter-wartung -->
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
@@ -137,6 +137,8 @@
       <dt><strong>DHCP assigns no IPv4 address</strong></dt>
       <dd>The installer stops after waiting approximately 60 seconds. Check that the chosen bridge is connected to the intended network and the DHCP server is assigning addresses. If you kept the container, inspect <code>pct config &lt;id&gt;</code> and <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
     </dl>
+
+    <!-- restrisiken -->
 
     <h2 id="faq">FAQ</h2>
     <h3>Can I use a fixed IP address?</h3>

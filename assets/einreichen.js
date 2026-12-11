@@ -6,6 +6,7 @@
   const en = document.documentElement.lang === 'en';
   const t = (de, english) => en ? english : de;
   const tabs = [...ui.querySelectorAll('[role="tab"]')];
+  const guides = document.querySelectorAll('[data-submission-guide]');
   const discord = document.getElementById('discord-result');
   const github = document.getElementById('github-result');
   const status = document.getElementById('submission-status');
@@ -26,6 +27,7 @@
       item.setAttribute('aria-selected', String(chosen));
       document.getElementById(item.getAttribute('aria-controls')).hidden = !chosen;
     }
+    for (const guide of guides) guide.hidden = guide.dataset.submissionGuide !== tab.id;
     hideResults();
     tab.focus();
   }

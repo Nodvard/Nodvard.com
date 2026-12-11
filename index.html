@@ -28,11 +28,11 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=seite14">
+<link rel="stylesheet" href="assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab-Dashboard","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.15.2","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nodvard.com/#organization","name":"Nodvard","url":"https://nodvard.com/","logo":"https://nodvard.com/assets/apple-touch-icon.png","sameAs":["https://github.com/nodvard","https://discord.gg/gTTs7qMabt","https://x.com/Nodvard","https://www.youtube.com/@Nodvard"],"alternateName":["Nodvard Scripts","Nodvard Deck","Nodvard Dock"]},{"@type":"WebSite","@id":"https://nodvard.com/#website","url":"https://nodvard.com/","name":"Nodvard","inLanguage":"de","publisher":{"@id":"https://nodvard.com/#organization"},"alternateName":["Nodvard Scripts","Nodvard Deck","Nodvard Dock"]}]}</script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top">
   <div class="wrap">
@@ -115,7 +115,7 @@
     <h2 id="home-guides">Ratgeber für Proxmox und Homelab</h2>
     <p class="intro">Kurze, sachliche Anleitungen rund um Proxmox, Docker und Installationsskripte.</p>
     <div class="quick-features">
-      <article><h3>LXC oder VM?</h3><p>Wann ein Container reicht und wann eine VM besser passt.</p><a href="proxmox-lxc-oder-vm.html">LXC oder VM?</a></article><article><h3>Installationsskripte prüfen</h3><p>Die Checkliste vor dem ersten Lauf eines Installationsskripts.</p><a href="installationsskripte-proxmox-pruefen.html">Installationsskripte prüfen</a></article><article><h3>Dienste mit einem Befehl</h3><p>Apps wie Paperless-ngx oder Pi-hole in einem Proxmox-LXC einrichten.</p><a href="homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></article>
+      <a class="home-guide-card" href="proxmox-lxc-oder-vm.html"><h3>LXC oder VM?<span aria-hidden="true">→</span></h3><p>Wann ein Container reicht und wann eine VM besser passt.</p></a><a class="home-guide-card" href="installationsskripte-proxmox-pruefen.html"><h3>Installationsskripte prüfen<span aria-hidden="true">→</span></h3><p>Die Checkliste vor dem ersten Lauf eines Installationsskripts.</p></a><a class="home-guide-card" href="homelab-dienste-mit-einem-befehl.html"><h3>Dienste mit einem Befehl<span aria-hidden="true">→</span></h3><p>Apps wie Paperless-ngx oder Pi-hole in einem Proxmox-LXC einrichten.</p></a>
     </div>
   </div>
 </section>
@@ -147,7 +147,7 @@
 <section class="section" aria-labelledby="h-more">
   <div class="wrap">
     <h2 id="h-more">Weiterlesen</h2>
-    <div class="guide-groups">
+    <div class="guide-groups home-guide-index">
       <section><h3>Einrichten</h3><ul><li><a href="docs/erst-einrichtung.html">Deck zum ersten Mal einrichten</a></li><li><a href="docs/raspberry-pi.html">Deck auf einem Raspberry Pi installieren</a></li><li><a href="docs/synology-dsm.html">Synology DSM verbinden</a></li></ul></section>
       <section><h3>Docker verwalten</h3><ul><li><a href="docker-compose-mehrere-server-ssh.html">Compose auf mehreren Servern verwalten</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg einspielen</a></li><li><a href="portainer-zu-dock-umziehen.html">Vorhandene Stacks übernehmen</a></li></ul></section>
       <section><h3>Server und Backups überwachen</h3><ul><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick behalten</a></li><li><a href="sicherung-nas-nfs.html">Deck auf einem NAS sichern</a></li></ul></section>
@@ -175,6 +175,6 @@
   </div>
 </footer>
 <script src="assets/copy.js" defer></script>
-<script src="assets/ansicht.js?v=seite3" defer></script>
+<script src="assets/ansicht.js?v=seite4" defer></script>
 </body>
 </html>

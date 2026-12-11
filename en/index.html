@@ -28,11 +28,11 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab dashboard","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.15.2","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nodvard.com/#organization","name":"Nodvard","url":"https://nodvard.com/","logo":"https://nodvard.com/assets/apple-touch-icon.png","sameAs":["https://github.com/nodvard","https://discord.gg/gTTs7qMabt","https://x.com/Nodvard","https://www.youtube.com/@Nodvard"],"alternateName":["Nodvard Scripts","Nodvard Deck","Nodvard Dock"]},{"@type":"WebSite","@id":"https://nodvard.com/en/#website","url":"https://nodvard.com/en/","name":"Nodvard","inLanguage":"en","publisher":{"@id":"https://nodvard.com/#organization"},"alternateName":["Nodvard Scripts","Nodvard Deck","Nodvard Dock"]}]}</script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -115,7 +115,7 @@
     <h2 id="home-guides">Guides for Proxmox and your homelab</h2>
     <p class="intro">Short, practical guides on Proxmox, Docker and installation scripts.</p>
     <div class="quick-features">
-      <article><h3>LXC or VM?</h3><p>When a container is enough and when a VM fits better.</p><a href="proxmox-lxc-or-vm.html">LXC or VM?</a></article><article><h3>Checking install scripts</h3><p>The checklist before the first run of an installation script.</p><a href="checking-install-scripts-for-proxmox.html">Checking install scripts</a></article><article><h3>Services with one command</h3><p>Set up apps such as Paperless-ngx or Pi-hole in a Proxmox LXC.</p><a href="install-homelab-services-one-command.html">Services with one command</a></article>
+      <a class="home-guide-card" href="proxmox-lxc-or-vm.html"><h3>LXC or VM?<span aria-hidden="true">→</span></h3><p>When a container is enough and when a VM fits better.</p></a><a class="home-guide-card" href="checking-install-scripts-for-proxmox.html"><h3>Checking install scripts<span aria-hidden="true">→</span></h3><p>The checklist before the first run of an installation script.</p></a><a class="home-guide-card" href="install-homelab-services-one-command.html"><h3>Services with one command<span aria-hidden="true">→</span></h3><p>Set up apps such as Paperless-ngx or Pi-hole in a Proxmox LXC.</p></a>
     </div>
   </div>
 </section>
@@ -147,7 +147,7 @@
 <section class="section" aria-labelledby="h-more">
   <div class="wrap">
     <h2 id="h-more">Read on</h2>
-    <div class="guide-groups">
+    <div class="guide-groups home-guide-index">
       <section><h3>Set up</h3><ul><li><a href="docs/first-setup.html">Set up Deck for the first time</a></li><li><a href="docs/raspberry-pi.html">Install Deck on a Raspberry Pi</a></li><li><a href="docs/synology-dsm.html">Connect Synology DSM</a></li></ul></section>
       <section><h3>Manage Docker</h3><ul><li><a href="docker-compose-multiple-servers-ssh.html">Manage Compose across multiple servers</a></li><li><a href="docker-updates-with-rollback.html">Apply Docker updates with a rollback option</a></li><li><a href="move-from-portainer-to-dock.html">Move stacks from Portainer</a></li></ul></section>
       <section><h3>Monitor servers and backups</h3><ul><li><a href="monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="linux-updates-multiple-servers.html">Track Linux updates</a></li><li><a href="backup-nas-nfs.html">Back up Deck to a NAS</a></li></ul></section>
@@ -175,6 +175,6 @@
   </div>
 </footer>
 <script src="../assets/copy.js" defer></script>
-<script src="../assets/ansicht.js?v=seite3" defer></script>
+<script src="../assets/ansicht.js?v=seite4" defer></script>
 </body>
 </html>

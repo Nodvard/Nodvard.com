@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../../../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Monitoring","item":"https://nodvard.com/en/scripts/kategorie/ueberwachung.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=d329f861e700" defer></script>
-<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
+<script src="/en/scripts/index-data.js?v=6ec38bdb14eb" defer></script>
+<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -49,7 +49,7 @@
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../../scripts/kategorie/ueberwachung.html" lang="de" hreflang="de"
          aria-label="Deutsch">Deutsch</a>
-      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
     </div>
   </div>
 </header>
@@ -73,7 +73,7 @@
 <div class="wrap script-catalog" data-base="../" data-category="ueberwachung">
   <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Nodvard Scripts</a></li><li aria-current="page">Monitoring</li></ol></nav>
   <header class="scripts-heading">
-    <div class="script-category-title"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ueberwachung"></use></svg><h1>Monitoring</h1></div>
+    <h1>Monitoring</h1>
     <p>Prometheus stores metrics. Uptime Kuma tells you when a service goes down.</p>
     <p class="scripts-catalog-count">2 scripts <a class="scripts-all-link" href="../"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg> View all scripts</a></p>
   </header>
@@ -102,9 +102,10 @@
               <select id="skripte-sort"><option value="">Default</option><option value="newest">Newest</option><option value="updated">Last updated</option><option value="tested">Last tested</option><option value="name">Name</option></select></label>
             <label for="skripte-ansicht">View
               <select id="skripte-ansicht"><option value="cards">Grid</option>
-                <option value="list">Compact list</option></select></label>
+                <option value="list">List</option></select></label>
           </div>
         </div>
+
         <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
           <header><h2 id="scripts-filter-heading">Filter</h2>
           <form method="dialog"><button class="scripts-action" aria-label="Close filters"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
@@ -120,7 +121,6 @@
           <button type="button" class="scripts-action" data-reset>Clear all</button>
         </div>
       </div>
-
       <section class="script-results" aria-label="Scripts">
         <div class="script-results-heading" data-results-heading hidden>
           <p id="skripte-zahl" data-one="1 match"
@@ -135,7 +135,7 @@
       <div class="script-card-copy">
         <h2><a href="../prometheus.html" data-entry="prometheus" data-card="name">Prometheus</a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel">Monitoring</span>
-          <span class="script-badge" data-card="kindLabel">LXC</span></div>
+          <span class="script-badge" data-card="type">Proxmox LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="prometheus" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Time-series storage for metrics scraped from services and exporters.</p>
@@ -146,7 +146,7 @@
       <div class="script-card-copy">
         <h2><a href="../uptime-kuma.html" data-entry="uptime-kuma" data-card="name">Uptime Kuma</a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel">Monitoring</span>
-          <span class="script-badge" data-card="kindLabel">LXC</span></div>
+          <span class="script-badge" data-card="type">Proxmox LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="uptime-kuma" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Service monitoring with downtime alerts.</p>
@@ -162,7 +162,7 @@
       <div class="script-card-copy">
         <h2><a href="" data-entry="" data-card="name"></a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel"></span>
-          <span class="script-badge" data-card="kindLabel"></span></div>
+          <span class="script-badge" data-card="type"></span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description"></p>

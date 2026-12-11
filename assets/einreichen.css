@@ -11,7 +11,7 @@
   background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
 }
 .submission-tabs button[aria-selected="true"] {
-  border-color: var(--accent); color: var(--accent);
+  border-color: var(--accent); color: var(--accent-text); background: var(--mode-active);
 }
 .submission-note { color: var(--soft); }
 .submission-grid, .submission .submission-resources {

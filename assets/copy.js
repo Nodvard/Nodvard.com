@@ -40,14 +40,22 @@ document.querySelectorAll(".cmd pre code").forEach(function (code) {
       // Generator updates replace the whole command. Changes made here keep its text intact.
       if (code.children.length) return;
       var text = code.textContent;
-      var pattern = /(?<!\S)(?:NS|DECK)_[A-Z0-9_]+(?==)/g;
+      var pattern = /(?<!\S)((?:NS|DECK)_[A-Z0-9_]+)(?==)(=[a-f0-9]{40}(?=\s|$))?/g;
       var parts = [];
       var end = 0;
       for (var match of text.matchAll(pattern)) {
         var variable = document.createElement("span");
         variable.className = "scripts-command-variable";
-        variable.textContent = match[0];
-        parts.push(text.slice(end, match.index), variable);
+        variable.textContent = match[1];
+        parts.push(text.slice(end, match.index));
+        if (match[2]) {
+          var assignment = document.createElement("span");
+          assignment.className = "scripts-command-assignment";
+          assignment.append(variable, match[2]);
+          parts.push(assignment);
+        } else {
+          parts.push(variable);
+        }
         end = match.index + match[0].length;
       }
       if (parts.length) code.replaceChildren(...parts, text.slice(end));

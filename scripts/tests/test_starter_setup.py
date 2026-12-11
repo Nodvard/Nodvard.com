@@ -34,8 +34,8 @@ STATE = "/var/lib/nodvard-scripts"
 POLICY = f"{CONFIG}/minimum-release"
 LOCK = f"{STATE}/lock"
 SPRACHEN = (
-    ("", "Einmal einrichten (nur beim ersten Mal)", "Starter eingerichtet"),
-    ("en/", "One-time setup (first use only)", "Starter configured"),
+    ("", "Erster Einsatz auf diesem Knoten? Starter einmal einrichten", "Starter eingerichtet"),
+    ("en/", "First use on this node? Set up the starter", "Starter configured"),
 )
 
 
@@ -69,7 +69,7 @@ class StarterSetupTests(unittest.TestCase):
                     self.assertEqual(setup_block(section, sid), referenz)
                     if re.search(rf'id="cmd-{sid}-signed"', section):
                         self.assertLess(section.index(f'id="cmd-{sid}-signed"'), section.index(f'id="cmd-{sid}-setup"'))
-                        self.assertIn('href="#starter-einrichten"', section)
+                        self.assertNotIn('href="#starter-einrichten"', section)
                         start = unescape(section.split(f'id="cmd-{sid}-signed"', 1)[1].split("</code>", 1)[0])
                         self.assertIn(f"bash {STARTER} {sid}", start)
 

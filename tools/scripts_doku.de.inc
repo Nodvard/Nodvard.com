@@ -8,12 +8,12 @@
     <ul class="script-doc-links">
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
-      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
       <li><a href="#updates">Updates</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#app-logos">App-Logos</a></li>
     </ul>
@@ -37,7 +37,6 @@
       <li><code>ns_start_app</code> installiert Docker und Docker Compose aus Debian-Paketen. Es schreibt <code>/opt/&lt;id&gt;/compose.yml</code> mit dem festgelegten Image-Tag und startet den Compose-Dienst. Zum Schluss meldet der Installer Webadresse und erste Schritte.</li>
     </ol>
 
-    <!-- restrisiken -->
     <p><a href="sicherheit.html">Weitere Hinweise zur Sicherheit</a></p>
 
     <h2 id="variablen">Variablen</h2>
@@ -92,7 +91,7 @@
         <p><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</p>
       </details>
       <details class="script-variable" id="NS_REMOVE_ON_ERROR">
-        <summary><code>NS_REMOVE_ON_ERROR</code><span>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</span></summary>
+        <summary><code>NS_REMOVE_ON_ERROR</code><span>Interaktiv (0 ohne Terminal)</span></summary>
         <p><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</p>
       </details>
     </div>
@@ -118,8 +117,9 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
+    <p>Die Beispiele zeigen die Unterbefehle in der Schreibweise, die der Starter erwartet.</p>
     <!-- starter-wartung -->
-    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
+    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
 
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
@@ -137,6 +137,8 @@
       <dt><strong>DHCP liefert keine IPv4-Adresse</strong></dt>
       <dd>Der Installer bricht nach ungefähr 60 Sekunden Wartezeit ab. Prüfe, ob die gewählte Bridge mit dem richtigen Netz verbunden ist und der DHCP-Server Adressen vergibt. Wenn der Container erhalten bleibt, prüfe <code>pct config &lt;id&gt;</code> und <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
     </dl>
+
+    <!-- restrisiken -->
 
     <h2 id="faq">FAQ</h2>
     <h3>Kann ich eine feste IP verwenden?</h3>

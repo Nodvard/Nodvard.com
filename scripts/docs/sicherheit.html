@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"},{"@type":"ListItem","position":4,"name":"Sicherheit","item":"https://nodvard.com/scripts/docs/sicherheit.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1c40757bbfbf" defer></script>
-<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
+<script src="/scripts/index-data.js?v=8d7ad23d1ffd" defer></script>
+<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -49,7 +49,7 @@
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../en/scripts/docs/sicherheit.html" lang="en" hreflang="en"
          aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
     </div>
   </div>
 </header>
@@ -74,11 +74,15 @@
   <header class="page-head"><h1>Sicherheit</h1></header>
   <article class="prose docs">
     <h2>Einmal-Einrichtung</h2>
-    <p>Öffne auf der Detailseite unter Installieren „Einmal einrichten (nur beim ersten Mal)“. Führe den Block als root in der Proxmox-Shell aus. Er lädt den Starter vom festen GitHub-Release-Commit, prüft seinen SHA-256-Fingerabdruck und legt ihn unter <code>/usr/local/lib/nodvard-scripts/start.sh</code> ab. Er legt <code>/etc/nodvard-scripts/minimum-release</code> an oder hebt die Nummer auf den signierten Release-Stand an.</p>
-    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
-    <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
-    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>
-    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen im selben GitHub-Repository. Wer das Repository übernimmt, kann alle drei ändern. Hebe einen geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release auch auf X (@Nodvard) veröffentlichen.</p>
+    <p>Öffne auf der Detailseite unter Installieren „Erster Einsatz auf diesem Knoten? Starter einmal einrichten“. Führe den Block als root in der Proxmox-Shell aus. Er lädt den Starter vom festen GitHub-Release-Commit, prüft seinen SHA-256-Fingerabdruck und legt ihn unter <code>/usr/local/lib/nodvard-scripts/start.sh</code> ab. Er legt <code>/etc/nodvard-scripts/minimum-release</code> an oder hebt die Nummer auf den signierten Release-Stand an.</p>
+    <section class="script-risk">
+      <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
+      <ul>
+        <li><strong>Befehle auf der Webseite.</strong> Wer die Webseite übernimmt, könnte Befehl, Download-Link oder Prüfsumme austauschen. Ein veränderter Befehl könnte Code als root ausführen, bevor der Starter die Signatur prüft.</li>
+        <li><strong>Nächtliche Echttests.</strong> Einreichungen laufen nach Prüfung und Merge. Der Installer läuft als root, bevor der Testcontainer angelegt wird. Wer das Repository kontrolliert, kann Installer und Prüfsumme gemeinsam ändern.</li>
+        <li><strong>Fingerabdruck des Starters.</strong> Die Webseite und der Fingerabdruck auf GitHub teilen dasselbe Repository. Hebe einen geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck auf X (@Nodvard).</li>
+      </ul>
+    </section>
   </article>
 </div>
 </main>
@@ -89,6 +93,6 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design3" defer></script>
+<script src="../../assets/copy.js?v=design4" defer></script>
 </body>
 </html>

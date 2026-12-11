@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1c40757bbfbf" defer></script>
-<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
+<script src="/scripts/index-data.js?v=8d7ad23d1ffd" defer></script>
+<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -49,7 +49,7 @@
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../en/scripts/docs/" lang="en" hreflang="en"
          aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
     </div>
   </div>
 </header>
@@ -81,12 +81,12 @@
     <ul class="script-doc-links">
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
-      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
       <li><a href="#updates">Updates</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#app-logos">App-Logos</a></li>
     </ul>
@@ -110,10 +110,6 @@
       <li><code>ns_start_app</code> installiert Docker und Docker Compose aus Debian-Paketen. Es schreibt <code>/opt/&lt;id&gt;/compose.yml</code> mit dem festgelegten Image-Tag und startet den Compose-Dienst. Zum Schluss meldet der Installer Webadresse und erste Schritte.</li>
     </ol>
 
-    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
-    <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
-    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>
-    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen im selben GitHub-Repository. Wer das Repository übernimmt, kann alle drei ändern. Hebe einen geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release auch auf X (@Nodvard) veröffentlichen.</p>
     <p><a href="sicherheit.html">Weitere Hinweise zur Sicherheit</a></p>
 
     <h2 id="variablen">Variablen</h2>
@@ -168,7 +164,7 @@
         <p><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</p>
       </details>
       <details class="script-variable" id="NS_REMOVE_ON_ERROR">
-        <summary><code>NS_REMOVE_ON_ERROR</code><span>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</span></summary>
+        <summary><code>NS_REMOVE_ON_ERROR</code><span>Interaktiv (0 ohne Terminal)</span></summary>
         <p><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</p>
       </details>
     </div>
@@ -209,6 +205,7 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
+    <p>Die Beispiele zeigen die Unterbefehle in der Schreibweise, die der Starter erwartet.</p>
     <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Pi-hole aktualisieren</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
@@ -234,7 +231,7 @@
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
     </div>
-    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
+    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
 
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
@@ -252,6 +249,15 @@
       <dt><strong>DHCP liefert keine IPv4-Adresse</strong></dt>
       <dd>Der Installer bricht nach ungefähr 60 Sekunden Wartezeit ab. Prüfe, ob die gewählte Bridge mit dem richtigen Netz verbunden ist und der DHCP-Server Adressen vergibt. Wenn der Container erhalten bleibt, prüfe <code>pct config &lt;id&gt;</code> und <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
     </dl>
+
+    <section class="script-risk">
+      <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
+      <ul>
+        <li><strong>Befehle auf der Webseite.</strong> Wer die Webseite übernimmt, könnte Befehl, Download-Link oder Prüfsumme austauschen. Ein veränderter Befehl könnte Code als root ausführen, bevor der Starter die Signatur prüft.</li>
+        <li><strong>Nächtliche Echttests.</strong> Einreichungen laufen nach Prüfung und Merge. Der Installer läuft als root, bevor der Testcontainer angelegt wird. Wer das Repository kontrolliert, kann Installer und Prüfsumme gemeinsam ändern.</li>
+        <li><strong>Fingerabdruck des Starters.</strong> Die Webseite und der Fingerabdruck auf GitHub teilen dasselbe Repository. Hebe einen geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck auf X (@Nodvard).</li>
+      </ul>
+    </section>
 
     <h2 id="faq">FAQ</h2>
     <h3>Kann ich eine feste IP verwenden?</h3>
@@ -272,6 +278,6 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design3" defer></script>
+<script src="../../assets/copy.js?v=design4" defer></script>
 </body>
 </html>

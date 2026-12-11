@@ -28,16 +28,16 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=seite14">
+<link rel="stylesheet" href="../assets/site.css?v=seite15">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://nodvard.com/scripts/#seite","name":"Nodvard Scripts","url":"https://nodvard.com/scripts/","description":"Proxmox-LXC-Installer für Homelab-Apps und Docker-Compose-Anleitungen für Deck und Dock. Mit Voraussetzungen, Ports und Teststatus.","inLanguage":"de","isPartOf":{"@id":"https://nodvard.com/#website"},"publisher":{"@id":"https://nodvard.com/#organization"}}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1c40757bbfbf" defer></script>
-<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
+<script src="/scripts/index-data.js?v=8d7ad23d1ffd" defer></script>
+<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -50,7 +50,7 @@
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
       <a class="scripts-action scripts-lang" href="../en/scripts/" lang="en" hreflang="en"
          aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
     </div>
   </div>
 </header>
@@ -74,7 +74,7 @@
 <div class="wrap script-catalog" data-base="" data-category="">
 
   <header class="scripts-heading">
-    <div class="script-category-title"><h1>Nodvard Scripts</h1></div>
+    <h1>Nodvard Scripts</h1>
     <p>Installersammlung für Proxmox VE und Docker Compose.</p>
     <p class="scripts-catalog-count">31 Skripte · 31 echt getestet · 29 auf Proxmox VE 9.3.1 · 2 auf Docker-Hosts </p>
   </header>
@@ -93,7 +93,7 @@
             <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="Nach App oder Port suchen" autocomplete="off">
           </div>
           <div class="scripts-types" role="group" aria-label="Typ"><label class="script-check"><input type="checkbox" name="typ" value="lxc"><span>LXC <small data-facet-count>(29)</small></span></label><label class="script-check"><input type="checkbox" name="typ" value="docker"><span>Docker <small data-facet-count>(2)</small></span></label></div>
-          <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
+
           <label class="scripts-category-select" for="skripte-kategorie">
             <span>Kategorie</span>
             <select id="skripte-kategorie"><option value="./">Alle</option><optgroup label="Netzwerk und Zugang"><option value="kategorie/netzwerk.html">Netzwerk</option><option value="kategorie/proxy.html">Proxy</option><option value="kategorie/sicherheit.html">Sicherheit</option></optgroup><optgroup label="Betrieb und Dashboards"><option value="kategorie/ueberwachung.html">Überwachung</option><option value="kategorie/dashboards.html">Dashboards</option></optgroup><optgroup label="Medien und Spiele"><option value="kategorie/medien.html">Medien</option><option value="kategorie/spieleserver.html">Spieleserver</option></optgroup><option value="kategorie/smart-home.html">Smart Home</option><optgroup label="Entwicklung und Container"><option value="kategorie/entwicklung.html">Entwicklung</option><option value="kategorie/container.html">Container</option><option value="kategorie/ki.html">KI</option></optgroup><optgroup label="Dateien und Sicherungen"><option value="kategorie/dateien.html">Dateien</option><option value="kategorie/dokumente.html">Dokumente</option><option value="kategorie/downloads.html">Downloads</option><option value="kategorie/backup.html">Backup</option></optgroup><option value="kategorie/datenbanken.html">Datenbanken</option><option value="kategorie/nodvard.html">Nodvard</option></select>
@@ -103,9 +103,29 @@
               <select id="skripte-sort"><option value="">Standard</option><option value="newest">Neueste</option><option value="updated">Zuletzt aktualisiert</option><option value="tested">Zuletzt getestet</option><option value="name">Name</option></select></label>
             <label for="skripte-ansicht">Ansicht
               <select id="skripte-ansicht"><option value="cards">Raster</option>
-                <option value="list">Kompakte Liste</option><option value="grouped">Nach Kategorie</option></select></label>
+                <option value="list">Liste</option><option value="grouped">Nach Kategorie</option></select></label>
           </div>
         </div>
+        <section class="scripts-library" data-library hidden
+      data-recent-empty="Geöffnete Skripte erscheinen hier."
+      data-favorite-empty="Speichere Skripte über den Stern."
+      data-invalid="Die Datei ist kein Favoritenexport von Nodvard Scripts."
+      data-imported="Favoriten importiert.">
+      <div class="scripts-library-tabs" role="group" aria-label="Katalogsteuerung">
+        <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
+        <button type="button" class="scripts-action" data-library-tab="recent" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#clock"></use></svg> Zuletzt angesehen <span data-library-count="recent">0</span></button>
+        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> Gespeichert <span data-library-count="favorites">0</span></button>
+      </div>
+      <div class="scripts-library-panel" id="scripts-library-panel" hidden>
+        <div class="scripts-library-transfer" data-favorite-transfer hidden>
+          <button type="button" class="scripts-action" data-export>Exportieren</button>
+          <button type="button" class="scripts-action" data-import>Importieren</button>
+          <input type="file" accept=".json,application/json" data-import-file hidden>
+        </div>
+        <p data-library-status role="status"></p>
+        <ul data-library-items></ul>
+      </div>
+  </section>
         <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
           <header><h2 id="scripts-filter-heading">Filter</h2>
           <form method="dialog"><button class="scripts-action" aria-label="Filter schließen"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
@@ -121,25 +141,6 @@
           <button type="button" class="scripts-action" data-reset>Alle löschen</button>
         </div>
       </div>
-      <section class="scripts-library" data-library hidden
-      data-recent-empty="Geöffnete Skripte erscheinen hier."
-      data-favorite-empty="Speichere Skripte über den Stern."
-      data-invalid="Die Datei ist kein Favoritenexport von Nodvard Scripts."
-      data-imported="Favoriten importiert.">
-      <div class="scripts-library-tabs" role="group" aria-label="Gespeicherte Skripte">
-        <button type="button" class="scripts-action" data-library-tab="recent" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#clock"></use></svg> Zuletzt angesehen <span data-library-count="recent">0</span></button>
-        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> Gespeicherte Skripte <span data-library-count="favorites">0</span></button>
-      </div>
-      <div class="scripts-library-panel" id="scripts-library-panel" hidden>
-        <div class="scripts-library-transfer" data-favorite-transfer hidden>
-          <button type="button" class="scripts-action" data-export>Exportieren</button>
-          <button type="button" class="scripts-action" data-import>Importieren</button>
-          <input type="file" accept=".json,application/json" data-import-file hidden>
-        </div>
-        <p data-library-status role="status"></p>
-        <ul data-library-items></ul>
-      </div>
-  </section>
       <section class="script-results" aria-label="Skripte">
         <div class="script-results-heading" data-results-heading hidden>
           <p id="skripte-zahl" data-one="1 Treffer"
@@ -608,6 +609,6 @@
   </div>
 </footer>
 
-<script src="../assets/copy.js?v=design3" defer></script>
+<script src="../assets/copy.js?v=design4" defer></script>
 </body>
 </html>

@@ -1082,9 +1082,10 @@ function initGenerator(data) {
       const coreLabel = form.querySelector('label[for="NS_CORES"]').textContent;
       const value = (name, fallback = "—") => !errors[name] && values[name] || fallback;
       const ram = value("NS_MEMORY", "");
-      const memory = ram ? (Number(ram) / 1024).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 3 }) + " GiB" : "—";
+      const memory = ram ? (Number(ram) / 1024).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 3 }) + " GiB" : "";
+      form.querySelector("[data-ram-value]").textContent = memory;
       layout.querySelector('[data-selected="resource"]').textContent =
-        [value("NS_CORES") + " " + coreLabel, memory, value("NS_DISK") + " GiB"].join(" · ");
+        [value("NS_CORES") + " " + coreLabel, memory || "—", value("NS_DISK") + " GiB"].join(" · ");
       layout.querySelector("[data-settings-host]").textContent =
         [value("NS_HOSTNAME"), value("NS_CTID", node)].join(" · ");
       layout.querySelector("[data-settings-network]").textContent =
@@ -1114,6 +1115,7 @@ function initGenerator(data) {
       storage.value = "";
       activatePanel("commands");
       settings.open = true;
+      layout.querySelector(".script-selection-details").open = false;
       document.getElementById("install-quick").checked = true;
       for (const part of settings.querySelectorAll("details")) part.open = false;
     }

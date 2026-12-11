@@ -156,7 +156,14 @@ def einreichen(en, kategorien):
     </section>
     <p class="submission-note" id="submission-status" role="status"></p>
   </div>
-  <aside class="submission-criteria" aria-labelledby="submission-criteria-title">
+  <aside class="submission-criteria" data-submission-guide="tab-wunsch" aria-labelledby="submission-request-title">
+    <h2 id="submission-request-title">{t("Was zu einem Skriptwunsch gehört", "What to include in a request")}</h2>
+    <ul>
+      <li>{t("Nenne die App und verlinke ihre offizielle Seite oder das Container-Image.", "Name the app and link to its official site or container image.")}</li>
+      <li>{t("Beschreibe kurz, wofür du die App auf deinem Server nutzen möchtest.", "Describe briefly how you would use the app on your server.")}</li>
+    </ul>
+  </aside>
+  <aside class="submission-criteria" data-submission-guide="tab-einreichung" aria-labelledby="submission-criteria-title" hidden>
     <h2 id="submission-criteria-title">{t("Was ein Installer mitbringen muss", "What an installer needs")}</h2>
     <ul>
       <li>{t("Ein Image mit fester Version und Digest.", "An image with a fixed version and digest.")}</li>
