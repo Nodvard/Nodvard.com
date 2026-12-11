@@ -1957,6 +1957,1048 @@
       "erster_schritt_en": "Open the dashboard from inside the container. Add routers and TLS settings under /opt/traefik/dynamic/. The public entry points are web (80) and websecure (443).",
       "test_proxmox": "9.3.1",
       "test_arch": "amd64"
+    },
+    {
+      "id": "duplicati",
+      "app_lizenz": "MIT (Kern), Duplicati Inc Software License",
+      "webseite": "https://duplicati.com/",
+      "doku": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker",
+      "quellcode": "https://github.com/duplicati/duplicati",
+      "beschreibung_lang_de": "Duplicati sichert Dateien nach einem Zeitplan. Als Ziel kannst du lokalen Speicher oder einen unterstützten Speicherdienst auswählen. Über die Weboberfläche richtest du Sicherungsaufträge ein und stellst Dateien wieder her.",
+      "beschreibung_lang_en": "Duplicati backs up files on a schedule. You can choose local storage or a supported storage service as the destination. Use the web interface to configure jobs and restore files.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Duplicati",
+      "kategorie": "backup",
+      "beschreibung_de": "Dateisicherungen mit Zeitplan, Verschlüsselung und Wiederherstellung.",
+      "beschreibung_en": "Scheduled file backups with encryption and restore.",
+      "aliasse_de": [
+        "Sicherung",
+        "Datei-Backup"
+      ],
+      "aliasse_en": [
+        "File backup",
+        "Backup schedule"
+      ],
+      "ports": [
+        {
+          "port": 8200,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 1024,
+        "disk": 12
+      },
+      "image": "duplicati/duplicati",
+      "version": "2.4.1.2",
+      "digest": "sha256:c0bd06e8175b40ace43c3bfe1a4ba3e2f4e37127a27bd91a1b92846a35946937",
+      "skript": "/scripts/ct/duplicati.sh",
+      "sha256": "b800a44b572762fef1312b4ce30d24475695ba5ba04c341f13d6fd0f7328b02e",
+      "quelle": "https://docs.duplicati.com/platform-specific-guides/using-duplicati-from-docker",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8200,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Lies das Startpasswort in /opt/duplicati/credentials.env. Lege zu sichernde Dateien unter /opt/duplicati/source ab und richte einen Auftrag mit einem externen Sicherungsziel ein.",
+      "erster_schritt_en": "Read the initial password in /opt/duplicati/credentials.env. Place files to back up under /opt/duplicati/source and create a job using an external backup destination."
+    },
+    {
+      "id": "glance",
+      "app_lizenz": "AGPL-3.0-only",
+      "webseite": "https://github.com/glanceapp/glance",
+      "doku": "https://github.com/glanceapp/glance/blob/main/docs/configuration.md",
+      "quellcode": "https://github.com/glanceapp/glance",
+      "beschreibung_lang_de": "Glance zeigt Widgets auf einer persönlichen Startseite. Du kannst zum Beispiel eine Suche, RSS-Feeds oder Lesezeichen einbinden. Seiten und Widget-Anordnung legst du in einer YAML-Datei fest.",
+      "beschreibung_lang_en": "Glance displays widgets on a personal start page. You can add search, RSS feeds or bookmarks. Define pages and widget layouts in a YAML file.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Glance",
+      "kategorie": "dashboards",
+      "beschreibung_de": "Startseite mit konfigurierbaren Widgets.",
+      "beschreibung_en": "Start page with configurable widgets.",
+      "aliasse_de": [
+        "Startseite",
+        "Widgets"
+      ],
+      "aliasse_en": [
+        "Start page",
+        "Widgets"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "glanceapp/glance",
+      "version": "v0.8.8",
+      "digest": "sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb",
+      "skript": "/scripts/ct/glance.sh",
+      "sha256": "eec9865d8bef2c712c313aff1f73d393aa99f04546ff23434fbf111d80a0cde9",
+      "quelle": "https://github.com/glanceapp/glance/blob/main/docs/configuration.md",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8080,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Passe /opt/glance/config/glance.yml an. Starte Glance aus /opt/glance mit docker compose restart neu.",
+      "erster_schritt_en": "Edit /opt/glance/config/glance.yml. Restart Glance from /opt/glance with docker compose restart."
+    },
+    {
+      "id": "sftpgo",
+      "app_lizenz": "AGPL-3.0-only",
+      "webseite": "https://sftpgo.com/",
+      "doku": "https://github.com/UnifyDrive/sftpgo/blob/main/docker/README.md",
+      "quellcode": "https://github.com/drakkan/sftpgo",
+      "beschreibung_lang_de": "SFTPGo stellt Dateien über SFTP bereit. In der Webverwaltung legst du Benutzer und deren Verzeichnisse an. Du kannst pro Benutzer festlegen, welche Aktionen zulässig sind.",
+      "beschreibung_lang_en": "SFTPGo serves files over SFTP. Create users and assign directories in the web administration interface. You can set which actions each user can perform.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "SFTPGo",
+      "kategorie": "dateien",
+      "beschreibung_de": "SFTP-Dateiserver mit Webverwaltung für Benutzer und Verzeichnisse.",
+      "beschreibung_en": "SFTP file server with web-based user and directory management.",
+      "aliasse_de": [
+        "SFTP-Server",
+        "Dateitransfer"
+      ],
+      "aliasse_en": [
+        "SFTP server",
+        "File transfer"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        },
+        {
+          "port": 2022,
+          "protokoll": "tcp",
+          "dienst": "SFTP"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 12
+      },
+      "image": "drakkan/sftpgo",
+      "version": "v2.8.0",
+      "digest": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
+      "skript": "/scripts/ct/sftpgo.sh",
+      "sha256": "d82b064e7c997a0ef24b069dbd674a0f8b09a6e1ee832219406907a04bb15296",
+      "quelle": "https://github.com/UnifyDrive/sftpgo/blob/main/docker/README.md",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8080,
+        "pfad": "/web/admin"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Öffne /web/admin und erstelle ein Administratorkonto. Lege anschließend einen SFTP-Benutzer an und verbinde ihn über Port 2022.",
+      "erster_schritt_en": "Open /web/admin and create an administrator account. Add an SFTP user and connect over port 2022."
+    },
+    {
+      "id": "redis",
+      "app_lizenz": "AGPL-3.0-only OR RSALv2 OR SSPLv1",
+      "webseite": "https://redis.io/",
+      "doku": "https://redis.io/tutorials/operate/orchestration/docker/",
+      "quellcode": "https://github.com/redis/redis",
+      "beschreibung_lang_de": "Redis arbeitet mit Datenstrukturen wie Zeichenketten, Listen und Hashes. Diese Installation schreibt Änderungen in eine Append-only-Datei. Redis verlangt für Client-Verbindungen ein Passwort.",
+      "beschreibung_lang_en": "Redis works with data structures such as strings, lists and hashes. This installation writes changes to an append-only file. Redis requires a password for client connections.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Redis",
+      "kategorie": "datenbanken",
+      "beschreibung_de": "In-Memory-Datenspeicher mit optionaler Persistenz.",
+      "beschreibung_en": "In-memory data store with optional persistence.",
+      "aliasse_de": [
+        "Cache",
+        "Schlüssel-Wert-Speicher"
+      ],
+      "aliasse_en": [
+        "Cache",
+        "Key-value store"
+      ],
+      "ports": [
+        {
+          "port": 6379,
+          "protokoll": "tcp",
+          "dienst": "Redis"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 8
+      },
+      "image": "redis",
+      "version": "8.12.2-alpine",
+      "digest": "sha256:1393c3a0ca1888254b6129002eec13320610ba7ca96932c8681d2ecf0cfd4740",
+      "skript": "/scripts/ct/redis.sh",
+      "sha256": "7ba7dfd7891f5027071df9325b265fe99550cb2ce56dae2ad73cd04d463ed57d",
+      "quelle": "https://redis.io/tutorials/operate/orchestration/docker/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 6379,
+        "pfad": "/",
+        "protokoll": "tcp"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Lies das Passwort in /opt/redis/credentials.env und verbinde deinen Redis-Client im internen Netz mit Port 6379.",
+      "erster_schritt_en": "Read the password in /opt/redis/credentials.env and connect your Redis client to port 6379 on the internal network."
+    },
+    {
+      "id": "stirling-pdf",
+      "app_lizenz": "MIT (Kern), separate Lizenzen für weitere Komponenten",
+      "webseite": "https://www.stirlingpdf.com/",
+      "doku": "https://docs.stirlingpdf.com/Server/Install/Docker/",
+      "quellcode": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "beschreibung_lang_de": "Stirling PDF stellt Werkzeuge zur Bearbeitung von PDF-Dateien im Browser bereit. Du kannst Seiten drehen oder aus einem Dokument herauslösen. Mehrere PDF-Dateien lassen sich zu einem Dokument zusammenführen.",
+      "beschreibung_lang_en": "Stirling PDF provides browser-based tools for working with PDF files. You can rotate pages or extract them from a document. You can also merge several PDF files into one document.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Stirling PDF",
+      "kategorie": "dokumente",
+      "beschreibung_de": "PDF-Dateien im Browser zusammenführen, teilen und drehen.",
+      "beschreibung_en": "Merge, split and rotate PDFs in the browser.",
+      "aliasse_de": [
+        "PDF-Werkzeuge",
+        "PDF bearbeiten"
+      ],
+      "aliasse_en": [
+        "PDF tools",
+        "PDF editing"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 3072,
+        "disk": 16
+      },
+      "image": "stirlingtools/stirling-pdf",
+      "version": "3.5.0",
+      "digest": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+      "skript": "/scripts/ct/stirling-pdf.sh",
+      "sha256": "75fc9d9f5a636f8292acb16eb9b7b788dcbcfc611cf2d24179bcbf633aa54b8f",
+      "quelle": "https://docs.stirlingpdf.com/Server/Install/Docker/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8080,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Melde dich als admin mit dem Startpasswort aus /opt/stirling-pdf/credentials.env an und ändere das Passwort.",
+      "erster_schritt_en": "Sign in as admin with the initial password from /opt/stirling-pdf/credentials.env and change the password."
+    },
+    {
+      "id": "gitea",
+      "app_lizenz": "MIT",
+      "webseite": "https://about.gitea.com/",
+      "doku": "https://docs.gitea.com/installation/install-with-docker/",
+      "quellcode": "https://github.com/go-gitea/gitea",
+      "beschreibung_lang_de": "Gitea hostet Git-Repositories. Du kannst Aufgaben als Issues erfassen und Änderungen in Pull Requests besprechen. Der Zugriff auf Repositories ist über HTTP oder SSH möglich.",
+      "beschreibung_lang_en": "Gitea hosts Git repositories. Use issues to track tasks and pull requests to discuss changes. You can access repositories over HTTP or SSH.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Gitea",
+      "kategorie": "entwicklung",
+      "beschreibung_de": "Git-Repositories mit Issues und Pull Requests.",
+      "beschreibung_en": "Git repositories with issues and pull requests.",
+      "aliasse_de": [
+        "Git-Server",
+        "Code-Verwaltung"
+      ],
+      "aliasse_en": [
+        "Git server",
+        "Code hosting"
+      ],
+      "ports": [
+        {
+          "port": 3000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        },
+        {
+          "port": 2222,
+          "protokoll": "tcp",
+          "dienst": "Git über SSH"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 1024,
+        "disk": 12
+      },
+      "image": "gitea/gitea",
+      "version": "28.4.0",
+      "digest": "sha256:aa90e8f00b755b0d665214ab9c14447ea44d3190dbe6b6d0cb46cd9c4f55d309",
+      "skript": "/scripts/ct/gitea.sh",
+      "sha256": "145d43832dddf035be3e978ec77409f69c61f1a8a8221943e70338158eefb608",
+      "quelle": "https://docs.gitea.com/installation/install-with-docker/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 3000,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Wähle im Assistenten SQLite, prüfe die Basis-URL und erstelle ein Administratorkonto. Git über SSH ist auf Port 2222 erreichbar.",
+      "erster_schritt_en": "Select SQLite in the wizard, review the base URL and create an administrator account. Git over SSH is available on port 2222."
+    },
+    {
+      "id": "freshrss",
+      "app_lizenz": "AGPL-3.0-only",
+      "webseite": "https://freshrss.org/",
+      "doku": "https://github.com/FreshRSS/FreshRSS/tree/edge/Docker",
+      "quellcode": "https://github.com/FreshRSS/FreshRSS",
+      "beschreibung_lang_de": "FreshRSS sammelt RSS- und Atom-Feeds. Du kannst Abonnements in Kategorien organisieren. Vorhandene Abonnements lassen sich aus einer OPML-Datei importieren.",
+      "beschreibung_lang_en": "FreshRSS aggregates RSS and Atom feeds. You can organize subscriptions into categories. Existing subscriptions can be imported from an OPML file.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "FreshRSS",
+      "kategorie": "medien",
+      "beschreibung_de": "Feed-Reader für RSS und Atom mit OPML-Import.",
+      "beschreibung_en": "RSS and Atom feed reader with OPML import.",
+      "aliasse_de": [
+        "RSS-Reader",
+        "Feedreader"
+      ],
+      "aliasse_en": [
+        "RSS reader",
+        "Feed reader"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "ghcr.io/freshrss/freshrss",
+      "version": "1.31.0",
+      "digest": "sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066",
+      "skript": "/scripts/ct/freshrss.sh",
+      "sha256": "05909546fb49c5a645ce8f50c0ee7be223185153b3451550e64188c6f7601bb6",
+      "quelle": "https://github.com/FreshRSS/FreshRSS/tree/edge/Docker",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 80,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Wähle im Einrichtungsassistenten SQLite und lege ein Konto an. Füge einen Feed hinzu oder importiere deine Abonnements als OPML.",
+      "erster_schritt_en": "Select SQLite in the setup wizard and create an account. Add a feed or import your subscriptions from OPML."
+    },
+    {
+      "id": "ntfy",
+      "app_lizenz": "Apache-2.0 OR GPL-2.0-only",
+      "webseite": "https://ntfy.sh/",
+      "doku": "https://docs.ntfy.sh/config/",
+      "quellcode": "https://github.com/binwiederhier/ntfy",
+      "beschreibung_lang_de": "ntfy nimmt Nachrichten per HTTP entgegen und leitet sie an Abonnenten eines Topics weiter. Du kannst Nachrichten mit einem Skript senden und in einem Browser oder einer mobilen App empfangen. Diese Installation verweigert standardmäßig anonymen Zugriff auf Topics.",
+      "beschreibung_lang_en": "ntfy accepts messages over HTTP and forwards them to topic subscribers. Send a message from a script and receive it in a browser or mobile app. This installation denies anonymous access to topics by default.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "ntfy",
+      "kategorie": "netzwerk",
+      "beschreibung_de": "Benachrichtigungen per HTTP an abonnierte Topics senden.",
+      "beschreibung_en": "Send notifications over HTTP to subscribed topics.",
+      "aliasse_de": [
+        "Push-Nachrichten",
+        "Benachrichtigungsserver"
+      ],
+      "aliasse_en": [
+        "Push notifications",
+        "Notification server"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "binwiederhier/ntfy",
+      "version": "v2.38.4",
+      "digest": "sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559",
+      "skript": "/scripts/ct/ntfy.sh",
+      "sha256": "beca92148abafc61a0da773623cab53ede57bc79e590c9efcb392e630cd1fb2b",
+      "quelle": "https://docs.ntfy.sh/config/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 80,
+        "pfad": "/v1/health",
+        "bild_pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Lege in /opt/ntfy mit docker compose exec ntfy ntfy user add --role=admin NAME ein Konto an. Melde dich an und abonniere ein Test-Topic.",
+      "erster_schritt_en": "From /opt/ntfy, create an account with docker compose exec ntfy ntfy user add --role=admin NAME. Sign in and subscribe to a test topic."
+    },
+    {
+      "id": "caddy",
+      "app_lizenz": "Apache-2.0",
+      "webseite": "https://caddyserver.com/",
+      "doku": "https://caddyserver.com/docs/running#docker-compose",
+      "quellcode": "https://github.com/caddyserver/caddy",
+      "beschreibung_lang_de": "Caddy liefert Webseiten aus und kann Anfragen als Reverse Proxy weiterleiten. Regeln für Domains und Ziele stehen in der Caddyfile. Für geeignete Domains kann Caddy TLS-Zertifikate automatisch verwalten.",
+      "beschreibung_lang_en": "Caddy serves web pages and can forward requests as a reverse proxy. Define domains and upstream services in the Caddyfile. Caddy can manage TLS certificates automatically for eligible domains.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Caddy",
+      "kategorie": "proxy",
+      "beschreibung_de": "Webserver und Reverse Proxy mit automatischem HTTPS für konfigurierte Domains.",
+      "beschreibung_en": "Web server and reverse proxy with automatic HTTPS for configured domains.",
+      "aliasse_de": [
+        "Reverse Proxy",
+        "Webserver"
+      ],
+      "aliasse_en": [
+        "Reverse proxy",
+        "Web server"
+      ],
+      "ports": [
+        {
+          "port": 80,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        },
+        {
+          "port": 443,
+          "protokoll": "tcp",
+          "dienst": "HTTPS"
+        },
+        {
+          "port": 443,
+          "protokoll": "udp",
+          "dienst": "HTTP/3"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "caddy",
+      "version": "2.11.9",
+      "digest": "sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41",
+      "skript": "/scripts/ct/caddy.sh",
+      "sha256": "e3c718263665bd9d18a27d4fd56f39f9fab048f034d303228f0211e223741c5a",
+      "quelle": "https://caddyserver.com/docs/running#docker-compose",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 80,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Trage deine Domains und Ziele in /opt/caddy/config/Caddyfile ein. Lade die Datei aus /opt/caddy mit docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile neu.",
+      "erster_schritt_en": "Enter your domains and upstream services in /opt/caddy/config/Caddyfile. From /opt/caddy, reload it with docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile."
+    },
+    {
+      "id": "privatebin",
+      "app_lizenz": "Zlib",
+      "webseite": "https://privatebin.info/",
+      "doku": "https://github.com/PrivateBin/docker-nginx-fpm-alpine",
+      "quellcode": "https://github.com/PrivateBin/PrivateBin",
+      "beschreibung_lang_de": "PrivateBin verschlüsselt Texte im Browser. Der Server speichert die verschlüsselten Daten, während der Link den Schlüssel enthält. Beim Erstellen kannst du festlegen, wann der Text abläuft.",
+      "beschreibung_lang_en": "PrivateBin encrypts text in the browser. The server stores the encrypted data and the link contains the key. You can choose an expiration time when you create a paste.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "PrivateBin",
+      "kategorie": "sicherheit",
+      "beschreibung_de": "Text per Link teilen und im Browser verschlüsseln.",
+      "beschreibung_en": "Share text by link with encryption in the browser.",
+      "aliasse_de": [
+        "Pastebin",
+        "Text teilen"
+      ],
+      "aliasse_en": [
+        "Pastebin",
+        "Text sharing"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "privatebin/nginx-fpm-alpine",
+      "version": "2.1.1",
+      "digest": "sha256:432163f3560adcb2179a2d73a4f94c9665fa17d8e2f73ea98e895bd5a459c83d",
+      "skript": "/scripts/ct/privatebin.sh",
+      "sha256": "3ef64cabb007a3216ab8d644824b96de78bf4bec9b3be1ff7fa22d3bcf3d1f31",
+      "quelle": "https://github.com/PrivateBin/docker-nginx-fpm-alpine",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8080,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Richte einen HTTPS-Reverse-Proxy auf Port 8080 des LXC ein. Öffne PrivateBin über HTTPS und erstelle einen Testtext.",
+      "erster_schritt_en": "Set up an HTTPS reverse proxy pointing to port 8080 of the LXC. Open PrivateBin over HTTPS and create a test paste."
+    },
+    {
+      "id": "esphome",
+      "app_lizenz": "MIT",
+      "webseite": "https://esphome.io/",
+      "doku": "https://esphome.io/install/getting-started/",
+      "quellcode": "https://github.com/esphome/esphome",
+      "beschreibung_lang_de": "Mit ESPHome beschreibst du unterstützte Mikrocontroller und angeschlossene Komponenten in YAML. Der Device Builder erstellt daraus Firmware. Nach der ersten Installation kannst du Geräte mit eingerichteter OTA-Komponente über das Netzwerk aktualisieren.",
+      "beschreibung_lang_en": "ESPHome uses YAML to describe supported microcontrollers and connected components. The Device Builder compiles firmware from that configuration. After initial flashing, you can update devices over the network if the OTA component is configured.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "ESPHome",
+      "kategorie": "smart-home",
+      "beschreibung_de": "Gerätekonfiguration und Firmware für ESPHome-Geräte.",
+      "beschreibung_en": "Device configuration and firmware for ESPHome devices.",
+      "aliasse_de": [
+        "ESP32",
+        "Firmware"
+      ],
+      "aliasse_en": [
+        "ESP32",
+        "Firmware"
+      ],
+      "ports": [
+        {
+          "port": 6052,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 16
+      },
+      "image": "esphome/esphome",
+      "version": "2026.11.2",
+      "digest": "sha256:2e8e5bb3a266ec0878bcfb84ee7fbb14f277017549b1908369675ee8965966c0",
+      "skript": "/scripts/ct/esphome.sh",
+      "sha256": "db981439ec843aa85efa4070c6c9e4a3116c6b5f4945239d560ccc5211636720",
+      "quelle": "https://esphome.io/install/getting-started/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 6052,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Melde dich als admin mit dem Passwort aus /opt/esphome/credentials.env an. Flashe ein neues Gerät am PC per USB und nutze danach seine IP-Adresse für Aktualisierungen.",
+      "erster_schritt_en": "Sign in as admin with the password in /opt/esphome/credentials.env. Flash a new device over USB from your computer and use its IP address for later updates."
+    },
+    {
+      "id": "gatus",
+      "app_lizenz": "Apache-2.0",
+      "webseite": "https://gatus.io/",
+      "doku": "https://github.com/TwiN/gatus/blob/master/README.md",
+      "quellcode": "https://github.com/TwiN/gatus",
+      "beschreibung_lang_de": "Gatus prüft Dienste in regelmäßigen Abständen. In YAML legst du Endpunkte und Bedingungen fest, etwa den erwarteten HTTP-Status. Auf der Statusseite siehst du die Ergebnisse der Prüfungen.",
+      "beschreibung_lang_en": "Gatus checks services at regular intervals. Define endpoints and conditions in YAML, such as the expected HTTP status. The status page displays the check results.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Gatus",
+      "kategorie": "ueberwachung",
+      "beschreibung_de": "Statusseite mit konfigurierbaren Dienstprüfungen.",
+      "beschreibung_en": "Status page with configurable service checks.",
+      "aliasse_de": [
+        "Statusseite",
+        "Verfügbarkeitsmonitor"
+      ],
+      "aliasse_en": [
+        "Status page",
+        "Uptime monitoring"
+      ],
+      "ports": [
+        {
+          "port": 8080,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "ghcr.io/twin/gatus",
+      "version": "v5.38.0",
+      "digest": "sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415",
+      "skript": "/scripts/ct/gatus.sh",
+      "sha256": "9c83a22636edd52deb345e094772494ac9467abda2e1befaa2c04694eafa62f5",
+      "quelle": "https://github.com/TwiN/gatus/blob/master/README.md",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8080,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Trage deine Dienste in /opt/gatus/config.yaml ein und starte Gatus aus /opt/gatus mit docker compose restart neu.",
+      "erster_schritt_en": "Add your services to /opt/gatus/config.yaml and restart Gatus from /opt/gatus with docker compose restart."
+    },
+    {
+      "id": "actualbudget",
+      "app_lizenz": "MIT",
+      "webseite": "https://actualbudget.org/",
+      "doku": "https://actualbudget.org/docs/install/docker/",
+      "quellcode": "https://github.com/actualbudget/actual",
+      "beschreibung_lang_de": "Actual Budget verwaltet Konten und Buchungen in einer Budgetdatei. Du kannst Beträge auf Ausgabenkategorien verteilen. Der Server synchronisiert Budgetdateien zwischen Geräten.",
+      "beschreibung_lang_en": "Actual Budget manages accounts and transactions in a budget file. Allocate amounts to spending categories. The server synchronizes budget files across devices.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Actual Budget",
+      "kategorie": "dokumente",
+      "beschreibung_de": "Haushaltsplanung mit Budgetkategorien und Synchronisierung.",
+      "beschreibung_en": "Personal budgeting with categories and synchronization.",
+      "aliasse_de": [
+        "Haushaltsbuch",
+        "Budgetplanung"
+      ],
+      "aliasse_en": [
+        "Personal finance",
+        "Budget planning"
+      ],
+      "ports": [
+        {
+          "port": 5006,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 1024,
+        "disk": 8
+      },
+      "image": "actualbudget/actual-server",
+      "version": "26.12.0",
+      "digest": "sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316",
+      "skript": "/scripts/ct/actualbudget.sh",
+      "sha256": "caab60f897fc8786d07981e02363613727194b919f42247039ba2b486f3c8ce2",
+      "quelle": "https://actualbudget.org/docs/install/docker/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 5006,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Richte für Port 5006 einen HTTPS-Reverse-Proxy ein. Setze dort im Browser das Serverpasswort und erstelle eine Budgetdatei.",
+      "erster_schritt_en": "Set up an HTTPS reverse proxy for port 5006. Open it in your browser, set the server password and create a budget file."
+    },
+    {
+      "id": "memos",
+      "app_lizenz": "MIT",
+      "webseite": "https://usememos.com/",
+      "doku": "https://usememos.com/docs/deploy/docker",
+      "quellcode": "https://github.com/usememos/memos",
+      "beschreibung_lang_de": "Memos erfasst kurze Notizen mit Markdown. Schlagwörter helfen dir, Einträge wiederzufinden. Notizen lassen sich auch mit Anhängen ergänzen.",
+      "beschreibung_lang_en": "Memos captures short notes with Markdown. Tags help you find entries again. Notes can also include attachments.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Memos",
+      "kategorie": "dokumente",
+      "beschreibung_de": "Kurze Notizen im Browser sammeln und organisieren.",
+      "beschreibung_en": "Capture and organize short notes in the browser.",
+      "aliasse_de": [
+        "Notizen",
+        "Markdown"
+      ],
+      "aliasse_en": [
+        "Notes",
+        "Markdown"
+      ],
+      "ports": [
+        {
+          "port": 5230,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "ghcr.io/usememos/memos",
+      "version": "26.11.3",
+      "digest": "sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+      "skript": "/scripts/ct/memos.sh",
+      "sha256": "906629a4a0d4f4a93c63d704c67738c1121f909dc55954fe5a3a2a89f60801e0",
+      "quelle": "https://usememos.com/docs/deploy/docker",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 5230,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Erstelle im Browser das erste Konto und schreibe eine Notiz.",
+      "erster_schritt_en": "Create the first account in your browser and write a note."
+    },
+    {
+      "id": "beszel",
+      "app_lizenz": "MIT",
+      "webseite": "https://beszel.dev/",
+      "doku": "https://beszel.dev/guide/getting-started",
+      "quellcode": "https://github.com/henrygd/beszel",
+      "beschreibung_lang_de": "Beszel sammelt Systemmetriken wie CPU-, Speicher- und Plattennutzung. Der Hub zeigt Messwerte der verbundenen Agenten an. Agenten werden auf den Systemen eingerichtet, die du überwachen willst.",
+      "beschreibung_lang_en": "Beszel collects metrics such as CPU, memory and disk usage. The hub displays readings from connected agents. Install agents on the systems you want to monitor.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Beszel",
+      "kategorie": "ueberwachung",
+      "beschreibung_de": "Zentrale Oberfläche für Systemmetriken von Beszel-Agenten.",
+      "beschreibung_en": "Central dashboard for system metrics from Beszel agents.",
+      "aliasse_de": [
+        "Systemüberwachung",
+        "Metriken"
+      ],
+      "aliasse_en": [
+        "System monitoring",
+        "Metrics"
+      ],
+      "ports": [
+        {
+          "port": 8090,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "henrygd/beszel",
+      "version": "0.21.2",
+      "digest": "sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2",
+      "skript": "/scripts/ct/beszel.sh",
+      "sha256": "f02dac396b0e776a424c7a9d01101d420c81f443d9764a37f2175bff33cde925",
+      "quelle": "https://beszel.dev/guide/getting-started",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8090,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Lege im Hub ein Administratorkonto an und füge das erste System hinzu. Installiere den passenden Beszel-Agenten auf diesem System.",
+      "erster_schritt_en": "Create an administrator account on the hub and add your first system. Install the matching Beszel agent on that system."
+    },
+    {
+      "id": "backrest",
+      "app_lizenz": "GPL-3.0-only",
+      "webseite": "https://garethgeorge.github.io/backrest/",
+      "doku": "https://garethgeorge.github.io/backrest/introduction/getting-started",
+      "quellcode": "https://github.com/garethgeorge/backrest",
+      "beschreibung_lang_de": "Backrest verwaltet restic-Repositories und Sicherungspläne im Browser. Ein Plan legt unter anderem Quellen und Zeitpunkte fest. Vorhandene Snapshots kannst du für die Wiederherstellung durchsuchen.",
+      "beschreibung_lang_en": "Backrest manages restic repositories and backup plans from a browser. A plan specifies which paths to back up and when to run. You can browse existing snapshots to restore files.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Backrest",
+      "kategorie": "backup",
+      "beschreibung_de": "Weboberfläche für restic-Sicherung und Wiederherstellung.",
+      "beschreibung_en": "Web interface for restic backup and restore.",
+      "aliasse_de": [
+        "restic",
+        "Datensicherung"
+      ],
+      "aliasse_en": [
+        "restic",
+        "Data backup"
+      ],
+      "ports": [
+        {
+          "port": 9898,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 1024,
+        "disk": 12
+      },
+      "image": "garethgeorge/backrest",
+      "version": "v1.14.1",
+      "digest": "sha256:b852979754281026230cc69fb11428e6d57c9a97784ab4a444ffc7934c53a215",
+      "skript": "/scripts/ct/backrest.sh",
+      "sha256": "2773805120e4315d7813a8a097e14cf460595633237a055c85901fdb4003de8d",
+      "quelle": "https://garethgeorge.github.io/backrest/introduction/getting-started",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 9898,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Richte im Browser die Anmeldung ein. Lege zu sichernde Dateien unter /opt/backrest/source ab und erstelle einen Plan mit einem externen restic-Repository.",
+      "erster_schritt_en": "Set up authentication in the browser. Place files to back up under /opt/backrest/source and create a plan using an external restic repository."
+    },
+    {
+      "id": "homarr",
+      "app_lizenz": "Apache-2.0",
+      "webseite": "https://homarr.dev/",
+      "doku": "https://homarr.dev/docs/getting-started/installation/docker/",
+      "quellcode": "https://github.com/homarr-labs/homarr",
+      "beschreibung_lang_de": "Homarr bündelt Links zu Diensten auf Boards. Du kannst Widgets hinzufügen und auf dem Board anordnen. Über Integrationen können Widgets Daten unterstützter Anwendungen anzeigen.",
+      "beschreibung_lang_en": "Homarr organizes links to services on boards. You can add widgets and arrange them on the board. Integrations let widgets show data from supported applications.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Homarr",
+      "kategorie": "dashboards",
+      "beschreibung_de": "Dashboard für Anwendungen, Links und Widgets.",
+      "beschreibung_en": "Dashboard for apps, links and widgets.",
+      "aliasse_de": [
+        "Homelab-Dashboard",
+        "Startseite"
+      ],
+      "aliasse_en": [
+        "Homelab dashboard",
+        "Start page"
+      ],
+      "ports": [
+        {
+          "port": 7575,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 2048,
+        "disk": 12
+      },
+      "image": "ghcr.io/homarr-labs/homarr",
+      "version": "v2.16.0",
+      "digest": "sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc",
+      "skript": "/scripts/ct/homarr.sh",
+      "sha256": "ada9ab501c95225b3a861d32cd068f740d45c626f8390588a1821881edd2ce32",
+      "quelle": "https://homarr.dev/docs/getting-started/installation/docker/",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 7575,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Lege im Einrichtungsassistenten ein Administratorkonto an und erstelle dein erstes Board.",
+      "erster_schritt_en": "Create an administrator account in the setup wizard and create your first board."
+    },
+    {
+      "id": "pairdrop",
+      "app_lizenz": "GPL-3.0-only",
+      "webseite": "https://pairdrop.net/",
+      "doku": "https://github.com/schlagmichdoch/PairDrop/blob/master/docs/host-your-own.md",
+      "quellcode": "https://github.com/schlagmichdoch/PairDrop",
+      "beschreibung_lang_de": "PairDrop verbindet Geräte über den Browser. Du kannst Dateien und Text an ein anderes Gerät senden. Für Verbindungen zwischen verschiedenen Netzen unterstützt PairDrop das Koppeln von Geräten.",
+      "beschreibung_lang_en": "PairDrop connects devices through a web browser. You can send files and text to another device. PairDrop supports pairing for connections between different networks.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "PairDrop",
+      "kategorie": "dateien",
+      "beschreibung_de": "Dateien und Texte zwischen Browsern übertragen.",
+      "beschreibung_en": "Transfer files and text between browsers.",
+      "aliasse_de": [
+        "Dateitransfer",
+        "Dateien teilen"
+      ],
+      "aliasse_en": [
+        "File transfer",
+        "File sharing"
+      ],
+      "ports": [
+        {
+          "port": 3000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 8
+      },
+      "image": "ghcr.io/schlagmichdoch/pairdrop",
+      "version": "v1.11.3",
+      "digest": "sha256:14f2f9da12c7c26708b0077ca1c425a2bef799c333408baf0540ca4d7a9f0205",
+      "skript": "/scripts/ct/pairdrop.sh",
+      "sha256": "79c1fcd603b498377935bdb4bad6f08b31700f2cb907c6b5ab084941ee608c27",
+      "quelle": "https://github.com/schlagmichdoch/PairDrop/blob/master/docs/host-your-own.md",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 3000,
+        "pfad": "/"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Richte einen HTTPS-Reverse-Proxy mit WebSocket-Weiterleitung und X-Forwarded-For ein. Öffne PairDrop auf zwei Geräten im selben Netz und sende eine Testdatei.",
+      "erster_schritt_en": "Set up an HTTPS reverse proxy with WebSocket forwarding and X-Forwarded-For. Open PairDrop on two devices on the same network and send a test file."
+    },
+    {
+      "id": "gokapi",
+      "app_lizenz": "AGPL-3.0-only",
+      "webseite": "https://gokapi.readthedocs.io/",
+      "doku": "https://gokapi.readthedocs.io/en/latest/setup.html",
+      "quellcode": "https://github.com/Forceu/Gokapi",
+      "beschreibung_lang_de": "Gokapi stellt Downloadlinks für hochgeladene Dateien bereit. Links können nach einer Zeit oder einer Anzahl von Downloads ablaufen. Andere Personen können die Datei über den Link abrufen.",
+      "beschreibung_lang_en": "Gokapi provides download links for uploaded files. Links can expire after a specified time or number of downloads. Other people can retrieve the file using the link.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Gokapi",
+      "kategorie": "dateien",
+      "beschreibung_de": "Dateien hochladen und über Downloadlinks mit Ablaufregeln teilen.",
+      "beschreibung_en": "Upload files and share download links with expiration rules.",
+      "aliasse_de": [
+        "Downloadlink",
+        "Dateien teilen"
+      ],
+      "aliasse_en": [
+        "Download link",
+        "File sharing"
+      ],
+      "ports": [
+        {
+          "port": 53842,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 1,
+        "memory": 512,
+        "disk": 12
+      },
+      "image": "f0rc3/gokapi",
+      "version": "v2.2.4",
+      "digest": "sha256:43cd93b9e1f02d760923f67f6e74e1c4d4a9cccb9b08fa42ad60770333f231eb",
+      "skript": "/scripts/ct/gokapi.sh",
+      "sha256": "737b17312444353f1f0dca6404087c68ce410aca920075960fe21c25b01d3dde",
+      "quelle": "https://gokapi.readthedocs.io/en/latest/setup.html",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 53842,
+        "pfad": "/setup"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Öffne /setup, lege das Administratorkonto an und prüfe die öffentliche URL. Lade danach eine Testdatei hoch und öffne ihren Downloadlink.",
+      "erster_schritt_en": "Open /setup, create an administrator account and review the public URL. Upload a test file and open its download link."
+    },
+    {
+      "id": "lychee",
+      "app_lizenz": "MIT",
+      "webseite": "https://lycheeorg.dev/",
+      "doku": "https://github.com/LycheeOrg/Lychee/blob/v7.13.1/docker-compose.yaml",
+      "quellcode": "https://github.com/LycheeOrg/Lychee",
+      "beschreibung_lang_de": "Lychee verwaltet Fotos in Alben. Bilder lassen sich über die Weboberfläche hochladen und organisieren. Du kannst Alben privat halten oder über einen Link freigeben.",
+      "beschreibung_lang_en": "Lychee organizes photos in albums. Upload and manage images in the web interface. You can keep albums private or share them with a link.",
+      "hinzugefuegt": "2026-12-11",
+      "name": "Lychee",
+      "kategorie": "medien",
+      "beschreibung_de": "Fotogalerie für Bilder und Alben im Browser.",
+      "beschreibung_en": "Browser-based photo gallery for images and albums.",
+      "aliasse_de": [
+        "Fotogalerie",
+        "Fotoalben"
+      ],
+      "aliasse_en": [
+        "Photo gallery",
+        "Photo albums"
+      ],
+      "ports": [
+        {
+          "port": 8000,
+          "protokoll": "tcp",
+          "dienst": "Web"
+        }
+      ],
+      "vorgaben": {
+        "cores": 2,
+        "memory": 3072,
+        "disk": 20
+      },
+      "image": "lycheeorg/lychee",
+      "version": "v7.13.1",
+      "digest": "sha256:836e3bb22f02295180b92d382191954845df9993bb73f81e71d394bf0dd0ece1",
+      "skript": "/scripts/ct/lychee.sh",
+      "sha256": "269c1ecd1b5a22fc76f7e7eece9e927c81030aea17449230a63ea55653336485",
+      "quelle": "https://github.com/LycheeOrg/Lychee/blob/v7.13.1/docker-compose.yaml",
+      "getestet": "2026-12-11",
+      "lib_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
+      "echttest": {
+        "port": 8000,
+        "pfad": "/up"
+      },
+      "typ": "lxc",
+      "herkunft": "nodvard",
+      "geaendert": "2026-12-11",
+      "erster_schritt_de": "Öffne Lychee im Browser, richte das erste Administratorkonto ein und lade ein Testbild in ein neues Album hoch.",
+      "erster_schritt_en": "Open Lychee in the browser, set up the first administrator account and upload a test image to a new album."
     }
   ]
 }

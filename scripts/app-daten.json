@@ -216,6 +216,106 @@
       "version": "v3.8.1",
       "versionsquelle": "https://github.com/traefik/traefik/releases/tag/v3.8.1",
       "abgerufen": "2026-12-07"
+    },
+    "duplicati": {
+      "version": "2.4.1.2",
+      "versionsquelle": "https://hub.docker.com/layers/duplicati/duplicati/2.4.1.2/images/sha256-adb0da7b00b571a87b5054ccd564d09a93160fc2597fa8394d49c050933be3b6",
+      "abgerufen": "2026-12-11"
+    },
+    "glance": {
+      "version": "v0.8.8",
+      "versionsquelle": "https://hub.docker.com/layers/glanceapp/glance/v0.8.8/images/sha256-4a56c333a0fb0431264bbf1c2e7f2c627fe18ae52c31e1d02c34daab2d800984",
+      "abgerufen": "2026-12-11"
+    },
+    "sftpgo": {
+      "version": "v2.8.0",
+      "versionsquelle": "https://hub.docker.com/layers/drakkan/sftpgo/v2.8.0/images/sha256-aa49bd4ac3c8dd961ecb05742c6f459603ea9047e3bd6208b599dc29fb6100c4",
+      "abgerufen": "2026-12-11"
+    },
+    "redis": {
+      "version": "8.12.2",
+      "versionsquelle": "https://github.com/redis/redis/releases/tag/8.12.2",
+      "abgerufen": "2026-12-11"
+    },
+    "stirling-pdf": {
+      "version": "3.5.0",
+      "versionsquelle": "https://hub.docker.com/layers/stirlingtools/stirling-pdf/3.5.0/images/sha256-d7ff3898302c226e2ff98668681c8dd158ecd248f35f2e36327bbeb772146f8a",
+      "abgerufen": "2026-12-11"
+    },
+    "gitea": {
+      "version": "28.4.0",
+      "versionsquelle": "https://hub.docker.com/layers/gitea/gitea/28.4.0/images/sha256-1565a01ff935d56156285149acfce48ecc19c5d4e8ed278bebcf06f44e148295",
+      "abgerufen": "2026-12-11"
+    },
+    "freshrss": {
+      "version": "1.31.0",
+      "versionsquelle": "https://github.com/FreshRSS/FreshRSS/pkgs/container/freshrss/1618193475?tag=1.31.0",
+      "abgerufen": "2026-12-11"
+    },
+    "ntfy": {
+      "version": "v2.38.4",
+      "versionsquelle": "https://hub.docker.com/layers/binwiederhier/ntfy/v2.38.4/images/sha256-109bdc09ada118b9664f1c768b005501ba35a40d7989f26b51751ef5f16e542f",
+      "abgerufen": "2026-12-11"
+    },
+    "caddy": {
+      "version": "2.11.9",
+      "versionsquelle": "https://hub.docker.com/layers/library/caddy/2.11.9/images/sha256-fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424",
+      "abgerufen": "2026-12-11"
+    },
+    "privatebin": {
+      "version": "2.1.1",
+      "versionsquelle": "https://hub.docker.com/layers/privatebin/nginx-fpm-alpine/2.1.1/images/sha256-b953edd41ba4a5ac0fc1860ccf0aeacdadac1eb1ab90ba37eedf7db607603e99",
+      "abgerufen": "2026-12-11"
+    },
+    "esphome": {
+      "version": "2026.11.2",
+      "versionsquelle": "https://hub.docker.com/layers/esphome/esphome/2026.11.2/images/sha256-3ad62aed1e49c33926910b083a8b54c2cd864fd52aa48317f04b5e45b740d456",
+      "abgerufen": "2026-12-11"
+    },
+    "gatus": {
+      "version": "v5.38.0",
+      "versionsquelle": "https://github.com/TwiN/gatus/pkgs/container/gatus/1463738545?tag=v5.38.0",
+      "abgerufen": "2026-12-11"
+    },
+    "actualbudget": {
+      "version": "26.12.0",
+      "versionsquelle": "https://hub.docker.com/layers/actualbudget/actual-server/26.12.0/images/sha256-af2439cde6868916f9d12f57c35bf9f3a096ac4c7a57075c17b22876cefa2718",
+      "abgerufen": "2026-12-11"
+    },
+    "memos": {
+      "version": "26.11.3",
+      "versionsquelle": "https://github.com/usememos/memos/pkgs/container/memos/1652841577?tag=26.11.3",
+      "abgerufen": "2026-12-11"
+    },
+    "beszel": {
+      "version": "0.21.2",
+      "versionsquelle": "https://hub.docker.com/layers/henrygd/beszel/0.21.2/images/sha256-d436e1a3fd53cb781df5e06aed6647242ce3fb57b95665cd1ee6923ca45c58a2",
+      "abgerufen": "2026-12-11"
+    },
+    "backrest": {
+      "version": "v1.14.1",
+      "versionsquelle": "https://hub.docker.com/layers/garethgeorge/backrest/v1.14.1/images/sha256-8c717ba795263a1802696aacce7c4e05cfbee98af80b4806ff166e6e18bde944",
+      "abgerufen": "2026-12-11"
+    },
+    "homarr": {
+      "version": "v2.16.0",
+      "versionsquelle": "https://github.com/homarr-labs/homarr/pkgs/container/homarr/1703656798?tag=v2.16.0",
+      "abgerufen": "2026-12-11"
+    },
+    "pairdrop": {
+      "version": "v1.11.3",
+      "versionsquelle": "https://github.com/schlagmichdoch/PairDrop/pkgs/container/pairdrop",
+      "abgerufen": "2026-12-11"
+    },
+    "gokapi": {
+      "version": "v2.2.4",
+      "versionsquelle": "https://hub.docker.com/layers/f0rc3/gokapi/v2.2.4/images/sha256-065e1a518711d716619e0b15a5e1895457f62e055548d463e05ccc711fe643fe",
+      "abgerufen": "2026-12-11"
+    },
+    "lychee": {
+      "version": "v7.13.1",
+      "versionsquelle": "https://github.com/LycheeOrg/Lychee/releases/tag/v7.13.1",
+      "abgerufen": "2026-12-11"
     }
   }
 }
