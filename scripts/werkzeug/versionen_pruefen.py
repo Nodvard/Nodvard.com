@@ -21,7 +21,10 @@ REGISTRY = {
     "lscr.io": ("ghcr.io", "ghcr.io"),
     "quay.io": ("quay.io", "quay.io"),
 }
-VERSION = re.compile(r"(v?)(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:\.(0|[1-9][0-9]*))?(-[a-z0-9.]+)?")
+VERSION = re.compile(
+    r"(v?)(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    r"(?:\.(0|[1-9][0-9]*)(?:\.(0|[1-9][0-9]*))?)?(-[a-z0-9.]+)?"
+)
 REPOSITORY = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)*")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 MANIFEST_TYPEN = (
@@ -145,14 +148,14 @@ def registry_digest(registry, repo, tag):
 
 def stabile_version(tag, variante):
     match = VERSION.fullmatch(tag) if tag else None
-    if match and (match[5] or "") == variante:
-        return tuple(int(wert or 0) for wert in match.group(2, 3, 4))
+    if match and (match[6] or "") == variante:
+        return tuple(int(wert or 0) for wert in match.group(2, 3, 4, 5))
     return None
 
 
 def neuester_tag(tags, aktuell, serie=None):
     match = VERSION.fullmatch(aktuell or "")
-    variante = (match[5] or "") if match else ""
+    variante = (match[6] or "") if match else ""
     prefix = match[1] if match else ""
     serie = tuple(map(int, serie.split("."))) if serie else ()
     kandidaten = []
@@ -233,7 +236,7 @@ def pruefen(wurzel, tags_abfragen=registry_tags, digest_abfragen=registry_digest
                              or not DIGEST.fullmatch(image_info.get("digest") or "")):
                     raise ValueError("Installer braucht Versions-Tag und SHA-256-Digest")
                 match = VERSION.fullmatch(alt or "")
-                variante = (match[5] or "") if match else ""
+                variante = (match[6] or "") if match else ""
                 neuester = neuester_tag(tags, alt)
                 serie = image_info.get("versionsserie")
                 ziel = neuester_tag(tags, alt, serie) if serie else neuester
