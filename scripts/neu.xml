@@ -7,6 +7,146 @@
     <description>Neue Skripte im Nodvard-Katalog.</description>
     <language>de</language>
     <item>
+      <title>Actual Budget</title>
+      <link>https://nodvard.com/scripts/actualbudget.html</link>
+      <guid>https://nodvard.com/scripts/actualbudget.html</guid>
+      <description>Haushaltsplanung mit Budgetkategorien und Synchronisierung.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Backrest</title>
+      <link>https://nodvard.com/scripts/backrest.html</link>
+      <guid>https://nodvard.com/scripts/backrest.html</guid>
+      <description>Weboberfläche für restic-Sicherung und Wiederherstellung.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Beszel</title>
+      <link>https://nodvard.com/scripts/beszel.html</link>
+      <guid>https://nodvard.com/scripts/beszel.html</guid>
+      <description>Zentrale Oberfläche für Systemmetriken von Beszel-Agenten.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Caddy</title>
+      <link>https://nodvard.com/scripts/caddy.html</link>
+      <guid>https://nodvard.com/scripts/caddy.html</guid>
+      <description>Webserver und Reverse Proxy mit automatischem HTTPS für konfigurierte Domains.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Duplicati</title>
+      <link>https://nodvard.com/scripts/duplicati.html</link>
+      <guid>https://nodvard.com/scripts/duplicati.html</guid>
+      <description>Dateisicherungen mit Zeitplan, Verschlüsselung und Wiederherstellung.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ESPHome</title>
+      <link>https://nodvard.com/scripts/esphome.html</link>
+      <guid>https://nodvard.com/scripts/esphome.html</guid>
+      <description>Gerätekonfiguration und Firmware für ESPHome-Geräte.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>FreshRSS</title>
+      <link>https://nodvard.com/scripts/freshrss.html</link>
+      <guid>https://nodvard.com/scripts/freshrss.html</guid>
+      <description>Feed-Reader für RSS und Atom mit OPML-Import.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Gatus</title>
+      <link>https://nodvard.com/scripts/gatus.html</link>
+      <guid>https://nodvard.com/scripts/gatus.html</guid>
+      <description>Statusseite mit konfigurierbaren Dienstprüfungen.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Gitea</title>
+      <link>https://nodvard.com/scripts/gitea.html</link>
+      <guid>https://nodvard.com/scripts/gitea.html</guid>
+      <description>Git-Repositories mit Issues und Pull Requests.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Glance</title>
+      <link>https://nodvard.com/scripts/glance.html</link>
+      <guid>https://nodvard.com/scripts/glance.html</guid>
+      <description>Startseite mit konfigurierbaren Widgets.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Gokapi</title>
+      <link>https://nodvard.com/scripts/gokapi.html</link>
+      <guid>https://nodvard.com/scripts/gokapi.html</guid>
+      <description>Dateien hochladen und über Downloadlinks mit Ablaufregeln teilen.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Homarr</title>
+      <link>https://nodvard.com/scripts/homarr.html</link>
+      <guid>https://nodvard.com/scripts/homarr.html</guid>
+      <description>Dashboard für Anwendungen, Links und Widgets.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Lychee</title>
+      <link>https://nodvard.com/scripts/lychee.html</link>
+      <guid>https://nodvard.com/scripts/lychee.html</guid>
+      <description>Fotogalerie für Bilder und Alben im Browser.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Memos</title>
+      <link>https://nodvard.com/scripts/memos.html</link>
+      <guid>https://nodvard.com/scripts/memos.html</guid>
+      <description>Kurze Notizen im Browser sammeln und organisieren.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ntfy</title>
+      <link>https://nodvard.com/scripts/ntfy.html</link>
+      <guid>https://nodvard.com/scripts/ntfy.html</guid>
+      <description>Benachrichtigungen per HTTP an abonnierte Topics senden.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PairDrop</title>
+      <link>https://nodvard.com/scripts/pairdrop.html</link>
+      <guid>https://nodvard.com/scripts/pairdrop.html</guid>
+      <description>Dateien und Texte zwischen Browsern übertragen.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>PrivateBin</title>
+      <link>https://nodvard.com/scripts/privatebin.html</link>
+      <guid>https://nodvard.com/scripts/privatebin.html</guid>
+      <description>Text per Link teilen und im Browser verschlüsseln.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Redis</title>
+      <link>https://nodvard.com/scripts/redis.html</link>
+      <guid>https://nodvard.com/scripts/redis.html</guid>
+      <description>In-Memory-Datenspeicher mit optionaler Persistenz.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>SFTPGo</title>
+      <link>https://nodvard.com/scripts/sftpgo.html</link>
+      <guid>https://nodvard.com/scripts/sftpgo.html</guid>
+      <description>SFTP-Dateiserver mit Webverwaltung für Benutzer und Verzeichnisse.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Stirling PDF</title>
+      <link>https://nodvard.com/scripts/stirling-pdf.html</link>
+      <guid>https://nodvard.com/scripts/stirling-pdf.html</guid>
+      <description>PDF-Dateien im Browser zusammenführen, teilen und drehen.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>AdGuard Home</title>
       <link>https://nodvard.com/scripts/adguard-home.html</link>
       <guid>https://nodvard.com/scripts/adguard-home.html</guid>

@@ -2007,7 +2007,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Lies das Startpasswort in /opt/duplicati/credentials.env. Lege zu sichernde Dateien unter /opt/duplicati/source ab und richte einen Auftrag mit einem externen Sicherungsziel ein.",
-      "erster_schritt_en": "Read the initial password in /opt/duplicati/credentials.env. Place files to back up under /opt/duplicati/source and create a job using an external backup destination."
+      "erster_schritt_en": "Read the initial password in /opt/duplicati/credentials.env. Place files to back up under /opt/duplicati/source and create a job using an external backup destination.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "glance",
@@ -2058,7 +2061,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Passe /opt/glance/config/glance.yml an. Starte Glance aus /opt/glance mit docker compose restart neu.",
-      "erster_schritt_en": "Edit /opt/glance/config/glance.yml. Restart Glance from /opt/glance with docker compose restart."
+      "erster_schritt_en": "Edit /opt/glance/config/glance.yml. Restart Glance from /opt/glance with docker compose restart.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "sftpgo",
@@ -2114,7 +2120,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Öffne /web/admin und erstelle ein Administratorkonto. Lege anschließend einen SFTP-Benutzer an und verbinde ihn über Port 2022.",
-      "erster_schritt_en": "Open /web/admin and create an administrator account. Add an SFTP user and connect over port 2022."
+      "erster_schritt_en": "Open /web/admin and create an administrator account. Add an SFTP user and connect over port 2022.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "redis",
@@ -2166,7 +2175,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Lies das Passwort in /opt/redis/credentials.env und verbinde deinen Redis-Client im internen Netz mit Port 6379.",
-      "erster_schritt_en": "Read the password in /opt/redis/credentials.env and connect your Redis client to port 6379 on the internal network."
+      "erster_schritt_en": "Read the password in /opt/redis/credentials.env and connect your Redis client to port 6379 on the internal network.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "stirling-pdf",
@@ -2217,7 +2229,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Melde dich als admin mit dem Startpasswort aus /opt/stirling-pdf/credentials.env an und ändere das Passwort.",
-      "erster_schritt_en": "Sign in as admin with the initial password from /opt/stirling-pdf/credentials.env and change the password."
+      "erster_schritt_en": "Sign in as admin with the initial password from /opt/stirling-pdf/credentials.env and change the password.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "gitea",
@@ -2273,7 +2288,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Wähle im Assistenten SQLite, prüfe die Basis-URL und erstelle ein Administratorkonto. Git über SSH ist auf Port 2222 erreichbar.",
-      "erster_schritt_en": "Select SQLite in the wizard, review the base URL and create an administrator account. Git over SSH is available on port 2222."
+      "erster_schritt_en": "Select SQLite in the wizard, review the base URL and create an administrator account. Git over SSH is available on port 2222.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "freshrss",
@@ -2324,7 +2342,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Wähle im Einrichtungsassistenten SQLite und lege ein Konto an. Füge einen Feed hinzu oder importiere deine Abonnements als OPML.",
-      "erster_schritt_en": "Select SQLite in the setup wizard and create an account. Add a feed or import your subscriptions from OPML."
+      "erster_schritt_en": "Select SQLite in the setup wizard and create an account. Add a feed or import your subscriptions from OPML.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "ntfy",
@@ -2376,7 +2397,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Lege in /opt/ntfy mit docker compose exec ntfy ntfy user add --role=admin NAME ein Konto an. Melde dich an und abonniere ein Test-Topic.",
-      "erster_schritt_en": "From /opt/ntfy, create an account with docker compose exec ntfy ntfy user add --role=admin NAME. Sign in and subscribe to a test topic."
+      "erster_schritt_en": "From /opt/ntfy, create an account with docker compose exec ntfy ntfy user add --role=admin NAME. Sign in and subscribe to a test topic.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "caddy",
@@ -2437,7 +2461,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Trage deine Domains und Ziele in /opt/caddy/config/Caddyfile ein. Lade die Datei aus /opt/caddy mit docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile neu.",
-      "erster_schritt_en": "Enter your domains and upstream services in /opt/caddy/config/Caddyfile. From /opt/caddy, reload it with docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile."
+      "erster_schritt_en": "Enter your domains and upstream services in /opt/caddy/config/Caddyfile. From /opt/caddy, reload it with docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "privatebin",
@@ -2488,7 +2515,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Richte einen HTTPS-Reverse-Proxy auf Port 8080 des LXC ein. Öffne PrivateBin über HTTPS und erstelle einen Testtext.",
-      "erster_schritt_en": "Set up an HTTPS reverse proxy pointing to port 8080 of the LXC. Open PrivateBin over HTTPS and create a test paste."
+      "erster_schritt_en": "Set up an HTTPS reverse proxy pointing to port 8080 of the LXC. Open PrivateBin over HTTPS and create a test paste.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "esphome",
@@ -2539,7 +2569,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Melde dich als admin mit dem Passwort aus /opt/esphome/credentials.env an. Flashe ein neues Gerät am PC per USB und nutze danach seine IP-Adresse für Aktualisierungen.",
-      "erster_schritt_en": "Sign in as admin with the password in /opt/esphome/credentials.env. Flash a new device over USB from your computer and use its IP address for later updates."
+      "erster_schritt_en": "Sign in as admin with the password in /opt/esphome/credentials.env. Flash a new device over USB from your computer and use its IP address for later updates.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "gatus",
@@ -2590,7 +2623,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Trage deine Dienste in /opt/gatus/config.yaml ein und starte Gatus aus /opt/gatus mit docker compose restart neu.",
-      "erster_schritt_en": "Add your services to /opt/gatus/config.yaml and restart Gatus from /opt/gatus with docker compose restart."
+      "erster_schritt_en": "Add your services to /opt/gatus/config.yaml and restart Gatus from /opt/gatus with docker compose restart.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "actualbudget",
@@ -2641,7 +2677,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Richte für Port 5006 einen HTTPS-Reverse-Proxy ein. Setze dort im Browser das Serverpasswort und erstelle eine Budgetdatei.",
-      "erster_schritt_en": "Set up an HTTPS reverse proxy for port 5006. Open it in your browser, set the server password and create a budget file."
+      "erster_schritt_en": "Set up an HTTPS reverse proxy for port 5006. Open it in your browser, set the server password and create a budget file.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "memos",
@@ -2692,7 +2731,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Erstelle im Browser das erste Konto und schreibe eine Notiz.",
-      "erster_schritt_en": "Create the first account in your browser and write a note."
+      "erster_schritt_en": "Create the first account in your browser and write a note.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "beszel",
@@ -2743,7 +2785,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Lege im Hub ein Administratorkonto an und füge das erste System hinzu. Installiere den passenden Beszel-Agenten auf diesem System.",
-      "erster_schritt_en": "Create an administrator account on the hub and add your first system. Install the matching Beszel agent on that system."
+      "erster_schritt_en": "Create an administrator account on the hub and add your first system. Install the matching Beszel agent on that system.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "backrest",
@@ -2794,7 +2839,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Richte im Browser die Anmeldung ein. Lege zu sichernde Dateien unter /opt/backrest/source ab und erstelle einen Plan mit einem externen restic-Repository.",
-      "erster_schritt_en": "Set up authentication in the browser. Place files to back up under /opt/backrest/source and create a plan using an external restic repository."
+      "erster_schritt_en": "Set up authentication in the browser. Place files to back up under /opt/backrest/source and create a plan using an external restic repository.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "homarr",
@@ -2845,7 +2893,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Lege im Einrichtungsassistenten ein Administratorkonto an und erstelle dein erstes Board.",
-      "erster_schritt_en": "Create an administrator account in the setup wizard and create your first board."
+      "erster_schritt_en": "Create an administrator account in the setup wizard and create your first board.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "pairdrop",
@@ -2896,7 +2947,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Richte einen HTTPS-Reverse-Proxy mit WebSocket-Weiterleitung und X-Forwarded-For ein. Öffne PairDrop auf zwei Geräten im selben Netz und sende eine Testdatei.",
-      "erster_schritt_en": "Set up an HTTPS reverse proxy with WebSocket forwarding and X-Forwarded-For. Open PairDrop on two devices on the same network and send a test file."
+      "erster_schritt_en": "Set up an HTTPS reverse proxy with WebSocket forwarding and X-Forwarded-For. Open PairDrop on two devices on the same network and send a test file.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "gokapi",
@@ -2947,7 +3001,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Öffne /setup, lege das Administratorkonto an und prüfe die öffentliche URL. Lade danach eine Testdatei hoch und öffne ihren Downloadlink.",
-      "erster_schritt_en": "Open /setup, create an administrator account and review the public URL. Upload a test file and open its download link."
+      "erster_schritt_en": "Open /setup, create an administrator account and review the public URL. Upload a test file and open its download link.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     },
     {
       "id": "lychee",
@@ -2998,7 +3055,10 @@
       "herkunft": "nodvard",
       "geaendert": "2026-12-11",
       "erster_schritt_de": "Öffne Lychee im Browser, richte das erste Administratorkonto ein und lade ein Testbild in ein neues Album hoch.",
-      "erster_schritt_en": "Open Lychee in the browser, set up the first administrator account and upload a test image to a new album."
+      "erster_schritt_en": "Open Lychee in the browser, set up the first administrator account and upload a test image to a new album.",
+      "commit": "41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7",
+      "test_proxmox": "9.3.1",
+      "test_arch": "amd64"
     }
   ]
 }

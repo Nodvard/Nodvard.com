@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install Gitea on Proxmox: LXC with Docker | Nodvard Scripts</title>
+<meta name="description" content="Set up Gitea with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git repositories with issues and pull requests.">
+<link rel="canonical" href="https://nodvard.com/en/scripts/gitea.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/gitea.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/gitea.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/gitea.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Scripts">
+<meta property="og:title" content="Install Gitea on Proxmox: LXC with Docker | Nodvard Scripts">
+<meta property="og:description" content="Set up Gitea with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git repositories with issues and pull requests.">
+<meta property="og:url" content="https://nodvard.com/en/scripts/gitea.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nodvard Scripts – Installers for Proxmox VE and Docker Compose. With Vard, the blue Nodvard robot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Gitea on Proxmox: LXC with Docker | Nodvard Scripts">
+<meta name="twitter:description" content="Set up Gitea with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git repositories with issues and pull requests.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=seite13">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Development","item":"https://nodvard.com/en/scripts/kategorie/entwicklung.html"},{"@type":"ListItem","position":4,"name":"Gitea","item":"https://nodvard.com/en/scripts/gitea.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gitea","applicationCategory":"DeveloperApplication","operatingSystem":"Proxmox VE","description":"Git repositories with issues and pull requests.","url":"https://nodvard.com/en/scripts/gitea.html","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Install Gitea on Proxmox: LXC with Docker","description":"Set up Gitea with Docker in a Proxmox LXC: command, requirements, ports, first steps. Git repositories with issues and pull requests.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"text":"Check the requirements, storage and network bridge."},{"@type":"HowToStep","position":2,"text":"Verify and configure the starter, then run the installation command as root on the Proxmox node."},{"@type":"HowToStep","position":3,"text":"Answer the questions about container ID, resources, storage and network."},{"@type":"HowToStep","position":4,"text":"Open the service address printed by the installer and follow the first setup step below."}]}</script>
+<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<script>document.documentElement.classList.add("scripts-js")</script>
+<link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
+<script src="/en/scripts/index-data.js?v=2e4a82ad1e69" defer></script>
+<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+</head>
+<body class="scripts-app">
+<a class="skip" href="#content">Skip to content</a>
+<header class="scripts-header">
+  <div class="wrap scripts-header-inner">
+    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/" aria-current="page">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Community</a></li></ul></nav>
+    <div class="scripts-header-actions">
+      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
+      <a class="scripts-action scripts-lang" href="../../scripts/gitea.html" lang="de" hreflang="de"
+         aria-label="Deutsch">Deutsch</a>
+      <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
+    </div>
+  </div>
+</header>
+<dialog class="scripts-dialog scripts-quick" id="scripts-quick-search" aria-labelledby="scripts-quick-heading"
+        data-empty="No matching scripts."
+        data-prefix="/en/scripts/" data-count="{n} results">
+  <header>
+    <div class="scripts-quick-input"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg>
+      <h2 id="scripts-quick-heading" class="sr">Quick search</h2>
+      <label class="sr" for="scripts-quick-input">App, task or port</label>
+      <input id="scripts-quick-input" type="search" placeholder="App, task or port" autocomplete="off" autofocus>
+    </div>
+    <form method="dialog"><button class="scripts-action" aria-label="Close search"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form>
+  </header>
+  <p class="sr" data-quick-status role="status"></p>
+  <ul data-quick-results aria-label="Search results"></ul>
+  <p data-quick-empty hidden></p>
+  <p class="scripts-quick-hint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open</p>
+</dialog>
+<main id="content">
+<div class="wrap script-detail" data-detail="gitea">
+  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./" data-catalog-back>Nodvard Scripts</a></li><li><a href="kategorie/entwicklung.html">Development</a></li><li aria-current="page">Gitea</li></ol></nav>
+  <header class="scripts-detail-head">
+    <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GI</span></span>
+    <div class="scripts-detail-title">
+      <h1>Install Gitea on Proxmox: LXC with Docker</h1>
+      <p class="scripts-detail-type">Proxmox LXC</p>
+    </div>
+    <div class="scripts-detail-actions">
+      <a class="scripts-action scripts-primary" href="#install">Prepare installation <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a>
+      <a class="scripts-action" href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+Gitea&amp;body=Script%3A+gitea%0AGuide%3A+https%3A%2F%2Fnodvard.com%2Fen%2Fscripts%2Fgitea.html%0A%0AWhat+happened%3F%0A%0ASteps+to+reproduce%0A%0AProxmox+or+Docker+version%0A"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#issue"></use></svg> Report a problem</a>
+      <button class="scripts-action scripts-star" type="button" data-favorite="gitea" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
+      <button type="button" class="scripts-action" data-share data-copied="Link copied."
+        aria-label="Share" title="Share" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#share"></use></svg></button>
+      <span role="status" data-share-status></span>
+    </div>
+  </header>
+  <dl class="scripts-proof"><div><dt>Test status</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Tested on <time datetime="2026-12-11">11 December 2026</time></span></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Tested architecture</dt><dd data-proof="architecture">amd64</dd></div></dl>
+  <section class="scripts-glance" aria-label="At a glance"><h2>At a glance</h2><dl><div><dt>Container defaults</dt><dd>2 cores, 1 GiB RAM, 12 GiB disk</dd></div><div><dt>Port</dt><dd>Web 3000 (TCP), Git über SSH 2222 (TCP)</dd></div><div><dt>First step</dt><dd>Select SQLite in the wizard, review the base URL and create an administrator account. Git over SSH is available on port 2222.</dd></div><div><dt>Update and way back</dt><dd><a href="#update">Update</a> · <a href="#sichern">Back up</a> · <a href="#entfernen">Remove</a></dd></div></dl></section>
+  <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#install" data-detail-tab>Install</a></li><li><a href="#update" data-detail-tab>Update</a></li><li><a href="#sichern" data-detail-tab>Back up</a></li><li><a href="#entfernen" data-detail-tab>Remove</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Script revision</a></li></ul></nav>
+  <div class="scripts-detail-layout">
+    <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
+        <h2>About</h2>
+        <p>This installer sets up Gitea with Docker Compose in an unprivileged Debian 13 LXC on Proxmox VE. Run it as root on the Proxmox node and choose the container resources and network.</p>
+        <p>Gitea hosts Git repositories. Use issues to track tasks and pull requests to discuss changes. You can access repositories over HTTP or SSH.</p>
+
+    </section>
+    <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
+      <h2 id="scripts-detail-facts">Details</h2>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Latest version from the project</dt><dd><a href="https://hub.docker.com/layers/gitea/gitea/28.4.0/images/sha256-1565a01ff935d56156285149acfce48ecc19c5d4e8ed278bebcf06f44e148295">28.4.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Website</dt><dd><a href="https://about.gitea.com/">about.gitea.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://docs.gitea.com/installation/install-with-docker/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/go-gitea/gitea">go-gitea/gitea <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/entwicklung.html">Development</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-12-11">11 December 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-11">11 December 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7/scripts/ct/gitea.sh">View source <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source commit</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7">41f1dc57f1fa <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">145d43832dddf035be3e978ec77409f69c61f1a8a8221943e70338158eefb608</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">gitea/<wbr>gitea:<wbr>28.4.0</code></dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#settings"></use></svg> Defaults</h3><dl class="script-facts"><div><dt>Ports</dt><dd>Web 3000 (TCP), Git über SSH 2222 (TCP)</dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div><div><dt>CPU cores</dt><dd>2</dd></div><div><dt>RAM</dt><dd>1024 MiB</dd></div><div><dt>Disk</dt><dd>12 GiB</dd></div></dl></section>
+      <section><h3>Recent real tests</h3><ul class="scripts-test-history"><li data-result="passed"><strong>Passed</strong> <code>28.4.0</code> <time datetime="2026-12-11">11 December 2026</time></li></ul></section>
+    </section>
+    <div class="prose docs scripts-detail-main">
+      <section class="scripts-detail-panel" id="install" data-detail-action>
+        <header class="scripts-install-head"><h2>Install</h2><a class="scripts-action" href="generator.html?skript=gitea"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Customize in the generator</a></header>
+        <p>Creates an unprivileged Debian 13 container, installs Docker and starts the app in it.</p>
+        <ul class="scripts-install-requirements" aria-label="Requirements"><li>Run as root in the shell of the Proxmox node</li><li>Debian 13 inside the container</li><li>2 cores, 1 GiB RAM, 12 GiB disk</li><li>Web 3000 (TCP), Git über SSH 2222 (TCP)</li></ul>
+        <details class="scripts-requirements"><summary>All requirements</summary><ul><li>Proxmox VE, as root in the shell of the node</li><li>Internet access of the node</li><li>Active storage for Debian 13 templates and for containers</li><li>Network bridge with IPv4 DHCP or static IPv4 configuration</li></ul></details>
+        <h3>Installation overview</h3><ol><li>Check the requirements, storage and network bridge.</li><li>Verify and configure the starter, then run the installation command as root on the Proxmox node.</li><li>Answer the questions about container ID, resources, storage and network.</li><li>Open the service address printed by the installer and follow the first setup step below.</li></ol>
+        <details class="scripts-requirements scripts-starter-check" id="starter-pruefen">
+          <summary>Verify the starter yourself</summary>
+          <ol>
+            <li>Download <code>start.sh</code> once from the matching <a href="https://github.com/Nodvard/Nodvard.com/releases">GitHub Release</a>.</li>
+            <li>Calculate the SHA-256 fingerprint with <code>sha256sum start.sh</code>.</li>
+            <li>Open the <a href="https://github.com/Nodvard/Nodvard.com#starter-fingerabdruck">GitHub README</a> or the release notes directly on GitHub. Compare the full fingerprint with the value for your download. Only continue if it matches.<br>Fingerprint for this version of the starter<br><code class="scripts-checksum">0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87</code></li>
+          </ol>
+        </details>
+        <div class="scripts-starter-setup" id="starter-einrichten"><h3>One-time setup (first use only)</h3>
+<p>Run this block as root in the Proxmox node’s shell.</p><div class="cmd scripts-terminal">
+      <div class="cmd-head"><span class="scripts-command-label">Proxmox shell</span><span class="sr" role="status"></span>
+        <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
+        <button type="button" aria-label="Copy – Proxmox shell" data-done="Copied" hidden data-copy="cmd-gitea-setup">Copy</button></div>
+      <pre tabindex="0"><code id="cmd-gitea-setup">bash &lt;&lt;&#x27;NODVARD_SETUP&#x27;
+set -euo pipefail
+umask 077
+[[ $EUID == 0 ]] || { printf &#x27;%s\n&#x27; &#x27;Run this block as root.&#x27; &gt;&amp;2; exit 1; }
+starter=/usr/local/lib/nodvard-scripts/start.sh
+config=/etc/nodvard-scripts
+state=/var/lib/nodvard-scripts
+lock=&quot;$state/lock&quot;
+policy=&quot;$config/minimum-release&quot;
+minimum=4
+
+fail() { printf &#x27;%s\n&#x27; &#x27;Unsafe directory, release lock or minimum release file.&#x27; &gt;&amp;2; exit 1; }
+pruefe_rechte() {
+  local owner mode
+  read -r owner mode &lt; &lt;(stat -c &#x27;%u %a&#x27; -- &quot;$1&quot;) || fail
+  [[ $owner == 0 &amp;&amp; $mode =~ ^[0-7]{3,4}$ ]] &amp;&amp; (( !(8#$mode &amp; 022) )) || fail
+}
+pruefe_verzeichnisse() {
+  local ziel=$1 dir=/ teil
+  local -a teile
+  pruefe_rechte &quot;$dir&quot;
+  IFS=/ read -r -a teile &lt;&lt;&lt; &quot;${ziel#/}&quot;
+  for teil in &quot;${teile[@]}&quot;; do
+    dir=&quot;${dir%/}/$teil&quot;
+    if [[ $dir == &quot;$ziel&quot; ]]; then
+      mkdir -m 0755 -- &quot;$dir&quot; 2&gt;/dev/null || [[ -d $dir ]] || fail
+    fi
+    [[ ! -L $dir &amp;&amp; -d $dir ]] || fail
+    pruefe_rechte &quot;$dir&quot;
+  done
+}
+for dir in &quot;${starter%/*}&quot; &quot;$config&quot; &quot;$state&quot;; do
+  pruefe_verzeichnisse &quot;$dir&quot;
+done
+chown root:root -- &quot;${starter%/*}&quot; &quot;$config&quot; &quot;$state&quot;
+chmod 0755 -- &quot;${starter%/*}&quot; &quot;$config&quot;
+# start.sh requires mode 0700 for its release state.
+chmod 0700 -- &quot;$state&quot;
+
+trap &#x27;rm -f -- &quot;${download:-}&quot; &quot;${policy_tmp:-}&quot;&#x27; EXIT
+trap &#x27;exit 1&#x27; HUP INT TERM
+download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
+curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
+  &#x27;https://raw.githubusercontent.com/Nodvard/Nodvard.com/0a08750e3cfb1af006871b9c2202384f5ee26d1d/scripts/start.sh&#x27;
+printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
+  | sha256sum --check --strict &gt;/dev/null
+
+[[ ! -L $lock ]] || fail
+if [[ -e $lock ]]; then
+  [[ -f $lock ]] || fail
+  pruefe_rechte &quot;$lock&quot;
+fi
+exec 9&gt;&gt;&quot;$lock&quot;
+flock -x 9 || fail
+[[ ! -L $policy ]] || fail
+current=0
+if [[ -e $policy ]]; then
+  [[ -f $policy ]] || fail
+  pruefe_rechte &quot;$policy&quot;
+  current=$(&lt; &quot;$policy&quot;) || fail
+  [[ $current =~ ^(0|[1-9][0-9]{0,8})$ ]] || fail
+fi
+if (( current &lt; minimum )); then
+  policy_tmp=$(mktemp &quot;$policy.XXXXXXXX&quot;)
+  printf &#x27;%s\n&#x27; &quot;$minimum&quot; &gt; &quot;$policy_tmp&quot;
+  chown root:root -- &quot;$policy_tmp&quot;
+  chmod 0644 -- &quot;$policy_tmp&quot;
+  mv -fT -- &quot;$policy_tmp&quot; &quot;$policy&quot;
+fi
+chown root:root -- &quot;$download&quot;
+chmod 0644 -- &quot;$download&quot;
+mv -fT -- &quot;$download&quot; &quot;$starter&quot;
+printf &#x27;%s\n&#x27; &#x27;Starter configured&#x27;
+NODVARD_SETUP</code></pre>
+    </div></div>
+        <p role="status">Starter not yet approved for this entry.</p>
+      </section>
+      <section class="scripts-detail-panel" id="update" data-detail-action>
+        <header class="scripts-install-head"><h2>Update</h2>
+          <a class="scripts-action" href="generator.html?skript=gitea&amp;aktion=update">Open in generator</a></header>
+        <p>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
+        <p>Starter not yet approved for this entry.</p>
+      </section>
+      <section class="scripts-detail-panel" id="sichern" data-detail-action>
+        <header class="scripts-install-head"><h2>Back up</h2>
+          <a class="scripts-action" href="generator.html?skript=gitea&amp;aktion=sichern">Open in generator</a></header>
+        <p>Uses vzdump to back up the CT to the selected Proxmox storage.</p>
+        <p>Starter not yet approved for this entry.</p>
+      </section>
+      <section class="scripts-detail-panel" id="entfernen" data-detail-action>
+        <header class="scripts-install-head"><h2>Remove</h2>
+          <a class="scripts-action" href="generator.html?skript=gitea&amp;aktion=entfernen">Open in generator</a></header>
+        <p>Stops and deletes the CT after you type its ID in the terminal.</p>
+        <p>Starter not yet approved for this entry.</p>
+      </section>
+
+      <section class="scripts-detail-panel scripts-outcome">
+        <h2>After installation</h2><p>Service address <code>http://&lt;container-ip&gt;:3000/</code>. Select SQLite in the wizard, review the base URL and create an administrator account. Git over SSH is available on port 2222.</p>
+      </section>
+    </div>
+    <div class="prose docs scripts-detail-main scripts-detail-tail">
+
+      <section class="scripts-faq" aria-labelledby="faq-gitea"><h2 id="faq-gitea">Frequently asked questions</h2><h3>How do I install Gitea in a Proxmox LXC?</h3><p>Run the installer as root in the shell of the Proxmox node. It creates an unprivileged Debian 13 container, installs Docker and starts Gitea in it. The commands and checks are under <a href="#install">Install</a>.</p><h3>How much memory and disk does Gitea need?</h3><p>The installer suggests 2 cores, 1 GiB RAM, 12 GiB disk. It asks for these values, and Enter accepts the suggestion.</p><h3>How do I open Gitea after the installation?</h3><p>The installer prints the address at the end. The service listens on: Web 3000 (TCP), Git über SSH 2222 (TCP). Select SQLite in the wizard, review the base URL and create an administrator account. Git over SSH is available on port 2222.</p><h3>How do I update, back up or remove Gitea?</h3><p>Each has its own command on this page: <a href="#update">Update</a> refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first. <a href="#sichern">Back up</a> uses vzdump to back up the CT to the selected Proxmox storage. <a href="#entfernen">Remove</a> stops and deletes the CT after you type its ID in the terminal.</p><h3>Should Docker run in an LXC or in a VM?</h3><p>This installer uses an unprivileged LXC with Docker. For a general Docker host, see <a href="/en/docker-on-proxmox.html">Docker on Proxmox</a>.</p></section>
+      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Script revision</h2><h3>Script history</h3><ol class="scripts-changelog"><li><time datetime="2026-12-11">11 December 2026</time> Scripts-Release 5 (Entwurf): 20 neue App-Installer <a href="https://github.com/Nodvard/Nodvard.com/commit/41f1dc57f1faa7a40fc4770b3fff3943c8e3cca7"><code>41f1dc57f1fa</code></a></li></ol></section>
+      <details class="scripts-requirements"><summary>How the script works</summary>    <ul>
+      <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
+      <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
+      <li>In a terminal it asks for container ID, host name, storage for the template and for the container, cores, memory, disk and network bridge, and Enter accepts the default shown. Without a terminal you must set <code>NS_CTID</code>, <code>NS_HOSTNAME</code>, <code>NS_TEMPLATE_STORAGE</code>, <code>NS_STORAGE</code>, <code>NS_CORES</code>, <code>NS_MEMORY</code>, <code>NS_DISK</code> and <code>NS_BRIDGE</code>.</li>
+      <li>It uses DHCP by default. For a static address, set <code>NS_IP</code> and <code>NS_GATEWAY</code> together. Set <code>NS_DNS</code> if you need a specific name server.</li>
+      <li>It picks the Debian 13 template that matches the architecture of the node, downloads it if needed and creates an unprivileged container that starts again after a restart of the node.</li>
+      <li>It waits for DNS in the container, installs Docker and Docker Compose from the Debian packages, writes <code>/opt/gitea/compose.yml</code> with fixed image versions and starts the services.</li>
+      <li>At the end it shows the address, the port and the first step. With <code>NS_DRY_RUN=1</code> it only prints the planned commands.</li>
+      <li>If something fails, it asks in a terminal whether to remove the new container. With <code>NS_REMOVE_ON_ERROR=1</code> it removes it, otherwise the container stays for troubleshooting.</li>
+    </ul>
+</details>
+      <p><a href="docs/#how-it-works">LXC installer docs</a></p>
+      <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="forgejo.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FO</span><img src="/assets/scripts/logos/forgejo.svg" width="28" height="28" alt=""></span><span><strong>Forgejo</strong><small>Proxmox LXC</small></span></a></li></ul></section>
+      <p>After installation, see how to <a href="/en/docker-on-proxmox.html">view the Docker host in Nodvard Deck</a>.</p>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="../../assets/copy.js?v=design3" defer></script>
+</body>
+</html>
