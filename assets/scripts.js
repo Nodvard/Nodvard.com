@@ -59,10 +59,13 @@ function catalogResults(entries, state, byName) {
   for (const entry of entries) {
     const score = rank(entry);
     if (score < 0) continue;
-    const categoryMatch = !state.categories.length || state.categories.includes(entry.category);
+    const categoryMatch = !state.categories.length || state.categories.some((key) => matchesCategory(entry, key));
     const kindMatch = !state.kinds.length || state.kinds.includes(entry.kind);
     const testMatch = !state.tested || Boolean(entry.tested);
-    if (kindMatch && testMatch) increment(categories, entry.category);
+    if (kindMatch && testMatch) {
+      increment(categories, entry.category);
+      if (entry.group && entry.group !== entry.category) increment(categories, entry.group);
+    }
     if (categoryMatch && testMatch) increment(kinds, entry.kind);
     if (categoryMatch && kindMatch && entry.tested) tested += 1;
     if (categoryMatch && kindMatch && testMatch) hits.push({ entry, score });
@@ -75,6 +78,10 @@ function catalogResults(entries, state, byName) {
     return primary || byName(a.entry, b.entry);
   });
   return { results: hits.map(({ entry }) => entry), categories, kinds, tested };
+}
+
+function matchesCategory(entry, key) {
+  return entry.category === key || entry.group === key;
 }
 
 function readCatalogState(query, hash, options) {
@@ -156,12 +163,12 @@ function initCatalog(data, updateStar) {
   const byName = compareEntries(document.documentElement.lang);
   const mobile = window.matchMedia("(max-width: 670px)");
   const options = {
-    category: catalog.dataset.category, categories: Object.keys(data.categories),
+    category: catalog.dataset.category, categories: Object.keys({ ...data.categories, ...data.groups }),
     kinds: facets.filter(({ input }) => input.name === "typ").map(({ input }) => input.value),
     pageSize: data.pageSize,
   };
   const prefix = catalog.dataset.base;
-  const entries = options.category ? data.entries.filter((entry) => entry.category === options.category) : data.entries;
+  const entries = options.category ? data.entries.filter((entry) => matchesCategory(entry, options.category)) : data.entries;
   let state;
   let shown = 0;
   let total = 0;
@@ -208,35 +215,43 @@ function initCatalog(data, updateStar) {
       const amount = result[key].get(input.value) ?? 0;
       counter.textContent = "(" + amount + ")";
       input.disabled = amount === 0 && !input.checked;
-      if (input.checked) selected.push({ label, amount, input });
+      if (input.checked) selected.push({ key: input.value, label, amount, remove: () => {
+        input.checked = false;
+        changeFilter(input);
+      } });
     }
     tested.checked = state.tested;
     if (state.tested) {
-      selected.push({ label: tested.parentElement.textContent.trim(), amount: result.tested, input: tested });
+      selected.push({ key: tested.value, label: tested.parentElement.textContent.trim(), amount: result.tested,
+        remove: () => change({ tested: false }) });
+    }
+    for (const key of state.categories) {
+      if (key === options.category || data.groups[key]) continue;
+      selected.push({ key, label: data.categories[key], amount: result.categories.get(key) ?? 0,
+        remove: () => change({ categories: state.categories.filter((category) => category !== key) }) });
     }
     const filterCount = selected.length;
     filterLabel.textContent = filterCount ? "Filter (" + filterCount + ")" : "Filter";
-    chips.replaceChildren(...selected.map(({ label, amount, input }) => {
+    chips.replaceChildren(...selected.map(({ key, label, amount, remove }) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
       button.className = "scripts-action";
-      button.dataset.facet = input.value;
+      button.dataset.facet = key;
       button.textContent = label + " (" + amount + ") ×";
       button.setAttribute("aria-label", chips.dataset.remove + " – " + label + " (" + amount + ")");
       button.addEventListener("click", () => {
         const index = [...chips.children].indexOf(item);
-        input.checked = false;
-        changeFilter(input);
+        remove();
         (chips.children[Math.min(index, chips.children.length - 1)]?.firstElementChild
           || (active.hidden ? search : reset)).focus();
       });
       item.append(button);
       return item;
     }));
-    active.hidden = !selected.length && !hasQuery;
+    active.hidden = !filterCount && !hasQuery;
     const news = catalog.querySelector("[data-neuheiten]");
-    if (news) news.hidden = Boolean(selected.length || hasQuery);
+    if (news) news.hidden = Boolean(filterCount || hasQuery);
 
     const compact = view === "list";
     const grouped = view === "grouped";
@@ -248,7 +263,7 @@ function initCatalog(data, updateStar) {
     let items = [];
     if (grouped) {
       const byCategory = new Map(groupSections.map((section) => [section.dataset.categoryGroup, []]));
-      for (const entry of result.results) byCategory.get(entry.category)?.push(entry);
+      for (const entry of result.results) byCategory.get(entry.group)?.push(entry);
       shown = 0;
       let truncated = false;
       for (const section of groupSections) {
@@ -268,7 +283,7 @@ function initCatalog(data, updateStar) {
     }
     grid.replaceChildren(...(compact ? [] : items));
     list.replaceChildren(...(compact ? items : []));
-    resultsHeading.hidden = !selected.length && !hasQuery && shown === total;
+    resultsHeading.hidden = !filterCount && !hasQuery && shown === total;
     const countText = (shown < total ? count.dataset.partial : total === 1 ? count.dataset.one : count.dataset.many)
         .replace("{n}", total).replace("{shown}", shown);
     if (count.textContent !== countText) count.textContent = countText;
@@ -319,8 +334,8 @@ function initCatalog(data, updateStar) {
       change({ tested: tested.checked });
     } else {
       const key = group(input);
-      change({ [key]: facets.map(({ input }) => input)
-        .filter((field) => group(field) === key && field.checked).map((field) => field.value) });
+      const current = state[key].filter((value) => value !== input.value);
+      change({ [key]: input.checked ? [...current, input.value] : current });
     }
   }
 
@@ -845,7 +860,9 @@ function initGenerator(data) {
   const staticFields = form.querySelector("[data-static]");
   const appContainer = form.querySelector("[data-app-fields]");
   const steps = Array.from(layout.querySelectorAll("[data-step]"));
-  const share = layout.querySelector("[data-share]");
+  const share = layout.querySelector("[data-settings-share]");
+  const copySettings = share.querySelector("[data-copy-settings]");
+  const shareStatus = share.querySelector("[role=status]");
   const settings = document.getElementById("generator-einstellungen");
   const output = document.getElementById("generator-befehle");
   const switcher = layout.querySelector(".script-mobile-switch");
@@ -923,8 +940,8 @@ function initGenerator(data) {
     }, byName);
     const groups = new Map();
     for (const entry of results.slice(0, 8)) {
-      if (!groups.has(entry.category)) groups.set(entry.category, []);
-      groups.get(entry.category).push(entry);
+      if (!groups.has(entry.group)) groups.set(entry.group, []);
+      groups.get(entry.group).push(entry);
     }
     options = [];
     current = -1;
@@ -933,11 +950,11 @@ function initGenerator(data) {
     for (const [key, matchesInCategory] of groups) {
       const group = document.createElement("div");
       group.setAttribute("role", "group");
-      group.setAttribute("aria-label", data.categories[key]);
+      group.setAttribute("aria-label", data.groups[key]);
       const heading = document.createElement("div");
       heading.className = "script-suggestion-heading";
       heading.setAttribute("aria-hidden", "true");
-      heading.textContent = data.categories[key];
+      heading.textContent = data.groups[key];
       group.append(heading);
       for (const entry of matchesInCategory) {
         const option = document.createElement("div");
@@ -976,7 +993,7 @@ function initGenerator(data) {
   function populateCategory() {
     categoryEntry.options.length = 1;
     for (const entry of entries) {
-      if (entry.category === category.value) categoryEntry.add(new Option(entry.name, entry.id));
+      if (entry.group === category.value) categoryEntry.add(new Option(entry.name, entry.id));
     }
     categoryEntry.disabled = !category.value;
   }
@@ -1104,7 +1121,8 @@ function initGenerator(data) {
         query.set(field.name, values[field.name]);
       }
     }
-    share.href = "?" + query;
+    copySettings.value = "?" + query;
+    shareStatus.textContent = "";
     const url = location.pathname + "?" + query;
     if (method && url !== location.pathname + location.search) history[method](null, "", url);
   }
@@ -1116,14 +1134,13 @@ function initGenerator(data) {
       activatePanel("commands");
       settings.open = true;
       layout.querySelector(".script-selection-details").open = false;
-      document.getElementById("install-quick").checked = true;
+      output.querySelector(".script-command-steps").open = false;
       for (const part of settings.querySelectorAll("details")) part.open = false;
     }
     selected = entry;
-    picker.classList.add("script-picker-selected");
     closeSuggestions();
     search.value = entry.name;
-    category.value = entry.category;
+    category.value = entry.group;
     populateCategory();
     categoryEntry.value = entry.id;
     appContainer.replaceChildren();
@@ -1132,8 +1149,7 @@ function initGenerator(data) {
     setDefaults(query);
     setEntryLogo(layout, entry);
     for (const field of layout.querySelectorAll("[data-selected]")) {
-      const key = field.dataset.selected;
-      field.textContent = (key === "category" ? data.categories[entry.category] : entry[key]) || "—";
+      field.textContent = entry[field.dataset.selected] || "—";
     }
     layout.querySelector("[data-generator-detail]").href = entry.id + ".html";
     layout.querySelector("[data-generator-setup]").href = entry.id + ".html#starter-einrichten";
@@ -1199,7 +1215,6 @@ function initGenerator(data) {
       select(entry, query);
     } else {
       selected = null;
-      picker.classList.remove("script-picker-selected");
       closeSuggestions();
       search.value = "";
       status.textContent = "";
@@ -1210,7 +1225,16 @@ function initGenerator(data) {
     }
   }
 
-  for (const [key, label] of Object.entries(data.categories)) category.add(new Option(label, key));
+  for (const [key, label] of Object.entries(data.groups)) category.add(new Option(label, key));
+  copySettings.addEventListener("click", async () => {
+    const url = new URL(copySettings.value, location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      shareStatus.textContent = copySettings.dataset.copied;
+    } catch {
+      window.prompt(copySettings.textContent.trim(), url);
+    }
+  });
   category.addEventListener("change", populateCategory);
   categoryEntry.addEventListener("change", () => {
     if (byId.has(categoryEntry.value)) select(byId.get(categoryEntry.value), undefined, "pushState");

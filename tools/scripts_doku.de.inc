@@ -11,7 +11,7 @@
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
-      <li><a href="#updates">Updates</a></li>
+      <li><a href="#updates">Wartung</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
       <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -99,7 +99,7 @@
     <h3 id="app-variablen">Einstellungen einzelner Apps</h3>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_QBITTORRENT_WEBUI_PORT">
-        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span>8080</span></summary>
+        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span><code>8080</code></span></summary>
         <p>Wähle einen Port von 1 bis 65535 und halte 6881 für BitTorrent frei.</p>
       </details>
       <details class="script-variable" id="NS_MINECRAFT_EULA">
@@ -117,7 +117,6 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <p>Die Beispiele zeigen die Unterbefehle in der Schreibweise, die der Starter erwartet.</p>
     <!-- starter-wartung -->
     <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Development and containers: install apps on Proxmox | Nodvard Scripts</title>
+<meta name="description" content="Run Git repositories, Compose stacks and local models. Each app lists its install command, requirements and ports.">
+<link rel="canonical" href="https://nodvard.com/en/scripts/kategorie/entwicklung-container.html">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/kategorie/entwicklung-container.html">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/kategorie/entwicklung-container.html">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/scripts/kategorie/entwicklung-container.html">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Scripts">
+<meta property="og:title" content="Development and containers: install apps on Proxmox | Nodvard Scripts">
+<meta property="og:description" content="Run Git repositories, Compose stacks and local models. Each app lists its install command, requirements and ports.">
+<meta property="og:url" content="https://nodvard.com/en/scripts/kategorie/entwicklung-container.html">
+<meta property="og:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nodvard Scripts – Installers for Proxmox VE and Docker Compose. With Vard, the blue Nodvard robot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Development and containers: install apps on Proxmox | Nodvard Scripts">
+<meta name="twitter:description" content="Run Git repositories, Compose stacks and local models. Each app lists its install command, requirements and ports.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css?v=seite16">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Development and containers","item":"https://nodvard.com/en/scripts/kategorie/entwicklung-container.html"}]}</script>
+<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
+<script>document.documentElement.classList.add("scripts-js")</script>
+<link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
+<script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
+<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
+</head>
+<body class="scripts-app">
+<a class="skip" href="#content">Skip to content</a>
+<header class="scripts-header">
+  <div class="wrap scripts-header-inner">
+    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html" aria-current="page">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
+    <div class="scripts-header-actions">
+      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
+      <a class="scripts-action scripts-lang" href="../../../scripts/kategorie/entwicklung-container.html" lang="de" hreflang="de"
+         aria-label="Deutsch">Deutsch</a>
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
+    </div>
+  </div>
+</header>
+<dialog class="scripts-dialog scripts-quick" id="scripts-quick-search" aria-labelledby="scripts-quick-heading"
+        data-empty="No matching scripts."
+        data-prefix="/en/scripts/" data-count="{n} results">
+  <header>
+    <div class="scripts-quick-input"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg>
+      <h2 id="scripts-quick-heading" class="sr">Quick search</h2>
+      <label class="sr" for="scripts-quick-input">App, task or port</label>
+      <input id="scripts-quick-input" type="search" placeholder="App, task or port" autocomplete="off" autofocus>
+    </div>
+    <form method="dialog"><button class="scripts-action" aria-label="Close search"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form>
+  </header>
+  <p class="sr" data-quick-status role="status"></p>
+  <ul data-quick-results aria-label="Search results"></ul>
+  <p data-quick-empty hidden></p>
+  <p class="scripts-quick-hint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open</p>
+</dialog>
+<main id="content">
+<div class="wrap script-catalog" data-base="../" data-category="entwicklung-container">
+  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Nodvard Scripts</a></li><li aria-current="page">Development and containers</li></ol></nav>
+  <header class="scripts-heading">
+    <h1>Development and containers</h1>
+    <p>Run Git repositories, Compose stacks and local models.</p>
+    <p class="scripts-catalog-count">3 scripts · <a class="scripts-all-link" href="../">View all scripts</a></p>
+  </header>
+  <div class="scripts-catalog-layout">
+    <aside class="scripts-rail">
+      <h2><a href="../kategorien.html">Categories</a></h2>
+      <ul><li><a href="../kategorie/zugang.html"><span>Networking and access</span><b>5</b></a></li><li><a href="../kategorie/betrieb.html"><span>Monitoring and dashboards</span><b>4</b></a></li><li><a href="../kategorie/unterhaltung.html"><span>Media and games</span><b>4</b></a></li><li><a href="../kategorie/smart-home.html"><span>Smart home</span><b>4</b></a></li><li><a href="../kategorie/entwicklung-container.html" aria-current="page"><span>Development and containers</span><b>3</b></a></li><li><a href="../kategorie/dateien-sicherungen.html"><span>Files and backups</span><b>5</b></a></li><li><a href="../kategorie/datenbanken.html"><span>Databases</span><b>3</b></a></li><li><a href="../kategorie/nodvard.html"><span>Nodvard</span><b>3</b></a></li></ul>
+      <a class="scripts-rail-feed" href="../neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> New scripts via RSS</a>
+    </aside>
+    <div class="scripts-catalog-body">
+
+      <div class="script-tools" data-werkzeuge hidden>
+        <div class="scripts-toolbar">
+          <div class="script-search">
+            <label class="sr" for="skripte-suche">Filter Development and containers by app or port</label>
+            <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="Filter Development and containers by app or port" autocomplete="off">
+          </div>
+          <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
+          <label class="scripts-category-select" for="skripte-kategorie">
+            <span>Category</span>
+            <select id="skripte-kategorie"><option value="../">All</option><option value="../kategorie/zugang.html">Networking and access</option><option value="../kategorie/betrieb.html">Monitoring and dashboards</option><option value="../kategorie/unterhaltung.html">Media and games</option><option value="../kategorie/smart-home.html">Smart home</option><option value="../kategorie/entwicklung-container.html" selected>Development and containers</option><option value="../kategorie/dateien-sicherungen.html">Files and backups</option><option value="../kategorie/datenbanken.html">Databases</option><option value="../kategorie/nodvard.html">Nodvard</option></select>
+          </label>
+          <div class="scripts-display-controls">
+            <label for="skripte-sort"><span>Sort by</span>
+              <select id="skripte-sort"><option value="">Default</option><option value="newest">Newest</option><option value="updated">Last updated</option><option value="tested">Last tested</option><option value="name">Name</option></select></label>
+            <label for="skripte-ansicht"><span>View</span>
+              <select id="skripte-ansicht"><option value="cards">Grid</option>
+                <option value="list">List</option></select></label>
+          </div>
+        </div>
+
+        <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
+          <header><h2 id="scripts-filter-heading">Filter</h2>
+          <form method="dialog"><button class="scripts-action" aria-label="Close filters"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
+          <fieldset hidden><legend>Type</legend>
+            <div class="script-filter-options"></div>
+          </fieldset>
+          <fieldset hidden><legend>Category</legend>
+            <div class="script-filter-options"></div>
+          </fieldset>
+          <label class="script-check" hidden><input type="checkbox" id="skripte-test"> Real-world tests only</label>
+          <form class="scripts-filter-submit" method="dialog"><button class="scripts-action">Show scripts</button></form>
+        </dialog>
+        <div class="script-active" data-active hidden>
+          <ul aria-label="Active filters" data-chips
+              data-remove="Remove filter"></ul>
+          <button type="button" class="scripts-action" data-reset>Clear all</button>
+        </div>
+      </div>
+      <section class="script-results" aria-label="Scripts">
+        <div class="script-results-heading" data-results-heading hidden>
+          <p id="skripte-zahl" data-one="1 match"
+             data-many="{n} matches"
+             data-partial="{n} matches · {shown} shown" role="status">3 scripts</p>
+        </div>
+        <div data-groups data-preview-size="8" data-all="All" hidden>
+          <p class="scripts-group-preview" data-group-preview hidden>Preview: 8 per category</p>
+          </div>
+        <ul class="script-grid" data-skripte><li class="script-card">
+      <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DO</span><img src="/assets/scripts/logos/dockge.svg" width="40" height="40" alt=""></span>
+      <div class="script-card-copy">
+        <h2><a href="../dockge.html" data-entry="dockge" data-card="name">Dockge</a></h2>
+        <div class="script-card-meta"><span data-card="categoryLabel">Development and containers</span>
+          <span class="script-badge" data-card="type">Proxmox LXC</span></div>
+      </div>
+      <button class="scripts-action scripts-star" type="button" data-favorite="dockge" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
+      <p class="script-description" data-card="description">Web interface for Compose stacks on the LXC’s Docker engine.</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 5001 · 1 core · 1 GiB RAM</p>
+    </li>
+<li class="script-card">
+      <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FO</span><img src="/assets/scripts/logos/forgejo.svg" width="40" height="40" alt=""></span>
+      <div class="script-card-copy">
+        <h2><a href="../forgejo.html" data-entry="forgejo" data-card="name">Forgejo</a></h2>
+        <div class="script-card-meta"><span data-card="categoryLabel">Development and containers</span>
+          <span class="script-badge" data-card="type">Proxmox LXC</span></div>
+      </div>
+      <button class="scripts-action scripts-star" type="button" data-favorite="forgejo" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
+      <p class="script-description" data-card="description">Git hosting with issues, pull requests and code reviews.</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 2222, 3000 · 2 cores · 2 GiB RAM</p>
+    </li>
+<li class="script-card">
+      <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">OL</span><img src="/assets/scripts/logos/ollama.svg" width="40" height="40" alt=""></span>
+      <div class="script-card-copy">
+        <h2><a href="../ollama.html" data-entry="ollama" data-card="name">Ollama + Open WebUI</a></h2>
+        <div class="script-card-meta"><span data-card="categoryLabel">Development and containers</span>
+          <span class="script-badge" data-card="type">Proxmox LXC</span></div>
+      </div>
+      <button class="scripts-action scripts-star" type="button" data-favorite="ollama" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
+      <p class="script-description" data-card="description">Local language models using the CPU, with a browser chat interface.</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 4 cores · 8 GiB RAM</p>
+    </li></ul>
+        <table class="script-table" role="table" aria-label="Scripts" hidden>
+          <thead><tr><th scope="col">App</th><th scope="col">Type</th><th scope="col">Ports</th><th scope="col">RAM</th><th scope="col">Disk</th><th scope="col">Last real test</th><th scope="col"><span class="sr">Favorites</span></th></tr></thead>
+          <tbody data-list></tbody>
+        </table>
+        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><div class="script-row-app"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small data-row-category></small><small data-row-specs></small></span></div></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Type</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Disk</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Last real test</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
+        <template id="script-card-template"><li class="script-card">
+      <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span>
+      <div class="script-card-copy">
+        <h2><a href="" data-entry="" data-card="name"></a></h2>
+        <div class="script-card-meta"><span data-card="categoryLabel"></span>
+          <span class="script-badge" data-card="type"></span></div>
+      </div>
+      <button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
+      <p class="script-description" data-card="description"></p>
+      <p class="script-card-specs" data-card="cardSpecs"></p>
+    </li></template>
+        <div class="script-empty" hidden>
+          <p>No matches. Try a shorter search or remove a filter.</p>
+        </div>
+        <button type="button" class="scripts-action" data-more hidden>Load more</button>
+      </section>
+    </div>
+  </div>
+
+  <p class="scripts-mobile-feed"><a href="../neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> New scripts via RSS</a></p>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../../features.html">Features</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../../license.html">License</a></li><li><a href="../../privacy.html">Privacy</a></li><li><a href="../../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../../docs/">Guides</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../../linux-antivirus.html">Linux antivirus</a></li><li><a href="../../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+</body>
+</html>

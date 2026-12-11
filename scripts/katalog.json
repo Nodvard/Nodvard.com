@@ -65,12 +65,6 @@
         "port": 80,
         "pfad": "/admin/"
       },
-      "hinweise_de": [
-        "Das Webpasswort setzt du in /opt/pihole mit docker compose exec pihole pihole setpassword. Die Weboberfläche liegt unter /admin/."
-      ],
-      "hinweise_en": [
-        "Set the web password from /opt/pihole with docker compose exec pihole pihole setpassword. The web interface is at /admin/."
-      ],
       "typ": "lxc",
       "herkunft": "nodvard",
       "geaendert": "2026-12-09",

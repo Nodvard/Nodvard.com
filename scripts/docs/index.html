@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite15">
+<link rel="stylesheet" href="../../assets/site.css?v=seite16">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=8d7ad23d1ffd" defer></script>
-<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
+<script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
+<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -84,7 +84,7 @@
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
-      <li><a href="#updates">Updates</a></li>
+      <li><a href="#updates">Wartung</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
       <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -172,7 +172,7 @@
     <h3 id="app-variablen">Einstellungen einzelner Apps</h3>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_QBITTORRENT_WEBUI_PORT">
-        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span>8080</span></summary>
+        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span><code>8080</code></span></summary>
         <p>Wähle einen Port von 1 bis 65535 und halte 6881 für BitTorrent frei.</p>
       </details>
       <details class="script-variable" id="NS_MINECRAFT_EULA">
@@ -205,7 +205,6 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <p>Die Beispiele zeigen die Unterbefehle in der Schreibweise, die der Starter erwartet.</p>
     <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Pi-hole aktualisieren</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>

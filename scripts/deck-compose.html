@@ -28,17 +28,17 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=seite15">
+<link rel="stylesheet" href="../assets/site.css?v=seite16">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard","item":"https://nodvard.com/scripts/kategorie/nodvard.html"},{"@type":"ListItem","position":4,"name":"Deck mit Docker Compose","item":"https://nodvard.com/scripts/deck-compose.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux (Docker)","description":"Homelab-Cockpit auf einem Docker-Host mit persistentem Volume.","url":"https://nodvard.com/scripts/deck-compose.html","inLanguage":"de"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Nodvard Deck mit Docker Compose installieren","description":"Nodvard Deck mit Docker Compose auf vorhandenem Host einrichten: Befehl, Anforderungen, Ports und erste Schritte. Homelab-Cockpit.","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Prüfe die unten genannten Voraussetzungen."},{"@type":"HowToStep","position":2,"text":"Öffne die verlinkte Installationsanleitung und führe die Befehle auf dem dort genannten Host aus."},{"@type":"HowToStep","position":3,"text":"Nutze die unten beschriebene Adresse und den ersten Einrichtungsschritt."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=8d7ad23d1ffd" defer></script>
-<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
+<script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
+<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -82,7 +82,6 @@
     </div>
     <div class="scripts-detail-actions">
       <a class="btn btn-main scripts-primary" href="#install">Zum Befehl <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a>
-      <a class="scripts-action scripts-report" href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+Deck+mit+Docker+Compose&amp;body=Skript%3A+deck-compose%0AAnleitung%3A+https%3A%2F%2Fnodvard.com%2Fscripts%2Fdeck-compose.html%0A%0AWas+ist+passiert%3F%0A%0ASchritte+zum+Nachstellen%0A%0AProxmox-+oder+Docker-Version%0A" aria-label="Problem melden"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#issue"></use></svg> <span>Problem melden</span></a>
       <button class="scripts-action scripts-star" type="button" data-favorite="deck-compose" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <button type="button" class="scripts-action" data-share data-copied="Link kopiert."
         aria-label="Teilen" title="Teilen" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#share"></use></svg></button>
@@ -101,9 +100,10 @@
     </section>
     <div class="prose docs scripts-detail-main">
       <section class="scripts-detail-panel" id="install">
-        <header class="scripts-install-head"><h2>Installieren</h2></header>
+        <h2>Installieren</h2>
         <p>Auf dem Docker-Host als root ausführen.</p>
         <p><a href="https://nodvard.com/loslegen.html#compose-start">Zur Docker-Compose-Anleitung</a></p>
+
 
 
         <details class="scripts-requirements"><summary>Alle Voraussetzungen</summary><ul><li>Docker mit Docker Compose</li><li>Architektur: x86-64 oder arm64 (Raspberry Pi 4 oder 5 mit 64-Bit-System)</li><li>Port 8080 frei</li></ul></details>
@@ -125,10 +125,11 @@
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Neueste Version laut Projekt</dt><dd><a href="https://github.com/Nodvard/deck/releases/tag/v0.15.2">v0.15.2 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Lizenz</dt><dd>PolyForm-Noncommercial-1.0.0</dd></div><div><dt>Webseite</dt><dd><a href="https://nodvard.com/">nodvard.com <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Doku</dt><dd><a href="https://nodvard.com/loslegen.html">Öffnen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Quellcode</dt><dd><a href="https://github.com/nodvard/deck">nodvard/deck <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="21 GitHub Sterne"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 21</span></dd></div></dl></section>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Skript</h3><dl class="script-facts"><div><dt>Kategorie</dt><dd><a href="kategorie/nodvard.html">Nodvard</a></dd></div><div><dt>Herkunft</dt><dd>Geprüft von Nodvard</dd></div><div><dt>Hinzugefügt</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Zuletzt geändert</dt><dd><time datetime="2026-11-29">29.11.2026</time></dd></div><div><dt>Datei</dt><dd><a href="https://raw.githubusercontent.com/nodvard/deck/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/compose.standalone.yml">Quelltext ansehen <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Stand des Installers</dt><dd><a href="https://github.com/nodvard/deck/commit/d7a166da585c8a52b40212ff2ae3fdb7f6535931">d7a166da585c <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Aktueller SHA-256-Wert</dt><dd><code class="scripts-checksum">0f1af6ac1a68e5dfd008dbcfe3581cb247158608243fa0e799c4cdfbf2309edd</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">ghcr.io/<wbr>nodvard/<wbr>deck:<wbr>latest</code></dd></div><div><dt>System</dt><dd>Docker-Host</dd></div><div><dt>Architektur</dt><dd>x86-64 / ARM64</dd></div></dl></section>
+      <p class="scripts-report"><a href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+Deck+mit+Docker+Compose&amp;body=Skript%3A+deck-compose%0AAnleitung%3A+https%3A%2F%2Fnodvard.com%2Fscripts%2Fdeck-compose.html%0A%0AWas+ist+passiert%3F%0A%0ASchritte+zum+Nachstellen%0A%0AProxmox-+oder+Docker-Version%0A">Problem melden</a></p>
     </section>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
 
-      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Skriptstand</h2><h3>Prüfchronik</h3><ul class="scripts-test-history"><li data-result="passed"><time datetime="2026-11-29">29.11.2026</time> · <strong>Bestanden</strong> · <code class="scripts-image-ref">ghcr.io/<wbr>nodvard/<wbr>deck:<wbr>latest</code> · Docker-Host · <a href="https://github.com/nodvard/deck/commit/d7a166da585c8a52b40212ff2ae3fdb7f6535931">Installerstand <code>d7a166da585c</code></a></li></ul></section>
+      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Skriptstand</h2><h3>Prüfchronik</h3><ul class="scripts-test-history"><li data-result="passed"><time datetime="2026-11-29">29.11.2026</time> <strong>Bestanden</strong> · <code class="scripts-image-ref">ghcr.io/<wbr>nodvard/<wbr>deck:<wbr>latest</code> · Docker-Host · <a href="https://github.com/nodvard/deck/commit/d7a166da585c8a52b40212ff2ae3fdb7f6535931">Installerstand <code>d7a166da585c</code></a></li></ul></section>
 
 
       <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="deck-lxc.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DL</span><img src="/assets/favicon.svg" width="28" height="28" alt=""></span><span><strong>Deck im Proxmox-Container</strong><small>Proxmox-LXC</small></span></a></li><li><a href="dock-compose.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DC</span><img src="/assets/favicon.svg" width="28" height="28" alt=""></span><span><strong>Dock allein</strong><small>Docker Compose</small></span></a></li></ul></section>

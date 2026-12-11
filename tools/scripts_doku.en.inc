@@ -11,7 +11,7 @@
       <li><a href="#variables">Variables</a></li>
       <li><a href="#dry-run">Dry run</a></li>
       <li><a href="#cleanup">Cleanup</a></li>
-      <li><a href="#updates">Updates</a></li>
+      <li><a href="#updates">Maintenance</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
       <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -99,7 +99,7 @@
     <h3 id="app-variables">App-specific settings</h3>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_QBITTORRENT_WEBUI_PORT">
-        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span>8080</span></summary>
+        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span><code>8080</code></span></summary>
         <p>Choose a port from 1 to 65535 and keep 6881 available for BitTorrent.</p>
       </details>
       <details class="script-variable" id="NS_MINECRAFT_EULA">
@@ -117,7 +117,6 @@
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
-    <p>The examples show the subcommands as accepted by the starter.</p>
     <!-- starter-wartung -->
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>

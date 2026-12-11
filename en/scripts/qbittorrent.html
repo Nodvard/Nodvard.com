@@ -28,17 +28,17 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite15">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Downloads","item":"https://nodvard.com/en/scripts/kategorie/downloads.html"},{"@type":"ListItem","position":4,"name":"qBittorrent","item":"https://nodvard.com/en/scripts/qbittorrent.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=seite16">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Files and backups","item":"https://nodvard.com/en/scripts/kategorie/dateien-sicherungen.html"},{"@type":"ListItem","position":4,"name":"qBittorrent","item":"https://nodvard.com/en/scripts/qbittorrent.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"qBittorrent","applicationCategory":"MultimediaApplication","operatingSystem":"Proxmox VE","description":"BitTorrent client with a web interface and configurable web port.","url":"https://nodvard.com/en/scripts/qbittorrent.html","inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Install qBittorrent on Proxmox: LXC with Docker","description":"Set up qBittorrent with Docker in a Proxmox LXC: command, requirements, ports, first steps. App for downloads. Includes setup instructions.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"text":"Check the requirements, storage and network bridge."},{"@type":"HowToStep","position":2,"text":"Verify and configure the starter, then run the installation command as root on the Proxmox node."},{"@type":"HowToStep","position":3,"text":"Answer the questions about container ID, resources, storage and network."},{"@type":"HowToStep","position":4,"text":"Open the service address printed by the installer and follow the first setup step below."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog5">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=6ec38bdb14eb" defer></script>
-<script src="/assets/scripts.js?v=af7aa7ccc27c" defer></script>
+<script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
+<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -73,7 +73,7 @@
 </dialog>
 <main id="content">
 <div class="wrap script-detail" data-detail="qbittorrent">
-  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./" data-catalog-back>Nodvard Scripts</a></li><li><a href="kategorie/downloads.html">Downloads</a></li><li aria-current="page">qBittorrent</li></ol></nav>
+  <nav class="script-crumbs" aria-label="Breadcrumb"><ol><li><a href="./" data-catalog-back>Nodvard Scripts</a></li><li><a href="kategorie/dateien-sicherungen.html">Files and backups</a></li><li aria-current="page">qBittorrent</li></ol></nav>
   <header class="scripts-detail-head">
     <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">QB</span><img src="/assets/scripts/logos/qbittorrent.svg" width="72" height="72" alt=""></span>
     <div class="scripts-detail-title">
@@ -82,7 +82,6 @@
     </div>
     <div class="scripts-detail-actions">
       <a class="btn btn-main scripts-primary" href="#install">Go to commands <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a>
-      <a class="scripts-action scripts-report" href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+qBittorrent&amp;body=Script%3A+qbittorrent%0AGuide%3A+https%3A%2F%2Fnodvard.com%2Fen%2Fscripts%2Fqbittorrent.html%0A%0AWhat+happened%3F%0A%0ASteps+to+reproduce%0A%0AProxmox+or+Docker+version%0A" aria-label="Report a problem"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#issue"></use></svg> <span>Report a problem</span></a>
       <button class="scripts-action scripts-star" type="button" data-favorite="qbittorrent" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <button type="button" class="scripts-action" data-share data-copied="Link copied."
         aria-label="Share" title="Share" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#share"></use></svg></button>
@@ -101,7 +100,7 @@
     </section>
     <div class="prose docs scripts-detail-main">
       <section class="scripts-detail-panel" id="install">
-        <header class="scripts-install-head"><h2>Install</h2><a class="scripts-action" href="generator.html?skript=qbittorrent"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Customize in the generator</a></header>
+        <h2>Install</h2>
         <p>Run as root on the Proxmox node.</p>
         <fieldset class="scripts-install-views">
           <legend class="sr">Installation instructions</legend>
@@ -125,6 +124,7 @@
   bash /usr/local/lib/nodvard-scripts/start.sh qbittorrent</code></pre>
     </div></div>
         </fieldset>
+        <p class="scripts-generator-link"><a class="scripts-action" href="generator.html?skript=qbittorrent"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Customize in the generator</a></p>
         <details class="scripts-requirements scripts-starter-setup" id="starter-einrichten"><summary>First use on this node? Set up the starter</summary>
 <p>Run this block as root in the Proxmox node’s shell.</p><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Proxmox shell</span><span class="sr" role="status"></span>
@@ -219,7 +219,7 @@ NODVARD_SETUP</code></pre>
       </section>
 
       <section class="scripts-detail-panel scripts-outcome">
-        <h2>After installation</h2><p>Use <code>http://&lt;container-ip&gt;:8080/</code> as the service address. Run the command below inside the LXC to obtain the temporary password. Sign in as <code>admin</code> and set your own password. Downloads are stored in <code>/opt/qbittorrent/downloads</code>.</p><div class="cmd scripts-terminal">
+        <h2>After installation</h2><p>Use <code>http://&lt;container-ip&gt;:8080/</code> as the service address. Run the command below inside the LXC to obtain the temporary password. Sign in as <code>admin</code> and set your own password. Downloads are stored in <code class="script-code-end">/opt/qbittorrent/downloads</code>.</p><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Show initial password</span><span class="sr" role="status"></span>
 
         <button type="button" class="btn btn-alt" aria-label="Show initial password copy" data-done="Copied" hidden data-copy="cmd-qbittorrent-first">Copy</button></div>
@@ -275,11 +275,12 @@ NS_CTID=&quot;$ctid&quot; \
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Latest version from the project</dt><dd><a href="https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.1">5.3.1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>GPL-2.0-or-later</dd></div><div><dt>Website</dt><dd><a href="https://www.qbittorrent.org/">qbittorrent.org <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://github.com/qbittorrent/qBittorrent/wiki">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/qbittorrent/qBittorrent">qbittorrent/qBittorrent <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="42,292 GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> 42,292</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/downloads.html">Downloads</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-09">9 December 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/c96b4e015fd1dea0451b8e0ae0ca439d17507912/scripts/ct/qbittorrent.sh">View source <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Installer revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">c96b4e015fd1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Starter release revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a08750e3cfb1af006871b9c2202384f5ee26d1d">0a08750e3cfb <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">fdb1a245fd4a13c7e5436e3d78245cab874174e896e70722316180f570d16b3f</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">ghcr.io/<wbr>linuxserver/<wbr>qbittorrent:<wbr>5.3.1</code></dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/dateien-sicherungen.html">Files and backups</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-09">9 December 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/c96b4e015fd1dea0451b8e0ae0ca439d17507912/scripts/ct/qbittorrent.sh">View source <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Installer revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">c96b4e015fd1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Starter release revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a08750e3cfb1af006871b9c2202384f5ee26d1d">0a08750e3cfb <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">fdb1a245fd4a13c7e5436e3d78245cab874174e896e70722316180f570d16b3f</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">ghcr.io/<wbr>linuxserver/<wbr>qbittorrent:<wbr>5.3.1</code></dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div></dl></section>
+      <p class="scripts-report"><a href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+qBittorrent&amp;body=Script%3A+qbittorrent%0AGuide%3A+https%3A%2F%2Fnodvard.com%2Fen%2Fscripts%2Fqbittorrent.html%0A%0AWhat+happened%3F%0A%0ASteps+to+reproduce%0A%0AProxmox+or+Docker+version%0A">Report a problem</a></p>
     </section>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
 
-      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Script revision</h2><h3>Test history</h3><ul class="scripts-test-history"><li data-result="passed"><time datetime="2026-12-09">9 December 2026</time> · <strong>Passed</strong> · <code class="scripts-image-ref">ghcr.io/<wbr>linuxserver/<wbr>qbittorrent:<wbr>5.3.1</code> · Proxmox VE 9.3.1 · <a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">Test revision <code>c96b4e015fd1</code></a></li></ul></section>
+      <section class="scripts-detail-panel scripts-changes" id="changes"><h2>Script revision</h2><h3>Test history</h3><ul class="scripts-test-history"><li data-result="passed"><time datetime="2026-12-09">9 December 2026</time> <strong>Passed</strong> · <code class="scripts-image-ref">ghcr.io/<wbr>linuxserver/<wbr>qbittorrent:<wbr>5.3.1</code> · Proxmox VE 9.3.1 · <a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">Test revision <code>c96b4e015fd1</code></a></li></ul></section>
       <details class="scripts-requirements"><summary>How the script works</summary>    <ul>
       <li>It loads the shared library from <code>nodvard.com/scripts/lib/lxc.sh</code> and checks its SHA-256 checksum, which is written into the script. If the checksum does not match, it stops.</li>
       <li>It checks that it runs as root on a Proxmox VE node and that the node reaches the Debian package server.</li>
