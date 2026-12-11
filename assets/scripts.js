@@ -188,6 +188,7 @@ function initCatalog(data, updateStar) {
     setEntryLogo(node, entry);
     if (compact) {
       node.querySelector("[data-row-category]").textContent = entry.categoryLabel;
+      node.querySelector("[data-row-kind]").textContent = entry.kindLabel;
       node.querySelector("[data-row-specs]").textContent = entry.cardSpecs;
       for (const cell of node.querySelectorAll("[data-cell]")) {
         cell.querySelector("[data-value]").textContent = entry[cell.dataset.cell] || "—";
@@ -375,21 +376,12 @@ function initCatalog(data, updateStar) {
     container.querySelectorAll("[data-entry]")[previous]?.focus();
   });
   viewSelect.addEventListener("change", () => change({ view: viewSelect.value }, "pushState", false));
-  if (!options.category) {
-    const trigger = document.querySelector("[data-quick-open]");
-    trigger.removeAttribute("aria-haspopup");
-    trigger.setAttribute("aria-controls", search.id);
-    trigger.setAttribute("aria-label", search.labels[0].textContent);
-    if (/Mac|iP(?:ad|hone)/.test(navigator.platform)) trigger.querySelector("[data-shortcut]").textContent = "⌘ K";
-    trigger.addEventListener("click", () => search.focus());
-    document.addEventListener("keydown", (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        search.focus();
-      }
-    });
-    trigger.hidden = false;
-  }
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      search.focus();
+    }
+  });
   catalog.addEventListener("click", (event) => {
     const link = event.target.closest("[data-entry]");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
@@ -516,8 +508,8 @@ function buildScriptLink(entry, prefix, setEntry = false) {
 
 function initQuickSearch(data) {
   const modal = document.getElementById("scripts-quick-search");
-  const trigger = document.querySelector("[data-quick-open]");
-  if (!modal || !trigger || !trigger.hasAttribute("aria-haspopup") || typeof modal.showModal !== "function") return;
+  const triggers = document.querySelectorAll("[data-quick-open]");
+  if (!modal || !triggers.length || typeof modal.showModal !== "function") return;
   const input = modal.querySelector("input");
   const results = modal.querySelector("[data-quick-results]");
   const empty = modal.querySelector("[data-quick-empty]");
@@ -526,9 +518,7 @@ function initQuickSearch(data) {
   const index = new Map(data.entries.map((entry) => [entry.id, entry]));
   const startingPoints = (data.startingPoints || []).map((id) => index.get(id)).filter(Boolean);
   let previousFocus;
-  if (/Mac|iP(?:ad|hone)/.test(navigator.platform)) {
-    trigger.querySelector("[data-shortcut]").textContent = "⌘ K";
-  }
+  const apple = /Mac|iP(?:ad|hone)/.test(navigator.platform);
 
   function render() {
     const hits = !input.value.trim() && startingPoints.length
@@ -578,14 +568,17 @@ function initQuickSearch(data) {
     }
   });
   input.addEventListener("input", render);
-  trigger.addEventListener("click", open);
+  for (const trigger of triggers) {
+    if (apple) trigger.querySelector("[data-shortcut]").textContent = "⌘ K";
+    trigger.addEventListener("click", open);
+    trigger.hidden = false;
+  }
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
       event.preventDefault();
       open();
     }
   });
-  trigger.hidden = false;
 }
 
 function initLibrary(data) {
@@ -829,7 +822,12 @@ function maintenanceCommand(entry, action, ctid = "", storage = "") {
 function initDetailLinks() {
   const detail = document.querySelector("[data-detail]");
   if (!detail) return;
+  const tabs = detail.querySelectorAll(".scripts-detail-tabs a");
   function reveal(hash) {
+    for (const tab of tabs) {
+      if (tab.hash === hash) tab.setAttribute("aria-current", "location");
+      else tab.removeAttribute("aria-current");
+    }
     const target = hash && document.getElementById(hash.slice(1));
     if (!target || !detail.contains(target)) return;
     for (let section = target.closest("details"); section; section = section.parentElement.closest("details")) {
@@ -851,6 +849,7 @@ function initGenerator(data) {
   const picker = document.querySelector("[data-picker]");
   const examples = document.querySelector("[data-generator-examples]");
   const search = document.getElementById("generator-search");
+  const clearSearch = document.querySelector("[data-generator-clear]");
   const popup = document.getElementById("generator-suggestions");
   const status = document.getElementById("generator-matches");
   const category = document.getElementById("generator-category");
@@ -1100,9 +1099,11 @@ function initGenerator(data) {
       const value = (name, fallback = "—") => !errors[name] && values[name] || fallback;
       const ram = value("NS_MEMORY", "");
       const memory = ram ? (Number(ram) / 1024).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 3 }) + " GiB" : "";
+      const disk = value("NS_DISK", "");
       form.querySelector("[data-ram-value]").textContent = memory;
       layout.querySelector('[data-selected="resource"]').textContent =
-        [value("NS_CORES") + " " + coreLabel, memory || "—", value("NS_DISK") + " GiB"].join(" · ");
+        [value("NS_CORES") + " " + coreLabel, memory ? memory + " RAM" : "—",
+          disk ? disk + " GiB " + form.dataset.diskLabel : "—"].join(" · ");
       layout.querySelector("[data-settings-host]").textContent =
         [value("NS_HOSTNAME"), value("NS_CTID", node)].join(" · ");
       layout.querySelector("[data-settings-network]").textContent =
@@ -1140,6 +1141,7 @@ function initGenerator(data) {
     selected = entry;
     closeSuggestions();
     search.value = entry.name;
+    clearSearch.hidden = false;
     category.value = entry.group;
     populateCategory();
     categoryEntry.value = entry.id;
@@ -1217,6 +1219,7 @@ function initGenerator(data) {
       selected = null;
       closeSuggestions();
       search.value = "";
+      clearSearch.hidden = true;
       status.textContent = "";
       category.value = "";
       populateCategory();
@@ -1246,7 +1249,16 @@ function initGenerator(data) {
     select(byId.get(link.dataset.generatorExample), undefined, "pushState");
     search.focus({ preventScroll: true });
   });
-  search.addEventListener("input", () => openSuggestions(search.value));
+  search.addEventListener("input", () => {
+    clearSearch.hidden = !search.value;
+    openSuggestions(search.value);
+  });
+  clearSearch.addEventListener("click", () => {
+    if (selected) history.pushState(null, "", location.pathname);
+    readUrl();
+    search.focus();
+    openSuggestions("");
+  });
   search.addEventListener("click", () => {
     if (popup.hidden) openSuggestions(search.value === selected?.name ? "" : search.value);
   });

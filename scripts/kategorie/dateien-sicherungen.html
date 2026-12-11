@@ -28,28 +28,31 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite16">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Dateien und Sicherungen","item":"https://nodvard.com/scripts/kategorie/dateien-sicherungen.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=seite17">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Kategorien","item":"https://nodvard.com/scripts/kategorien.html"},{"@type":"ListItem","position":4,"name":"Dateien und Sicherungen","item":"https://nodvard.com/scripts/kategorie/dateien-sicherungen.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
-<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
+<script src="/assets/scripts.js?v=fca814372a65" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <a class="brand scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
     <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html" aria-current="page">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
     <div class="scripts-header-actions">
-      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
-        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
-      <a class="scripts-action scripts-lang" href="../../en/scripts/kategorie/dateien-sicherungen.html" lang="en" hreflang="en"
-         aria-label="English">English</a>
+
       <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
+      <a class="scripts-action scripts-lang" href="../../en/scripts/kategorie/dateien-sicherungen.html" lang="en" hreflang="en"
+         aria-label="English"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menü</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html" aria-current="page">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -71,7 +74,7 @@
 </dialog>
 <main id="inhalt">
 <div class="wrap script-catalog" data-base="../" data-category="dateien-sicherungen">
-  <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="../">Nodvard Scripts</a></li><li aria-current="page">Dateien und Sicherungen</li></ol></nav>
+  <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="../">Nodvard Scripts</a></li><li><a href="../kategorien.html">Kategorien</a></li><li aria-current="page">Dateien und Sicherungen</li></ol></nav>
   <header class="scripts-heading">
     <h1>Dateien und Sicherungen</h1>
     <p>Dateien abgleichen, Dokumente ablegen und Daten sichern.</p>
@@ -191,7 +194,7 @@
           <thead><tr><th scope="col">App</th><th scope="col">Typ</th><th scope="col">Ports</th><th scope="col">RAM</th><th scope="col">Platte</th><th scope="col">Letzter Echttest</th><th scope="col"><span class="sr">Favoriten</span></th></tr></thead>
           <tbody data-list></tbody>
         </table>
-        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><div class="script-row-app"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small data-row-category></small><small data-row-specs></small></span></div></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Typ</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Platte</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Letzter Echttest</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
+        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><div class="script-row-app"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small class="script-row-meta"><span data-row-category></span><span class="script-type" data-row-kind></span></small><small data-row-specs></small></span></div></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Typ</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Platte</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Letzter Echttest</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
         <template id="script-card-template"><li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span>
       <div class="script-card-copy">

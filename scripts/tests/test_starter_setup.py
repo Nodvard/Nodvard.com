@@ -52,7 +52,8 @@ class StarterSetupTests(unittest.TestCase):
     def test_detailseiten_bieten_den_schnellstart_und_einen_aufklappbaren_setup_block(self):
         for prefix, titel, fertig in SPRACHEN:
             referenz = setup_block(install_section(prefix, "pihole"), "pihole")
-            self.assertIn(URL, referenz)
+            self.assertIn('quelle=https://raw.githubusercontent.com/Nodvard/Nodvard.com\n', referenz)
+            self.assertIn(f""""$quelle"/'{COMMIT}/scripts/start.sh'""", referenz)
             self.assertIn(FINGERABDRUCK, referenz)
             self.assertIn(f"minimum={MINIMUM}\n", referenz)
             self.assertIn(fertig, referenz)

@@ -65,7 +65,6 @@ def einreichen(en, kategorien):
   <noscript><p>{t("Das Formular braucht JavaScript. Du kannst auch eine GitHub-Vorlage direkt öffnen.", "The form needs JavaScript. You can also open a GitHub template directly.")}
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-wunsch.yml">{wunsch}</a> ·
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-einreichen.yml">{beitrag}</a></p></noscript>
-  <div class="submission-layout">
   <div id="submission-ui" hidden>
     <div class="submission-tabs" role="tablist" aria-label="{t("Art des Beitrags", "Contribution type")}">
       <button id="tab-wunsch" type="button" role="tab" aria-controls="panel-wunsch" aria-selected="true">{wunsch}</button>
@@ -74,10 +73,25 @@ def einreichen(en, kategorien):
     <p class="submission-note">{t(
         "Alle Felder sind Pflichtfelder. Lass Passwörter und Tokens weg.",
         "All fields are required. Leave out passwords and tokens.")}</p>
+    <section class="submission-criteria" data-submission-guide="tab-wunsch" aria-labelledby="submission-request-title">
+      <h2 id="submission-request-title">{t("Was zu einem Skriptwunsch gehört", "What to include in a request")}</h2>
+      <ul>
+        <li>{t("Nenne die App und verlinke ihre offizielle Seite oder das Container-Image.", "Name the app and link to its official site or container image.")}</li>
+        <li>{t("Beschreibe kurz, wofür du die App auf deinem Server nutzen möchtest.", "Describe briefly how you would use the app on your server.")}</li>
+      </ul>
+    </section>
+    <section class="submission-criteria" data-submission-guide="tab-einreichung" aria-labelledby="submission-criteria-title" hidden>
+      <h2 id="submission-criteria-title">{t("Was ein Installer mitbringen muss", "What an installer needs")}</h2>
+      <ul>
+        <li>{t("Ein Image mit fester Version und Digest.", "An image with a fixed version and digest.")}</li>
+        <li>{t("Compose-Daten mit Ports, Volumes und einem konkreten ersten Schritt.", "Compose details with ports, volumes and a concrete first step.")}</li>
+        <li>{t("Einen eigenen Test auf Proxmox VE und die Freigabe deines eingereichten Texts unter der MIT-Lizenz.", "Your own test on Proxmox VE and permission to use your submission under the MIT License.")}</li>
+      </ul>
+    </section>
     <div id="panel-wunsch" role="tabpanel" aria-labelledby="tab-wunsch">
       <form class="script-form" data-kind="wunsch" autocomplete="off">
         {grundfelder("wunsch")}
-        {feld("wunsch", "link", t("Offizielle Seite oder Image-Seite", "Official website or image page"), 'type="url" maxlength="300"', beispiel="https://immich.app/")}
+        {feld("wunsch", "link", t("Offizielle Seite oder Image-Seite", "Official website or image page"), 'type="url" maxlength="300"', beispiel=t("z. B. https://immich.app/", "e.g. https://immich.app/"))}
         {feld("wunsch", "zweck", t("Wozu möchtest du die App nutzen?", "What would you use the app for?"), 'rows="4" maxlength="500"',
               beispiel=t("Fotos vom Handy auf meinem Server sammeln", "Collect photos from my phone on my server"))}
         {aktionen()}
@@ -155,22 +169,6 @@ def einreichen(en, kategorien):
       <p><a class="btn btn-main" id="github-link" target="_blank" rel="noopener noreferrer">{t("GitHub-Formular öffnen", "Open the GitHub form")}</a></p>
     </section>
     <p class="submission-note" id="submission-status" role="status"></p>
-  </div>
-  <aside class="submission-criteria" data-submission-guide="tab-wunsch" aria-labelledby="submission-request-title">
-    <h2 id="submission-request-title">{t("Was zu einem Skriptwunsch gehört", "What to include in a request")}</h2>
-    <ul>
-      <li>{t("Nenne die App und verlinke ihre offizielle Seite oder das Container-Image.", "Name the app and link to its official site or container image.")}</li>
-      <li>{t("Beschreibe kurz, wofür du die App auf deinem Server nutzen möchtest.", "Describe briefly how you would use the app on your server.")}</li>
-    </ul>
-  </aside>
-  <aside class="submission-criteria" data-submission-guide="tab-einreichung" aria-labelledby="submission-criteria-title" hidden>
-    <h2 id="submission-criteria-title">{t("Was ein Installer mitbringen muss", "What an installer needs")}</h2>
-    <ul>
-      <li>{t("Ein Image mit fester Version und Digest.", "An image with a fixed version and digest.")}</li>
-      <li>{t("Compose-Daten mit Ports, Volumes und einem konkreten ersten Schritt.", "Compose details with ports, volumes and a concrete first step.")}</li>
-      <li>{t("Einen eigenen Test auf Proxmox VE und die Freigabe deines eingereichten Texts unter der MIT-Lizenz.", "Your own test on Proxmox VE and permission to use your submission under the MIT License.")}</li>
-    </ul>
-  </aside>
   </div>
 </div>
 </main>"""

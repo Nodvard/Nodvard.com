@@ -28,30 +28,35 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite16">
+<link rel="stylesheet" href="../../assets/site.css?v=seite17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Submit","item":"https://nodvard.com/en/scripts/einreichen.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
-<link rel="stylesheet" href="/assets/einreichen.css?v=formular6">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">
+<link rel="stylesheet" href="/assets/einreichen.css?v=formular7">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
-<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
+<script src="/assets/scripts.js?v=fca814372a65" defer></script>
 <script src="/assets/einreichen.js?v=design4" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <a class="brand scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
     <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html" aria-current="page">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
-      <a class="scripts-action scripts-lang" href="../../scripts/einreichen.html" lang="de" hreflang="de"
-         aria-label="Deutsch">Deutsch</a>
       <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
+      <a class="scripts-action scripts-lang" href="../../scripts/einreichen.html" lang="de" hreflang="de"
+         aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html" aria-current="page">Submit</a></li></ul><button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -81,13 +86,27 @@
   <noscript><p>The form needs JavaScript. You can also open a GitHub template directly.
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-wunsch.yml">Request a script</a> ·
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-einreichen.yml">Submit a script</a></p></noscript>
-  <div class="submission-layout">
   <div id="submission-ui" hidden>
     <div class="submission-tabs" role="tablist" aria-label="Contribution type">
       <button id="tab-wunsch" type="button" role="tab" aria-controls="panel-wunsch" aria-selected="true">Request a script</button>
       <button id="tab-einreichung" type="button" role="tab" aria-controls="panel-einreichung" aria-selected="false" tabindex="-1">Submit a script</button>
     </div>
     <p class="submission-note">All fields are required. Leave out passwords and tokens.</p>
+    <section class="submission-criteria" data-submission-guide="tab-wunsch" aria-labelledby="submission-request-title">
+      <h2 id="submission-request-title">What to include in a request</h2>
+      <ul>
+        <li>Name the app and link to its official site or container image.</li>
+        <li>Describe briefly how you would use the app on your server.</li>
+      </ul>
+    </section>
+    <section class="submission-criteria" data-submission-guide="tab-einreichung" aria-labelledby="submission-criteria-title" hidden>
+      <h2 id="submission-criteria-title">What an installer needs</h2>
+      <ul>
+        <li>An image with a fixed version and digest.</li>
+        <li>Compose details with ports, volumes and a concrete first step.</li>
+        <li>Your own test on Proxmox VE and permission to use your submission under the MIT License.</li>
+      </ul>
+    </section>
     <div id="panel-wunsch" role="tabpanel" aria-labelledby="tab-wunsch">
       <form class="script-form" data-kind="wunsch" autocomplete="off">
 
@@ -102,7 +121,7 @@
             <option value="">Select a category</option><option value="netzwerk">Networking</option><option value="sicherheit">Security</option><option value="ueberwachung">Monitoring</option><option value="medien">Media</option><option value="smart-home">Smart home</option><option value="entwicklung">Development</option><option value="dateien">Files</option><option value="dokumente">Documents</option><option value="dashboards">Dashboards</option><option value="container">Containers</option><option value="datenbanken">Databases</option><option value="ki">AI</option><option value="downloads">Downloads</option><option value="backup">Backup</option><option value="spieleserver">Game servers</option><option value="proxy">Proxy</option><option value="nodvard">Nodvard</option><option value="sonstiges">Other</option>
           </select></div>
         </div>
-        <div><label for="wunsch-link">Official website or image page</label><input id="wunsch-link" name="link" required placeholder="https://immich.app/" type="url" maxlength="300"></div>
+        <div><label for="wunsch-link">Official website or image page</label><input id="wunsch-link" name="link" required placeholder="e.g. https://immich.app/" type="url" maxlength="300"></div>
         <div><label for="wunsch-zweck">What would you use the app for?</label><textarea id="wunsch-zweck" name="zweck" required placeholder="Collect photos from my phone on my server" rows="4" maxlength="500"></textarea></div>
 
         <div class="submission-actions">
@@ -181,22 +200,6 @@
     </section>
     <p class="submission-note" id="submission-status" role="status"></p>
   </div>
-  <aside class="submission-criteria" data-submission-guide="tab-wunsch" aria-labelledby="submission-request-title">
-    <h2 id="submission-request-title">What to include in a request</h2>
-    <ul>
-      <li>Name the app and link to its official site or container image.</li>
-      <li>Describe briefly how you would use the app on your server.</li>
-    </ul>
-  </aside>
-  <aside class="submission-criteria" data-submission-guide="tab-einreichung" aria-labelledby="submission-criteria-title" hidden>
-    <h2 id="submission-criteria-title">What an installer needs</h2>
-    <ul>
-      <li>An image with a fixed version and digest.</li>
-      <li>Compose details with ports, volumes and a concrete first step.</li>
-      <li>Your own test on Proxmox VE and permission to use your submission under the MIT License.</li>
-    </ul>
-  </aside>
-  </div>
 </div>
 </main>
 <footer class="foot">
@@ -206,6 +209,6 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design4" defer></script>
+<script src="../../assets/copy.js?v=design5" defer></script>
 </body>
 </html>

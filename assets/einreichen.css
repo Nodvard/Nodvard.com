@@ -1,10 +1,8 @@
-.submission-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.submission #submission-ui { min-width: 0; }
-.submission-criteria { padding: 16px 20px; margin-top: 16px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--side); }
+.submission #submission-ui { min-width: 0; max-width: 50rem; }
+.submission-criteria { padding: 8px 0 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line-strong); }
 .submission-criteria h2 { margin: 0 0 8px; font-size: 1.125rem; }
 .submission-criteria ul { margin: 0; padding-inline-start: 1.1em; color: var(--soft); }
 .submission-criteria li + li { margin-top: 6px; }
-@media (max-width: 800px) { .submission-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 .submission-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
 .submission-tabs button {
   min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-control);
@@ -27,7 +25,7 @@
   background-size: 16px;
 }
 .submission .script-form :is(input, select, textarea) { border-radius: var(--radius-control); }
-.submission :is(input, textarea)::placeholder { color: var(--soft); opacity: 1; }
+.submission :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 .submission textarea {
   box-sizing: border-box; display: block; width: 100%; min-width: 0; padding: 8px 12px; resize: vertical;
   border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface);

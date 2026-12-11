@@ -28,28 +28,33 @@
 <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=seite16">
+<link rel="stylesheet" href="../../../assets/site.css?v=seite17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Docs","item":"https://nodvard.com/en/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
-<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
+<script src="/assets/scripts.js?v=fca814372a65" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <a class="brand scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
     <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/" aria-current="page">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
-      <a class="scripts-action scripts-lang" href="../../../scripts/docs/" lang="de" hreflang="de"
-         aria-label="Deutsch">Deutsch</a>
       <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
+      <a class="scripts-action scripts-lang" href="../../../scripts/docs/" lang="de" hreflang="de"
+         aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/" aria-current="page">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul><button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -179,6 +184,14 @@
         <summary><code>NS_MINECRAFT_EULA</code><span>Empty</span></summary>
         <p>Set <code>NS_MINECRAFT_EULA=true</code> once you have accepted the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>.</p>
       </details>
+      <details class="script-variable" id="NS_BACKUP_STORAGE">
+        <summary><code>NS_BACKUP_STORAGE</code><span>Backup storage</span></summary>
+        <p>ID of a Proxmox storage that accepts backups.</p>
+      </details>
+      <details class="script-variable" id="NS_BESTAETIGEN">
+        <summary><code>NS_BESTAETIGEN</code><span>Removal without a terminal</span></summary>
+        <p>Set this to the CT ID to confirm removal without a terminal.</p>
+      </details>
     </div>
 
     <h2 id="dry-run">Dry run</h2>
@@ -187,7 +200,7 @@
       <div class="cmd-head"><span class="scripts-command-label">Pi-hole dry run</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Pi-hole dry run copy" data-done="Copied" hidden data-copy="cmd-docs-dry">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-dry">NS_CTID=123 \
+      <pre tabindex="0" aria-label="Pi-hole dry run"><code id="cmd-docs-dry">NS_CTID=123 \
   NS_HOSTNAME=pihole \
   NS_CORES=1 \
   NS_MEMORY=1024 \
@@ -205,11 +218,12 @@
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
+    <p>The examples use the published starter’s action names. <code>update</code> updates the app, <code>sichern</code> backs it up and <code>entfernen</code> removes the container.</p>
     <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Update Pi-hole</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Update Pi-hole copy" data-done="Copied" hidden data-copy="cmd-docs-update">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
+      <pre tabindex="0" aria-label="Update Pi-hole"><code id="cmd-docs-update">NS_CTID=123 \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
     </div>
@@ -217,7 +231,7 @@
       <div class="cmd-head"><span class="scripts-command-label">Back up Pi-hole</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Back up Pi-hole copy" data-done="Copied" hidden data-copy="cmd-docs-sichern">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
+      <pre tabindex="0" aria-label="Back up Pi-hole"><code id="cmd-docs-sichern">NS_CTID=123 \
   NS_BACKUP_STORAGE=backup \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
@@ -226,7 +240,7 @@
       <div class="cmd-head"><span class="scripts-command-label">Remove Pi-hole</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Remove Pi-hole copy" data-done="Copied" hidden data-copy="cmd-docs-entfernen">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
+      <pre tabindex="0" aria-label="Remove Pi-hole"><code id="cmd-docs-entfernen">NS_CTID=123 \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
     </div>
@@ -236,7 +250,7 @@
     <h2 id="troubleshooting">Known issues and fixes</h2>
     <dl>
       <dt><strong>Debian template for the wrong architecture</strong></dt>
-      <dd>Template selection has been fixed and matches the filename to the node architecture. Use the current installer. If you still have trouble, compare <code>dpkg --print-architecture</code> with the Debian 13 entries from <code>pveam available --section system</code>.</dd>
+      <dd>If an older starter selects an incompatible template, follow <a href="../pihole.html#starter-einrichten">Set up the starter</a> again. If you still have trouble, compare <code>dpkg --print-architecture</code> with the Debian 13 entries from <code>pveam available --section system</code>.</dd>
       <dt><strong>TMPDIR in the Proxmox shell</strong></dt>
       <dd>The app installers explicitly create the temporary library file under <code>/tmp</code>. The package installation command also sets <code>TMPDIR=/tmp</code> in the container. If file creation fails, check that <code>/tmp</code> is writable and has free space.</dd>
       <dt><strong>The node cannot reach the internet</strong></dt>
@@ -277,6 +291,6 @@
   </div>
 </footer>
 
-<script src="../../../assets/copy.js?v=design4" defer></script>
+<script src="../../../assets/copy.js?v=design5" defer></script>
 </body>
 </html>

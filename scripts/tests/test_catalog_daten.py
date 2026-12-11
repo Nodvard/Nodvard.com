@@ -93,10 +93,13 @@ class CatalogDataTests(unittest.TestCase):
         self.assertIn('class="script-logo-initials">PN</span>', app_logo("paperless-ngx"))
         self.assertNotIn("<img", app_logo("unlisted-app"))
         entries = [vervollstaendigen(deepcopy(e)) for e in VISIBLE]
-        for en, label in ((False, "In Medien nach App oder Port filtern"), (True, "Filter Media by app or port")):
-            page = uebersicht(entries, en, "medien")
+        for en, label in ((False, "In Medien und Spiele nach App oder Port filtern"),
+                          (True, "Filter Media and games by app or port")):
+            page = uebersicht(entries, en, "unterhaltung")
             self.assertIn(f'placeholder="{label}"', page)
             self.assertIn('<ul class="script-grid" data-skripte><li', page)
+            self.assertIn('data-entry="minecraft"', page)
+            self.assertIn('aria-current="page"><span>' + ("Media and games" if en else "Medien und Spiele"), page)
             self.assertNotIn('name="typ" value="docker"', page)
             self.assertNotIn('data-entry="pihole"', page)
 
@@ -182,7 +185,9 @@ class CatalogDataTests(unittest.TestCase):
                     self.assertNotIn(f"bash {STARTER_PATH}", page)
                     if sid == "deck-lxc":
                         self.assertIn('data-copy="cmd-deck-lxc-proxmox"', section)
-                        self.assertIn(entry["skript"], section)
+                        base_url, directory, script = entry["skript"].rsplit("/", 2)
+                        self.assertIn(f"quelle={base_url}", section)
+                        self.assertIn(f"&quot;$quelle&quot;/{directory}/{script}", section)
                         self.assertIn(entry["sha256"], section)
                         self.assertRegex(section, r"sha256sum --check &amp;&amp;\s+bash")
                     else:
@@ -193,8 +198,10 @@ class CatalogDataTests(unittest.TestCase):
                     self.assertNotIn("docker compose --env-file", page)
 
     def test_starter_fingerabdruck_und_restrisiken(self):
-        for name in ("README.md", "scripts/RELEASE-NOTES.md"):
-            self.assertIn(f"`{STARTER_SHA256}`", (ROOT / name).read_text(encoding="utf-8"))
+        self.assertIn(f"`{STARTER_SHA256}`", (ROOT / "README.md").read_text(encoding="utf-8"))
+        release = json.loads((ROOT / "scripts/freigabe.json").read_text(encoding="utf-8"))["commit"]
+        release_sha256 = sha256(git("show", f"{release}:scripts/start.sh")).hexdigest() if release else STARTER_SHA256
+        self.assertIn(f"`{release_sha256}`", (ROOT / "scripts/RELEASE-NOTES.md").read_text(encoding="utf-8"))
         entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == "pihole")))
         for en, prefix, label, risks in (
             (False, "", "Starter selbst prüfen", "Was wir nicht verhindern können"),
@@ -218,7 +225,7 @@ class CatalogDataTests(unittest.TestCase):
                             self.assertIn(starter_check, section)
                             self.assertIn(f"<summary>{label}</summary>", section)
                             self.assertIn("<code>sha256sum start.sh</code>", section)
-                            self.assertIn(f'<code class="scripts-checksum">{STARTER_SHA256}</code>', section)
+                            self.assertIn(f'<code class="scripts-checksum">{release_sha256}</code>', section)
                 unsigned = detail(entry, en, [], {}, STARTER_SHA256)
                 self.assertNotIn(f"<code>bash {STARTER_PATH} pihole</code>", unsigned)
                 signed = detail({**entry, "release_commit": "a" * 40}, en, [], {}, STARTER_SHA256)
@@ -263,7 +270,7 @@ class CatalogDataTests(unittest.TestCase):
             self.assertEqual(data[entry["id"]]["sterne"], 1234)
             page = detail(vervollstaendigen(deepcopy(entry)), False, [], data, STARTER_SHA256)
             self.assertIn("v7.1", page)
-            self.assertIn("1.234 GitHub Sterne", page)
+            self.assertIn("Rund 1.200 GitHub Sterne", page)
             with patch("app_daten_holen.api", side_effect=TimeoutError("offline")):
                 self.assertFalse(aktualisieren(root))
             self.assertEqual(json.loads((target / "app-daten.json").read_text(encoding="utf-8"))["apps"], data)

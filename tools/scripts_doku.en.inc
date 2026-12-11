@@ -106,6 +106,14 @@
         <summary><code>NS_MINECRAFT_EULA</code><span>Empty</span></summary>
         <p>Set <code>NS_MINECRAFT_EULA=true</code> once you have accepted the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>.</p>
       </details>
+      <details class="script-variable" id="NS_BACKUP_STORAGE">
+        <summary><code>NS_BACKUP_STORAGE</code><span>Backup storage</span></summary>
+        <p>ID of a Proxmox storage that accepts backups.</p>
+      </details>
+      <details class="script-variable" id="NS_BESTAETIGEN">
+        <summary><code>NS_BESTAETIGEN</code><span>Removal without a terminal</span></summary>
+        <p>Set this to the CT ID to confirm removal without a terminal.</p>
+      </details>
     </div>
 
     <h2 id="dry-run">Dry run</h2>
@@ -117,6 +125,7 @@
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
+    <p>The examples use the published starter’s action names. <code>update</code> updates the app, <code>sichern</code> backs it up and <code>entfernen</code> removes the container.</p>
     <!-- starter-wartung -->
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
@@ -124,7 +133,7 @@
     <h2 id="troubleshooting">Known issues and fixes</h2>
     <dl>
       <dt><strong>Debian template for the wrong architecture</strong></dt>
-      <dd>Template selection has been fixed and matches the filename to the node architecture. Use the current installer. If you still have trouble, compare <code>dpkg --print-architecture</code> with the Debian 13 entries from <code>pveam available --section system</code>.</dd>
+      <dd>If an older starter selects an incompatible template, follow <a href="../pihole.html#starter-einrichten">Set up the starter</a> again. If you still have trouble, compare <code>dpkg --print-architecture</code> with the Debian 13 entries from <code>pveam available --section system</code>.</dd>
       <dt><strong>TMPDIR in the Proxmox shell</strong></dt>
       <dd>The app installers explicitly create the temporary library file under <code>/tmp</code>. The package installation command also sets <code>TMPDIR=/tmp</code> in the container. If file creation fails, check that <code>/tmp</code> is writable and has free space.</dd>
       <dt><strong>The node cannot reach the internet</strong></dt>

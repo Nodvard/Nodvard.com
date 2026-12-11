@@ -106,6 +106,14 @@
         <summary><code>NS_MINECRAFT_EULA</code><span>Leer</span></summary>
         <p>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</p>
       </details>
+      <details class="script-variable" id="NS_BACKUP_STORAGE">
+        <summary><code>NS_BACKUP_STORAGE</code><span>Sicherungsspeicher</span></summary>
+        <p>ID eines Proxmox-Speichers, der Sicherungen annimmt.</p>
+      </details>
+      <details class="script-variable" id="NS_BESTAETIGEN">
+        <summary><code>NS_BESTAETIGEN</code><span>Entfernen ohne Terminal</span></summary>
+        <p>Setze die Variable auf die CT-ID, um das Entfernen ohne Terminal zu bestätigen.</p>
+      </details>
     </div>
 
     <h2 id="trockenlauf">Trockenlauf</h2>
@@ -117,6 +125,7 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
+    <p>Der veröffentlichte Starter verwendet <code>update</code> für „Aktualisieren“. Die beiden anderen Aktionen heißen <code>sichern</code> und <code>entfernen</code>.</p>
     <!-- starter-wartung -->
     <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
@@ -124,7 +133,7 @@
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
     <dl>
       <dt><strong>Debian-Vorlage für die falsche Architektur</strong></dt>
-      <dd>Die Vorlagenauswahl ist korrigiert und gleicht den Dateinamen mit der Knotenarchitektur ab. Verwende den aktuellen Installer. Vergleiche bei Problemen <code>dpkg --print-architecture</code> mit den Debian-13-Einträgen aus <code>pveam available --section system</code>.</dd>
+      <dd>Wählt ein älterer Starter eine unpassende Vorlage, richte ihn mit dem Abschnitt <a href="../pihole.html#starter-einrichten">Starter einmal einrichten</a> erneut ein. Vergleiche bei Problemen <code>dpkg --print-architecture</code> mit den Debian-13-Einträgen aus <code>pveam available --section system</code>.</dd>
       <dt><strong>TMPDIR in der Proxmox-Shell</strong></dt>
       <dd>Die App-Installer erzeugen ihre temporäre Bibliotheksdatei ausdrücklich unter <code>/tmp</code>. Auch der Paketinstallationsbefehl im Container setzt <code>TMPDIR=/tmp</code>. Prüfe bei einem Fehler beim Anlegen der Datei, ob <code>/tmp</code> beschreibbar ist und Platz hat.</dd>
       <dt><strong>Kein Internetzugang am Knoten</strong></dt>

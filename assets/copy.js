@@ -33,6 +33,23 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
   });
 });
 
+document.querySelectorAll(".cmd pre").forEach(function (pre) {
+  var frame = document.createElement("div");
+  frame.className = "cmd-scroll";
+  pre.before(frame);
+  frame.append(pre);
+
+  function updateEdges() {
+    frame.toggleAttribute("data-more-left", pre.scrollLeft > 1);
+    frame.toggleAttribute("data-more-right", pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 1);
+  }
+  pre.addEventListener("scroll", updateEdges, { passive: true });
+  new ResizeObserver(updateEdges).observe(pre);
+  new MutationObserver(updateEdges).observe(pre, { childList: true, subtree: true, characterData: true });
+  document.fonts.ready.then(updateEdges);
+  updateEdges();
+});
+
 // Leerzeichen und Zeilenumbrüche des Befehls bleiben beim Kopieren erhalten.
 document.querySelectorAll(".cmd pre code").forEach(function (code) {
   if (code.closest(".scripts-terminal")) {

@@ -28,28 +28,33 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite16">
+<link rel="stylesheet" href="../../assets/site.css?v=seite17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/en/scripts/generator.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
 <script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
-<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
+<script src="/assets/scripts.js?v=fca814372a65" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <a class="brand scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
     <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
-      <a class="scripts-action scripts-lang" href="../../scripts/generator.html" lang="de" hreflang="de"
-         aria-label="Deutsch">Deutsch</a>
       <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
+      <a class="scripts-action scripts-lang" href="../../scripts/generator.html" lang="de" hreflang="de"
+         aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul><button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -82,9 +87,12 @@
   <div class="script-picker" data-picker hidden>
     <div class="script-combobox">
       <label for="generator-search">Search scripts</label>
+      <div class="script-combobox-input">
       <input id="generator-search" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
              aria-controls="generator-suggestions" aria-expanded="false" aria-describedby="generator-matches"
              placeholder="Name, category, port or image" autocomplete="off" spellcheck="false">
+      <button type="button" class="scripts-action" data-generator-clear aria-label="Clear search" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button>
+      </div>
       <div class="script-suggestions" id="generator-suggestions" role="listbox" aria-label="Script suggestions" hidden></div>
       <p class="sr" id="generator-matches" role="status" data-one="1 suggestion"
          data-many="{n} suggestions"
@@ -111,6 +119,7 @@
           <p class="scripts-detail-type" data-selected="type"></p></div>
       </header>
       <p class="script-selection-resources" data-setting-summary data-selected="resource"></p>
+      <div class="script-selection-links">
       <details class="script-selection-details">
         <summary>Ports, settings and test status</summary>
       <dl class="script-facts">
@@ -120,9 +129,10 @@
         <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
       </dl>
       <p data-standard hidden>This entry uses the standard commands from its guide.</p>
-      <a data-generator-detail href="./">Guide and advanced steps</a>
       <dl class="scripts-proof"><div><dt>Test status</dt><dd><span class="scripts-test-badge" data-proof="status"></span></dd></div><div><dt>Test environment</dt><dd data-proof="environment"></dd></div><div><dt>Tested architecture</dt><dd data-proof="architecture"></dd></div></dl>
       </details>
+      <a data-generator-detail href="./">View details</a>
+      </div>
       <div class="script-action-tabs" data-action-tabs role="group" aria-label="Script action" hidden><button type="button" class="scripts-action" data-aktion="install" aria-pressed="true">Install</button><button type="button" class="scripts-action" data-aktion="update" aria-pressed="false">Update</button><button type="button" class="scripts-action" data-aktion="sichern" aria-pressed="false">Back up</button><button type="button" class="scripts-action" data-aktion="entfernen" aria-pressed="false">Remove</button></div>
     </section>
     <div class="script-mobile-switch" role="group" aria-label="Generator sections">
@@ -131,15 +141,15 @@
     </div>
     <div class="script-output" id="generator-befehle" tabindex="-1">
       <h2>Installation commands</h2>
-      <p data-proxmox><strong>Run on the Proxmox node as root.</strong></p>
-      <p data-docker hidden><strong>Run as root on the Docker host.</strong></p>
+      <p class="script-run-location" data-proxmox>Run as root on the Proxmox node.</p>
+      <p class="script-run-location" data-docker hidden>Run as root on the Docker host.</p>
       <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
       <p data-release-unavailable role="status">Starter not yet approved for this entry.</p>
       <div data-release-commands hidden><div data-step="start"><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Starter command</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Starter command copy" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
+      <pre tabindex="0" aria-label="Starter command"><code id="cmd-generator-start" data-live-command></code></pre>
     </div></div>
         <details class="script-command-steps">
           <summary>Individual steps</summary>
@@ -147,11 +157,11 @@
       <div class="cmd-head"><span class="scripts-command-label">Dry run</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Dry run copy" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-generator-dry" data-live-command></code></pre>
+      <pre tabindex="0" aria-label="Dry run"><code id="cmd-generator-dry" data-live-command></code></pre>
     </div></div>
         </details>
       </div>
-      <p class="script-starter-links" data-release-ready hidden>On a new host, run the <a data-generator-setup href="./">one-time setup</a> first. <a data-generator-starter-check href="./">Verify the starter</a>.</p>
+      <p class="script-starter-links" data-release-ready hidden>On a new Proxmox node, run the <a data-generator-setup href="./">one-time setup</a> first. <a data-generator-starter-check href="./">Verify the starter</a>.</p>
       <div class="script-share" data-settings-share>
         <button type="button" class="scripts-action" data-copy-settings aria-describedby="generator-share-help"
                 data-copied="Link copied.">Copy settings link</button>
@@ -163,7 +173,8 @@
     <summary>Customize settings</summary>
     <form class="script-form" data-generator data-required="Enter a value." data-subnet="Enter a different IPv4 address in the same subnet." data-host="Enter a host address. Network and broadcast addresses are reserved for prefixes below /31." autocomplete="off" novalidate
           data-on-node="Choose on the node"
-          data-automatic-storage="Automatic on the node">
+          data-automatic-storage="Automatic on the node"
+          data-disk-label="disk">
       <div class="script-form-head">
         <h2>Installation settings</h2>
         <div class="script-setting-tools">
@@ -285,7 +296,7 @@
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
       <p data-maintenance-unavailable role="status">Starter not yet approved for this entry.</p>
       <h2 data-action-title></h2>
-      <p><strong>Run on the Proxmox node as root.</strong></p>
+      <p class="script-run-location">Run as root on the Proxmox node.</p>
       <p data-wartung="update" hidden>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p><p data-wartung="sichern" hidden>Uses vzdump to back up the CT to the selected Proxmox storage.</p><p data-wartung="entfernen" hidden>Stops and deletes the CT after you type its ID in the terminal.</p>
       <div class="script-maintenance-fields">
         <div class="script-field"><label for="maintenance-ctid">Existing CT ID</label>
@@ -299,7 +310,7 @@
       <div class="cmd-head"><span class="scripts-command-label">Start command</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Start command copy" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-generator-maintenance" data-live-command></code></pre>
+      <pre tabindex="0" aria-label="Start command"><code id="cmd-generator-maintenance" data-live-command></code></pre>
     </div></div>
     </section>
   </div>
@@ -313,6 +324,6 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design4" defer></script>
+<script src="../../assets/copy.js?v=design5" defer></script>
 </body>
 </html>

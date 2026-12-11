@@ -28,30 +28,35 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=seite16">
+<link rel="stylesheet" href="../assets/site.css?v=seite17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Nodvard","item":"https://nodvard.com/scripts/kategorie/nodvard.html"},{"@type":"ListItem","position":4,"name":"Dock allein","item":"https://nodvard.com/scripts/dock-compose.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux (Docker)","description":"Weboberfläche für die Docker-Verwaltung über mehrere Server.","url":"https://nodvard.com/scripts/dock-compose.html","inLanguage":"de"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Nodvard Dock mit Docker Compose installieren","description":"Nodvard Dock mit Docker Compose auf vorhandenem Host einrichten: Befehl, Anforderungen, Ports und erste Schritte. Docker-Verwaltung.","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Prüfe die unten genannten Voraussetzungen."},{"@type":"HowToStep","position":2,"text":"Öffne die verlinkte Installationsanleitung und führe die Befehle auf dem dort genannten Host aus."},{"@type":"HowToStep","position":3,"text":"Nutze die unten beschriebene Adresse und den ersten Einrichtungsschritt."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog6">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
-<script src="/assets/scripts.js?v=ec4a8328e8ed" defer></script>
+<script src="/assets/scripts.js?v=fca814372a65" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
+    <a class="brand scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
     <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/" aria-current="page">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
-      <a class="scripts-action scripts-lang" href="../en/scripts/dock-compose.html" lang="en" hreflang="en"
-         aria-label="English">English</a>
       <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
+      <a class="scripts-action scripts-lang" href="../en/scripts/dock-compose.html" lang="en" hreflang="en"
+         aria-label="English"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menü</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/scripts/" aria-current="page">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul><button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -115,7 +120,7 @@
       <div class="cmd-head"><span class="scripts-command-label">Einrichtungscode anzeigen</span><span class="sr" role="status"></span>
 
         <button type="button" class="btn btn-alt" aria-label="Einrichtungscode anzeigen kopieren" data-done="Kopiert" hidden data-copy="cmd-dock-compose-first">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-dock-compose-first">docker compose logs nodvard-dock</code></pre>
+      <pre tabindex="0" aria-label="Einrichtungscode anzeigen"><code id="cmd-dock-compose-first">docker compose logs nodvard-dock</code></pre>
     </div>
       </section>
 
@@ -145,6 +150,6 @@
   </div>
 </footer>
 
-<script src="../assets/copy.js?v=design4" defer></script>
+<script src="../assets/copy.js?v=design5" defer></script>
 </body>
 </html>
