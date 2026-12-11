@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from app_daten_holen import aktualisieren, project
 from katalog_erzeugen import (BASE, STARTER_PATH, app_logo, detail, display_name, doku, git, seite_rahmen, sicherheitsseite,
                               starter_befehl, testnachweis, uebersicht, vervollstaendigen,
-                              detail_title, detail_description, detail_intro, installation_overview)
+                              detail_title, detail_description, detail_intro, installation_steps)
 from scripts_daten import katalogschema, rss, validiere
 
 ENTRIES = json.loads((ROOT / "scripts/katalog.json").read_text(encoding="utf-8"))["skripte"]
@@ -41,8 +41,7 @@ class CatalogDataTests(unittest.TestCase):
                     self.assertTrue(120 <= len(description) <= 155, (len(description), description))
                     intro = detail_intro(entry, en)
                     self.assertEqual(len(re.split(r"(?<=[.!?])\s+", intro)), 2)
-                    overview = installation_overview(entry, en)
-                    self.assertTrue(3 <= overview.count("<li>") <= 5)
+                    self.assertTrue(3 <= len(installation_steps(entry, en)) <= 5)
                     if entry["typ"] == "docker":
                         self.assertIn("existing" if en else "vorhandenen", intro)
 
@@ -181,6 +180,13 @@ class CatalogDataTests(unittest.TestCase):
                     self.assertIn("View source" if en else "Quelltext ansehen", page)
                     self.assertRegex(page, r"raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/")
                     self.assertNotIn(f"bash {STARTER_PATH}", page)
+                    if sid == "deck-lxc":
+                        self.assertIn('data-copy="cmd-deck-lxc-proxmox"', section)
+                        self.assertIn(entry["skript"], section)
+                        self.assertIn(entry["sha256"], section)
+                        self.assertRegex(section, r"sha256sum --check &amp;&amp;\s+bash")
+                    else:
+                        self.assertNotIn("sha256sum --check", page)
                     self.assertNotIn(" up -d", page)
                     self.assertNotIn("mktemp -d", page)
                     self.assertNotIn("sha256sum --check --strict", page)

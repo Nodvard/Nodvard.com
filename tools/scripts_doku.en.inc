@@ -6,9 +6,9 @@
   <nav class="scripts-doc-toc" aria-label="On this page">
     <p>On this page</p>
     <ul class="script-doc-links">
-      <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#variables">Variables</a></li>
       <li><a href="#dry-run">Dry run</a></li>
       <li><a href="#cleanup">Cleanup</a></li>
@@ -19,10 +19,6 @@
     </ul>
   </nav>
   <article class="prose docs">
-
-    <!-- restrisiken -->
-    <p>New scripts come from <a href="../einreichen.html">community submissions</a>. The automated PC run is disabled. The nightly test checks submissions after merge and version updates to existing scripts.</p>
-    <p><a href="sicherheit.html">Nodvard Scripts security page</a></p>
 
     <h2 id="requirements">Requirements</h2>
     <ul>
@@ -40,6 +36,9 @@
       <li><code>ns_install</code> creates an unprivileged LXC with <code>nesting</code>, <code>keyctl</code> and autostart. After starting it, the installer waits for an IPv4 address on <code>eth0</code>.</li>
       <li><code>ns_start_app</code> installs Docker and Docker Compose from Debian packages. It writes <code>/opt/&lt;id&gt;/compose.yml</code> with the specified image tag and starts the Compose service. The installer then prints the web address and next steps.</li>
     </ol>
+
+    <!-- restrisiken -->
+    <p><a href="sicherheit.html">Security details</a></p>
 
     <h2 id="variables">Variables</h2>
     <p>Set the variables before the starter command. In a terminal, press Enter to accept the displayed default. The first eight values are required without a terminal. Use the <a href="../generator.html">command generator</a> to put them together.</p>

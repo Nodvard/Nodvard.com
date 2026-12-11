@@ -83,6 +83,7 @@ function readCatalogState(query, hash, options) {
     : [options.category].filter(Boolean);
   if (!query.has("kategorie") && options.categories.includes(hash)) categories.splice(0, 1, hash);
   const positiveInteger = (value) => Number.isSafeInteger(Number(value)) && Number(value) > 0 ? Number(value) : 0;
+  const legacyPage = positiveInteger(query.get("seite"));
   const sort = query.get("sortierung");
   const view = query.get("ansicht");
   return {
@@ -92,7 +93,8 @@ function readCatalogState(query, hash, options) {
     tested: query.get("echttest") === "1",
     sort: ["name", "updated", "tested", "newest"].includes(sort) ? sort : "",
     view: view === "liste" ? "list" : ["cards", "list", "grouped"].includes(view) ? view : "",
-    limit: positiveInteger(query.get("anzahl")) || (positiveInteger(query.get("seite")) || 1) * options.pageSize,
+    // Older links counted pages of 24 entries.
+    limit: positiveInteger(query.get("anzahl")) || (legacyPage ? legacyPage * 24 : options.pageSize),
   };
 }
 
@@ -809,22 +811,22 @@ function maintenanceCommand(entry, action, ctid = "", storage = "") {
   return options + " " + starter + " " + action;
 }
 
-function initDetailActions() {
-  const tabs = [...document.querySelectorAll("[data-detail-tab]")];
-  if (tabs.length < 2) return;
-  const sections = [...document.querySelectorAll("[data-detail-action]")];
-  let active = "#install";
-  function activate(hash) {
-    if (tabs.some((tab) => tab.hash === hash)) active = hash;
-    for (const tab of tabs) {
-      if (tab.hash === active) tab.setAttribute("aria-current", "true");
-      else tab.removeAttribute("aria-current");
+function initDetailLinks() {
+  const detail = document.querySelector("[data-detail]");
+  if (!detail) return;
+  function reveal(hash) {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (!target || !detail.contains(target)) return;
+    for (let section = target.closest("details"); section; section = section.parentElement.closest("details")) {
+      section.open = true;
     }
-    for (const section of sections) section.hidden = "#" + section.id !== active;
   }
-  for (const tab of tabs) tab.addEventListener("click", () => activate(tab.hash));
-  window.addEventListener("hashchange", () => activate(location.hash));
-  activate(location.hash);
+  detail.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) reveal(link.hash);
+  });
+  window.addEventListener("hashchange", () => reveal(location.hash));
+  reveal(location.hash);
 }
 
 function initGenerator(data) {
@@ -1079,15 +1081,18 @@ function initGenerator(data) {
       const node = form.dataset.onNode;
       const coreLabel = form.querySelector('label[for="NS_CORES"]').textContent;
       const value = (name, fallback = "—") => !errors[name] && values[name] || fallback;
+      const ram = value("NS_MEMORY", "");
+      const memory = ram ? (Number(ram) / 1024).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 3 }) + " GiB" : "—";
       layout.querySelector('[data-selected="resource"]').textContent =
-        [value("NS_CORES") + " " + coreLabel, value("NS_MEMORY") + " MiB", value("NS_DISK") + " GiB"].join(" · ");
+        [value("NS_CORES") + " " + coreLabel, memory, value("NS_DISK") + " GiB"].join(" · ");
       layout.querySelector("[data-settings-host]").textContent =
         [value("NS_HOSTNAME"), value("NS_CTID", node)].join(" · ");
       layout.querySelector("[data-settings-network]").textContent =
         [value("NS_BRIDGE"), staticIP ? value("NS_IP") : "DHCP", staticIP && values.NS_GATEWAY && value("NS_GATEWAY"),
           staticIP && values.NS_DNS && value("NS_DNS")].filter(Boolean).join(" · ");
+      const stores = [value("NS_STORAGE", ""), value("NS_TEMPLATE_STORAGE", "")];
       layout.querySelector("[data-settings-storage]").textContent =
-        [value("NS_STORAGE", node), value("NS_TEMPLATE_STORAGE", node)].join(" / ");
+        stores.some(Boolean) ? stores.map((storage) => storage || node).join(" / ") : form.dataset.automaticStorage;
     }
 
     const query = new URLSearchParams({ skript: selected.id });
@@ -1113,6 +1118,7 @@ function initGenerator(data) {
       for (const part of settings.querySelectorAll("details")) part.open = false;
     }
     selected = entry;
+    picker.classList.add("script-picker-selected");
     closeSuggestions();
     search.value = entry.name;
     category.value = entry.category;
@@ -1140,7 +1146,6 @@ function initGenerator(data) {
     unavailable.textContent = unavailable.dataset.defaultText;
     const english = document.documentElement.lang === "en";
     const published = {
-      "deck-lxc": "docs/",
       "deck-compose": english ? "get-started.html#befehl" : "loslegen.html#befehl",
       "dock-compose": english ? "dock.html#install" : "dock.html#installieren",
     }[entry.id];
@@ -1150,6 +1155,12 @@ function initGenerator(data) {
       link.textContent = english ? "Open installation instructions" : "Zur Installationsanleitung";
       unavailable.textContent = english ? "Follow the published installation instructions. " : "Nutze die veröffentlichte Installationsanleitung. ";
       unavailable.append(link);
+    }
+    if (entry.id === "deck-lxc") {
+      const link = document.createElement("a");
+      link.href = "deck-lxc.html#install";
+      link.textContent = english ? "Go to commands" : "Zum Befehl";
+      unavailable.replaceChildren(link);
     }
     unavailable.hidden = hasRelease;
     layout.querySelector("[data-release-ready]").hidden = !hasRelease;
@@ -1186,6 +1197,7 @@ function initGenerator(data) {
       select(entry, query);
     } else {
       selected = null;
+      picker.classList.remove("script-picker-selected");
       closeSuggestions();
       search.value = "";
       status.textContent = "";
@@ -1308,7 +1320,7 @@ if (typeof module !== "undefined") {
     initQuickSearch(nodvardScripts);
     initGenerator(nodvardScripts);
     initShare();
-    initDetailActions();
+    initDetailLinks();
   }
   initDocs();
 }

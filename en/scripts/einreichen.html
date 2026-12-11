@@ -28,16 +28,16 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite13">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Community","item":"https://nodvard.com/en/scripts/einreichen.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=seite14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Submit","item":"https://nodvard.com/en/scripts/einreichen.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
-<link rel="stylesheet" href="/assets/einreichen.css?v=design3">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
+<link rel="stylesheet" href="/assets/einreichen.css?v=formular4">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=0bf2db58cbba" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/en/scripts/index-data.js?v=d329f861e700" defer></script>
+<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
 <script src="/assets/einreichen.js?v=design3" defer></script>
 </head>
 <body class="scripts-app">
@@ -45,13 +45,13 @@
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
     <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html" aria-current="page">Community</a></li></ul></nav>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html" aria-current="page">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../scripts/einreichen.html" lang="de" hreflang="de"
          aria-label="Deutsch">Deutsch</a>
-      <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
     </div>
   </div>
 </header>
@@ -74,14 +74,14 @@
 <main id="content">
 <div class="wrap script-guide submission">
   <header class="page-head">
-    <h1>Request or submit a script</h1>
+    <h1>Submit</h1>
     <p class="lead">Suggest an app or submit tested Compose data for an LXC installer.</p>
-    <p>Catalog tests run on a real Proxmox node for LXC and a real Docker host for Docker Compose.</p>
     <p><a href="https://github.com/Nodvard/Nodvard.com/issues?q=is%3Aissue+is%3Aopen+label%3Askript-wunsch">View open script requests</a></p>
   </header>
   <noscript><p>The form needs JavaScript. You can also open a GitHub template directly.
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-wunsch.yml">Request a script</a> ·
     <a href="https://github.com/Nodvard/Nodvard.com/issues/new?template=skript-einreichen.yml">Submit a script</a></p></noscript>
+  <div class="submission-layout">
   <div id="submission-ui" hidden>
     <div class="submission-tabs" role="tablist" aria-label="Contribution type">
       <button id="tab-wunsch" type="button" role="tab" aria-controls="panel-wunsch" aria-selected="true">Request a script</button>
@@ -92,7 +92,7 @@
       <form class="script-form" data-kind="wunsch" autocomplete="off">
 
         <div class="submission-grid">
-          <div><label for="wunsch-app">App name</label><input id="wunsch-app" name="app" required maxlength="80"><div class="submission-matches" data-submission-matches hidden>
+          <div><label for="wunsch-app">App name</label><input id="wunsch-app" name="app" required placeholder="e.g. Immich" maxlength="80"><div class="submission-matches" data-submission-matches hidden>
             <p role="status" data-one="1 suggestion from the catalog"
                data-many="{n} suggestions from the catalog"></p>
             <ul></ul>
@@ -102,8 +102,8 @@
             <option value="">Select a category</option><option value="netzwerk">Networking</option><option value="sicherheit">Security</option><option value="ueberwachung">Monitoring</option><option value="medien">Media</option><option value="smart-home">Smart home</option><option value="entwicklung">Development</option><option value="dateien">Files</option><option value="dokumente">Documents</option><option value="dashboards">Dashboards</option><option value="container">Containers</option><option value="datenbanken">Databases</option><option value="ki">AI</option><option value="downloads">Downloads</option><option value="backup">Backup</option><option value="spieleserver">Game servers</option><option value="proxy">Proxy</option><option value="nodvard">Nodvard</option><option value="sonstiges">Other</option>
           </select></div>
         </div>
-        <div><label for="wunsch-link">Official website or image page</label><input id="wunsch-link" name="link" required type="url" maxlength="300"></div>
-        <div><label for="wunsch-zweck">What would you use the app for?</label><textarea id="wunsch-zweck" name="zweck" required rows="4" maxlength="500"></textarea></div>
+        <div><label for="wunsch-link">Official website or image page</label><input id="wunsch-link" name="link" required placeholder="https://immich.app/" type="url" maxlength="300"></div>
+        <div><label for="wunsch-zweck">What would you use the app for?</label><textarea id="wunsch-zweck" name="zweck" required placeholder="Collect photos from my phone on my server" rows="4" maxlength="500"></textarea></div>
 
         <div class="submission-actions">
           <button class="btn btn-main" type="submit" value="github">Open GitHub issue</button>
@@ -116,7 +116,7 @@
       <form class="script-form" data-kind="einreichung" autocomplete="off">
 
         <div class="submission-grid">
-          <div><label for="einreichung-app">App name</label><input id="einreichung-app" name="app" required maxlength="80"><div class="submission-matches" data-submission-matches hidden>
+          <div><label for="einreichung-app">App name</label><input id="einreichung-app" name="app" required placeholder="e.g. Immich" maxlength="80"><div class="submission-matches" data-submission-matches hidden>
             <p role="status" data-one="1 suggestion from the catalog"
                data-many="{n} suggestions from the catalog"></p>
             <ul></ul>
@@ -126,17 +126,17 @@
             <option value="">Select a category</option><option value="netzwerk">Networking</option><option value="sicherheit">Security</option><option value="ueberwachung">Monitoring</option><option value="medien">Media</option><option value="smart-home">Smart home</option><option value="entwicklung">Development</option><option value="dateien">Files</option><option value="dokumente">Documents</option><option value="dashboards">Dashboards</option><option value="container">Containers</option><option value="datenbanken">Databases</option><option value="ki">AI</option><option value="downloads">Downloads</option><option value="backup">Backup</option><option value="spieleserver">Game servers</option><option value="proxy">Proxy</option><option value="nodvard">Nodvard</option><option value="sonstiges">Other</option>
           </select></div>
         </div>
-        <div><label for="einreichung-image">Image with a fixed version</label><input id="einreichung-image" name="image" required aria-describedby="einreichung-image-hilfe" maxlength="255" spellcheck="false"><small id="einreichung-image-hilfe">For example, redis:7.4.1. Use a numbered version tag. latest and other rolling tags are unsuitable.</small></div>
-        <div><label for="einreichung-ports">Ports</label><input id="einreichung-ports" name="ports" required aria-describedby="einreichung-ports-hilfe" maxlength="120"><small id="einreichung-ports-hilfe">For example, 80/tcp, 53/udp. Enter - if the app exposes no ports.</small></div>
+        <div><label for="einreichung-image">Image with a fixed version</label><input id="einreichung-image" name="image" required aria-describedby="einreichung-image-hilfe" placeholder="redis:7.4.1" maxlength="255" spellcheck="false"><small id="einreichung-image-hilfe">For example, redis:7.4.1. Use a numbered version tag. latest and other rolling tags are unsuitable.</small></div>
+        <div><label for="einreichung-ports">Ports</label><input id="einreichung-ports" name="ports" required aria-describedby="einreichung-ports-hilfe" placeholder="6379/tcp" maxlength="120"><small id="einreichung-ports-hilfe">For example, 80/tcp, 53/udp. Enter - if the app exposes no ports.</small></div>
         <fieldset class="submission-resources">
           <legend>Default resources</legend>
-          <div><label for="einreichung-kerne">CPU cores</label><input id="einreichung-kerne" name="kerne" required inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
-          <div><label for="einreichung-ram">RAM (MiB)</label><input id="einreichung-ram" name="ram" required inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
-          <div><label for="einreichung-platte">Disk (GiB)</label><input id="einreichung-platte" name="platte" required inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
+          <div><label for="einreichung-kerne">CPU cores</label><input id="einreichung-kerne" name="kerne" required placeholder="1" inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
+          <div><label for="einreichung-ram">RAM (MiB)</label><input id="einreichung-ram" name="ram" required placeholder="512" inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
+          <div><label for="einreichung-platte">Disk (GiB)</label><input id="einreichung-platte" name="platte" required placeholder="8" inputmode="numeric" pattern="[1-9][0-9]{0,5}" maxlength="6"></div>
         </fieldset>
-        <div><label for="einreichung-erster-schritt">First step after installation</label><textarea id="einreichung-erster-schritt" name="erster-schritt" required rows="3" maxlength="350"></textarea></div>
-        <div><label for="einreichung-compose">Compose contents</label><textarea id="einreichung-compose" name="compose" required aria-describedby="einreichung-compose-hilfe" rows="8" maxlength="12000" spellcheck="false"></textarea><small id="einreichung-compose-hilfe">Use service image digests, ports and volumes under /opt/&lt;id&gt;. List optional variable names in x-nodvard-env.</small></div>
-        <div><label for="einreichung-quelle">Source (link)</label><input id="einreichung-quelle" name="quelle" required type="url" maxlength="300"></div>
+        <div><label for="einreichung-erster-schritt">First step after installation</label><textarea id="einreichung-erster-schritt" name="erster-schritt" required placeholder="Connect your Redis client to the container on port 6379." rows="3" maxlength="350"></textarea></div>
+        <div><label for="einreichung-compose">Compose contents</label><textarea id="einreichung-compose" name="compose" required aria-describedby="einreichung-compose-hilfe" placeholder="services:" rows="8" maxlength="12000" spellcheck="false"></textarea><small id="einreichung-compose-hilfe">Use service image digests, ports and volumes under /opt/&lt;id&gt;. List optional variable names in x-nodvard-env.</small></div>
+        <div><label for="einreichung-quelle">Source (link)</label><input id="einreichung-quelle" name="quelle" required placeholder="https://hub.docker.com/_/redis" type="url" maxlength="300"></div>
         <fieldset class="submission-confirmations">
           <legend>License and real-world test</legend>
           <label><input type="checkbox" name="mit" required> <span>I wrote the submitted text myself and license it under the MIT License.</span></label>
@@ -181,12 +181,21 @@
     </section>
     <p class="submission-note" id="submission-status" role="status"></p>
   </div>
+  <aside class="submission-criteria" aria-labelledby="submission-criteria-title">
+    <h2 id="submission-criteria-title">What an installer needs</h2>
+    <ul>
+      <li>An image with a fixed version and digest.</li>
+      <li>Compose details with ports, volumes and a concrete first step.</li>
+      <li>Your own test on Proxmox VE and permission to use your submission under the MIT License.</li>
+    </ul>
+  </aside>
+  </div>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

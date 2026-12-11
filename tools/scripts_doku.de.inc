@@ -6,9 +6,9 @@
   <nav class="scripts-doc-toc" aria-label="Auf dieser Seite">
     <p>Auf dieser Seite</p>
     <ul class="script-doc-links">
-      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
@@ -20,10 +20,6 @@
   </nav>
   <article class="prose docs">
 
-    <!-- restrisiken -->
-    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
-    <p><a href="sicherheit.html">Sicherheitsseite von Nodvard Scripts</a></p>
-
     <h2 id="voraussetzungen">Voraussetzungen</h2>
     <ul>
       <li>Proxmox VE und eine Root-Shell auf dem Knoten. Die Bibliothek prüft <code>/etc/pve/.version</code> und benötigt <code>pct</code>, <code>pvesm</code>, <code>pveam</code>, <code>pvesh</code>, <code>dpkg</code> und <code>curl</code>.</li>
@@ -32,7 +28,7 @@
     </ul>
 
     <h2 id="ablauf">So arbeiten die Skripte</h2>
-    <p>Dieser Ablauf gilt für die App-Installer unter <code>scripts/ct/</code>. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
+    <p>Dieser Ablauf gilt für die LXC-Installer im Katalog. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
     <ol>
       <li>Der App-Installer aus dem <a href="../">Katalog</a> lädt die LXC-Bibliothek über HTTPS, vergleicht ihre SHA-256-Prüfsumme mit dem hinterlegten Wert und lädt sie erst nach dem Abgleich.</li>
       <li><code>ns_check_host</code> prüft den Knoten und die Erreichbarkeit des Debian-Paketservers. <code>ns_configure</code> fragt bei interaktiver Nutzung fehlende Werte ab und prüft Eingaben und Speicher.</li>
@@ -40,6 +36,9 @@
       <li><code>ns_install</code> legt einen unprivilegierten LXC mit <code>nesting</code>, <code>keyctl</code> und Autostart an und wartet nach dem Start auf eine IPv4-Adresse für <code>eth0</code>.</li>
       <li><code>ns_start_app</code> installiert Docker und Docker Compose aus Debian-Paketen. Es schreibt <code>/opt/&lt;id&gt;/compose.yml</code> mit dem festgelegten Image-Tag und startet den Compose-Dienst. Zum Schluss meldet der Installer Webadresse und erste Schritte.</li>
     </ol>
+
+    <!-- restrisiken -->
+    <p><a href="sicherheit.html">Weitere Hinweise zur Sicherheit</a></p>
 
     <h2 id="variablen">Variablen</h2>
     <p>Setze die Variablen vor den Starter-Aufruf. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>

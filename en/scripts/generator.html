@@ -28,28 +28,28 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite13">
+<link rel="stylesheet" href="../../assets/site.css?v=seite14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/en/scripts/generator.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=0bf2db58cbba" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/en/scripts/index-data.js?v=d329f861e700" defer></script>
+<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
     <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Community</a></li></ul></nav>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../scripts/generator.html" lang="de" hreflang="de"
          aria-label="Deutsch">Deutsch</a>
-      <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
     </div>
   </div>
 </header>
@@ -131,7 +131,7 @@
       <p data-docker hidden><strong>Run as root on the Docker host.</strong></p>
       <p data-invalid-command role="status" hidden>Correct the highlighted fields to see the dry run and start commands.</p>
       <p data-release-unavailable role="status">Starter not yet approved for this entry.</p>
-      <p data-release-ready hidden>On a new host, run the <a data-generator-setup href="./">one-time setup</a> first. Run the commands as root on the target host. <a data-generator-starter-check href="./">Verify the starter</a></p>
+      <p data-release-ready hidden>On a new host, run the <a data-generator-setup href="./">one-time setup</a> first. <a data-generator-starter-check href="./">Verify the starter</a></p>
       <div data-release-commands hidden><fieldset class="scripts-install-views">
           <legend class="sr">Installation instructions</legend>
           <input class="sr" type="radio" name="install-view" id="install-quick" aria-controls="install-quick-panel" checked>
@@ -141,13 +141,13 @@
           <div class="scripts-install-view" id="install-quick-panel"><div data-step="start"><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Starter command</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" class="scripts-primary" aria-label="Copy – Starter command" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Starter command copy" data-done="Copied" hidden data-copy="cmd-generator-start">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
     </div></div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a data-generator-source href="./">Source and checksums</a></p><div data-step="dry"><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Dry run</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Copy – Dry run" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Dry run copy" data-done="Copied" hidden data-copy="cmd-generator-dry">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-dry" data-live-command></code></pre>
     </div></div></div>
         </fieldset></div>
@@ -157,7 +157,8 @@
     <details class="script-settings" id="generator-einstellungen">
     <summary>Customize settings</summary>
     <form class="script-form" data-generator data-required="Enter a value." data-subnet="Enter a different IPv4 address in the same subnet." data-host="Enter a host address. Network and broadcast addresses are reserved for prefixes below /31." autocomplete="off" novalidate
-          data-on-node="Choose on the node">
+          data-on-node="Choose on the node"
+          data-automatic-storage="Automatic on the node">
       <div class="script-form-head">
         <h2>Installation settings</h2>
         <div class="script-setting-tools">
@@ -292,7 +293,7 @@
       <div data-maintenance-command hidden><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Start command</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Copy – Start command" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Start command copy" data-done="Copied" hidden data-copy="cmd-generator-maintenance">Copy</button></div>
       <pre tabindex="0"><code id="cmd-generator-maintenance" data-live-command></code></pre>
     </div></div>
     </section>
@@ -302,8 +303,8 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

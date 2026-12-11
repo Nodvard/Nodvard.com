@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=seite13">
+<link rel="stylesheet" href="assets/site.css?v=seite14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Loslegen","item":"https://nodvard.com/loslegen.html"}]}</script>
 </head>
 <body>
@@ -76,14 +76,14 @@
           <button type="button" role="tab" id="shell-powershell" aria-controls="powershell" aria-selected="false" tabindex="-1">PowerShell</button>
         </div>
         <div id="terminal" role="tabpanel" aria-labelledby="shell-terminal">
-          <div class="cmd">
+          <div class="cmd cmd-wrap">
               <div class="cmd-head"><span>Linux, macOS, WSL oder Git Bash</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-install">Kopieren</button></div>
             <pre tabindex="0"><code id="cmd-install">mkdir -p ~/nodvard-deck &amp;&amp; cd ~/nodvard-deck &amp;&amp;
 curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/deck/d7a166da585c8a52b40212ff2ae3fdb7f6535931/deploy/compose.standalone.yml &amp;&amp; docker compose up -d</code></pre>
           </div>
         </div>
         <div id="powershell" role="tabpanel" aria-labelledby="shell-powershell">
-          <div class="cmd">
+          <div class="cmd cmd-wrap">
               <div class="cmd-head"><span>PowerShell</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-powershell">Kopieren</button></div>
             <pre tabindex="0"><code id="cmd-powershell">New-Item -ItemType Directory -Force "$HOME/nodvard-deck" | Out-Null
 Set-Location "$HOME/nodvard-deck"

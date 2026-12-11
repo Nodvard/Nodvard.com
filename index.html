@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=seite13">
+<link rel="stylesheet" href="assets/site.css?v=seite14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Deck","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Homelab-Dashboard","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.15.2","releaseNotes":"https://github.com/nodvard/deck/releases/tag/v0.15.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/","downloadUrl":"https://github.com/nodvard/deck","license":"https://github.com/nodvard/deck/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/uebersicht.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nodvard.com/#organization","name":"Nodvard","url":"https://nodvard.com/","logo":"https://nodvard.com/assets/apple-touch-icon.png","sameAs":["https://github.com/nodvard","https://discord.gg/gTTs7qMabt","https://x.com/Nodvard","https://www.youtube.com/@Nodvard"],"alternateName":["Nodvard Scripts","Nodvard Deck","Nodvard Dock"]},{"@type":"WebSite","@id":"https://nodvard.com/#website","url":"https://nodvard.com/","name":"Nodvard","inLanguage":"de","publisher":{"@id":"https://nodvard.com/#organization"},"alternateName":["Nodvard Scripts","Nodvard Deck","Nodvard Dock"]}]}</script>
 </head>
@@ -50,12 +50,8 @@
 <section class="hero home-hero">
   <div class="wrap">
     <h1>Server, Container und Backups an einem Ort</h1>
-    <div class="product-choice">
-      <div><a href="funktionen.html">Nodvard Deck</a><p>Deck bündelt Server, Container und Proxmox-Backups in einer Oberfläche.</p></div>
-      <div><a href="dock.html">Nodvard Dock</a><p>Dock konzentriert sich auf Docker-Container und Compose-Stacks auf deinen Servern.</p></div>
-      <div><a href="scripts/">Nodvard Scripts</a><p>Installer für Proxmox VE und Docker Compose: Apps wie Paperless-ngx oder Pi-hole mit einem Befehl einrichten.</p></div>
-    </div>
-    <div class="btns">
+    <p class="lead">Sieh, was auf deinen Servern läuft und wann Proxmox sie zuletzt gesichert hat. Deck läuft auf deiner eigenen Hardware.</p>
+    <div class="btns" id="install">
       <a class="btn btn-main" href="loslegen.html">Deck installieren</a>
       <a class="btn btn-alt" href="#demo">Beispielansicht ansehen</a>
     </div>
@@ -94,7 +90,12 @@
     </div>
     </div>
   </section>
-  <div class="wrap">
+  <div class="wrap home-products">
+    <div class="product-choice">
+      <div><a href="funktionen.html">Nodvard Deck</a><p>Deck bündelt Server, Container und Proxmox-Backups in einer Oberfläche.</p></div>
+      <div><a href="dock.html">Nodvard Dock</a><p>Dock konzentriert sich auf Docker-Container und Compose-Stacks auf deinen Servern.</p></div>
+      <div><a href="scripts/">Nodvard Scripts</a><p>Installer für Proxmox VE und Docker Compose: Apps wie Paperless-ngx oder Pi-hole mit einem Befehl einrichten.</p></div>
+    </div>
     <p class="product-release"><a href="https://github.com/nodvard/deck/releases/tag/v0.15.2">Neu in Deck 0.15.2</a> · Korrekturen für Shield, Server-Zustand und Backups</p>
   </div>
 </section>
@@ -106,16 +107,6 @@
       <article><h3>Docker</h3><p>Bearbeite Compose-Stacks und prüfe Image-Updates auf deinen Servern.</p><a href="funktionen.html#h-docker">Docker-Funktionen</a> · <a href="proxmox-docker-dashboard.html">Ratgeber zu Proxmox und Docker</a></article>
       <article><h3>Server und Backups</h3><p>Behalte Auslastung, Dienste und Proxmox-Backups im Blick.</p><a href="funktionen.html#h-server">Server und Proxmox</a> · <a href="homelab-dashboard.html">Ratgeber zum Homelab-Dashboard</a></article>
       <article><h3>Nodvard Shield</h3><p>Sieh Paketupdates, Scan-Funde und auffällige SSH-Anmeldungen.</p><a href="funktionen.html#h-shield">Shield-Funktionen</a> · <a href="linux-virenschutz.html">ClamAV-Anleitung</a></article>
-    </div>
-  </div>
-</section>
-<section class="section" id="install" aria-labelledby="install-h">
-  <div class="wrap">
-    <h2 id="install-h">Nodvard Deck installieren</h2>
-    <p class="intro">Wähle Docker Compose auf deinem Rechner oder den geführten Installer für einen Proxmox-Container.</p>
-    <div class="btns">
-      <a class="btn btn-main" href="loslegen.html#befehl">Mit Docker Compose installieren</a>
-      <a class="btn btn-alt" href="scripts/deck-lxc.html">Auf Proxmox installieren</a>
     </div>
   </div>
 </section>
@@ -179,8 +170,8 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li><li><a href="scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="docs/">Anleitungen</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href="./" aria-label="Nodvard, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="funktionen.html">Funktionen</a></li><li><a href="dock.html">Nodvard Dock</a></li><li><a href="loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="community.html">Community</a></li><li><a href="partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="lizenz.html">Lizenz</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="docs/">Anleitungen</a></li><li><a href="faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 <script src="assets/copy.js" defer></script>

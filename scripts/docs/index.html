@@ -28,28 +28,28 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite13">
+<link rel="stylesheet" href="../../assets/site.css?v=seite14">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1a313579cb54" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/scripts/index-data.js?v=1c40757bbfbf" defer></script>
+<script src="/assets/scripts.js?v=f0e630d2250c" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
     <a class="scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/" aria-current="page">Doku</a></li><li><a href="/scripts/einreichen.html">Community</a></li></ul></nav>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/" aria-current="page">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
       <a class="scripts-action scripts-lang" href="../../en/scripts/docs/" lang="en" hreflang="en"
          aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/">Nodvard Deck</a>
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
     </div>
   </div>
 </header>
@@ -79,9 +79,9 @@
   <nav class="scripts-doc-toc" aria-label="Auf dieser Seite">
     <p>Auf dieser Seite</p>
     <ul class="script-doc-links">
-      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
@@ -93,13 +93,6 @@
   </nav>
   <article class="prose docs">
 
-    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
-    <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
-    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>
-    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen alle im selben GitHub-Repository. Die eigene Prüfung des Starters schützt dich deshalb, wenn nur die Webseite oder die Domain übernommen wird, nicht aber, wenn das Repository selbst übernommen wird. Hebe einen einmal geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release zusätzlich auf X (@Nodvard) veröffentlichen.</p>
-    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
-    <p><a href="sicherheit.html">Sicherheitsseite von Nodvard Scripts</a></p>
-
     <h2 id="voraussetzungen">Voraussetzungen</h2>
     <ul>
       <li>Proxmox VE und eine Root-Shell auf dem Knoten. Die Bibliothek prüft <code>/etc/pve/.version</code> und benötigt <code>pct</code>, <code>pvesm</code>, <code>pveam</code>, <code>pvesh</code>, <code>dpkg</code> und <code>curl</code>.</li>
@@ -108,7 +101,7 @@
     </ul>
 
     <h2 id="ablauf">So arbeiten die Skripte</h2>
-    <p>Dieser Ablauf gilt für die App-Installer unter <code>scripts/ct/</code>. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
+    <p>Dieser Ablauf gilt für die LXC-Installer im Katalog. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
     <ol>
       <li>Der App-Installer aus dem <a href="../">Katalog</a> lädt die LXC-Bibliothek über HTTPS, vergleicht ihre SHA-256-Prüfsumme mit dem hinterlegten Wert und lädt sie erst nach dem Abgleich.</li>
       <li><code>ns_check_host</code> prüft den Knoten und die Erreichbarkeit des Debian-Paketservers. <code>ns_configure</code> fragt bei interaktiver Nutzung fehlende Werte ab und prüft Eingaben und Speicher.</li>
@@ -116,6 +109,12 @@
       <li><code>ns_install</code> legt einen unprivilegierten LXC mit <code>nesting</code>, <code>keyctl</code> und Autostart an und wartet nach dem Start auf eine IPv4-Adresse für <code>eth0</code>.</li>
       <li><code>ns_start_app</code> installiert Docker und Docker Compose aus Debian-Paketen. Es schreibt <code>/opt/&lt;id&gt;/compose.yml</code> mit dem festgelegten Image-Tag und startet den Compose-Dienst. Zum Schluss meldet der Installer Webadresse und erste Schritte.</li>
     </ol>
+
+    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
+    <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
+    <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>
+    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen im selben GitHub-Repository. Wer das Repository übernimmt, kann alle drei ändern. Hebe einen geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release auch auf X (@Nodvard) veröffentlichen.</p>
+    <p><a href="sicherheit.html">Weitere Hinweise zur Sicherheit</a></p>
 
     <h2 id="variablen">Variablen</h2>
     <p>Setze die Variablen vor den Starter-Aufruf. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
@@ -191,7 +190,7 @@
     <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Pi-hole im Trockenlauf</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Kopieren – Pi-hole im Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-docs-dry">Kopieren</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Pi-hole im Trockenlauf kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-dry">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-docs-dry">NS_CTID=123 \
   NS_HOSTNAME=pihole \
   NS_CORES=1 \
@@ -211,26 +210,26 @@
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
     <div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Aktualisieren</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span class="scripts-command-label">Pi-hole aktualisieren</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Kopieren – Aktualisieren" data-done="Kopiert" hidden data-copy="cmd-docs-update">Kopieren</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Pi-hole aktualisieren kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-update">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-docs-update">NS_CTID=123 \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
     </div>
 <div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Sichern</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span class="scripts-command-label">Pi-hole sichern</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Kopieren – Sichern" data-done="Kopiert" hidden data-copy="cmd-docs-sichern">Kopieren</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Pi-hole sichern kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-sichern">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-docs-sichern">NS_CTID=123 \
   NS_BACKUP_STORAGE=backup \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
     </div>
 <div class="cmd scripts-terminal">
-      <div class="cmd-head"><span class="scripts-command-label">Entfernen</span><span class="sr" role="status"></span>
+      <div class="cmd-head"><span class="scripts-command-label">Pi-hole entfernen</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Kopieren – Entfernen" data-done="Kopiert" hidden data-copy="cmd-docs-entfernen">Kopieren</button></div>
+        <button type="button" class="btn btn-alt" aria-label="Pi-hole entfernen kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-entfernen">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-docs-entfernen">NS_CTID=123 \
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
@@ -268,10 +267,11 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Skriptwünsche</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li><li><a href="../../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="../../installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="../../homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="../../installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="../../homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
+<script src="../../assets/copy.js?v=design3" defer></script>
 </body>
 </html>

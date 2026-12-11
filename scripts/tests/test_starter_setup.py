@@ -49,7 +49,7 @@ def setup_block(section, sid):
 
 
 class StarterSetupTests(unittest.TestCase):
-    def test_detailseiten_bieten_einen_setup_block_vor_dem_start(self):
+    def test_detailseiten_bieten_den_schnellstart_und_einen_aufklappbaren_setup_block(self):
         for prefix, titel, fertig in SPRACHEN:
             referenz = setup_block(install_section(prefix, "pihole"), "pihole")
             self.assertIn(URL, referenz)
@@ -64,10 +64,12 @@ class StarterSetupTests(unittest.TestCase):
                         self.assertNotIn(f'data-copy="cmd-{sid}-setup"', section)
                         continue
                     self.assertIn(titel, section)
+                    self.assertRegex(section, r'<details [^>]+id="starter-einrichten"><summary>')
                     self.assertEqual(section.count(f'data-copy="cmd-{sid}-setup"'), 1)
                     self.assertEqual(setup_block(section, sid), referenz)
                     if re.search(rf'id="cmd-{sid}-signed"', section):
-                        self.assertLess(section.index(f'id="cmd-{sid}-setup"'), section.index(f'id="cmd-{sid}-signed"'))
+                        self.assertLess(section.index(f'id="cmd-{sid}-signed"'), section.index(f'id="cmd-{sid}-setup"'))
+                        self.assertIn('href="#starter-einrichten"', section)
                         start = unescape(section.split(f'id="cmd-{sid}-signed"', 1)[1].split("</code>", 1)[0])
                         self.assertIn(f"bash {STARTER} {sid}", start)
 

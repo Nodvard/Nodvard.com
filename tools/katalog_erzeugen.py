@@ -52,13 +52,23 @@ KATEGORIEN = {
     "spieleserver": ("Spieleserver", "Game servers"), "proxy": ("Proxy", "Proxy"),
     "nodvard": ("Nodvard", "Nodvard"),
 }
+KATEGORIE_GRUPPEN = (
+    ("zugang", "Netzwerk und Zugang", "Networking and access", ("netzwerk", "proxy", "sicherheit")),
+    ("betrieb", "Betrieb und Dashboards", "Monitoring and dashboards", ("ueberwachung", "dashboards")),
+    ("unterhaltung", "Medien und Spiele", "Media and games", ("medien", "spieleserver")),
+    ("automatisierung", "Smart Home", "Smart home", ("smart-home",)),
+    ("entwicklung", "Entwicklung und Container", "Development and containers", ("entwicklung", "container", "ki")),
+    ("dateien", "Dateien und Sicherungen", "Files and backups", ("dateien", "dokumente", "downloads", "backup")),
+    ("datenbanken", "Datenbanken", "Databases", ("datenbanken",)),
+    ("nodvard", "Nodvard", "Nodvard", ("nodvard",)),
+)
 MONATE_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 TYPEN = {"lxc": ("LXC", "LXC"), "vm": ("VM", "VM"), "docker": ("Docker", "Docker"),
          "proxmox-werkzeug": ("Proxmox-Werkzeug", "Proxmox tool")}
 HERKUNFT = {"nodvard": ("Geprüft von Nodvard", "Verified by Nodvard"), "community": ("Community", "Community")}
 ABSCHNITTE = {"": ("Alle Skripte", "All scripts"), "kategorien.html": ("Kategorien", "Categories"),
               "generator.html": ("Generator", "Generator"), "docs/": ("Doku", "Docs"),
-              "einreichen.html": ("Community", "Community")}
+              "einreichen.html": ("Einreichen", "Submit")}
 IPV4_OCTET = r"(?:0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5])"
 IPV4 = rf"(?!127\.)(?:[1-9]|[1-9][0-9]|1[0-9]{{2}}|2[01][0-9]|22[0-3])(?:\.{IPV4_OCTET}){{3}}"
 FELDER = (
@@ -133,7 +143,7 @@ def bereichsnav(en, abschnitt, alt_pfad):
         {ui_symbol("search")}<span>{'Search scripts' if en else 'Skripte suchen'}</span><kbd data-shortcut>{"Ctrl K" if en else "Strg K"}</kbd></button>
       <a class="scripts-action scripts-lang" href="{esc(alt_pfad)}" lang="{'de' if en else 'en'}" hreflang="{'de' if en else 'en'}"
          aria-label="{'Deutsch' if en else 'English'}">{'Deutsch' if en else 'English'}</a>
-      <a class="scripts-action scripts-home" href="{'/en/' if en else '/'}">{'Nodvard Deck' if en else 'Nodvard Deck'}</a>
+      <a class="scripts-action scripts-home" href="{'/en/' if en else '/'}" aria-label="Nodvard Deck"><span>Nodvard </span>Deck</a>
     </div>
   </div>
 </header>
@@ -182,8 +192,8 @@ def starter_befehl(e, action="", trocken=False):
 def starter_hinweis(en):
     setup = ('<a data-generator-setup href="./">one-time setup</a>' if en else
              '<a data-generator-setup href="./">Einmal-Einrichtung</a>')
-    return (f"On a new host, run the {setup} first. Run the commands as root on the target host." if en else
-            f"Führe auf einem neuen Host zuerst die {setup} aus. Führe die Befehle als root auf dem Zielhost aus.")
+    return (f"On a new host, run the {setup} first." if en else
+            f"Führe auf einem neuen Host zuerst die {setup} aus.")
 
 
 def starter_einrichten(sid, en, commit, fingerabdruck, minimum):
@@ -269,8 +279,8 @@ NODVARD_SETUP"""
     titel = "One-time setup (first use only)" if en else "Einmal einrichten (nur beim ersten Mal)"
     hinweis = ("Run this block as root in the Proxmox node’s shell." if en else
                "Führe diesen Block als root in der Shell des Proxmox-Knotens aus.")
-    return (f'<div class="scripts-starter-setup" id="starter-einrichten"><h3>{titel}</h3>\n'
-            f'<p>{hinweis}</p>{command(sid, "setup", "Proxmox shell" if en else "Proxmox-Shell", befehl, en)}</div>')
+    return (f'<details class="scripts-requirements scripts-starter-setup" id="starter-einrichten"><summary>{titel}</summary>\n'
+            f'<p>{hinweis}</p>{command(sid, "setup", "Proxmox shell" if en else "Proxmox-Shell", befehl, en)}</details>')
 
 
 def freigabe_fehlt(en):
@@ -349,11 +359,6 @@ def git(*args):
     return result.stdout if result.returncode == 0 else b""
 
 
-def skript_verlauf(pfad, commit):
-    history = git("log", "-n", "12", "--format=%H%x09%as%x09%s", commit, "--", pfad).decode("utf-8", errors="replace")
-    return [line.split("\t", 2) for line in history.splitlines() if line.count("\t") >= 2]
-
-
 def vervollstaendigen(e):
     """Ergänzt Herkunft und Anforderungen je nach Art des Eintrags."""
     sid = e["id"]
@@ -376,7 +381,6 @@ def vervollstaendigen(e):
         commit = e["commit"]
         if not COMMIT.fullmatch(commit):
             raise ValueError(f"{sid}: Ungültiger Installations-Commit.")
-        e["verlauf"] = skript_verlauf(pfad, commit)
         stand = commit if hashlib.sha256(git("show", f"{commit}:{pfad}")).hexdigest() == e["sha256"] else None
         e["download_sha256"] = e["sha256"]
         if nachweis := e.get("echttest_stand"):
@@ -429,6 +433,11 @@ def ports_text(e):
     return ", ".join(teile)
 
 
+def ram_text(mib, en):
+    zahl = f"{mib / 1024:.3f}".rstrip("0").rstrip(".")
+    return (zahl if en else zahl.replace(".", ",")) + " GiB"
+
+
 def vorgaben_text(e, en, include_disk=True):
     v = e.get("vorgaben") or {}
     if not v:
@@ -438,8 +447,7 @@ def vorgaben_text(e, en, include_disk=True):
         einheit = ("core", "Kern") if v["cores"] == 1 else ("cores", "Kerne")
         teile.append(f"{v['cores']} {einheit[not en]}")
     if v.get("memory"):
-        gib = v["memory"] / 1024
-        teile.append(f"{gib:g} GiB RAM")
+        teile.append(f"{ram_text(v['memory'], en)} RAM")
     if include_disk and v.get("disk"):
         teile.append(f"{v['disk']} GiB {'disk' if en else 'Platte'}")
     return ", ".join(teile)
@@ -450,6 +458,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         return
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
     s = rd(src)
+    s = s.replace('assets/site.css?v=seite13"', 'assets/site.css?v=seite14"')
     s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', s)
@@ -477,16 +486,16 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         ld_tags += "\n" + f'<script type="application/ld+json">{zusatz_json}</script>'
     s = re.sub(r'<script type="application/ld\+json">.*?</script>',
                lambda _: ld_tags, s, count=1, flags=re.S)
-    if abschnitt in ("docs/", "kategorien.html"):
+    if abschnitt == "kategorien.html":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     else:
         s = s.replace('assets/copy.js"', 'assets/copy.js?v=design3"')
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=faq1">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog4">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
-        s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=design3">\n</head>', 1)
+        s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=formular4">\n</head>', 1)
 
     tiefe = dst.count("/") - en
     def up(mo):
@@ -517,15 +526,24 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     i = s.index('<main id="content">' if en else '<main id="inhalt">')
     j = s.index("</main>") + len("</main>")
     s = s[:i] + main + s[j:]
-    footer_links = (("", "Skriptkatalog", "Script catalog"), ("generator.html", "Generator", "Generator"),
-                    ("docs/", "Doku", "Docs"), ("einreichen.html", "Skriptwünsche", "Script requests"))
-    links = "".join(f'<li><a href="{prefix}{path}">{labels[en]}</a></li>' for path, *labels in footer_links)
-    footer = f'<div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul>{links}</ul></div>'
-    s = re.sub(r'(<nav class="foot-cols"[^>]*>)', lambda m: m[0] + footer, s, count=1)
-    start = s.index('<footer')
-    s = s[:start] + s[start:].replace("<span>Nodvard Deck</span>", "<span>Nodvard</span>", 1)
-    s = re.sub(r'<li><a href="(?:\.\./)*scripts/">(?:Skripte|Scripts)</a></li>', "", s)
-    wr(dst, s)
+    wr(dst, gemeinsamer_footer(s, en))
+
+
+def gemeinsamer_footer(s, en):
+    start = s.index("<footer")
+    ende = s.index("</footer>", start)
+    vorher = s[start:ende]
+    prefix = "/en/scripts/" if en else "/scripts/"
+    links = (("", "Skriptkatalog", "Script catalog"), ("generator.html", "Generator", "Generator"),
+             ("docs/", "Doku", "Docs"), ("einreichen.html", *ABSCHNITTE["einreichen.html"]))
+    liste = "".join(f'<li><a href="{prefix}{path}">{labels[en]}</a></li>' for path, *labels in links)
+    spalte = f'<div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul>{liste}</ul></div>'
+    footer = vorher.replace("<span>Nodvard Deck</span>", "<span>Nodvard</span>", 1)
+    footer = footer.replace('aria-label="Nodvard Deck', 'aria-label="Nodvard', 1)
+    footer = re.sub(r'<div class="foot-scripts">.*?</div>', "", footer, count=1, flags=re.S)
+    footer = re.sub(r'<li><a href="(?:\.\./)*scripts/">(?:Nodvard Scripts|Skripte|Scripts)</a></li>', "", footer)
+    footer = re.sub(r'(<nav class="foot-cols"[^>]*>)', lambda m: m[0] + spalte, footer, count=1)
+    return s[:start] + footer + s[ende:]
 
 
 def install_type(e, en):
@@ -595,8 +613,8 @@ def detail_intro(e, en):
                 "For use on Proxmox, prepare that host first and run the commands there as root." if en else
                 f"Diese Anleitung richtet {name} mit Docker Compose auf einem vorhandenen Docker-Host ein. "
                 "Für den Betrieb auf Proxmox bereitest du diesen Host zuerst vor und führst die Befehle dort als root aus.")
-    return (f"These instructions set up {name} in an LXC on Proxmox VE. Follow the linked installation instructions on your Proxmox node." if en else
-            f"Diese Anleitung richtet {name} in einem LXC auf Proxmox VE ein. Folge der verlinkten Installationsanleitung auf deinem Proxmox-Knoten.")
+    return (f"This installer sets up {name} in an LXC on Proxmox VE. Run it in the shell of your Proxmox node." if en else
+            f"Dieser Installer richtet {name} in einem LXC auf Proxmox VE ein. Führe ihn in der Shell deines Proxmox-Knotens aus.")
 
 
 def installation_steps(e, en):
@@ -615,11 +633,6 @@ def installation_steps(e, en):
                  ["Prüfe die unten genannten Voraussetzungen.", "Öffne die verlinkte Installationsanleitung und führe die Befehle auf dem dort genannten Host aus.",
                   "Nutze die unten beschriebene Adresse und den ersten Einrichtungsschritt."])
     return steps
-
-
-def installation_overview(e, en):
-    steps = installation_steps(e, en)
-    return '<h3>' + ('Installation overview' if en else 'Ablauf im Überblick') + '</h3><ol>' + ''.join(f'<li>{esc(step)}</li>' for step in steps) + '</ol>'
 
 
 def detail_ld(e, en, url, title, desc):
@@ -674,7 +687,7 @@ def faktliste(rows):
     return '<dl class="script-facts">' + "".join(f"<div><dt>{esc(label)}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
 
 
-PAGE_SIZE = 24
+PAGE_SIZE = 60
 
 
 def testnachweis(e, en):
@@ -692,24 +705,13 @@ def testnachweis(e, en):
                 image=" · ".join(refs) if tested else "", stand=stand, commit=stand.rsplit("/", 1)[-1][:12], tested=bool(tested))
 
 
-def auf_einen_blick(e, en, actions):
-    """Kurzüberblick unter dem Prüfstatus: Ressourcen, Port, erster Schritt, Update und Rückweg."""
+def auf_einen_blick(e, en):
     zeilen = []
     if vt := vorgaben_text(e, en):
         zeilen.append(("Container-Vorgaben" if not en else "Container defaults", esc(vt)))
     if ports := ports_text(e):
         zeilen.append(("Port", esc(ports)))
-    if first := e.get("erster_schritt_" + ("en" if en else "de")):
-        zeilen.append(("Erster Schritt" if not en else "First step", esc(first)))
-    if "update" in actions:
-        links = [("#update", "Aktualisieren" if not en else "Update")]
-        if "sichern" in actions:
-            links.append(("#sichern", "Sichern" if not en else "Back up"))
-        if "entfernen" in actions:
-            links.append(("#entfernen", "Entfernen" if not en else "Remove"))
-        zeilen.append(("Update und Rückweg" if not en else "Update and way back",
-                       " · ".join(f'<a href="{href}">{label}</a>' for href, label in links)))
-    if len(zeilen) < 2:
+    if not zeilen:
         return ""
     rows = "".join(f"<div><dt>{titel}</dt><dd>{wert}</dd></div>" for titel, wert in zeilen)
     heading = "At a glance" if en else "Auf einen Blick"
@@ -737,7 +739,7 @@ KATEGORIE_INTRO = {
     "netzwerk": ("DNS-Anfragen im Heimnetz mit Pi-hole oder AdGuard Home filtern.", "Filter DNS requests on your home network with Pi-hole or AdGuard Home."),
     "sicherheit": ("Ein eigener Passworttresor mit Vaultwarden für Browser und Handy.", "Host a Vaultwarden password vault for your browser and phone."),
     "ueberwachung": ("Prometheus speichert Messwerte. Uptime Kuma meldet, wenn ein Dienst ausfällt.", "Prometheus stores metrics. Uptime Kuma tells you when a service goes down."),
-    "medien": ("Filme und Serien mit Jellyfin, Musik mit Navidrome, Hörbücher mit Audiobookshelf.", "Films and TV with Jellyfin, music with Navidrome, audiobooks with Audiobookshelf."),
+    "medien": ("Streame deine Filme, Musik und Hörbücher aus der eigenen Sammlung.", "Stream films, music and audiobooks from your own library."),
     "smart-home": ("Vom Zigbee-Sensor über MQTT bis zur Automatisierung in Home Assistant oder Node-RED.", "From Zigbee sensors and MQTT to automations in Home Assistant or Node-RED."),
     "entwicklung": ("Git-Repositories, Tickets und Code-Reviews auf einem eigenen Forgejo-Server.", "Host Git repositories, issues, and code reviews on your own Forgejo server."),
     "dateien": ("Nextcloud bietet eine gemeinsame Dateiablage. Syncthing gleicht Ordner direkt zwischen Geräten ab.", "Nextcloud provides shared file storage. Syncthing syncs folders directly between devices."),
@@ -801,10 +803,10 @@ def index_eintrag(e, en):
     if messung:
         ram = messung["ram_mib_leerlauf"]
         bereit = dauer(messung["sek_bis_bereit"])
-        compact = f"~{esc(ram)} MiB RAM · ready in {bereit}" if en else f"~{esc(ram)} MiB RAM · bereit in {bereit}"
+        compact = f"~{ram_text(ram, en)} RAM · ready in {bereit}" if en else f"~{ram_text(ram, en)} RAM · bereit in {bereit}"
         if ram * 2 <= v.get("memory", 0):
-            ram_hint = (f"Measured at idle: {esc(ram)} MiB. You can allocate less RAM and leave room for load." if en else
-                        f"Gemessen im Leerlauf: {esc(ram)} MiB. Du kannst weniger RAM geben und Reserve für Last einplanen.")
+            ram_hint = (f"Measured at idle: {ram_text(ram, en)}. You can allocate less RAM and leave room for load." if en else
+                        f"Gemessen im Leerlauf: {ram_text(ram, en)}. Du kannst weniger RAM geben und Reserve für Last einplanen.")
     if e.get("ct"):
         v = e["vorgaben"]
         defaults = {
@@ -818,7 +820,7 @@ def index_eintrag(e, en):
                 kindLabel=TYPEN[e["typ"]][en], categoryLabel=KATEGORIEN[kat][en],
                 logo=logo_pfad(sid), initials=logo_kuerzel(sid), added=e.get("hinzugefuegt", e["geaendert"]),
                 target=target(e, en), ports=ports, resource=resource, updated=e["geaendert"],
-                ram=f'{esc(v["memory"])} MiB' if v.get("memory") else "",
+                ram=ram_text(v["memory"], en) if v.get("memory") else "",
                 disk=f'{esc(v["disk"])} GiB' if v.get("disk") else "",
                 measurement=compact, ramHint=ram_hint, cardSpecs=card_specs,
                 tested=test, testDate=datum(test, en) if test else "",
@@ -907,40 +909,6 @@ def highlights(entries, heading, en):
     return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{"".join(links)}</ul></section>'
 
 
-def kategorie_text(eintraege, en):
-    """Zwei bis drei Sätze zur Kategorie, nur aus den Katalogdaten der enthaltenen Apps."""
-    namen = [display_name(e, en) for e in sorted(eintraege, key=lambda e: display_name(e, en).casefold())]
-    mehrere = len(namen) > 1
-    und = " and " if en else " und "
-    liste = namen[0] if not mehrere else ", ".join(namen[:-1]) + und + namen[-1]
-    if en:
-        saetze = [f"This category has {len(namen)} apps: {liste}." if mehrere else f"This category has {liste}."]
-    else:
-        saetze = [f"Hier stehen {len(namen)} Apps zur Wahl: {liste}." if mehrere else f"Hier steht {liste}."]
-    if not all(e["typ"] == "lxc" for e in eintraege):
-        return " ".join(saetze)
-    versionen = sorted({e.get("test_proxmox") for e in eintraege})
-    getestet = "" if None in versionen else (
-        f" and is tested on Proxmox VE {' / '.join(versionen)}" if en else f" und ist auf Proxmox VE {' / '.join(versionen)} getestet")
-    if en:
-        saetze.append(("Each installer sets" if mehrere else "The installer sets")
-                      + " the app up in an unprivileged Debian 13 LXC with Docker Compose" + getestet + ".")
-    else:
-        saetze.append(("Jeder Installer richtet" if mehrere else "Der Installer richtet")
-                      + " die App in einem unprivilegierten Debian-13-LXC mit Docker Compose ein" + getestet + ".")
-    rams = [e["vorgaben"]["memory"] / 1024 for e in eintraege if (e.get("vorgaben") or {}).get("memory")]
-    disks = [e["vorgaben"]["disk"] for e in eintraege if (e.get("vorgaben") or {}).get("disk")]
-    if rams and disks:
-        def spanne(werte):
-            klein, gross = min(werte), max(werte)
-            zahl = (lambda x: f"{x:g}" if en else f"{x:g}".replace(".", ","))
-            return zahl(klein) if klein == gross else (f"{zahl(klein)} to {zahl(gross)}" if en else f"{zahl(klein)} bis {zahl(gross)}")
-        saetze.append(f"Defaults: {spanne(rams)} GiB RAM and {spanne(disks)} GiB disk. Ports and the first step are on the page of each app."
-                      if en else
-                      f"Die Vorgaben liegen bei {spanne(rams)} GiB RAM und {spanne(disks)} GiB Platte. Ports und erster Schritt stehen auf der Seite jeder App.")
-    return " ".join(saetze)
-
-
 def ratgeber_zeile(en):
     seiten = (("proxmox-lxc-or-vm.html", "LXC or VM"), ("checking-install-scripts-for-proxmox.html", "Checking install scripts"),
               ("install-homelab-services-one-command.html", "Services with one command")) if en else (
@@ -955,38 +923,44 @@ def kategorie_links(eintraege, en):
             if (count := sum(e["kategorie"] == key for e in eintraege))]
 
 
+def kategorie_gruppen(kategorien, en):
+    kate = {key: (key, label, count) for key, label, count in kategorien}
+    for slug, de, english, keys in KATEGORIE_GRUPPEN:
+        if members := [kate[key] for key in keys if key in kate]:
+            yield slug, english if en else de, members
+
+
 def kategorien_seite(eintraege, en):
     links = []
-    for key, label, count in kategorie_links(eintraege, en):
-        apps = "".join(f'<li>{app_logo(e["id"], 28)}<span>{esc(display_name(e, en))}</span></li>'
-                       for e in eintraege if e["kategorie"] == key)
-        links.append(f'''<li><a href="kategorie/{key}.html"><strong>{label}</strong><b>{count}</b>{ui_symbol("arrow")}</a>
-          <ul>{apps}</ul></li>''')
+    for slug, title, members in kategorie_gruppen(kategorie_links(eintraege, en), en):
+        bereiche = []
+        for key, label, count in members:
+            apps = "".join(f'<li><a href="{esc(e["id"])}.html">{app_logo(e["id"], 28)}<span>{esc(display_name(e, en))}</span></a></li>'
+                           for e in eintraege if e["kategorie"] == key)
+            bereiche.append(f'<div><a class="scripts-category-link" href="kategorie/{key}.html">{label} <b>{count}</b></a>'
+                            f'<ul>{apps}</ul></div>')
+        links.append(f'<li id="gruppe-{slug}"><h2>{title}</h2>{"".join(bereiche)}</li>')
     return f"""<main id="{'content' if en else 'inhalt'}" class="wrap scripts-categories">
   <header class="scripts-heading"><h1>{'Categories' if en else 'Kategorien'}</h1>
-    <p>{len(eintraege)} {'scripts in' if en else 'Skripte in'} {len(links)} {'categories' if en else 'Kategorien'}</p></header>
+    <p>{len(eintraege)} {'scripts in' if en else 'Skripte in'} {len(links)} {'topic groups' if en else 'Themenbereichen'}</p></header>
   <ul class="scripts-category-grid">{''.join(links)}</ul>
 </main>"""
 
 
 def neuheiten(eintraege, en):
-    """Zwei kurze Listen auf der Startseite: neu hinzugekommen und zuletzt echt getestet."""
-    def auswahl(feld):
-        return sorted((e for e in eintraege if e.get(feld)),
-                      key=lambda e: (e[feld], display_name(e, en).casefold()), reverse=True)[:4]
-
-    def liste(heading, feld):
-        treffer = auswahl(feld)
-        items = "".join(f'<li><a href="{esc(e["id"])}.html">{app_logo(e["id"], 28)}<span><strong>{esc(display_name(e, en))}</strong>'
-                        f'<small>{zeit(e[feld], en)}</small></span></a></li>' for e in treffer)
-        return f'<section class="script-highlight"><h2>{esc(heading)}</h2><ul>{items}</ul></section>' if items else ""
-    if [(e["id"], e.get("hinzugefuegt")) for e in auswahl("hinzugefuegt")] == [(e["id"], e.get("getestet")) for e in auswahl("getestet")]:
-        # Gleiche Einträge am gleichen Tag: eine Liste statt zwei gleicher.
-        neu = liste("New and tested" if en else "Neu und echt getestet", "hinzugefuegt")
-        getestet = ""
-    else:
-        neu = liste("New scripts" if en else "Neu im Katalog", "hinzugefuegt")
-        getestet = liste("Recently tested" if en else "Zuletzt echt getestet", "getestet")
+    zuletzt = max((e.get("getestet") or "" for e in eintraege), default="")
+    favoriten = ("jellyfin", "pihole", "home-assistant", "uptime-kuma")
+    sortiert = sorted((e for e in eintraege if e.get("getestet") == zuletzt),
+                      key=lambda e: (e["id"] not in favoriten, display_name(e, en).casefold())) if zuletzt else []
+    titel = "Last tested" if en else "Zuletzt echt getestet"
+    getestet = highlights(sortiert[:4], f"{titel} ({datum(zuletzt, en)})", en) if sortiert else ""
+    neueste = max((e.get("hinzugefuegt") or "" for e in eintraege), default="")
+    neue = sorted((e for e in eintraege if e.get("hinzugefuegt") == neueste),
+                  key=lambda e: display_name(e, en).casefold())
+    neu = ""
+    if neueste and (neueste > zuletzt or len(neue) < len(eintraege)):
+        bezug = "New in the catalog" if en else "Neu im Katalog"
+        neu = highlights([e for e in neue if e not in sortiert[:4]][:4], f"{bezug} ({datum(neueste, en)})", en)
     return f'<div class="scripts-news" data-neuheiten>{neu}{getestet}</div>' if neu or getestet else ""
 
 
@@ -998,7 +972,7 @@ def bibliothek(en):
       data-imported="{'Favorites imported.' if en else 'Favoriten importiert.'}">
       <div class="scripts-library-tabs" role="group" aria-label="{'Saved scripts' if en else 'Gespeicherte Skripte'}">
         <button type="button" class="scripts-action" data-library-tab="recent" aria-pressed="false" aria-controls="scripts-library-panel">{ui_symbol('clock')} {'Recently viewed' if en else 'Zuletzt angesehen'} <span data-library-count="recent">0</span></button>
-        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel">{ui_symbol('star')} {'Favorites' if en else 'Favoriten'} <span data-library-count="favorites">0</span></button>
+        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel">{ui_symbol('star')} {'Saved scripts' if en else 'Gespeicherte Skripte'} <span data-library-count="favorites">0</span></button>
       </div>
       <div class="scripts-library-panel" id="scripts-library-panel" hidden>
         <div class="scripts-library-transfer" data-favorite-transfer hidden>
@@ -1030,16 +1004,10 @@ def uebersicht(eintraege, en, kategorie=""):
     typen = "".join(filteroption("typ", key, labels[en], count)
                     for key, labels in TYPEN.items()
                     if has_types and (count := sum(e["typ"] == key for e in sichtbar)))
-    cats = []
-    mobile_options = []
     options = []
     groups = []
     for key, label, count in kategorien:
         path = f"{prefix}kategorie/{key}.html"
-        current = ' aria-current="page"' if key == kategorie else ""
-        amount = f"<b>{count}</b>" if not current else ""
-        cats.append(f'<li><a href="{path}"{current}>{symbol(key)} <span>{label}</span>{amount}</a></li>')
-        mobile_options.append(f'<option value="{path}"{" selected" if current else ""}>{esc(label)}</option>')
         if not kategorie:
             options.append(filteroption("kategorie", key, label, count))
             groups.append(f"""<section class="scripts-group" data-category-group="{key}" aria-labelledby="category-{key}">
@@ -1047,6 +1015,23 @@ def uebersicht(eintraege, en, kategorie=""):
         <a href="{path}" data-group-more hidden><span></span> {ui_symbol('arrow')}</a></header>
       <ul class="script-grid"></ul>
     </section>""")
+    cats, mobile_options = [], []
+    for slug, title, members in kategorie_gruppen(kategorien, en):
+        list_items, select_items = [], []
+        for key, label, count in members:
+            path = f"{prefix}kategorie/{key}.html"
+            current = ' aria-current="page"' if key == kategorie else ""
+            list_items.append(f'<li><a href="{path}"{current}><span>{label}</span><b>{count}</b></a></li>')
+            select_items.append(f'<option value="{path}"{" selected" if current else ""}>{esc(label)}</option>')
+        if len(members) == 1 and title == members[0][1]:
+            cats.extend(list_items)
+            mobile_options.extend(select_items)
+        else:
+            open_ = " open" if any(key == kategorie for key, _, _ in members) else ""
+            total = sum(count for _, _, count in members)
+            cats.append(f'<li><details{open_}><summary><span>{title}</span><b>{total}</b></summary>'
+                        f'<ul>{"".join(list_items)}</ul></details></li>')
+            mobile_options.append(f'<optgroup label="{esc(title)}">{"".join(select_items)}</optgroup>')
     cards = "\n".join(karte(e, en, prefix, "h2") for e in sichtbar)
     groups_html = "\n".join(groups)
     spalten = ["App", "Type" if en else "Typ", "Ports", "RAM", "Disk" if en else "Platte",
@@ -1066,18 +1051,25 @@ def uebersicht(eintraege, en, kategorie=""):
                     else ("Search by app or port" if en else "Nach App oder Port suchen"))
     all_scripts = (f'<a class="scripts-all-link" href="../">{ui_symbol("arrow")} '
                    f'{"View all scripts" if en else "Alle Skripte anzeigen"}</a>') if kategorie else ""
-    kat_zahl = len(kategorien)
     anzahl = len(sichtbar)
     if kategorie:
         intro = KATEGORIE_INTRO[kategorie][en]
-        intro += f'</p><p class="scripts-category-text">{esc(kategorie_text(sichtbar, en))}'
         count = f"{anzahl} " + (("Skript", "script") if anzahl == 1 else ("Skripte", "scripts"))[en]
         crumbs = brotkrumen(en, [("Nodvard Scripts", "../"), (name, "")])
     else:
-        intro = ("Nodvard Scripts are installers for Proxmox VE and Docker Compose. Each page shows the command, the requirements, the checksum and the date of the last real test."
-                 if en else
-                 "Nodvard Scripts sind Installer für Proxmox VE und Docker Compose. Jede Seite zeigt Befehl, Anforderungen, Prüfsumme und das Datum des letzten Echttests.")
-        count = f"{anzahl} {'scripts in' if en else 'Skripte in'} {kat_zahl} {'categories' if en else 'Kategorien'}"
+        intro = ("Installer collection for Proxmox VE and Docker Compose." if en else
+                 "Installersammlung für Proxmox VE und Docker Compose.")
+        tested = [e for e in sichtbar if e.get("getestet")]
+        lxc = [e for e in tested if e["typ"] == "lxc"]
+        docker = [e for e in tested if e["typ"] == "docker"]
+        versionen = {e.get("test_proxmox") for e in lxc}
+        count = f"{anzahl} {'scripts' if en else 'Skripte'}"
+        if tested:
+            count += f" · {len(tested)} {'tested' if en else 'echt getestet'}"
+        if len(versionen) == 1 and None not in versionen:
+            count += f" · {len(lxc)} {'on' if en else 'auf'} Proxmox VE {esc(next(iter(versionen)))}"
+        if docker:
+            count += f" · {len(docker)} {'on Docker hosts' if en else 'auf Docker-Hosts'}"
         crumbs = ""
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-catalog" data-base="{prefix}" data-category="{kategorie}">
@@ -1086,7 +1078,6 @@ def uebersicht(eintraege, en, kategorie=""):
     <div class="script-category-title">{symbol(kategorie) if kategorie else ''}<h1>{esc(name)}</h1></div>
     <p>{intro}</p>
     <p class="scripts-catalog-count">{count} {all_scripts}</p>
-    {ratgeber_zeile(en) if not kategorie else ''}
   </header>
   <div class="scripts-catalog-layout">
     <aside class="scripts-rail">
@@ -1095,7 +1086,6 @@ def uebersicht(eintraege, en, kategorie=""):
       <a class="scripts-rail-feed" href="{prefix}neu.xml">{ui_symbol('rss')} {'New scripts via RSS' if en else 'Neue Skripte als RSS'}</a>
     </aside>
     <div class="scripts-catalog-body">
-      {bibliothek(en) if not kategorie else ''}
       {neuheiten(eintraege, en) if not kategorie else ''}
       <div class="script-tools" data-werkzeuge hidden>
         <div class="scripts-toolbar">
@@ -1106,8 +1096,8 @@ def uebersicht(eintraege, en, kategorie=""):
           <div class="scripts-types" role="group" aria-label="{'Type' if en else 'Typ'}"{' hidden' if not has_types else ''}>{typen}</div>
           <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle{' hidden' if not has_filters else ''}>{ui_symbol('filter')} <span data-filter-label>Filter</span></button>
           <label class="scripts-category-select" for="skripte-kategorie">
-            <span class="sr">{'Category' if en else 'Kategorie'}</span>
-            <select id="skripte-kategorie"><option value="{prefix or './'}">{'All categories' if en else 'Alle Kategorien'}</option>{''.join(mobile_options)}</select>
+            <span>{'Category' if en else 'Kategorie'}</span>
+            <select id="skripte-kategorie"><option value="{prefix or './'}">{'All' if en else 'Alle'}</option>{''.join(mobile_options)}</select>
           </label>
           <div class="scripts-display-controls">
             <label for="skripte-sort">{'Sort by' if en else 'Sortieren'}
@@ -1132,6 +1122,7 @@ def uebersicht(eintraege, en, kategorie=""):
           <button type="button" class="scripts-action" data-reset>{'Clear all' if en else 'Alle löschen'}</button>
         </div>
       </div>
+      {bibliothek(en) if not kategorie else ''}
       <section class="script-results" aria-label="{'Scripts' if en else 'Skripte'}">
         <div class="script-results-heading" data-results-heading hidden>
           <p id="skripte-zahl" data-one="{'1 match' if en else '1 Treffer'}"
@@ -1146,7 +1137,7 @@ def uebersicht(eintraege, en, kategorie=""):
           <thead><tr>{th}</tr></thead>
           <tbody data-list></tbody>
         </table>
-        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader">{app_logo('')}<span><a></a><small data-row-category></small><small data-row-specs></small></span></th>{td}<td role="cell">{favorit('', en)}</td></tr></template>
+        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><div class="script-row-app">{app_logo('')}<span><a></a><small data-row-category></small><small data-row-specs></small></span></div></th>{td}<td role="cell">{favorit('', en)}</td></tr></template>
         <template id="script-card-template">{karte(None, en, heading="h2")}</template>
         <div class="script-empty" hidden>
           <p>{'No matches. Try a shorter search or remove a filter.' if en else 'Keine Treffer. Kürze den Suchbegriff oder entferne einen Filter.'}</p>
@@ -1155,6 +1146,7 @@ def uebersicht(eintraege, en, kategorie=""):
       </section>
     </div>
   </div>
+  {ratgeber_zeile(en) if not kategorie else ''}
   <p class="scripts-mobile-feed"><a href="{prefix}neu.xml">{ui_symbol("rss")} {'New scripts via RSS' if en else 'Neue Skripte als RSS'}</a></p>
 </div>
 </main>"""
@@ -1179,53 +1171,25 @@ def install_views(quick, steps, en):
 
 
 def faq_block(e, en):
-    """Häufige Fragen je App, nur aus Katalogdaten und den Texten der Seite abgeleitet."""
-    name = installation_name(e, en)
-    pre = "/en/" if en else "/"
-    ratgeber = f'<a href="{pre}{"docker-on-proxmox" if en else "docker-auf-proxmox"}.html">' + (
-        "Docker on Proxmox" if en else "Docker auf Proxmox") + "</a>"
-    fragen = []
-    if e.get("ct"):
-        fragen.append((
-            f"How do I install {name} in a Proxmox LXC?" if en else f"Wie installiere ich {name} im Proxmox-LXC?",
-            (f'Run the installer as root in the shell of the Proxmox node. It creates an unprivileged Debian 13 container, installs Docker and starts {esc(name)} in it. '
-             'The commands and checks are under <a href="#install">Install</a>.') if en else
-            (f'Du startest den Installer als root in der Shell des Proxmox-Knotens. Er legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin {esc(name)}. '
-             'Befehle und Prüfungen stehen oben unter <a href="#install">Installieren</a>.')))
-    elif e["typ"] == "docker":
-        fragen.append((
-            f"How do I install {name} with Docker Compose?" if en else f"Wie installiere ich {name} mit Docker Compose?",
-            (f'Run the command as root on a Docker host. It downloads a Compose file and starts {esc(name)} with a persistent data volume. See <a href="#install">Install</a>.') if en else
-            (f'Führe den Befehl als root auf einem Docker-Host aus. Er lädt eine Compose-Datei herunter und startet {esc(name)} mit einem persistenten Daten-Volume. Siehe <a href="#install">Installieren</a>.')))
-    if vt := vorgaben_text(e, en):
-        fragen.append((
-            f"How much memory and disk does {name} need?" if en else f"Wie viel Arbeitsspeicher und Platz braucht {name}?",
-            (f'The installer suggests {esc(vt)}. It asks for these values, and Enter accepts the suggestion.') if en else
-            (f'Der Installer schlägt {esc(vt)} vor. Er fragt diese Werte ab, Enter übernimmt den Vorschlag.')))
-    if ports := ports_text(e):
-        first = e.get("erster_schritt_" + ("en" if en else "de"))
-        fragen.append((
-            f"How do I open {name} after the installation?" if en else f"Wie öffne ich {name} nach der Installation?",
-            (f'The installer prints the address at the end. The service listens on: {esc(ports)}.' if en else
-             f'Der Installer zeigt am Ende die Adresse an. Der Dienst lauscht auf: {esc(ports)}.')
-            + (f' {esc(first)}' if first else '')))
-    if e.get("ct"):
-        fragen.append((
-            f"How do I update, back up or remove {name}?" if en else f"Wie aktualisiere, sichere oder entferne ich {name}?",
-            (f'Each has its own command on this page: <a href="#update">Update</a> {esc(WARTUNG["update"][1][0].lower() + WARTUNG["update"][1][1:])} '
-             f'<a href="#sichern">Back up</a> {esc(WARTUNG["sichern"][1][0].lower() + WARTUNG["sichern"][1][1:])} '
-             f'<a href="#entfernen">Remove</a> {esc(WARTUNG["entfernen"][1][0].lower() + WARTUNG["entfernen"][1][1:])}') if en else
-            (f'Für jeden Schritt gibt es einen eigenen Befehl auf dieser Seite. <a href="#update">Aktualisieren:</a> {esc(WARTUNG["update"][0])} '
-             f'<a href="#sichern">Sichern:</a> {esc(WARTUNG["sichern"][0])} '
-             f'<a href="#entfernen">Entfernen:</a> {esc(WARTUNG["entfernen"][0])}')))
-        fragen.append((
-            "Should Docker run in an LXC or in a VM?" if en else "Docker im LXC oder in einer VM?",
-            (f'This installer uses an unprivileged LXC with Docker. For a general Docker host, see {ratgeber}.') if en else
-            (f'Dieser Installer nutzt einen unprivilegierten LXC mit Docker. Einen allgemeinen Docker-Host richtest du mit der Anleitung {ratgeber} ein.')))
-    if len(fragen) < 3:
+    fragen = {
+        "jellyfin": (
+            ("Wie nutze ich die GPU zum Transkodieren?", "How do I use the GPU for transcoding?"),
+            ("Reiche bei einer Intel-GPU das Render-Gerät in Proxmox an den LXC und dort an den Jellyfin-Container durch. Prüfe den Zugriff auf das Gerät, bevor du QSV oder VAAPI in Jellyfin einschaltest.",
+             "For Intel GPUs, pass the render device from Proxmox to the LXC and from there to the Jellyfin container. Check device access before enabling QSV or VAAPI in Jellyfin."),
+            "https://jellyfin.org/docs/general/administration/hardware-acceleration/intel/",
+        ),
+        "pihole": (
+            ("Warum zeigt Pi-hole nur meinen Router als Client?", "Why does Pi-hole show only my router as a client?"),
+            ("Wenn dein Router DNS-Anfragen selbst weiterleitet, sieht Pi-hole nur den Router als Absender. Verteile die feste IP von Pi-hole in den DHCP-Einstellungen als DNS-Adresse an deine Geräte und erneuere deren DHCP-Leases.",
+             "When your router forwards DNS queries, Pi-hole sees the router as the sender. Advertise Pi-hole’s static IP as the DNS server in your DHCP settings and renew your devices’ DHCP leases."),
+            "https://docs.pi-hole.net/routers/asus/",
+        ),
+    }
+    if e["id"] not in fragen:
         return ""
-    items = "".join(f"<h3>{esc(q)}</h3><p>{a}</p>" for q, a in fragen)
-    return f'<section class="scripts-faq" aria-labelledby="faq-{esc(e["id"])}"><h2 id="faq-{esc(e["id"])}">{"Frequently asked questions" if en else "Häufige Fragen"}</h2>{items}</section>'
+    frage, antwort, url = fragen[e["id"]]
+    link = "Project documentation" if en else "Anleitung des Projekts"
+    return f'<section class="scripts-detail-panel scripts-faq"><h2>{frage[en]}</h2><p>{antwort[en]} <a href="{url}">{link}</a></p></section>'
 
 
 def wartungsabschnitte(e, en):
@@ -1244,7 +1208,7 @@ def wartungsabschnitte(e, en):
         start = starter_befehl(e, action)
         befehl = f"{eingabe} &&\n{aufruf} {start}" if start else ""
         start_html = command(sid, action, titel, befehl, en) if befehl else f"<p>{freigabe_fehlt(en)}</p>"
-        abschnitte.append(f'''<section class="scripts-detail-panel" id="{action}" data-detail-action>
+        abschnitte.append(f'''<section class="scripts-detail-panel" id="{action}">
         <header class="scripts-install-head"><h2>{titel}</h2>
           <a class="scripts-action" href="generator.html?skript={esc(sid)}&amp;aktion={action}">{'Open in generator' if en else 'Im Generator öffnen'}</a></header>
         <p>{description[en]}</p>
@@ -1258,7 +1222,7 @@ def messung_html(e, en):
     if not messung:
         return ""
     ram, disk, bereit, reboot = (messung[k] for k in ("ram_mib_leerlauf", "platte_mib", "sek_bis_bereit", "sek_nach_neustart"))
-    rows = [("Idle RAM" if en else "RAM im Leerlauf", f"{esc(ram)} MiB"),
+    rows = [("Idle RAM" if en else "RAM im Leerlauf", ram_text(ram, en)),
             ("Disk used" if en else "Belegte Platte", f"{esc(disk)} MiB"),
             ("Time to ready" if en else "Zeit bis bereit", dauer(bereit)),
             ("After restart" if en else "Nach Neustart", dauer(reboot)),
@@ -1285,19 +1249,39 @@ def messung_html(e, en):
 
 
 def testverlauf_html(e, en):
-    verlauf = e.get("testverlauf", [])
-    version = e.get("test_version") or e.get("version")
-    if not verlauf and e.get("getestet") and version:
-        verlauf = [dict(bestanden=True, datum=e["getestet"], version=version)]
+    proof = testnachweis(e, en)
+    verlauf = sorted(e.get("testverlauf", []), key=lambda test: test["datum"], reverse=True)[:3]
+    if not verlauf and proof["tested"]:
+        verlauf = [dict(bestanden=True, datum=e["getestet"], version=e.get("test_version") or proof["image"])]
     items = []
     for test in verlauf:
         passed = test["bestanden"]
         label = ("Passed" if en else "Bestanden") if passed else ("Failed" if en else "Fehlgeschlagen")
-        items.append(f'<li data-result="{"passed" if passed else "failed"}"><strong>{label}</strong> '
-                     f'<code>{esc(test["version"])}</code> {zeit(test["datum"], en)}</li>')
+        werte = [zeit(test["datum"], en), f'<strong>{label}</strong>']
+        if test["version"]:
+            werte.append(f'<code class="scripts-image-ref">{image_ref(test["version"])}</code>')
+        if passed and test["datum"] == e.get("getestet"):
+            werte.append(esc(proof["environment"]))
+            if proof["stand"]:
+                referenz = ("Test revision" if en else "Teststand") if e.get("ct") else (
+                    "Installer revision" if en else "Installerstand")
+                werte.append(f'<a href="{esc(proof["stand"])}">{referenz} <code>{esc(proof["commit"])}</code></a>')
+        items.append(f'<li data-result="{"passed" if passed else "failed"}">{" · ".join(werte)}</li>')
     if not items:
         return ""
-    return f'<h3>{"Recent real tests" if en else "Letzte Echttests"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
+    return f'<h3>{"Test history" if en else "Prüfchronik"}</h3><ul class="scripts-test-history">{"".join(items)}</ul>'
+
+
+def deck_lxc_befehl(e):
+    quelle = shlex.quote(e["ansehen"])
+    sha256 = shlex.quote(e["download_sha256"])
+    return f'''(
+  datei=$(mktemp) || exit 1
+  trap 'rm -f -- "$datei"' EXIT
+  curl -fsSL --output "$datei" {quelle} &&
+    printf '%s  %s\\n' {sha256} "$datei" | sha256sum --check &&
+    bash "$datei"
+)'''
 
 
 def veroeffentlichte_installation(sid, en):
@@ -1324,15 +1308,8 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     L = "en" if en else "de"
     reqs = "".join(f"<li>{esc(r)}</li>" for r in e["anforderungen_" + L])
     is_lxc = e["typ"] == "lxc"
-    if is_lxc:
-        where = "Run as root in the shell of the Proxmox node." if en else "Auf dem Proxmox-Knoten als root ausführen."
-        changes = ("Creates an unprivileged Debian 13 container, installs Docker and starts the app in it."
-                   if en else "Legt einen unprivilegierten Debian-13-Container an, installiert Docker und startet darin die Anwendung.")
-    else:
-        where = ("Run as root on the Docker host with Docker Compose."
-                 if en else "Auf dem Docker-Host mit Docker Compose als root ausführen.")
-        changes = ("Downloads a Compose file and starts the container with a persistent data volume."
-                   if en else "Lädt eine Compose-Datei herunter und startet den Container mit einem persistenten Daten-Volume.")
+    where = (("Run as root on the Proxmox node.", "Auf dem Proxmox-Knoten als root ausführen.") if is_lxc else
+             ("Run as root on the Docker host.", "Auf dem Docker-Host als root ausführen."))
     signed_start = starter_befehl(e)
     fallback = veroeffentlichte_installation(sid, en) if not signed_start else ""
     signed = fallback or f'<p role="status">{freigabe_fehlt(en)}</p>'
@@ -1341,13 +1318,18 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         release_commit, minimum, release_sha256 = starter_release
         setup = starter_einrichten(sid, en, release_commit, release_sha256, minimum)
     if signed_start:
-        quick = command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en, primary=True)
+        quick = command(sid, "signed", "Start installation" if en else "Installation starten", signed_start, en)
+        quick += (('<p>First time on this host? <a href="#starter-einrichten">Set up the starter</a> before running this command.</p>' if en else
+                   '<p>Zum ersten Mal auf diesem Knoten? <a href="#starter-einrichten">Richte den Starter ein</a>, bevor du den Befehl ausführst.</p>')
+                  if setup else "")
         dry = command(sid, "signed-dry", "Dry run" if en else "Trockenlauf", starter_befehl(e, trocken=True), en)
         source = (f'<p><a href="#details">{"Source and checksums" if en else "Quelltext und Prüfsummen"}</a></p>'
                   if e["ansehen"] else "")
         signed = install_views(quick, source + dry, en)
+    elif sid == "deck-lxc":
+        label = "Install Deck on Proxmox" if en else "Deck auf Proxmox installieren"
+        signed = command(sid, "proxmox", label, deck_lxc_befehl(e), en) + fallback
     stand = (e["stand"] or "").rsplit("/", 1)[-1]
-    vt = vorgaben_text(e, en)
     ablauf = ""
     if e.get("ct"):
         ablauf = ("""    <ul>
@@ -1392,20 +1374,21 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         hinweise_html = f'<section class="scripts-detail-panel"><h2>{"Notes" if en else "Hinweise"}</h2><ul>{items}</ul></section>'
     label = "Customize in the generator" if en else "Im Generator anpassen"
     generator_link = ""
-    if not fallback:
+    if signed_start and e.get("ct"):
         generator_link = f'<a class="scripts-action" href="generator.html?skript={esc(sid)}">{ui_symbol("code")} {label}</a>'
     starter_check = "" if fallback else starter_pruefen(e, en, starter_sha256)
     changes_list = e.get("aenderungen", [])
     aenderungstitel = ("Änderungen", "Changes") if changes_list else ("Skriptstand", "Script revision")
-    changes_title = aenderungstitel[en]
-    actions = AKTIONEN if e.get("ct") else {"install": AKTIONEN["install"]}
-    anchors = [*actions.items(), ("details", ("Details", "Details"))]
+    anchors = [("install", AKTIONEN["install"])]
+    if e.get("ct"):
+        anchors.append(("maintenance", ("Wartung", "Maintenance")))
+    anchors.append(("details", ("Details", "Details")))
     if e.get("messung"):
         anchors.append(("measurements", ("Messwerte", "Measurements")))
-    if changes_list or e.get("verlauf"):
+    testverlauf = testverlauf_html(e, en)
+    if changes_list or testverlauf:
         anchors.append(("changes", aenderungstitel))
-    tabs = "".join(f'<li><a href="#{key}"{" data-detail-tab" if key in actions else ""}>{labels[en]}</a></li>'
-                   for key, labels in anchors)
+    tabs = "".join(f'<li><a href="#{key}">{labels[en]}</a></li>' for key, labels in anchors)
 
     snapshot = app_daten.get(sid, {})
     license_name = esc(e["app_lizenz"])
@@ -1466,41 +1449,38 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     if e["ansehen"]:
         script_facts.insert(-1, ("File" if en else "Datei", external(e["ansehen"], file_label)))
     if stand:
-        script_facts.insert(-1, ("Source commit" if en else "Quellstand", external(e["stand"], stand[:12])))
+        script_facts.insert(-1, ("Installer revision" if en else "Stand des Installers", external(e["stand"], stand[:12])))
+    if release_commit := e.get("release_commit"):
+        script_facts.insert(-1, ("Starter release revision" if en else "Freigabestand des Starters",
+                                 external(SCRIPT_REPO + release_commit, release_commit[:12])))
     for info in images(e):
         ref = info["image"] + (":" + info["version"] if info.get("version") else "")
         script_facts.append(("Image", f'<code class="scripts-image-ref">{image_ref(ref)}</code>'))
-    if e.get("test_version"):
-        script_facts.append(("Tested product version" if en else "Getestete Produktversion", esc(e["test_version"])))
     if archiv:
         script_facts.append(("Archive SHA-256" if en else "SHA-256 des Archivs",
                              f'<code class="scripts-checksum">{esc(e["download_sha256"])}</code>'))
     architecture = e.get("architektur") or ("x86-64 / ARM64" if e["typ"] == "docker" else
                                           ("Template for the node architecture" if en else "Vorlage passend zum Knoten"))
-    install_requirements = [where.removesuffix(".")]
-    if is_lxc:
-        install_requirements.extend(("Debian 13 inside the container" if en else "Debian 13 im Container", vt))
-    else:
-        install_requirements.append(architecture)
-    if (ports := ports_text(e)):
-        install_requirements.append(ports)
-    requirements = "".join(f"<li>{esc(value)}</li>" for value in install_requirements if value)
-    testverlauf = testverlauf_html(e, en)
-    notes = "".join(f'<li>{zeit(item["datum"], en)} <span>{esc(item[L])}</span></li>' for item in changes_list)
-    commits = "".join(f'<li>{zeit(tag, en)} {esc(titel)} '
-                      f'<a href="{SCRIPT_REPO}{esc(commit)}"><code>{esc(commit[:12])}</code></a></li>'
-                      for commit, tag, titel in e.get("verlauf", []))
+    notes = "".join(f'<li>{zeit(item["datum"], en)} <span>{esc(item[L])}</span></li>' for item in changes_list[:3])
     history_html = f'<ul class="scripts-changelog">{notes}</ul>' if notes else ""
-    if commits:
-        history_html += f'<h3>{"Script history" if en else "Skriptverlauf"}</h3><ol class="scripts-changelog">{commits}</ol>'
+    history_html += testverlauf
     history_section = (f'<section class="scripts-detail-panel scripts-changes" id="changes"><h2>{aenderungstitel[en]}</h2>'
                        f'{history_html}</section>') if history_html else ""
-    v = e.get("vorgaben") or {}
-    defaults = [("Ports", esc(ports_text(e)) or "—"), ("System", esc(target(e, en))),
-                ("Architecture" if en else "Architektur", esc(architecture)),
-                ("CPU cores" if en else "CPU-Kerne", esc(v["cores"]) if v.get("cores") else "—"),
-                ("RAM", f'{esc(v["memory"])} MiB' if v.get("memory") else "—"),
-                ("Disk" if en else "Platte", f'{esc(v["disk"])} GiB' if v.get("disk") else "—")]
+    script_facts.extend((("System", esc(target(e, en))), ("Architecture" if en else "Architektur", esc(architecture))))
+    wartung = ""
+    if e.get("ct"):
+        wartung = (f'<details class="scripts-requirements scripts-maintenance-detail" id="maintenance">'
+                   f'<summary>{"Update, back up and remove" if en else "Aktualisieren, sichern und entfernen"}</summary>'
+                   f'{wartungsabschnitte(e, en)}</details>')
+    testversion = ""
+    if sid == "deck-lxc":
+        getestet = esc(e["test_version"])
+        upstream = ""
+        if snapshot.get("version"):
+            upstream = (f' Latest release from the project: {version_value}.' if en else
+                        f' Neueste Version laut Projekt: {version_value}.')
+        testversion = (f'<p>The last real test used {getestet}.{upstream}</p>' if en else
+                       f'<p>Beim letzten Echttest lief {getestet}.{upstream}</p>')
 
     issue_title = f"[Scripts] {name}"
     issue_body = (f"Script: {sid}\nGuide: {BASE}{'en/' if en else ''}scripts/{sid}.html\n\n"
@@ -1516,12 +1496,12 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
   <header class="scripts-detail-head">
     {app_logo(sid, 72)}
     <div class="scripts-detail-title">
-      <h1>{esc(detail_title(e, en).removesuffix(" | Nodvard Scripts"))}</h1>
+      <h1>{esc(name)}</h1>
       <p class="scripts-detail-type">{esc(install_type(e, en))}</p>
     </div>
     <div class="scripts-detail-actions">
-      <a class="scripts-action scripts-primary" href="#install">{'Prepare installation' if en else 'Installation vorbereiten'} {ui_symbol('arrow')}</a>
-      <a class="scripts-action" href="{esc(issue)}">{ui_symbol('issue')} {'Report a problem' if en else 'Problem melden'}</a>
+      <a class="btn btn-main scripts-primary" href="#install">{'Go to commands' if en else 'Zum Befehl'} {ui_symbol('arrow')}</a>
+      <a class="scripts-action scripts-report" href="{esc(issue)}" aria-label="{'Report a problem' if en else 'Problem melden'}">{ui_symbol('issue')} <span>{'Report a problem' if en else 'Problem melden'}</span></a>
       {favorit(sid, en)}
       <button type="button" class="scripts-action" data-share data-copied="{'Link copied.' if en else 'Link kopiert.'}"
         aria-label="{share_label}" title="{share_label}" hidden>{ui_symbol('share')}</button>
@@ -1529,7 +1509,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     </div>
   </header>
   {testband(en, e)}
-  {auf_einen_blick(e, en, actions)}
+  {auf_einen_blick(e, en)}
   <nav class="scripts-detail-tabs" aria-label="{'On this page' if en else 'Auf dieser Seite'}"><ul>{tabs}</ul></nav>
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
@@ -1538,30 +1518,27 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
         <p>{esc(e["beschreibung_lang_" + L])}</p>
         {note}
     </section>
-    <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
-      <h2 id="scripts-detail-facts">Details</h2>
-      <section><h3>{ui_symbol('app')} App</h3>{faktliste(app_facts)}</section>
-      <section><h3>{ui_symbol('code')} {'Script' if en else 'Skript'}</h3>{faktliste(script_facts)}</section>
-      <section><h3>{ui_symbol('settings')} {'Defaults' if en else 'Vorgaben'}</h3>{faktliste(defaults)}</section>
-      {f'<section>{testverlauf}</section>' if testverlauf else ''}
-    </section>
     <div class="prose docs scripts-detail-main">
-      <section class="scripts-detail-panel" id="install" data-detail-action>
+      <section class="scripts-detail-panel" id="install">
         <header class="scripts-install-head"><h2>{'Install' if en else 'Installieren'}</h2>{generator_link}</header>
-        <p>{changes}</p>
-        <ul class="scripts-install-requirements" aria-label="{'Requirements' if en else 'Voraussetzungen'}">{requirements}</ul>
-        <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
-        {installation_overview(e, en)}
-        {starter_check}
-        {setup}
+        <p>{where[not en]}</p>
         {signed}
+        {setup}
+        {testversion}
+        <details class="scripts-requirements"><summary>{'All requirements' if en else 'Alle Voraussetzungen'}</summary><ul>{reqs}</ul></details>
+        {starter_check}
       </section>
-      {wartungsabschnitte(e, en)}
       {hinweise_html}
       <section class="scripts-detail-panel scripts-outcome">
         {result}
       </section>
+      {wartung}
     </div>
+    <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
+      <h2 id="scripts-detail-facts">Details</h2>
+      <section><h3>{ui_symbol('app')} App</h3>{faktliste(app_facts)}</section>
+      <section><h3>{ui_symbol('code')} {'Script' if en else 'Skript'}</h3>{faktliste(script_facts)}</section>
+    </section>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
       {messung_html(e, en)}
       {faq_block(e, en)}
@@ -1576,7 +1553,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
 </main>"""
 
 
-def command(sid, key, heading, value, en, *, primary=False):
+def command(sid, key, heading, value, en):
     cid = esc(f"cmd-{sid}-{key}")
     copy, done = ("Copy", "Copied") if en else ("Kopieren", "Kopiert")
     assignment = r'(?:NS|DECK)_[A-Z0-9_]+=(?:"[^"\n]*"|[^ "\n]+)'
@@ -1585,7 +1562,7 @@ def command(sid, key, heading, value, en, *, primary=False):
     return f"""<div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">{esc(heading)}</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">{'root@docker:~#' if key != 'setup' and sid.endswith('-compose') else 'root@pve:~#'}</span>
-        <button type="button"{' class="scripts-primary"' if primary else ''} aria-label="{copy} – {esc(heading)}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
+        <button type="button" class="btn btn-alt" aria-label="{esc(heading)} {'copy' if en else 'kopieren'}" data-done="{done}" hidden data-copy="{cid}">{copy}</button></div>
       <pre tabindex="0"><code id="{cid}"{" data-live-command" if sid == "generator" else ""}>{esc(value)}</code></pre>
     </div>"""
 
@@ -1683,7 +1660,7 @@ def generator(eintraege, en):
                  "Enter a host address. Network and broadcast addresses are reserved for prefixes below /31."),
     }
     messages = " ".join(f'data-{key}="{label[en]}"' for key, label in network_msg.items())
-    start = command("generator", "start", "Starter command" if en else "Starter-Befehl", "", en, primary=True)
+    start = command("generator", "start", "Starter command" if en else "Starter-Befehl", "", en)
     dry = command("generator", "dry", "Dry run" if en else "Trockenlauf", "", en)
     quick = f'<div data-step="start">{start}</div>'
     steps = (f'<p><a data-generator-source href="./">{"Source and checksums" if en else "Quelltext und Prüfsummen"}</a></p>'
@@ -1769,7 +1746,8 @@ def generator(eintraege, en):
     <details class="script-settings" id="generator-einstellungen">
     <summary>{'Customize settings' if en else 'Einstellungen anpassen'}</summary>
     <form class="script-form" data-generator {messages} autocomplete="off" novalidate
-          data-on-node="{'Choose on the node' if en else 'Am Knoten wählen'}">
+          data-on-node="{'Choose on the node' if en else 'Am Knoten wählen'}"
+          data-automatic-storage="{'Automatic on the node' if en else 'Automatisch am Knoten'}">
       <div class="script-form-head">
         <h2>{'Installation settings' if en else 'Installationseinstellungen'}</h2>
         <div class="script-setting-tools">
@@ -1854,11 +1832,11 @@ def restrisiken(en):
         return """    <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
     <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running, so a changed command could already run any code as root the moment you paste it. Whoever controls the website can also point the download link and the comparison value to a different repository.</p>
     <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge. Whoever controls the accepted repository state can change installers and their checksums together, and the test runs the installer as root on the Proxmox host before the test container exists.</p>
-    <p>The website, the README and the release notes with the starter fingerprint all live in the same GitHub repository. Checking the starter yourself protects you if only the website or the domain is taken over, not if the repository itself is. Keep a starter you have checked once, and compare new versions with the fingerprint we also post on X (@Nodvard) for every release.</p>"""
+    <p>The website, the README and the release notes with the starter fingerprint all live in the same GitHub repository. If someone takes over the repository, they could change all three. Keep a copy of the starter you have checked and compare new versions with the fingerprint we publish for each release on X (@Nodvard).</p>"""
     return """    <h2 id="was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</h2>
     <p>Wer die Webseite übernimmt, könnte den angezeigten Kopierbefehl ändern. Der Starter prüft die Signatur erst, wenn er läuft. Ein veränderter Befehl könnte deshalb schon beim Einfügen beliebigen Code als root ausführen. Wer die Webseite kontrolliert, kann außerdem den Download-Link und den Vergleichswert auf ein anderes Repository umlenken.</p>
     <p>Der nächtliche Echttest vertraut unserem eigenen Repository. Einreichungen laufen erst nach Prüfung und Merge auf dem Testhost. Wer den angenommenen Stand des Repositorys kontrolliert, kann Installer und Prüfsummen gemeinsam ändern, und der Test führt den Installer als root auf dem Proxmox-Host aus, bevor der Testcontainer angelegt ist.</p>
-    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen alle im selben GitHub-Repository. Die eigene Prüfung des Starters schützt dich deshalb, wenn nur die Webseite oder die Domain übernommen wird, nicht aber, wenn das Repository selbst übernommen wird. Hebe einen einmal geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release zusätzlich auf X (@Nodvard) veröffentlichen.</p>"""
+    <p>Webseite, README und Release-Notizen mit dem Starter-Fingerabdruck liegen im selben GitHub-Repository. Wer das Repository übernimmt, kann alle drei ändern. Hebe einen geprüften Starter auf und vergleiche neue Versionen mit dem Fingerabdruck, den wir zu jedem Release auch auf X (@Nodvard) veröffentlichen.</p>"""
 
 
 def sicherheitsseite(en):
@@ -1892,7 +1870,7 @@ def doku(en, example=None):
                       "NS_BRIDGE=vmbr0 NS_STORAGE=local-lvm NS_TEMPLATE_STORAGE=local "
                       + starter_befehl(example, trocken=True), en)
         maintenance = "\n".join(
-            command("docs", action, AKTIONEN[action][en],
+            command("docs", action, (f"{AKTIONEN[action][en]} Pi-hole" if en else f"Pi-hole {AKTIONEN[action][en].lower()}"),
                     "NS_CTID=123 " + ("NS_BACKUP_STORAGE=backup " if action == "sichern" else "")
                     + starter_befehl(example, action), en)
             for action in WARTUNG
@@ -1922,6 +1900,7 @@ def startseiten_aktualisieren(anzahl):
         )
         if gefunden != 1:
             raise ValueError(f"{pfad}: Zahl der geprüften Installer fehlt oder ist mehrfach vorhanden")
+        nachher = gemeinsamer_footer(nachher, pfad.startswith("en/"))
         if nachher != vorher:
             wr(pfad, nachher)
 
