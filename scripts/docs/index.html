@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite17">
+<link rel="stylesheet" href="../../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
-<script src="/assets/scripts.js?v=fca814372a65" defer></script>
+<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -184,6 +184,10 @@
         <summary><code>NS_MINECRAFT_EULA</code><span>Leer</span></summary>
         <p>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</p>
       </details>
+    </div>
+
+    <h3 id="wartungsvariablen">Wartung (Sichern und Entfernen)</h3>
+    <div class="script-variable-list">
       <details class="script-variable" id="NS_BACKUP_STORAGE">
         <summary><code>NS_BACKUP_STORAGE</code><span>Sicherungsspeicher</span></summary>
         <p>ID eines Proxmox-Speichers, der Sicherungen annimmt.</p>
@@ -218,7 +222,7 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <p>Der veröffentlichte Starter verwendet <code>update</code> für „Aktualisieren“. Die beiden anderen Aktionen heißen <code>sichern</code> und <code>entfernen</code>.</p>
+    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>update</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn.</p>
     <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Pi-hole aktualisieren</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
@@ -244,8 +248,8 @@
   NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
     </div>
-    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
-    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
+    <p>Die Aktualisierung prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft die Aktualisierung nach einem Hinweis weiter. Scheitert die Aktualisierung nach dem Snapshot, zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
+    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für die Aktualisierung muss der CT laufen.</p>
 
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
     <dl>
@@ -291,6 +295,6 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design5" defer></script>
+<script src="../../assets/copy.js?v=design6" defer></script>
 </body>
 </html>

@@ -106,6 +106,10 @@
         <summary><code>NS_MINECRAFT_EULA</code><span>Leer</span></summary>
         <p>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</p>
       </details>
+    </div>
+
+    <h3 id="wartungsvariablen">Wartung (Sichern und Entfernen)</h3>
+    <div class="script-variable-list">
       <details class="script-variable" id="NS_BACKUP_STORAGE">
         <summary><code>NS_BACKUP_STORAGE</code><span>Sicherungsspeicher</span></summary>
         <p>ID eines Proxmox-Speichers, der Sicherungen annimmt.</p>
@@ -125,10 +129,10 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <p>Der veröffentlichte Starter verwendet <code>update</code> für „Aktualisieren“. Die beiden anderen Aktionen heißen <code>sichern</code> und <code>entfernen</code>.</p>
+    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>update</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn.</p>
     <!-- starter-wartung -->
-    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
-    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
+    <p>Die Aktualisierung prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft die Aktualisierung nach einem Hinweis weiter. Scheitert die Aktualisierung nach dem Snapshot, zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
+    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für die Aktualisierung muss der CT laufen.</p>
 
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
     <dl>

@@ -162,6 +162,15 @@ function initCatalog(data, updateStar) {
   const rowTemplate = document.getElementById("script-row-template");
   const byName = compareEntries(document.documentElement.lang);
   const mobile = window.matchMedia("(max-width: 670px)");
+  if (search.dataset.mobilePlaceholder) {
+    const narrow = window.matchMedia("(max-width: 600px)");
+    const fullPlaceholder = search.placeholder;
+    const updatePlaceholder = () => {
+      search.placeholder = narrow.matches ? search.dataset.mobilePlaceholder : fullPlaceholder;
+    };
+    narrow.addEventListener("change", updatePlaceholder);
+    updatePlaceholder();
+  }
   const options = {
     category: catalog.dataset.category, categories: Object.keys({ ...data.categories, ...data.groups }),
     kinds: facets.filter(({ input }) => input.name === "typ").map(({ input }) => input.value),

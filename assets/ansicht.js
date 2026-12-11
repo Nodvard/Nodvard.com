@@ -31,6 +31,15 @@ document.querySelectorAll("[data-ansicht]").forEach(function (box) {
     box.scrollIntoView();
   }
   tabs.hidden = false;
+  if (box.id === "demo") {
+    function updateTabEdge() {
+      tabs.toggleAttribute("data-more-right", tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft > 1);
+    }
+    tabs.addEventListener("scroll", updateTabEdge, { passive: true });
+    new ResizeObserver(updateTabEdge).observe(tabs);
+    document.fonts.ready.then(updateTabEdge);
+    updateTabEdge();
+  }
   zeige((folgtFragment && verlinkterTab()) || knoepfe[0], false);
   if (folgtFragment) {
     if (verlinkterTab()) requestAnimationFrame(zeigeFragment);

@@ -106,6 +106,10 @@
         <summary><code>NS_MINECRAFT_EULA</code><span>Empty</span></summary>
         <p>Set <code>NS_MINECRAFT_EULA=true</code> once you have accepted the <a href="https://www.minecraft.net/eula">Minecraft EULA</a>.</p>
       </details>
+    </div>
+
+    <h3 id="maintenance-variables">Maintenance (backup and removal)</h3>
+    <div class="script-variable-list">
       <details class="script-variable" id="NS_BACKUP_STORAGE">
         <summary><code>NS_BACKUP_STORAGE</code><span>Backup storage</span></summary>
         <p>ID of a Proxmox storage that accepts backups.</p>
@@ -125,7 +129,7 @@
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
-    <p>The examples use the published starter’s action names. <code>update</code> updates the app, <code>sichern</code> backs it up and <code>entfernen</code> removes the container.</p>
+    <p>The examples use the commands from the published starter. <code>update</code> updates the app, <code>sichern</code> backs up the container and <code>entfernen</code> removes it.</p>
     <!-- starter-wartung -->
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>

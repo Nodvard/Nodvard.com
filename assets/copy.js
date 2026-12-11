@@ -8,7 +8,7 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
   var timer;
   button.addEventListener("click", function () {
     var code = document.getElementById(button.getAttribute("data-copy"));
-    var text = code.textContent.replace(/\n$/, "");
+    var text = code.textContent;
     function show(ok) {
       clearTimeout(timer);
       button.textContent = ok ? done : label;
@@ -18,12 +18,21 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
       if (ok) timer = setTimeout(function () { show(false); }, 2000);
     }
     function select() {
+      function copyText(event) {
+        event.clipboardData.setData("text/plain", text);
+        event.preventDefault();
+      }
       var range = document.createRange();
       range.selectNodeContents(code);
       var sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
-      show(document.execCommand("copy"));
+      document.addEventListener("copy", copyText);
+      try {
+        show(document.execCommand("copy"));
+      } finally {
+        document.removeEventListener("copy", copyText);
+      }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { show(true); }, select);
@@ -38,10 +47,24 @@ document.querySelectorAll(".cmd pre").forEach(function (pre) {
   frame.className = "cmd-scroll";
   pre.before(frame);
   frame.append(pre);
+  var indicator;
+  if (frame.closest(".get-started .steps, .scripts-terminal")) {
+    indicator = document.createElement("span");
+    indicator.className = "cmd-scroll-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    frame.append(indicator);
+  }
 
   function updateEdges() {
-    frame.toggleAttribute("data-more-left", pre.scrollLeft > 1);
-    frame.toggleAttribute("data-more-right", pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 1);
+    var width = pre.scrollWidth;
+    var visible = pre.clientWidth;
+    var offset = pre.scrollLeft;
+    frame.toggleAttribute("data-more-left", offset > 1);
+    frame.toggleAttribute("data-more-right", width - visible - offset > 1);
+    if (indicator && width > visible) {
+      indicator.style.setProperty("--cmd-thumb-start", 100 * offset / width + "%");
+      indicator.style.setProperty("--cmd-thumb-width", 100 * visible / width + "%");
+    }
   }
   pre.addEventListener("scroll", updateEdges, { passive: true });
   new ResizeObserver(updateEdges).observe(pre);

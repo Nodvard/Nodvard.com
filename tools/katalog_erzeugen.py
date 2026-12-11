@@ -486,7 +486,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         return
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
     s = rd(src)
-    s = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite17"', s)
+    s = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite18"', s)
     s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', s)
@@ -517,10 +517,10 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     if abschnitt == "kategorien.html":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     else:
-        s = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design5"', s)
+        s = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design6"', s)
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog7">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=formular7">\n</head>', 1)
@@ -1044,6 +1044,7 @@ def uebersicht(eintraege, en, kategorie=""):
                     '<option value="grouped">Nach Kategorie</option>') if not kategorie else ""
     search_label = ((f"Filter {name} by app or port" if en else f"In {name} nach App oder Port filtern") if kategorie
                     else ("Filter list by app or port" if en else "Liste nach App oder Port filtern"))
+    mobile_search = ' data-mobile-placeholder="' + ("Filter by app or port" if en else "Nach App oder Port filtern") + '"' if kategorie else ""
     all_scripts = (f' · <a class="scripts-all-link" href="../">'
                    f'{"View all scripts" if en else "Alle Skripte anzeigen"}</a>') if kategorie else ""
     anzahl = len(sichtbar)
@@ -1086,7 +1087,7 @@ def uebersicht(eintraege, en, kategorie=""):
         <div class="scripts-toolbar">
           <div class="script-search">
             <label class="sr" for="skripte-suche">{esc(search_label)}</label>
-            {ui_symbol('search')}<input type="search" id="skripte-suche" placeholder="{esc(search_label)}" autocomplete="off">
+            {ui_symbol('search')}<input type="search" id="skripte-suche" placeholder="{esc(search_label)}"{mobile_search} autocomplete="off">
           </div>
           {f'<button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle{" hidden" if not has_filters else ""}>{ui_symbol("filter")} <span data-filter-label>Filter</span></button>' if kategorie else ''}
           <label class="scripts-category-select" for="skripte-kategorie">
@@ -1964,9 +1965,9 @@ def startseiten_aktualisieren(anzahl):
             if gefunden != 1:
                 raise ValueError(f"{pfad}: Zahl der geprüften Installer fehlt oder ist mehrfach vorhanden")
         nachher = gemeinsamer_footer(nachher, pfad.startswith("en/"))
-        nachher = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite17"', nachher)
-        nachher = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design5"', nachher)
-        nachher = nachher.replace('assets/ansicht.js?v=seite3"', 'assets/ansicht.js?v=seite4"')
+        nachher = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite18"', nachher)
+        nachher = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design6"', nachher)
+        nachher = re.sub(r'assets/ansicht\.js\?v=seite\d+"', 'assets/ansicht.js?v=seite5"', nachher)
         if nachher != vorher:
             wr(pfad, nachher)
 
