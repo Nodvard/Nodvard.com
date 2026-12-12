@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=cb7130a3c8a5" defer></script>
+<script src="/scripts/index-data.js?v=8446d0d20658" defer></script>
 <script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
@@ -213,7 +213,7 @@
   NS_STORAGE=local-lvm \
   NS_TEMPLATE_STORAGE=local \
   NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole</code></pre>
     </div>
 
@@ -228,7 +228,7 @@
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Pi-hole aktualisieren kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-update">Kopieren</button></div>
       <pre tabindex="0" aria-label="Pi-hole aktualisieren"><code id="cmd-docs-update">NS_CTID=123 \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole update</code></pre>
     </div>
 <div class="cmd scripts-terminal">
@@ -237,7 +237,7 @@
         <button type="button" class="btn btn-alt" aria-label="Pi-hole sichern kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-sichern">Kopieren</button></div>
       <pre tabindex="0" aria-label="Pi-hole sichern"><code id="cmd-docs-sichern">NS_CTID=123 \
   NS_BACKUP_STORAGE=backup \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole sichern</code></pre>
     </div>
 <div class="cmd scripts-terminal">
@@ -245,7 +245,7 @@
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Pi-hole entfernen kopieren" data-done="Kopiert" hidden data-copy="cmd-docs-entfernen">Kopieren</button></div>
       <pre tabindex="0" aria-label="Pi-hole entfernen"><code id="cmd-docs-entfernen">NS_CTID=123 \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh pihole entfernen</code></pre>
     </div>
     <p>Die Aktualisierung prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft die Aktualisierung nach einem Hinweis weiter. Scheitert die Aktualisierung nach dem Snapshot, zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>

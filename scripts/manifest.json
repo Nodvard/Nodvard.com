@@ -1,5 +1,12 @@
 {
   "entries": {
+    "actualbudget": {
+      "images": {
+        "actualbudget": "actualbudget/actual-server:26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316"
+      },
+      "kind": "lxc",
+      "sha256": "caab60f897fc8786d07981e02363613727194b919f42247039ba2b486f3c8ce2"
+    },
     "adguard-home": {
       "images": {
         "adguard-home": "adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2"
@@ -14,12 +21,47 @@
       "kind": "lxc",
       "sha256": "6b529b8be49fe748abadd8981f00ddf11a0b4a0e35e2dc7ca66d5cf44af37aa2"
     },
+    "backrest": {
+      "images": {
+        "backrest": "garethgeorge/backrest:v1.14.1@sha256:b852979754281026230cc69fb11428e6d57c9a97784ab4a444ffc7934c53a215"
+      },
+      "kind": "lxc",
+      "sha256": "2773805120e4315d7813a8a097e14cf460595633237a055c85901fdb4003de8d"
+    },
+    "beszel": {
+      "images": {
+        "beszel": "henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2"
+      },
+      "kind": "lxc",
+      "sha256": "f02dac396b0e776a424c7a9d01101d420c81f443d9764a37f2175bff33cde925"
+    },
+    "caddy": {
+      "images": {
+        "caddy": "caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41"
+      },
+      "kind": "lxc",
+      "sha256": "e3c718263665bd9d18a27d4fd56f39f9fab048f034d303228f0211e223741c5a"
+    },
     "dockge": {
       "images": {
         "dockge": "louislam/dockge:1.5.0@sha256:335c6368b880ecc203236ed89e6e5232e0d6578e8ef5920e4a502390451502bf"
       },
       "kind": "lxc",
       "sha256": "aee1056588909b3972af5dac5b80d44baad8e5d50c0e3debbaa1c7db20b216db"
+    },
+    "duplicati": {
+      "images": {
+        "duplicati": "duplicati/duplicati:2.4.1.2@sha256:c0bd06e8175b40ace43c3bfe1a4ba3e2f4e37127a27bd91a1b92846a35946937"
+      },
+      "kind": "lxc",
+      "sha256": "b800a44b572762fef1312b4ce30d24475695ba5ba04c341f13d6fd0f7328b02e"
+    },
+    "esphome": {
+      "images": {
+        "esphome": "esphome/esphome:2026.11.2@sha256:2e8e5bb3a266ec0878bcfb84ee7fbb14f277017549b1908369675ee8965966c0"
+      },
+      "kind": "lxc",
+      "sha256": "db981439ec843aa85efa4070c6c9e4a3116c6b5f4945239d560ccc5211636720"
     },
     "forgejo": {
       "images": {
@@ -28,12 +70,54 @@
       "kind": "lxc",
       "sha256": "702985160470e2ec62467e95b501666f334ef08c4a8ea932caddafce4bb64cea"
     },
+    "freshrss": {
+      "images": {
+        "freshrss": "ghcr.io/freshrss/freshrss:1.31.0@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066"
+      },
+      "kind": "lxc",
+      "sha256": "05909546fb49c5a645ce8f50c0ee7be223185153b3451550e64188c6f7601bb6"
+    },
+    "gatus": {
+      "images": {
+        "gatus": "ghcr.io/twin/gatus:v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415"
+      },
+      "kind": "lxc",
+      "sha256": "9c83a22636edd52deb345e094772494ac9467abda2e1befaa2c04694eafa62f5"
+    },
+    "gitea": {
+      "images": {
+        "gitea": "gitea/gitea:28.4.0@sha256:aa90e8f00b755b0d665214ab9c14447ea44d3190dbe6b6d0cb46cd9c4f55d309"
+      },
+      "kind": "lxc",
+      "sha256": "145d43832dddf035be3e978ec77409f69c61f1a8a8221943e70338158eefb608"
+    },
+    "glance": {
+      "images": {
+        "glance": "glanceapp/glance:v0.8.8@sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb"
+      },
+      "kind": "lxc",
+      "sha256": "eec9865d8bef2c712c313aff1f73d393aa99f04546ff23434fbf111d80a0cde9"
+    },
+    "gokapi": {
+      "images": {
+        "gokapi": "f0rc3/gokapi:v2.2.4@sha256:43cd93b9e1f02d760923f67f6e74e1c4d4a9cccb9b08fa42ad60770333f231eb"
+      },
+      "kind": "lxc",
+      "sha256": "737b17312444353f1f0dca6404087c68ce410aca920075960fe21c25b01d3dde"
+    },
     "grafana": {
       "images": {
         "grafana": "grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
       },
       "kind": "lxc",
       "sha256": "144485dba80f9d85166b739f9d52eab2b52713804417fb18c4dffcf875832278"
+    },
+    "homarr": {
+      "images": {
+        "homarr": "ghcr.io/homarr-labs/homarr:v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc"
+      },
+      "kind": "lxc",
+      "sha256": "ada9ab501c95225b3a861d32cd068f740d45c626f8390588a1821881edd2ce32"
     },
     "home-assistant": {
       "images": {
@@ -70,12 +154,26 @@
       "kind": "lxc",
       "sha256": "4367cb6904b1f58a76b81ca1565fa6332517140138a5577f64eebe2c3880b7d0"
     },
+    "lychee": {
+      "images": {
+        "lychee": "lycheeorg/lychee:v7.13.1@sha256:836e3bb22f02295180b92d382191954845df9993bb73f81e71d394bf0dd0ece1"
+      },
+      "kind": "lxc",
+      "sha256": "269c1ecd1b5a22fc76f7e7eece9e927c81030aea17449230a63ea55653336485"
+    },
     "mariadb": {
       "images": {
         "mariadb": "mariadb:12.3.4@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3"
       },
       "kind": "lxc",
       "sha256": "b0680dc6469e3c3149d45fef5162e07d7f970c1e9bc28211914e3934ce16dc24"
+    },
+    "memos": {
+      "images": {
+        "memos": "ghcr.io/usememos/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274"
+      },
+      "kind": "lxc",
+      "sha256": "906629a4a0d4f4a93c63d704c67738c1121f909dc55954fe5a3a2a89f60801e0"
     },
     "minecraft": {
       "images": {
@@ -120,6 +218,13 @@
       "kind": "lxc",
       "sha256": "8ac9d7ed02e5587c1835f366c87878c2ea631f718a59e4ac889a1b6de095aa13"
     },
+    "ntfy": {
+      "images": {
+        "ntfy": "binwiederhier/ntfy:v2.38.4@sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559"
+      },
+      "kind": "lxc",
+      "sha256": "beca92148abafc61a0da773623cab53ede57bc79e590c9efcb392e630cd1fb2b"
+    },
     "ollama": {
       "images": {
         "ollama": "ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4",
@@ -127,6 +232,13 @@
       },
       "kind": "lxc",
       "sha256": "a82b92f95208f76108e3b7da3e678eef2c8040bac9062348112bb67a9417d836"
+    },
+    "pairdrop": {
+      "images": {
+        "pairdrop": "ghcr.io/schlagmichdoch/pairdrop:v1.11.3@sha256:14f2f9da12c7c26708b0077ca1c425a2bef799c333408baf0540ca4d7a9f0205"
+      },
+      "kind": "lxc",
+      "sha256": "79c1fcd603b498377935bdb4bad6f08b31700f2cb907c6b5ab084941ee608c27"
     },
     "paperless-ngx": {
       "images": {
@@ -151,6 +263,13 @@
       "kind": "lxc",
       "sha256": "9ce531d8ba7ce45385465bb0f26204eabf08fdb1083da9c2cec078b398afcd7e"
     },
+    "privatebin": {
+      "images": {
+        "privatebin": "privatebin/nginx-fpm-alpine:2.1.1@sha256:432163f3560adcb2179a2d73a4f94c9665fa17d8e2f73ea98e895bd5a459c83d"
+      },
+      "kind": "lxc",
+      "sha256": "3ef64cabb007a3216ab8d644824b96de78bf4bec9b3be1ff7fa22d3bcf3d1f31"
+    },
     "prometheus": {
       "images": {
         "prometheus": "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"
@@ -164,6 +283,27 @@
       },
       "kind": "lxc",
       "sha256": "fdb1a245fd4a13c7e5436e3d78245cab874174e896e70722316180f570d16b3f"
+    },
+    "redis": {
+      "images": {
+        "redis": "redis:8.12.2-alpine@sha256:1393c3a0ca1888254b6129002eec13320610ba7ca96932c8681d2ecf0cfd4740"
+      },
+      "kind": "lxc",
+      "sha256": "7ba7dfd7891f5027071df9325b265fe99550cb2ce56dae2ad73cd04d463ed57d"
+    },
+    "sftpgo": {
+      "images": {
+        "sftpgo": "drakkan/sftpgo:v2.8.0@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+      },
+      "kind": "lxc",
+      "sha256": "d82b064e7c997a0ef24b069dbd674a0f8b09a6e1ee832219406907a04bb15296"
+    },
+    "stirling-pdf": {
+      "images": {
+        "stirling-pdf": "stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+      },
+      "kind": "lxc",
+      "sha256": "75fc9d9f5a636f8292acb16eb9b7b788dcbcfc611cf2d24179bcbf633aa54b8f"
     },
     "syncthing": {
       "images": {
@@ -201,10 +341,19 @@
       "sha256": "189302d101512a1490d1900c1d62dd5afb9d42f38adefedacd28533ea25957c2"
     }
   },
-  "expires": 1799280000,
+  "expires": 1799625600,
   "image_nachweise": {
+    "actualbudget/actual-server:26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer actualbudget (caab60f897fc) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/actualbudget.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
     "adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern adguard-home (f60672bf1824) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
+    },
+    "binwiederhier/ntfy:v2.38.4@sha256:921f9adcb8687d2e72904519b572f7dafdcba51fc37984d0df5466c88ec15559": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer ntfy (beca92148aba) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/ntfy.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer caddy (e3c718263665) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/caddy.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
     },
     "codeberg.org/forgejo/forgejo:17.0.2@sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern forgejo (702985160470) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
@@ -212,14 +361,35 @@
     "deluan/navidrome:0.64.2@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern navidrome (1bc30bf34d23) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     },
+    "drakkan/sftpgo:v2.8.0@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer sftpgo (d82b064e7c99) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/sftpgo.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "duplicati/duplicati:2.4.1.2@sha256:c0bd06e8175b40ace43c3bfe1a4ba3e2f4e37127a27bd91a1b92846a35946937": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer duplicati (b800a44b5727) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/duplicati.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
     "eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern mosquitto (fb8e414fe769) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
+    },
+    "esphome/esphome:2026.11.2@sha256:2e8e5bb3a266ec0878bcfb84ee7fbb14f277017549b1908369675ee8965966c0": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer esphome (db981439ec84) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/esphome.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "f0rc3/gokapi:v2.2.4@sha256:43cd93b9e1f02d760923f67f6e74e1c4d4a9cccb9b08fa42ad60770333f231eb": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer gokapi (737b17312444) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/gokapi.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "garethgeorge/backrest:v1.14.1@sha256:b852979754281026230cc69fb11428e6d57c9a97784ab4a444ffc7934c53a215": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer backrest (2773805120e4) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/backrest.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
     },
     "ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern audiobookshelf (6b529b8be49f) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     },
+    "ghcr.io/freshrss/freshrss:1.31.0@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer freshrss (05909546fb49) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/freshrss.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
     "ghcr.io/gethomepage/homepage:v2.8.0@sha256:019d8f063a7299e7c1c51ee4a70b692291809af3244894fbec2c2ac7d1f71b18": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern homepage (371f22ab4e10) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
+    },
+    "ghcr.io/homarr-labs/homarr:v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer homarr (ada9ab501c95) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/homarr.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
     },
     "ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern home-assistant (5b130f1b757c) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
@@ -239,8 +409,26 @@
     "ghcr.io/paperless-ngx/paperless-ngx:3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern paperless-ngx (c293e411a63e) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     },
+    "ghcr.io/schlagmichdoch/pairdrop:v1.11.3@sha256:14f2f9da12c7c26708b0077ca1c425a2bef799c333408baf0540ca4d7a9f0205": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer pairdrop (79c1fcd603b4) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/pairdrop.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "ghcr.io/twin/gatus:v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer gatus (9c83a22636ed) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/gatus.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "ghcr.io/usememos/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer memos (906629a4a0d4) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/memos.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "gitea/gitea:28.4.0@sha256:aa90e8f00b755b0d665214ab9c14447ea44d3190dbe6b6d0cb46cd9c4f55d309": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer gitea (145d43832ddd) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/gitea.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "glanceapp/glance:v0.8.8@sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer glance (eec9865d8bef) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/glance.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
     "grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern grafana (144485dba80f) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
+    },
+    "henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer beszel (f02dac396b0e) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/beszel.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
     },
     "influxdb:2.9.1@sha256:05d6fb735bc22449c401094d42846123a24e3325d3a6e092242a45bfd68fff21": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern influxdb (a8116154df16) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
@@ -259,6 +447,9 @@
     },
     "louislam/uptime-kuma:2.5.12@sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern uptime-kuma (66d6b36257bd) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
+    },
+    "lycheeorg/lychee:v7.13.1@sha256:836e3bb22f02295180b92d382191954845df9993bb73f81e71d394bf0dd0ece1": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer lychee (269c1ecd1b5a) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/lychee.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
     },
     "mariadb:11.8.10@sha256:73c35e8483b56390cc98f8d6d9840244bd03c929aea7109490641b9389a18088": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern nextcloud (7fdae094d533) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
@@ -284,11 +475,20 @@
     "postgres:19.0@sha256:aaa10f7ba7328b4a221a6c3184d83eef885bd16bf1f6de864757863156b0a4d1": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern postgres (9ce531d8ba7c) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     },
+    "privatebin/nginx-fpm-alpine:2.1.1@sha256:432163f3560adcb2179a2d73a4f94c9665fa17d8e2f73ea98e895bd5a459c83d": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer privatebin (3ef64cabb007) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/privatebin.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
     "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern prometheus (1fa2189aa325) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     },
     "redis:8.10.3-alpine@sha256:21090af93f8324db2f0f0f4f38a7c60369d47d917e000c3423d89d2ae2883537": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern paperless-ngx (c293e411a63e) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
+    },
+    "redis:8.12.2-alpine@sha256:1393c3a0ca1888254b6129002eec13320610ba7ca96932c8681d2ecf0cfd4740": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer redis (7ba7dfd7891f) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/redis.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
+    },
+    "stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a": {
+      "ausnahme": "Upstream-Signatur nicht geprüft. Upstream verwendet im push-docker.yml Cosign mit privatem Schlüssel; kein geeigneter identity/issuer-Nachweis für diesen Digest belegt. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer stirling-pdf (75fc9d9f5a63) geprüft. Review-Beleg: scripts/katalog.json und scripts/ct/stirling-pdf.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
     },
     "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern syncthing (d3bf7c5cecd5) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
@@ -300,8 +500,8 @@
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern vaultwarden (99589781e954) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     }
   },
-  "issued": 1796814149,
+  "issued": 1797088052,
   "lxc_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
-  "release": 4,
+  "release": 5,
   "schema": 2
 }
