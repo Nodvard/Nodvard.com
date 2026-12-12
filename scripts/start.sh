@@ -14,11 +14,16 @@ origin=https://raw.githubusercontent.com/Nodvard/Nodvard.com
 fail() { printf 'Nodvard Scripts: %s\n' "$*" >&2; exit 1; }
 
 [[ $public_key == '-----BEGIN PUBLIC KEY-----'* ]] || fail 'Kein Freigabeschlüssel hinterlegt.'
-[[ $# == 1 || $# == 2 ]] || fail 'Aufruf: bash start.sh <id> [install|update|sichern|entfernen]'
+[[ $# == 1 || $# == 2 ]] || fail 'Aufruf: bash start.sh <id> [installieren|aktualisieren|sichern|entfernen]'
 id=$1
 action=${2:-install}
 [[ $id =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail 'Ungültige Skript-ID.'
-case $action in install|installieren) action=install ;; update|sichern|entfernen) ;; *) fail 'Unbekannte Aktion.' ;; esac
+case $action in
+  install|installieren) action=install ;;
+  update|aktualisieren) action=update ;;
+  sichern|entfernen) ;;
+  *) fail 'Unbekannte Aktion.' ;;
+esac
 [[ ${NS_RELEASE_COMMIT:-} =~ ^[a-f0-9]{40}$ ]] || fail 'Ein vollständiger Release-Commit ist erforderlich.'
 [[ ${NS_DRY_RUN:-0} =~ ^[01]$ ]] || fail 'NS_DRY_RUN muss 0 oder 1 sein.'
 [[ $EUID == 0 ]] || fail 'Der Starter benötigt eine Root-Shell.'

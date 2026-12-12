@@ -3,10 +3,11 @@
 from html import escape
 
 
-def feld(art, name, label, attribute, hilfe="", zusatz=""):
+def feld(art, name, label, attribute, hilfe="", zusatz="", beispiel=""):
     id_ = f"{art}-{name}"
     beschreibung = f' aria-describedby="{id_}-hilfe"' if hilfe else ""
-    eigenschaften = f'id="{id_}" name="{name}" required{beschreibung}'
+    placeholder = f' placeholder="{escape(beispiel)}"' if beispiel else ""
+    eigenschaften = f'id="{id_}" name="{name}" required{beschreibung}{placeholder}'
     if name in {"zweck", "erster-schritt", "compose"}:
         eingabe = f'<textarea {eigenschaften} {attribute}></textarea>'
     else:
@@ -34,7 +35,7 @@ def einreichen(en, kategorien):
           </div>"""
         return f"""
         <div class="submission-grid">
-          {feld(art, "app", t("App-Name", "App name"), 'maxlength="80"', zusatz=vorschlaege)}
+          {feld(art, "app", t("App-Name", "App name"), 'maxlength="80"', zusatz=vorschlaege, beispiel=t("z. B. Immich", "e.g. Immich"))}
           <div><label for="{art}-kategorie">{t("Kategorie", "Category")}</label>
           <select id="{art}-kategorie" name="kategorie" required>
             <option value="">{t("Bitte wählen", "Select a category")}</option>{optionen}
@@ -55,13 +56,10 @@ def einreichen(en, kategorien):
     return f"""<main id="{t("inhalt", "content")}">
 <div class="wrap script-guide submission">
   <header class="page-head">
-    <h1>{t("Skript wünschen oder einreichen", "Request or submit a script")}</h1>
+    <h1>{t("Einreichen", "Submit")}</h1>
     <p class="lead">{t(
         "Schlage eine App vor oder reiche getestete Compose-Daten für einen LXC-Installer ein.",
         "Suggest an app or submit tested Compose data for an LXC installer.")}</p>
-    <p>{t(
-        "Echttests für den Katalog laufen für LXC auf einem echten Proxmox-Knoten und für Docker Compose auf einem echten Docker-Host.",
-        "Catalog tests run on a real Proxmox node for LXC and a real Docker host for Docker Compose.")}</p>
     <p><a href="https://github.com/Nodvard/Nodvard.com/issues?q=is%3Aissue+is%3Aopen+label%3Askript-wunsch">{t("Offene Skriptwünsche ansehen", "View open script requests")}</a></p>
   </header>
   <noscript><p>{t("Das Formular braucht JavaScript. Du kannst auch eine GitHub-Vorlage direkt öffnen.", "The form needs JavaScript. You can also open a GitHub template directly.")}
@@ -75,11 +73,27 @@ def einreichen(en, kategorien):
     <p class="submission-note">{t(
         "Alle Felder sind Pflichtfelder. Lass Passwörter und Tokens weg.",
         "All fields are required. Leave out passwords and tokens.")}</p>
+    <section class="submission-criteria" data-submission-guide="tab-wunsch" aria-labelledby="submission-request-title">
+      <h2 id="submission-request-title">{t("Was zu einem Skriptwunsch gehört", "What to include in a request")}</h2>
+      <ul>
+        <li>{t("Nenne die App und verlinke ihre offizielle Seite oder das Container-Image.", "Name the app and link to its official site or container image.")}</li>
+        <li>{t("Beschreibe kurz, wofür du die App auf deinem Server nutzen möchtest.", "Describe briefly how you would use the app on your server.")}</li>
+      </ul>
+    </section>
+    <section class="submission-criteria" data-submission-guide="tab-einreichung" aria-labelledby="submission-criteria-title" hidden>
+      <h2 id="submission-criteria-title">{t("Was ein Installer mitbringen muss", "What an installer needs")}</h2>
+      <ul>
+        <li>{t("Ein Image mit fester Version und Digest.", "An image with a fixed version and digest.")}</li>
+        <li>{t("Compose-Daten mit Ports, Volumes und einem konkreten ersten Schritt.", "Compose details with ports, volumes and a concrete first step.")}</li>
+        <li>{t("Einen eigenen Test auf Proxmox VE und die Freigabe deines eingereichten Texts unter der MIT-Lizenz.", "Your own test on Proxmox VE and permission to use your submission under the MIT License.")}</li>
+      </ul>
+    </section>
     <div id="panel-wunsch" role="tabpanel" aria-labelledby="tab-wunsch">
       <form class="script-form" data-kind="wunsch" autocomplete="off">
         {grundfelder("wunsch")}
-        {feld("wunsch", "link", t("Offizielle Seite oder Image-Seite", "Official website or image page"), 'type="url" maxlength="300"')}
-        {feld("wunsch", "zweck", t("Wozu möchtest du die App nutzen?", "What would you use the app for?"), 'rows="4" maxlength="500"')}
+        {feld("wunsch", "link", t("Offizielle Seite oder Image-Seite", "Official website or image page"), 'type="url" maxlength="300"', beispiel=t("z. B. https://immich.app/", "e.g. https://immich.app/"))}
+        {feld("wunsch", "zweck", t("Wozu möchtest du die App nutzen?", "What would you use the app for?"), 'rows="4" maxlength="500"',
+              beispiel=t("Fotos vom Handy auf meinem Server sammeln", "Collect photos from my phone on my server"))}
         {aktionen()}
       </form>
     </div>
@@ -88,21 +102,23 @@ def einreichen(en, kategorien):
         {grundfelder("einreichung")}
         {feld("einreichung", "image", t("Image mit fester Version", "Image with a fixed version"), 'maxlength="255" spellcheck="false"',
               t("Zum Beispiel redis:7.4.1. Verwende einen Versions-Tag mit Zahl. latest und andere laufend aktualisierte Tags sind ungeeignet.",
-                "For example, redis:7.4.1. Use a numbered version tag. latest and other rolling tags are unsuitable."))}
+                "For example, redis:7.4.1. Use a numbered version tag. latest and other rolling tags are unsuitable."), beispiel="redis:7.4.1")}
         {feld("einreichung", "ports", "Ports", 'maxlength="120"',
               t("Zum Beispiel 80/tcp, 53/udp. Wenn die App keinen Port veröffentlicht, gib - ein.",
-                "For example, 80/tcp, 53/udp. Enter - if the app exposes no ports."))}
+                "For example, 80/tcp, 53/udp. Enter - if the app exposes no ports."), beispiel="6379/tcp")}
         <fieldset class="submission-resources">
           <legend>{t("Ressourcenvorgaben", "Default resources")}</legend>
-          {feld("einreichung", "kerne", t("CPU-Kerne", "CPU cores"), zahlen)}
-          {feld("einreichung", "ram", "RAM (MiB)", zahlen)}
-          {feld("einreichung", "platte", t("Platte (GiB)", "Disk (GiB)"), zahlen)}
+          {feld("einreichung", "kerne", t("CPU-Kerne", "CPU cores"), zahlen, beispiel="1")}
+          {feld("einreichung", "ram", "RAM (MiB)", zahlen, beispiel="512")}
+          {feld("einreichung", "platte", t("Platte (GiB)", "Disk (GiB)"), zahlen, beispiel="8")}
         </fieldset>
-        {feld("einreichung", "erster-schritt", t("Erster Schritt nach der Installation", "First step after installation"), 'rows="3" maxlength="350"')}
+        {feld("einreichung", "erster-schritt", t("Erster Schritt nach der Installation", "First step after installation"), 'rows="3" maxlength="350"',
+              beispiel=t("Verbinde deinen Redis-Client mit dem Container auf Port 6379.", "Connect your Redis client to the container on port 6379."))}
         {feld("einreichung", "compose", t("Compose-Inhalt", "Compose contents"), 'rows="8" maxlength="12000" spellcheck="false"',
               t("Dienste mit Image-Digest, Ports und Volumes unter /opt/<id>. Optionale Variablennamen stehen als Liste in x-nodvard-env.",
-                "Use service image digests, ports and volumes under /opt/<id>. List optional variable names in x-nodvard-env."))}
-        {feld("einreichung", "quelle", t("Quelle (Link)", "Source (link)"), 'type="url" maxlength="300"')}
+                "Use service image digests, ports and volumes under /opt/<id>. List optional variable names in x-nodvard-env."),
+              beispiel="services:")}
+        {feld("einreichung", "quelle", t("Quelle (Link)", "Source (link)"), 'type="url" maxlength="300"', beispiel="https://hub.docker.com/_/redis")}
         <fieldset class="submission-confirmations">
           <legend>{t("Lizenz und Echttest", "License and real-world test")}</legend>
           <label><input type="checkbox" name="mit" required> <span>{t(

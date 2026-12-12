@@ -28,28 +28,33 @@
 <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=seite13">
+<link rel="stylesheet" href="../../../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Docs","item":"https://nodvard.com/en/scripts/docs/"},{"@type":"ListItem","position":4,"name":"Security","item":"https://nodvard.com/en/scripts/docs/sicherheit.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=0bf2db58cbba" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
+<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/" aria-current="page">Docs</a></li><li><a href="/en/scripts/einreichen.html">Community</a></li></ul></nav>
+    <a class="brand scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/" aria-current="page">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
       <a class="scripts-action scripts-lang" href="../../../scripts/docs/sicherheit.html" lang="de" hreflang="de"
-         aria-label="Deutsch">Deutsch</a>
-      <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
+         aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/" aria-current="page">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul><button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -74,20 +79,25 @@
   <header class="page-head"><h1>Security</h1></header>
   <article class="prose docs">
     <h2>One-time setup</h2>
-    <p>Open “One-time setup (first use only)” under Install on the detail page. Run the block as root in the Proxmox shell. It downloads the starter from the fixed GitHub release commit, checks its SHA-256 fingerprint and installs it at <code>/usr/local/lib/nodvard-scripts/start.sh</code>. It creates <code>/etc/nodvard-scripts/minimum-release</code> or raises it to the signed release number.</p>
-    <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
-    <p>Anyone who takes over the website could change the command you copy. The starter checks the signature only once it is running, so a changed command could already run any code as root the moment you paste it. Whoever controls the website can also point the download link and the comparison value to a different repository.</p>
-    <p>The nightly real test trusts our own repository. We run submissions on the test host only after review and merge. Whoever controls the accepted repository state can change installers and their checksums together, and the test runs the installer as root on the Proxmox host before the test container exists.</p>
-    <p>The website, the README and the release notes with the starter fingerprint all live in the same GitHub repository. Checking the starter yourself protects you if only the website or the domain is taken over, not if the repository itself is. Keep a starter you have checked once, and compare new versions with the fingerprint we also post on X (@Nodvard) for every release.</p>
+    <p>Open “First use on this node? Set up the starter” under Install on the detail page. Run the block as root in the Proxmox shell. It downloads the starter from the fixed GitHub release commit, checks its SHA-256 fingerprint and installs it at <code>/usr/local/lib/nodvard-scripts/start.sh</code>. It creates <code>/etc/nodvard-scripts/minimum-release</code> or raises it to the signed release number.</p>
+    <section class="script-risk">
+      <h2 id="what-we-cannot-prevent">What we cannot prevent</h2>
+      <ul>
+        <li><strong>Commands on the website.</strong> If someone takes over the site, they could replace the command, download link or checksum. A changed command could run code as root before the starter checks the signature.</li>
+        <li><strong>Nightly tests.</strong> Submissions run after review and merge. The installer runs as root before the test container exists. Whoever controls the repository can change both the installer and its checksum.</li>
+        <li><strong>Starter fingerprint.</strong> The site and its GitHub fingerprint share a repository. Keep a copy of the starter you checked and compare new versions with the fingerprint published on X (@Nodvard).</li>
+      </ul>
+    </section>
   </article>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../../features.html">Features</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../get-started.html">Get started</a></li><li><a href="../../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../../license.html">License</a></li><li><a href="../../privacy.html">Privacy</a></li><li><a href="../../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../../docs/">Guides</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../../linux-antivirus.html">Linux antivirus</a></li><li><a href="../../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../../features.html">Features</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../../license.html">License</a></li><li><a href="../../privacy.html">Privacy</a></li><li><a href="../../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../../docs/">Guides</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../../linux-antivirus.html">Linux antivirus</a></li><li><a href="../../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
+<script src="../../../assets/copy.js?v=design6" defer></script>
 </body>
 </html>

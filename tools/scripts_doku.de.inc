@@ -6,23 +6,19 @@
   <nav class="scripts-doc-toc" aria-label="Auf dieser Seite">
     <p>Auf dieser Seite</p>
     <ul class="script-doc-links">
-      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#voraussetzungen">Voraussetzungen</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#variablen">Variablen</a></li>
       <li><a href="#trockenlauf">Trockenlauf</a></li>
       <li><a href="#aufraeumen">Aufräumen</a></li>
-      <li><a href="#updates">Updates</a></li>
+      <li><a href="#updates">Wartung</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#app-logos">App-Logos</a></li>
     </ul>
   </nav>
   <article class="prose docs">
-
-    <!-- restrisiken -->
-    <p>Neue Skripte kommen über <a href="../einreichen.html">Einreichungen aus der Community</a> in die Sammlung. Der Nachttest prüft Einreichungen nach dem Merge sowie Versionsupdates vorhandener Skripte.</p>
-    <p><a href="sicherheit.html">Sicherheitsseite von Nodvard Scripts</a></p>
 
     <h2 id="voraussetzungen">Voraussetzungen</h2>
     <ul>
@@ -32,7 +28,7 @@
     </ul>
 
     <h2 id="ablauf">So arbeiten die Skripte</h2>
-    <p>Dieser Ablauf gilt für die App-Installer unter <code>scripts/ct/</code>. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
+    <p>Dieser Ablauf gilt für die LXC-Installer im Katalog. Der <a href="../deck-lxc.html">Deck-LXC-Installer</a> und die <a href="../deck-compose.html">Deck-</a> und <a href="../dock-compose.html">Dock-Compose-Dateien</a> haben ihre eigenen Anleitungen.</p>
     <ol>
       <li>Der App-Installer aus dem <a href="../">Katalog</a> lädt die LXC-Bibliothek über HTTPS, vergleicht ihre SHA-256-Prüfsumme mit dem hinterlegten Wert und lädt sie erst nach dem Abgleich.</li>
       <li><code>ns_check_host</code> prüft den Knoten und die Erreichbarkeit des Debian-Paketservers. <code>ns_configure</code> fragt bei interaktiver Nutzung fehlende Werte ab und prüft Eingaben und Speicher.</li>
@@ -40,6 +36,8 @@
       <li><code>ns_install</code> legt einen unprivilegierten LXC mit <code>nesting</code>, <code>keyctl</code> und Autostart an und wartet nach dem Start auf eine IPv4-Adresse für <code>eth0</code>.</li>
       <li><code>ns_start_app</code> installiert Docker und Docker Compose aus Debian-Paketen. Es schreibt <code>/opt/&lt;id&gt;/compose.yml</code> mit dem festgelegten Image-Tag und startet den Compose-Dienst. Zum Schluss meldet der Installer Webadresse und erste Schritte.</li>
     </ol>
+
+    <p><a href="sicherheit.html">Weitere Hinweise zur Sicherheit</a></p>
 
     <h2 id="variablen">Variablen</h2>
     <p>Setze die Variablen vor den Starter-Aufruf. Im Terminal übernimmt Enter die angezeigte Vorgabe. Ohne Terminal sind die ersten acht Werte erforderlich. Der <a href="../generator.html">Befehlsgenerator</a> setzt sie für dich zusammen.</p>
@@ -93,7 +91,7 @@
         <p><code>1</code> zeigt die geplanten Änderungen, <code>0</code> führt sie aus.</p>
       </details>
       <details class="script-variable" id="NS_REMOVE_ON_ERROR">
-        <summary><code>NS_REMOVE_ON_ERROR</code><span>Terminal fragt nach. Ohne Terminal bleibt der Container erhalten.</span></summary>
+        <summary><code>NS_REMOVE_ON_ERROR</code><span>Interaktiv (0 ohne Terminal)</span></summary>
         <p><code>1</code> versucht, den in diesem Lauf angelegten Container bei einem Fehler zu löschen. <code>0</code> behält ihn.</p>
       </details>
     </div>
@@ -101,12 +99,24 @@
     <h3 id="app-variablen">Einstellungen einzelner Apps</h3>
     <div class="script-variable-list">
       <details class="script-variable" id="NS_QBITTORRENT_WEBUI_PORT">
-        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span>8080</span></summary>
+        <summary><code>NS_QBITTORRENT_WEBUI_PORT</code><span><code>8080</code></span></summary>
         <p>Wähle einen Port von 1 bis 65535 und halte 6881 für BitTorrent frei.</p>
       </details>
       <details class="script-variable" id="NS_MINECRAFT_EULA">
         <summary><code>NS_MINECRAFT_EULA</code><span>Leer</span></summary>
         <p>Setze <code>NS_MINECRAFT_EULA=true</code>, wenn du der <a href="https://www.minecraft.net/eula">Minecraft-EULA</a> zugestimmt hast.</p>
+      </details>
+    </div>
+
+    <h3 id="wartungsvariablen">Wartung (Sichern und Entfernen)</h3>
+    <div class="script-variable-list">
+      <details class="script-variable" id="NS_BACKUP_STORAGE">
+        <summary><code>NS_BACKUP_STORAGE</code><span>Sicherungsspeicher</span></summary>
+        <p>ID eines Proxmox-Speichers, der Sicherungen annimmt.</p>
+      </details>
+      <details class="script-variable" id="NS_BESTAETIGEN">
+        <summary><code>NS_BESTAETIGEN</code><span>Entfernen ohne Terminal</span></summary>
+        <p>Setze die Variable auf die CT-ID, um das Entfernen ohne Terminal zu bestätigen.</p>
       </details>
     </div>
 
@@ -119,14 +129,15 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
+    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>update</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn.</p>
     <!-- starter-wartung -->
-    <p>Das Update prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft das Update nach einem Hinweis weiter. Bei einem Updatefehler mit Snapshot gibt das Skript den passenden <code>pct rollback</code>-Befehl aus.</p>
-    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für ein Update muss der CT laufen.</p>
+    <p>Die Aktualisierung prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft die Aktualisierung nach einem Hinweis weiter. Scheitert die Aktualisierung nach dem Snapshot, zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
+    <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für die Aktualisierung muss der CT laufen.</p>
 
     <h2 id="fehler">Bekannte Fehler und Lösungen</h2>
     <dl>
       <dt><strong>Debian-Vorlage für die falsche Architektur</strong></dt>
-      <dd>Die Vorlagenauswahl ist korrigiert und gleicht den Dateinamen mit der Knotenarchitektur ab. Verwende den aktuellen Installer. Vergleiche bei Problemen <code>dpkg --print-architecture</code> mit den Debian-13-Einträgen aus <code>pveam available --section system</code>.</dd>
+      <dd>Wählt ein älterer Starter eine unpassende Vorlage, richte ihn mit dem Abschnitt <a href="../pihole.html#starter-einrichten">Starter einmal einrichten</a> erneut ein. Vergleiche bei Problemen <code>dpkg --print-architecture</code> mit den Debian-13-Einträgen aus <code>pveam available --section system</code>.</dd>
       <dt><strong>TMPDIR in der Proxmox-Shell</strong></dt>
       <dd>Die App-Installer erzeugen ihre temporäre Bibliotheksdatei ausdrücklich unter <code>/tmp</code>. Auch der Paketinstallationsbefehl im Container setzt <code>TMPDIR=/tmp</code>. Prüfe bei einem Fehler beim Anlegen der Datei, ob <code>/tmp</code> beschreibbar ist und Platz hat.</dd>
       <dt><strong>Kein Internetzugang am Knoten</strong></dt>
@@ -138,6 +149,8 @@
       <dt><strong>DHCP liefert keine IPv4-Adresse</strong></dt>
       <dd>Der Installer bricht nach ungefähr 60 Sekunden Wartezeit ab. Prüfe, ob die gewählte Bridge mit dem richtigen Netz verbunden ist und der DHCP-Server Adressen vergibt. Wenn der Container erhalten bleibt, prüfe <code>pct config &lt;id&gt;</code> und <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
     </dl>
+
+    <!-- restrisiken -->
 
     <h2 id="faq">FAQ</h2>
     <h3>Kann ich eine feste IP verwenden?</h3>

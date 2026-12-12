@@ -28,28 +28,33 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=seite13">
+<link rel="stylesheet" href="../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Generator","item":"https://nodvard.com/scripts/generator.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1a313579cb54" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
+<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Community</a></li></ul></nav>
+    <a class="brand scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
     <div class="scripts-header-actions">
       <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
         <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
       <a class="scripts-action scripts-lang" href="../en/scripts/generator.html" lang="en" hreflang="en"
-         aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/">Nodvard Deck</a>
+         aria-label="English"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menü</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html">Kategorien</a></li><li><a href="/scripts/generator.html" aria-current="page">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul><button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
+        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -77,14 +82,17 @@
   </header>
   <noscript>
     <p>Wähle eine Kategorie und ein Skript für die Standardbefehle und die Anleitung.</p>
-    <div class="script-fallback"><details><summary>Netzwerk</summary><ul><li><a href="pihole.html">Pi-hole</a></li><li><a href="adguard-home.html">AdGuard Home</a></li></ul></details><details><summary>Sicherheit</summary><ul><li><a href="vaultwarden.html">Vaultwarden</a></li></ul></details><details><summary>Überwachung</summary><ul><li><a href="uptime-kuma.html">Uptime Kuma</a></li><li><a href="prometheus.html">Prometheus</a></li></ul></details><details><summary>Medien</summary><ul><li><a href="jellyfin.html">Jellyfin</a></li><li><a href="audiobookshelf.html">Audiobookshelf</a></li><li><a href="navidrome.html">Navidrome</a></li></ul></details><details><summary>Smart Home</summary><ul><li><a href="home-assistant.html">Home Assistant</a></li><li><a href="mosquitto.html">Eclipse Mosquitto</a></li><li><a href="node-red.html">Node-RED</a></li><li><a href="zigbee2mqtt.html">Zigbee2MQTT</a></li></ul></details><details><summary>Entwicklung</summary><ul><li><a href="forgejo.html">Forgejo</a></li></ul></details><details><summary>Dateien</summary><ul><li><a href="nextcloud.html">Nextcloud</a></li><li><a href="syncthing.html">Syncthing</a></li></ul></details><details><summary>Dokumente</summary><ul><li><a href="paperless-ngx.html">Paperless-ngx</a></li></ul></details><details><summary>Dashboards</summary><ul><li><a href="homepage.html">Homepage</a></li><li><a href="grafana.html">Grafana</a></li></ul></details><details><summary>Container</summary><ul><li><a href="dockge.html">Dockge</a></li></ul></details><details><summary>Datenbanken</summary><ul><li><a href="influxdb.html">InfluxDB</a></li><li><a href="postgres.html">PostgreSQL</a></li><li><a href="mariadb.html">MariaDB</a></li></ul></details><details><summary>KI</summary><ul><li><a href="ollama.html">Ollama + Open WebUI</a></li></ul></details><details><summary>Downloads</summary><ul><li><a href="qbittorrent.html">qBittorrent</a></li></ul></details><details><summary>Backup</summary><ul><li><a href="kopia.html">Kopia Repository Server</a></li></ul></details><details><summary>Spieleserver</summary><ul><li><a href="minecraft.html">Minecraft Java Edition</a></li></ul></details><details><summary>Proxy</summary><ul><li><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></li><li><a href="traefik.html">Traefik</a></li></ul></details><details><summary>Nodvard</summary><ul><li><a href="deck-lxc.html">Deck im Proxmox-Container</a></li><li><a href="deck-compose.html">Deck mit Docker Compose</a></li><li><a href="dock-compose.html">Dock allein</a></li></ul></details></div>
+    <div class="script-fallback"><details><summary>Netzwerk und Zugang</summary><ul><li><a href="pihole.html">Pi-hole</a></li><li><a href="adguard-home.html">AdGuard Home</a></li><li><a href="vaultwarden.html">Vaultwarden</a></li><li><a href="nginx-proxy-manager.html">Nginx Proxy Manager</a></li><li><a href="traefik.html">Traefik</a></li></ul></details><details><summary>Betrieb und Dashboards</summary><ul><li><a href="uptime-kuma.html">Uptime Kuma</a></li><li><a href="homepage.html">Homepage</a></li><li><a href="grafana.html">Grafana</a></li><li><a href="prometheus.html">Prometheus</a></li></ul></details><details><summary>Medien und Spiele</summary><ul><li><a href="jellyfin.html">Jellyfin</a></li><li><a href="audiobookshelf.html">Audiobookshelf</a></li><li><a href="navidrome.html">Navidrome</a></li><li><a href="minecraft.html">Minecraft Java Edition</a></li></ul></details><details><summary>Smart Home</summary><ul><li><a href="home-assistant.html">Home Assistant</a></li><li><a href="mosquitto.html">Eclipse Mosquitto</a></li><li><a href="node-red.html">Node-RED</a></li><li><a href="zigbee2mqtt.html">Zigbee2MQTT</a></li></ul></details><details><summary>Entwicklung und Container</summary><ul><li><a href="forgejo.html">Forgejo</a></li><li><a href="dockge.html">Dockge</a></li><li><a href="ollama.html">Ollama + Open WebUI</a></li></ul></details><details><summary>Dateien und Sicherungen</summary><ul><li><a href="paperless-ngx.html">Paperless-ngx</a></li><li><a href="nextcloud.html">Nextcloud</a></li><li><a href="syncthing.html">Syncthing</a></li><li><a href="qbittorrent.html">qBittorrent</a></li><li><a href="kopia.html">Kopia Repository Server</a></li></ul></details><details><summary>Datenbanken</summary><ul><li><a href="influxdb.html">InfluxDB</a></li><li><a href="postgres.html">PostgreSQL</a></li><li><a href="mariadb.html">MariaDB</a></li></ul></details><details><summary>Nodvard</summary><ul><li><a href="deck-lxc.html">Deck im Proxmox-Container</a></li><li><a href="deck-compose.html">Deck mit Docker Compose</a></li><li><a href="dock-compose.html">Dock allein</a></li></ul></details></div>
   </noscript>
   <div class="script-picker" data-picker hidden>
     <div class="script-combobox">
       <label for="generator-search">Skript suchen</label>
+      <div class="script-combobox-input">
       <input id="generator-search" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
              aria-controls="generator-suggestions" aria-expanded="false" aria-describedby="generator-matches"
              placeholder="Name, Kategorie, Port oder Image" autocomplete="off" spellcheck="false">
+      <button type="button" class="scripts-action" data-generator-clear aria-label="Suche leeren" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button>
+      </div>
       <div class="script-suggestions" id="generator-suggestions" role="listbox" aria-label="Skriptvorschläge" hidden></div>
       <p class="sr" id="generator-matches" role="status" data-one="1 Vorschlag"
          data-many="{n} Vorschläge"
@@ -102,71 +110,80 @@
   </div>
   <section class="script-generator-examples" data-generator-examples>
     <h2>Schnellwahl</h2>
-    <ul><li><a href="jellyfin.html" data-generator-example="jellyfin"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="40" height="40" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="pihole.html" data-generator-example="pihole"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PI</span><img src="/assets/scripts/logos/pihole.svg" width="40" height="40" alt=""></span><span><strong>Pi-hole</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="adguard-home.html" data-generator-example="adguard-home"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AH</span><img src="/assets/scripts/logos/adguard-home.svg" width="40" height="40" alt=""></span><span><strong>AdGuard Home</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="home-assistant.html" data-generator-example="home-assistant"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">HA</span><img src="/assets/scripts/logos/home-assistant.svg" width="40" height="40" alt=""></span><span><strong>Home Assistant</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="nextcloud.html" data-generator-example="nextcloud"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NE</span><img src="/assets/scripts/logos/nextcloud.svg" width="40" height="40" alt=""></span><span><strong>Nextcloud</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="deck-lxc.html" data-generator-example="deck-lxc"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DL</span><img src="/assets/favicon.svg" width="40" height="40" alt=""></span><span><strong>Deck im Proxmox-Container</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li></ul>
+    <ul><li><a href="jellyfin.html" data-generator-example="jellyfin"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="40" height="40" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="pihole.html" data-generator-example="pihole"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PI</span><img src="/assets/scripts/logos/pihole.svg" width="40" height="40" alt=""></span><span><strong>Pi-hole</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="adguard-home.html" data-generator-example="adguard-home"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AH</span><img src="/assets/scripts/logos/adguard-home.svg" width="40" height="40" alt=""></span><span><strong>AdGuard Home</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="home-assistant.html" data-generator-example="home-assistant"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">HA</span><img src="/assets/scripts/logos/home-assistant.svg" width="40" height="40" alt=""></span><span><strong>Home Assistant</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="nextcloud.html" data-generator-example="nextcloud"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NE</span><img src="/assets/scripts/logos/nextcloud.svg" width="40" height="40" alt=""></span><span><strong>Nextcloud</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li><li><a href="paperless-ngx.html" data-generator-example="paperless-ngx"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PN</span><img src="/assets/scripts/logos/paperless-ngx.svg" width="40" height="40" alt=""></span><span><strong>Paperless-ngx</strong><small>Proxmox-LXC</small></span><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></li></ul>
   </section>
   <div class="script-generator-layout" data-generator-layout data-panel="commands" hidden>
     <section class="script-selection" aria-label="Gewähltes Skript">
-      <div class="script-card-title"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><div>
-        <p class="script-kat" data-selected="category"></p><h2 data-selected="name"></h2>
-      </div><span class="script-badge" data-selected="type"></span></div>
+      <header class="scripts-detail-head"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span>
+        <div class="scripts-detail-title"><h2 data-selected="name"></h2>
+          <p class="scripts-detail-type" data-selected="type"></p></div>
+      </header>
+      <p class="script-selection-resources" data-setting-summary data-selected="resource"></p>
+      <div class="script-selection-links">
+      <details class="script-selection-details">
+        <summary>Ports, Einstellungen und Prüfstatus</summary>
       <dl class="script-facts">
-        <div data-setting-summary><dt>Ressourcen</dt><dd data-selected="resource"></dd></div>
         <div data-setting-summary><dt>Hostname und CT-ID</dt><dd data-settings-host></dd></div>
         <div data-setting-summary><dt>Netzwerk</dt><dd data-settings-network></dd></div>
         <div data-setting-summary><dt>Container- und Vorlagenspeicher</dt><dd data-settings-storage></dd></div>
         <div><dt>Ports</dt><dd data-selected="ports"></dd></div>
       </dl>
       <p data-standard hidden>Dieser Eintrag verwendet die Standardbefehle aus der Anleitung.</p>
-      <a data-generator-detail href="./">Anleitung und Einzelschritte</a>
       <dl class="scripts-proof"><div><dt>Prüfstatus</dt><dd><span class="scripts-test-badge" data-proof="status"></span></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment"></dd></div><div><dt>Getestete Architektur</dt><dd data-proof="architecture"></dd></div></dl>
+      </details>
+      <a data-generator-detail href="./">Zur Detailseite</a>
+      </div>
       <div class="script-action-tabs" data-action-tabs role="group" aria-label="Skriptaktion" hidden><button type="button" class="scripts-action" data-aktion="install" aria-pressed="true">Installieren</button><button type="button" class="scripts-action" data-aktion="update" aria-pressed="false">Aktualisieren</button><button type="button" class="scripts-action" data-aktion="sichern" aria-pressed="false">Sichern</button><button type="button" class="scripts-action" data-aktion="entfernen" aria-pressed="false">Entfernen</button></div>
     </section>
     <div class="script-mobile-switch" role="group" aria-label="Generatorbereiche">
       <button type="button" data-panel="commands" aria-controls="generator-befehle" aria-pressed="true">Befehle</button>
-      <button type="button" data-panel="settings" aria-controls="generator-einstellungen" aria-pressed="false">Einstellungen anpassen</button>
+      <button type="button" data-panel="settings" aria-controls="generator-einstellungen" aria-pressed="false">Einstellungen</button>
     </div>
     <div class="script-output" id="generator-befehle" tabindex="-1">
       <h2>Installationsbefehle</h2>
-      <p data-proxmox><strong>Auf dem Proxmox-Knoten als root ausführen.</strong></p>
-      <p data-docker hidden><strong>Auf dem Docker-Host als root ausführen.</strong></p>
+      <p class="script-run-location" data-proxmox>Auf dem Proxmox-Knoten als root ausführen.</p>
+      <p class="script-run-location" data-docker hidden>Auf dem Docker-Host als root ausführen.</p>
       <p data-invalid-command role="status" hidden>Korrigiere die markierten Felder, um Probelauf und Startbefehl zu sehen.</p>
       <p data-release-unavailable role="status">Starter für diesen Eintrag noch nicht freigegeben.</p>
-      <p data-release-ready hidden>Führe auf einem neuen Host zuerst die <a data-generator-setup href="./">Einmal-Einrichtung</a> aus. Führe die Befehle als root auf dem Zielhost aus. <a data-generator-starter-check href="./">Starter prüfen</a></p>
-      <div data-release-commands hidden><fieldset class="scripts-install-views">
-          <legend class="sr">Installationsanleitung</legend>
-          <input class="sr" type="radio" name="install-view" id="install-quick" aria-controls="install-quick-panel" checked>
-          <label for="install-quick">Schnellstart</label>
-          <input class="sr" type="radio" name="install-view" id="install-steps" aria-controls="install-steps-panel">
-          <label for="install-steps">Einzelschritte</label>
-          <div class="scripts-install-view" id="install-quick-panel"><div data-step="start"><div class="cmd scripts-terminal">
+      <div data-release-commands hidden><div data-step="start"><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Starter-Befehl</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" class="scripts-primary" aria-label="Kopieren – Starter-Befehl" data-done="Kopiert" hidden data-copy="cmd-generator-start">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-generator-start" data-live-command></code></pre>
-    </div></div></div>
-          <div class="scripts-install-view" id="install-steps-panel"><p><a data-generator-source href="./">Quelltext und Prüfsummen</a></p><div data-step="dry"><div class="cmd scripts-terminal">
+        <button type="button" class="btn btn-alt" aria-label="Starter-Befehl kopieren" data-done="Kopiert" hidden data-copy="cmd-generator-start">Kopieren</button></div>
+      <pre tabindex="0" aria-label="Starter-Befehl"><code id="cmd-generator-start" data-live-command></code></pre>
+    </div></div>
+        <details class="script-command-steps">
+          <summary>Einzelschritte</summary>
+          <p><a data-generator-source href="./">Quelltext und Prüfsummen</a></p><div data-step="dry"><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Trockenlauf</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Kopieren – Trockenlauf" data-done="Kopiert" hidden data-copy="cmd-generator-dry">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-generator-dry" data-live-command></code></pre>
-    </div></div></div>
-        </fieldset></div>
-      <p class="script-share"><a data-share href="./">Link zu diesen Einstellungen</a>
-      <span>Die Adresse enthält diese Einstellungen. Teile sie nur, wenn die Werte öffentlich sein dürfen.</span></p>
+        <button type="button" class="btn btn-alt" aria-label="Trockenlauf kopieren" data-done="Kopiert" hidden data-copy="cmd-generator-dry">Kopieren</button></div>
+      <pre tabindex="0" aria-label="Trockenlauf"><code id="cmd-generator-dry" data-live-command></code></pre>
+    </div></div>
+        </details>
+      </div>
+      <p class="script-starter-links" data-release-ready hidden>Führe auf einem neuen Proxmox-Knoten zuerst die <a data-generator-setup href="./">Einmal-Einrichtung</a> aus. <a data-generator-starter-check href="./">Starter prüfen</a>.</p>
+      <div class="script-share" data-settings-share>
+        <button type="button" class="scripts-action" data-copy-settings aria-describedby="generator-share-help"
+                data-copied="Link kopiert.">Einstellungslink kopieren</button>
+        <p id="generator-share-help">Die Adresse enthält diese Einstellungen. Teile sie nur, wenn die Werte öffentlich sein dürfen.</p>
+        <p role="status"></p>
+      </div>
     </div>
     <details class="script-settings" id="generator-einstellungen">
     <summary>Einstellungen anpassen</summary>
     <form class="script-form" data-generator data-required="Gib einen Wert ein." data-subnet="Gib eine andere IPv4-Adresse im selben Subnetz ein." data-host="Gib eine Hostadresse ein. Netz- und Broadcastadressen sind bei Präfixen unter /31 reserviert." autocomplete="off" novalidate
-          data-on-node="Am Knoten wählen">
+          data-on-node="Am Knoten wählen"
+          data-automatic-storage="Automatisch am Knoten"
+          data-disk-label="Platte">
       <div class="script-form-head">
         <h2>Installationseinstellungen</h2>
         <div class="script-setting-tools">
-          <button type="button" class="btn" data-generator-reset>Auf Vorgaben zurücksetzen</button>
+          <button type="button" class="script-reset" data-generator-reset>Zurücksetzen</button>
           <button type="button" class="btn script-mobile-command-link" data-to-commands>Zu den Befehlen</button>
         </div>
       </div>
-      <fieldset>
-        <legend>Grundlagen</legend>
+      <fieldset class="script-settings-card" aria-labelledby="generator-basics">
+        <h3 id="generator-basics">Grundlagen</h3>
       <div class="script-field">
         <div class="script-field-label"><label for="NS_CTID">CT-ID</label><a class="script-field-help" href="docs/#NS_CTID" aria-label="Doku zu CT-ID" title="Doku zu CT-ID">?</a></div>
         <input id="NS_CTID" name="NS_CTID" inputmode="numeric" data-pattern="[1-9][0-9]{2,8}" aria-describedby="NS_CTID-help NS_CTID-error">
@@ -180,8 +197,8 @@
         <small class="script-error" id="NS_HOSTNAME-error" aria-live="polite"></small>
       </div>
       </fieldset>
-      <fieldset>
-        <legend>Ressourcen</legend>
+      <fieldset class="script-settings-card" aria-labelledby="generator-resources">
+        <h3 id="generator-resources">Ressourcen</h3>
       <div class="script-field">
         <div class="script-field-label"><label for="NS_CORES">CPU-Kerne</label><a class="script-field-help" href="docs/#NS_CORES" aria-label="Doku zu CPU-Kerne" title="Doku zu CPU-Kerne">?</a></div>
         <input id="NS_CORES" name="NS_CORES" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_CORES-help NS_CORES-error">
@@ -191,7 +208,7 @@
       <div class="script-field">
         <div class="script-field-label"><label for="NS_MEMORY">RAM (MiB)</label><a class="script-field-help" href="docs/#NS_MEMORY" aria-label="Doku zu RAM (MiB)" title="Doku zu RAM (MiB)">?</a></div>
         <input id="NS_MEMORY" name="NS_MEMORY" inputmode="numeric" data-pattern="[1-9][0-9]*" aria-describedby="NS_MEMORY-help NS_MEMORY-error">
-        <small id="NS_MEMORY-help" data-hint="Positive ganze Zahl."></small>
+        <small id="NS_MEMORY-help" data-hint="Positive ganze Zahl." data-ram-value></small>
         <small class="script-error" id="NS_MEMORY-error" aria-live="polite"></small>
       </div>
       <div class="script-field">
@@ -268,8 +285,8 @@
         </div>
       </fieldset>
       </details>
-      <fieldset data-app-settings hidden>
-        <legend>App-Optionen</legend>
+      <fieldset class="script-settings-card" data-app-settings aria-labelledby="generator-app-options" hidden>
+        <h3 id="generator-app-options">App-Optionen</h3>
         <div class="script-app-fields" data-app-fields></div>
         <p class="script-section-doc"><a href="docs/#app-variablen">Doku zum Abschnitt</a></p>
       </fieldset>
@@ -279,7 +296,7 @@
     <section class="script-maintenance scripts-detail-panel" data-maintenance hidden>
       <p data-maintenance-unavailable role="status">Starter für diesen Eintrag noch nicht freigegeben.</p>
       <h2 data-action-title></h2>
-      <p><strong>Auf dem Proxmox-Knoten als root ausführen.</strong></p>
+      <p class="script-run-location">Auf dem Proxmox-Knoten als root ausführen.</p>
       <p data-wartung="update" hidden>Erneuert die Compose-Datei aus dem freigegebenen Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.</p><p data-wartung="sichern" hidden>Erstellt mit vzdump eine Sicherung des CT im gewählten Proxmox-Speicher.</p><p data-wartung="entfernen" hidden>Stoppt und löscht den CT nach Eingabe seiner ID im Terminal.</p>
       <div class="script-maintenance-fields">
         <div class="script-field"><label for="maintenance-ctid">Bestehende CT-ID</label>
@@ -292,8 +309,8 @@
       <div data-maintenance-command hidden><div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Startbefehl</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
-        <button type="button" aria-label="Kopieren – Startbefehl" data-done="Kopiert" hidden data-copy="cmd-generator-maintenance">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-generator-maintenance" data-live-command></code></pre>
+        <button type="button" class="btn btn-alt" aria-label="Startbefehl kopieren" data-done="Kopiert" hidden data-copy="cmd-generator-maintenance">Kopieren</button></div>
+      <pre tabindex="0" aria-label="Startbefehl"><code id="cmd-generator-maintenance" data-live-command></code></pre>
     </div></div>
     </section>
   </div>
@@ -302,11 +319,11 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Skriptwünsche</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li><li><a href="../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="../docs/">Anleitungen</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="../installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="../homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../lizenz.html">Lizenz</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="../docs/">Anleitungen</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="../installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="../homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
-<script src="../assets/copy.js?v=design3" defer></script>
+<script src="../assets/copy.js?v=design6" defer></script>
 </body>
 </html>

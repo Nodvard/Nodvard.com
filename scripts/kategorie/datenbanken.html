@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Datenbanken: Apps in Proxmox installieren | Nodvard Scripts</title>
-<meta name="description" content="PostgreSQL und MariaDB für App-Daten, InfluxDB für Zeitreihen. Je App Installationsbefehl, Anforderungen und Ports.">
+<meta name="description" content="Anwendungsdaten und Zeitreihen speichern. Je App Installationsbefehl, Anforderungen und Ports.">
 <link rel="canonical" href="https://nodvard.com/scripts/kategorie/datenbanken.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/kategorie/datenbanken.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/kategorie/datenbanken.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
 <meta property="og:title" content="Datenbanken: Apps in Proxmox installieren | Nodvard Scripts">
-<meta property="og:description" content="PostgreSQL und MariaDB für App-Daten, InfluxDB für Zeitreihen. Je App Installationsbefehl, Anforderungen und Ports.">
+<meta property="og:description" content="Anwendungsdaten und Zeitreihen speichern. Je App Installationsbefehl, Anforderungen und Ports.">
 <meta property="og:url" content="https://nodvard.com/scripts/kategorie/datenbanken.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/scripts-de.jpg?v=1">
 <meta property="og:image:width" content="1200">
@@ -21,35 +21,38 @@
 <meta property="og:image:alt" content="Nodvard Scripts – Installer für Proxmox VE und Docker Compose. Mit Vard, dem blauen Nodvard-Roboter.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Datenbanken: Apps in Proxmox installieren | Nodvard Scripts">
-<meta name="twitter:description" content="PostgreSQL und MariaDB für App-Daten, InfluxDB für Zeitreihen. Je App Installationsbefehl, Anforderungen und Ports.">
+<meta name="twitter:description" content="Anwendungsdaten und Zeitreihen speichern. Je App Installationsbefehl, Anforderungen und Ports.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/scripts-de.jpg?v=1">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite13">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Datenbanken","item":"https://nodvard.com/scripts/kategorie/datenbanken.html"}]}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=seite18">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Kategorien","item":"https://nodvard.com/scripts/kategorien.html"},{"@type":"ListItem","position":4,"name":"Datenbanken","item":"https://nodvard.com/scripts/kategorie/datenbanken.html"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=1a313579cb54" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/scripts/index-data.js?v=8dd87a25b52c" defer></script>
+<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html" aria-current="page">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Community</a></li></ul></nav>
+    <a class="brand scripts-brand" href="/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html" aria-current="page">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
     <div class="scripts-header-actions">
-      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Schnellsuche" hidden>
-        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Skripte suchen</span><kbd data-shortcut>Strg K</kbd></button>
+
+      <a class="scripts-action scripts-home" href="/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
       <a class="scripts-action scripts-lang" href="../../en/scripts/kategorie/datenbanken.html" lang="en" hreflang="en"
-         aria-label="English">English</a>
-      <a class="scripts-action scripts-home" href="/">Nodvard Deck</a>
+         aria-label="English"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menü</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/scripts/">Alle Skripte</a></li><li><a href="/scripts/kategorien.html" aria-current="page">Kategorien</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -71,45 +74,46 @@
 </dialog>
 <main id="inhalt">
 <div class="wrap script-catalog" data-base="../" data-category="datenbanken">
-  <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="../">Nodvard Scripts</a></li><li aria-current="page">Datenbanken</li></ol></nav>
+  <nav class="script-crumbs" aria-label="Brotkrumen"><ol><li><a href="../">Nodvard Scripts</a></li><li><a href="../kategorien.html">Kategorien</a></li><li aria-current="page">Datenbanken</li></ol></nav>
   <header class="scripts-heading">
-    <div class="script-category-title"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg><h1>Datenbanken</h1></div>
-    <p>PostgreSQL und MariaDB für App-Daten, InfluxDB für Zeitreihen.</p><p class="scripts-category-text">Hier stehen 3 Apps zur Wahl: InfluxDB, MariaDB und PostgreSQL. Jeder Installer richtet die App in einem unprivilegierten Debian-13-LXC mit Docker Compose ein und ist auf Proxmox VE 9.3.1 getestet. Die Vorgaben liegen bei 2 GiB RAM und 16 bis 24 GiB Platte. Ports und erster Schritt stehen auf der Seite jeder App.</p>
-    <p class="scripts-catalog-count">3 Skripte <a class="scripts-all-link" href="../"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg> Alle Skripte anzeigen</a></p>
-
+    <h1>Datenbanken</h1>
+    <p>Anwendungsdaten und Zeitreihen speichern.</p>
+    <p class="scripts-catalog-count">3 Skripte · <a class="scripts-all-link" href="../">Alle Skripte anzeigen</a></p>
   </header>
   <div class="scripts-catalog-layout">
     <aside class="scripts-rail">
       <h2><a href="../kategorien.html">Kategorien</a></h2>
-      <ul><li><a href="../kategorie/netzwerk.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#netzwerk"></use></svg> <span>Netzwerk</span><b>2</b></a></li><li><a href="../kategorie/sicherheit.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#sicherheit"></use></svg> <span>Sicherheit</span><b>1</b></a></li><li><a href="../kategorie/ueberwachung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ueberwachung"></use></svg> <span>Überwachung</span><b>2</b></a></li><li><a href="../kategorie/medien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#medien"></use></svg> <span>Medien</span><b>3</b></a></li><li><a href="../kategorie/smart-home.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg> <span>Smart Home</span><b>4</b></a></li><li><a href="../kategorie/entwicklung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#entwicklung"></use></svg> <span>Entwicklung</span><b>1</b></a></li><li><a href="../kategorie/dateien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dateien"></use></svg> <span>Dateien</span><b>2</b></a></li><li><a href="../kategorie/dokumente.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dokumente"></use></svg> <span>Dokumente</span><b>1</b></a></li><li><a href="../kategorie/dashboards.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg> <span>Dashboards</span><b>2</b></a></li><li><a href="../kategorie/container.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg> <span>Container</span><b>1</b></a></li><li><a href="../kategorie/datenbanken.html" aria-current="page"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg> <span>Datenbanken</span></a></li><li><a href="../kategorie/ki.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg> <span>KI</span><b>1</b></a></li><li><a href="../kategorie/downloads.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#downloads"></use></svg> <span>Downloads</span><b>1</b></a></li><li><a href="../kategorie/backup.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#backup"></use></svg> <span>Backup</span><b>1</b></a></li><li><a href="../kategorie/spieleserver.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#spieleserver"></use></svg> <span>Spieleserver</span><b>1</b></a></li><li><a href="../kategorie/proxy.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#proxy"></use></svg> <span>Proxy</span><b>2</b></a></li><li><a href="../kategorie/nodvard.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg> <span>Nodvard</span><b>3</b></a></li></ul>
+      <ul><li><a href="../kategorie/zugang.html"><span>Netzwerk und Zugang</span><b>5</b></a></li><li><a href="../kategorie/betrieb.html"><span>Betrieb und Dashboards</span><b>4</b></a></li><li><a href="../kategorie/unterhaltung.html"><span>Medien und Spiele</span><b>4</b></a></li><li><a href="../kategorie/smart-home.html"><span>Smart Home</span><b>4</b></a></li><li><a href="../kategorie/entwicklung-container.html"><span>Entwicklung und Container</span><b>3</b></a></li><li><a href="../kategorie/dateien-sicherungen.html"><span>Dateien und Sicherungen</span><b>5</b></a></li><li><a href="../kategorie/datenbanken.html" aria-current="page"><span>Datenbanken</span><b>3</b></a></li><li><a href="../kategorie/nodvard.html"><span>Nodvard</span><b>3</b></a></li></ul>
       <a class="scripts-rail-feed" href="../neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> Neue Skripte als RSS</a>
     </aside>
     <div class="scripts-catalog-body">
-
 
       <div class="script-tools" data-werkzeuge hidden>
         <div class="scripts-toolbar">
           <div class="script-search">
             <label class="sr" for="skripte-suche">In Datenbanken nach App oder Port filtern</label>
-            <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="In Datenbanken nach App oder Port filtern" autocomplete="off">
+            <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="In Datenbanken nach App oder Port filtern" data-mobile-placeholder="Nach App oder Port filtern" autocomplete="off">
           </div>
-          <div class="scripts-types" role="group" aria-label="Typ" hidden></div>
           <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
           <label class="scripts-category-select" for="skripte-kategorie">
-            <span class="sr">Kategorie</span>
-            <select id="skripte-kategorie"><option value="../">Alle Kategorien</option><option value="../kategorie/netzwerk.html">Netzwerk</option><option value="../kategorie/sicherheit.html">Sicherheit</option><option value="../kategorie/ueberwachung.html">Überwachung</option><option value="../kategorie/medien.html">Medien</option><option value="../kategorie/smart-home.html">Smart Home</option><option value="../kategorie/entwicklung.html">Entwicklung</option><option value="../kategorie/dateien.html">Dateien</option><option value="../kategorie/dokumente.html">Dokumente</option><option value="../kategorie/dashboards.html">Dashboards</option><option value="../kategorie/container.html">Container</option><option value="../kategorie/datenbanken.html" selected>Datenbanken</option><option value="../kategorie/ki.html">KI</option><option value="../kategorie/downloads.html">Downloads</option><option value="../kategorie/backup.html">Backup</option><option value="../kategorie/spieleserver.html">Spieleserver</option><option value="../kategorie/proxy.html">Proxy</option><option value="../kategorie/nodvard.html">Nodvard</option></select>
+            <span>Kategorie</span>
+            <select id="skripte-kategorie"><option value="../">Alle</option><option value="../kategorie/zugang.html">Netzwerk und Zugang</option><option value="../kategorie/betrieb.html">Betrieb und Dashboards</option><option value="../kategorie/unterhaltung.html">Medien und Spiele</option><option value="../kategorie/smart-home.html">Smart Home</option><option value="../kategorie/entwicklung-container.html">Entwicklung und Container</option><option value="../kategorie/dateien-sicherungen.html">Dateien und Sicherungen</option><option value="../kategorie/datenbanken.html" selected>Datenbanken</option><option value="../kategorie/nodvard.html">Nodvard</option></select>
           </label>
           <div class="scripts-display-controls">
-            <label for="skripte-sort">Sortieren
+            <label for="skripte-sort"><span>Sortieren</span>
               <select id="skripte-sort"><option value="">Standard</option><option value="newest">Neueste</option><option value="updated">Zuletzt aktualisiert</option><option value="tested">Zuletzt getestet</option><option value="name">Name</option></select></label>
-            <label for="skripte-ansicht">Ansicht
+            <label for="skripte-ansicht"><span>Ansicht</span>
               <select id="skripte-ansicht"><option value="cards">Raster</option>
-                <option value="list">Kompakte Liste</option></select></label>
+                <option value="list">Liste</option></select></label>
           </div>
         </div>
+
         <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
           <header><h2 id="scripts-filter-heading">Filter</h2>
           <form method="dialog"><button class="scripts-action" aria-label="Filter schließen"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
+          <fieldset hidden><legend>Typ</legend>
+            <div class="script-filter-options"></div>
+          </fieldset>
           <fieldset hidden><legend>Kategorie</legend>
             <div class="script-filter-options"></div>
           </fieldset>
@@ -136,45 +140,45 @@
       <div class="script-card-copy">
         <h2><a href="../influxdb.html" data-entry="influxdb" data-card="name">InfluxDB</a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel">Datenbanken</span>
-          <span class="script-badge" data-card="kindLabel">LXC</span></div>
+          <span class="script-badge" data-card="type">Proxmox-LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="influxdb" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Zeitreihen-Datenbank mit Weboberfläche und persistentem Speicher.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8086 · 2 Kerne · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8086 · 2 Kerne · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">MA</span><img src="/assets/scripts/logos/mariadb.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="../mariadb.html" data-entry="mariadb" data-card="name">MariaDB</a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel">Datenbanken</span>
-          <span class="script-badge" data-card="kindLabel">LXC</span></div>
+          <span class="script-badge" data-card="type">Proxmox-LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="mariadb" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">SQL-Datenbank mit getrennten Passwörtern für App und Administration.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 3306 · 2 Kerne · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 3306 · 2 Kerne · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PO</span><img src="/assets/scripts/logos/postgres.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="../postgres.html" data-entry="postgres" data-card="name">PostgreSQL</a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel">Datenbanken</span>
-          <span class="script-badge" data-card="kindLabel">LXC</span></div>
+          <span class="script-badge" data-card="type">Proxmox-LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="postgres" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">SQL-Datenbank mit dauerhaftem Speicher und generiertem Startpasswort.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 5432 · 2 Kerne · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 5432 · 2 Kerne · 2 GiB RAM</p>
     </li></ul>
         <table class="script-table" role="table" aria-label="Skripte" hidden>
           <thead><tr><th scope="col">App</th><th scope="col">Typ</th><th scope="col">Ports</th><th scope="col">RAM</th><th scope="col">Platte</th><th scope="col">Letzter Echttest</th><th scope="col"><span class="sr">Favoriten</span></th></tr></thead>
           <tbody data-list></tbody>
         </table>
-        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small data-row-category></small><small data-row-specs></small></span></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Typ</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Platte</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Letzter Echttest</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
+        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><div class="script-row-app"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small class="script-row-meta"><span data-row-category></span><span class="script-type" data-row-kind></span></small><small data-row-specs></small></span></div></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Typ</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Platte</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Letzter Echttest</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
         <template id="script-card-template"><li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span>
       <div class="script-card-copy">
         <h2><a href="" data-entry="" data-card="name"></a></h2>
         <div class="script-card-meta"><span data-card="categoryLabel"></span>
-          <span class="script-badge" data-card="kindLabel"></span></div>
+          <span class="script-badge" data-card="type"></span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Als Favorit speichern" data-remove="Aus Favoriten entfernen" aria-label="Als Favorit speichern" title="Als Favorit speichern" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description"></p>
@@ -187,13 +191,14 @@
       </section>
     </div>
   </div>
+
   <p class="scripts-mobile-feed"><a href="../neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> Neue Skripte als RSS</a></p>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard Deck, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Skriptwünsche</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li><li><a href="../../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="../../installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="../../homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href="../.././" aria-label="Nodvard, zur Startseite"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="Weitere Seiten"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/scripts/">Skriptkatalog</a></li><li><a href="/scripts/generator.html">Generator</a></li><li><a href="/scripts/docs/">Doku</a></li><li><a href="/scripts/einreichen.html">Einreichen</a></li></ul></div><div><p class="foot-h">Produkt</p><ul><li><a href="../../funktionen.html">Funktionen</a></li><li><a href="../../dock.html">Nodvard Dock</a></li><li><a href="../../loslegen.html">Loslegen</a></li></ul></div><div><p class="foot-h">Mitmachen</p><ul><li><a href="../../community.html">Community</a></li><li><a href="../../partner.html">Partner</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Rechtliches</p><ul><li><a href="../../lizenz.html">Lizenz</a></li><li><a href="../../datenschutz.html">Datenschutz</a></li><li><a href="../../impressum.html">Impressum</a></li></ul></div><div class="foot-guides"><p class="foot-h">Hilfe</p><ul><li><a href="../../docs/">Anleitungen</a></li><li><a href="../../faq.html">FAQ</a></li></ul><details><summary>Weitere Artikel</summary><ul><li><a href="../../warum-nodvard-deck.html">Warum Nodvard Deck</a></li><li><a href="../../homelab-dashboard.html">Homelab-Dashboard</a></li><li><a href="../../proxmox-backups-ueberwachen.html">Proxmox-Backups überwachen</a></li><li><a href="../../docker-auf-proxmox.html">Docker auf Proxmox</a></li><li><a href="../../proxmox-lxc-oder-vm.html">Proxmox: LXC oder VM</a></li><li><a href="../../installationsskripte-proxmox-pruefen.html">Installationsskripte für Proxmox prüfen</a></li><li><a href="../../homelab-dienste-mit-einem-befehl.html">Dienste mit einem Befehl</a></li><li><a href="../../pihole-synology-docker.html">Pi-hole auf Synology</a></li><li><a href="../../docker-updates-mit-rueckweg.html">Docker-Updates mit Rückweg</a></li><li><a href="../../linux-server-schutz-zentral.html">Linux-Server zentral schützen</a></li><li><a href="../../homelab-vom-handy.html">Homelab vom Handy</a></li><li><a href="../../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../../portainer-zu-dock-umziehen.html">Stacks in Dock übernehmen</a></li><li><a href="../../docker-compose-mehrere-server-ssh.html">Docker Compose, mehrere Server</a></li><li><a href="../../linux-updates-mehrere-server.html">Linux-Updates im Blick</a></li><li><a href="../../proxmox-docker-dashboard.html">Proxmox und Docker</a></li><li><a href="../../linux-virenschutz.html">Virenschutz für Linux</a></li><li><a href="../../sicherung-nas-nfs.html">Sicherung auf ein NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 

@@ -34,8 +34,8 @@ STATE = "/var/lib/nodvard-scripts"
 POLICY = f"{CONFIG}/minimum-release"
 LOCK = f"{STATE}/lock"
 SPRACHEN = (
-    ("", "Einmal einrichten (nur beim ersten Mal)", "Starter eingerichtet"),
-    ("en/", "One-time setup (first use only)", "Starter configured"),
+    ("", "Erster Einsatz auf diesem Knoten? Starter einmal einrichten", "Starter eingerichtet"),
+    ("en/", "First use on this node? Set up the starter", "Starter configured"),
 )
 
 
@@ -49,10 +49,11 @@ def setup_block(section, sid):
 
 
 class StarterSetupTests(unittest.TestCase):
-    def test_detailseiten_bieten_einen_setup_block_vor_dem_start(self):
+    def test_detailseiten_bieten_den_schnellstart_und_einen_aufklappbaren_setup_block(self):
         for prefix, titel, fertig in SPRACHEN:
             referenz = setup_block(install_section(prefix, "pihole"), "pihole")
-            self.assertIn(URL, referenz)
+            self.assertIn('quelle=https://raw.githubusercontent.com/Nodvard/Nodvard.com\n', referenz)
+            self.assertIn(f""""$quelle"/'{COMMIT}/scripts/start.sh'""", referenz)
             self.assertIn(FINGERABDRUCK, referenz)
             self.assertIn(f"minimum={MINIMUM}\n", referenz)
             self.assertIn(fertig, referenz)
@@ -64,10 +65,12 @@ class StarterSetupTests(unittest.TestCase):
                         self.assertNotIn(f'data-copy="cmd-{sid}-setup"', section)
                         continue
                     self.assertIn(titel, section)
+                    self.assertRegex(section, r'<details [^>]+id="starter-einrichten"><summary>')
                     self.assertEqual(section.count(f'data-copy="cmd-{sid}-setup"'), 1)
                     self.assertEqual(setup_block(section, sid), referenz)
                     if re.search(rf'id="cmd-{sid}-signed"', section):
-                        self.assertLess(section.index(f'id="cmd-{sid}-setup"'), section.index(f'id="cmd-{sid}-signed"'))
+                        self.assertLess(section.index(f'id="cmd-{sid}-signed"'), section.index(f'id="cmd-{sid}-setup"'))
+                        self.assertNotIn('href="#starter-einrichten"', section)
                         start = unescape(section.split(f'id="cmd-{sid}-signed"', 1)[1].split("</code>", 1)[0])
                         self.assertIn(f"bash {STARTER} {sid}", start)
 

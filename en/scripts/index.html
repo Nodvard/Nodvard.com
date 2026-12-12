@@ -28,29 +28,32 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite13">
+<link rel="stylesheet" href="../../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://nodvard.com/en/scripts/#seite","name":"Nodvard Scripts","url":"https://nodvard.com/en/scripts/","description":"Proxmox LXC installers for homelab apps and Docker Compose guides for Deck and Dock. Check requirements, ports and the test status.","inLanguage":"en","isPartOf":{"@id":"https://nodvard.com/en/#website"},"publisher":{"@id":"https://nodvard.com/#organization"}}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=faq1">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=0bf2db58cbba" defer></script>
-<script src="/assets/scripts.js?v=0ba83af403a6" defer></script>
+<script src="/en/scripts/index-data.js?v=712f2d35a0d7" defer></script>
+<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
 <header class="scripts-header">
   <div class="wrap scripts-header-inner">
-    <a class="scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="28" height="28" alt=""><span>Nodvard <strong>Scripts</strong></span></a>
-    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/" aria-current="page">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Community</a></li></ul></nav>
+    <a class="brand scripts-brand" href="/en/scripts/"><img src="/assets/favicon.svg" width="22" height="23" alt=""><span>Nodvard Scripts</span></a>
+    <nav class="script-nav" aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/" aria-current="page">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
     <div class="scripts-header-actions">
-      <button class="scripts-action scripts-search-button" type="button" data-quick-open aria-haspopup="dialog" aria-controls="scripts-quick-search" aria-keyshortcuts="Control+k Meta+k" aria-label="Quick search" hidden>
-        <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><span>Search scripts</span><kbd data-shortcut>Ctrl K</kbd></button>
+
+      <a class="scripts-action scripts-home" href="/en/" aria-label="Nodvard Deck"><span class="scripts-home-label"><span>Nodvard </span>Deck</span></a>
       <a class="scripts-action scripts-lang" href="../../scripts/" lang="de" hreflang="de"
-         aria-label="Deutsch">Deutsch</a>
-      <a class="scripts-action scripts-home" href="/en/">Nodvard Deck</a>
+         aria-label="Deutsch"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a>
+      <details class="mobile-menu scripts-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Nodvard Scripts"><ul><li><a href="/en/scripts/" aria-current="page">All scripts</a></li><li><a href="/en/scripts/kategorien.html">Categories</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -74,26 +77,46 @@
 <div class="wrap script-catalog" data-base="" data-category="">
 
   <header class="scripts-heading">
-    <div class="script-category-title"><h1>Nodvard Scripts</h1></div>
-    <p>Nodvard Scripts are installers for Proxmox VE and Docker Compose. Each page shows the command, the requirements, the checksum and the date of the last real test.</p>
-    <p class="scripts-catalog-count">31 scripts in 17 categories </p>
-    <p class="scripts-guides">Guides: <a href="../proxmox-lxc-or-vm.html">LXC or VM</a> · <a href="../checking-install-scripts-for-proxmox.html">Checking install scripts</a> · <a href="../install-homelab-services-one-command.html">Services with one command</a></p>
+    <h1>Nodvard Scripts</h1>
+    <p>Installer collection for Proxmox VE and Docker Compose.</p>
+    <p class="scripts-catalog-count">31 scripts · 31 tested · 29 on Proxmox VE 9.3.1 · 2 on Docker hosts</p>
   </header>
   <div class="scripts-catalog-layout">
     <aside class="scripts-rail">
       <h2><a href="kategorien.html">Categories</a></h2>
-      <ul><li><a href="kategorie/netzwerk.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#netzwerk"></use></svg> <span>Networking</span><b>2</b></a></li><li><a href="kategorie/sicherheit.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#sicherheit"></use></svg> <span>Security</span><b>1</b></a></li><li><a href="kategorie/ueberwachung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ueberwachung"></use></svg> <span>Monitoring</span><b>2</b></a></li><li><a href="kategorie/medien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#medien"></use></svg> <span>Media</span><b>3</b></a></li><li><a href="kategorie/smart-home.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg> <span>Smart home</span><b>4</b></a></li><li><a href="kategorie/entwicklung.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#entwicklung"></use></svg> <span>Development</span><b>1</b></a></li><li><a href="kategorie/dateien.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dateien"></use></svg> <span>Files</span><b>2</b></a></li><li><a href="kategorie/dokumente.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dokumente"></use></svg> <span>Documents</span><b>1</b></a></li><li><a href="kategorie/dashboards.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg> <span>Dashboards</span><b>2</b></a></li><li><a href="kategorie/container.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg> <span>Containers</span><b>1</b></a></li><li><a href="kategorie/datenbanken.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg> <span>Databases</span><b>3</b></a></li><li><a href="kategorie/ki.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg> <span>AI</span><b>1</b></a></li><li><a href="kategorie/downloads.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#downloads"></use></svg> <span>Downloads</span><b>1</b></a></li><li><a href="kategorie/backup.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#backup"></use></svg> <span>Backup</span><b>1</b></a></li><li><a href="kategorie/spieleserver.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#spieleserver"></use></svg> <span>Game servers</span><b>1</b></a></li><li><a href="kategorie/proxy.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#proxy"></use></svg> <span>Proxy</span><b>2</b></a></li><li><a href="kategorie/nodvard.html"><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg> <span>Nodvard</span><b>3</b></a></li></ul>
+      <ul><li><a href="kategorie/zugang.html"><span>Networking and access</span><b>5</b></a></li><li><a href="kategorie/betrieb.html"><span>Monitoring and dashboards</span><b>4</b></a></li><li><a href="kategorie/unterhaltung.html"><span>Media and games</span><b>4</b></a></li><li><a href="kategorie/smart-home.html"><span>Smart home</span><b>4</b></a></li><li><a href="kategorie/entwicklung-container.html"><span>Development and containers</span><b>3</b></a></li><li><a href="kategorie/dateien-sicherungen.html"><span>Files and backups</span><b>5</b></a></li><li><a href="kategorie/datenbanken.html"><span>Databases</span><b>3</b></a></li><li><a href="kategorie/nodvard.html"><span>Nodvard</span><b>3</b></a></li></ul>
       <a class="scripts-rail-feed" href="neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> New scripts via RSS</a>
     </aside>
     <div class="scripts-catalog-body">
-      <section class="scripts-library" data-library hidden
+      <div class="scripts-news" data-neuheiten><section class="script-highlight"><h2>Last tested (9 December 2026)</h2><ul><li><a href="home-assistant.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">HA</span><img src="/assets/scripts/logos/home-assistant.svg" width="28" height="28" alt=""></span><span><strong>Home Assistant</strong><small>Proxmox LXC</small></span></a></li><li><a href="jellyfin.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="28" height="28" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox LXC</small></span></a></li><li><a href="pihole.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PI</span><img src="/assets/scripts/logos/pihole.svg" width="28" height="28" alt=""></span><span><strong>Pi-hole</strong><small>Proxmox LXC</small></span></a></li><li><a href="uptime-kuma.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">UK</span><img src="/assets/scripts/logos/uptime-kuma.svg" width="28" height="28" alt=""></span><span><strong>Uptime Kuma</strong><small>Proxmox LXC</small></span></a></li></ul></section></div>
+      <div class="script-tools" data-werkzeuge hidden>
+        <div class="scripts-toolbar">
+          <div class="script-search">
+            <label class="sr" for="skripte-suche">Filter list by app or port</label>
+            <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="Filter list by app or port" autocomplete="off">
+          </div>
+
+          <label class="scripts-category-select" for="skripte-kategorie">
+            <span>Category</span>
+            <select id="skripte-kategorie"><option value="./">All</option><option value="kategorie/zugang.html">Networking and access</option><option value="kategorie/betrieb.html">Monitoring and dashboards</option><option value="kategorie/unterhaltung.html">Media and games</option><option value="kategorie/smart-home.html">Smart home</option><option value="kategorie/entwicklung-container.html">Development and containers</option><option value="kategorie/dateien-sicherungen.html">Files and backups</option><option value="kategorie/datenbanken.html">Databases</option><option value="kategorie/nodvard.html">Nodvard</option></select>
+          </label>
+          <div class="scripts-display-controls">
+            <label for="skripte-sort"><span>Sort by</span>
+              <select id="skripte-sort"><option value="">Default</option><option value="newest">Newest</option><option value="updated">Last updated</option><option value="tested">Last tested</option><option value="name">Name</option></select></label>
+            <label for="skripte-ansicht"><span>View</span>
+              <select id="skripte-ansicht"><option value="cards">Grid</option>
+                <option value="list">List</option><option value="grouped">By category</option></select></label>
+          </div>
+        </div>
+        <section class="scripts-library" data-library hidden
       data-recent-empty="Opened scripts will appear here."
       data-favorite-empty="Use the star on a script to save it here."
       data-invalid="This file is not a Nodvard Scripts favorites export."
       data-imported="Favorites imported.">
-      <div class="scripts-library-tabs" role="group" aria-label="Saved scripts">
-        <button type="button" class="scripts-action" data-library-tab="recent" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#clock"></use></svg> Recently viewed <span data-library-count="recent">0</span></button>
-        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> Favorites <span data-library-count="favorites">0</span></button>
+      <div class="scripts-library-tabs" role="group" aria-label="Catalog controls">
+        <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
+        <button type="button" class="scripts-action" data-library-tab="recent" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#clock"></use></svg> Recent <span data-library-count="recent">0</span></button>
+        <button type="button" class="scripts-action" data-library-tab="favorites" aria-pressed="false" aria-controls="scripts-library-panel"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> Saved <span data-library-count="favorites">0</span></button>
       </div>
       <div class="scripts-library-panel" id="scripts-library-panel" hidden>
         <div class="scripts-library-transfer" data-favorite-transfer hidden>
@@ -105,32 +128,14 @@
         <ul data-library-items></ul>
       </div>
   </section>
-      <div class="scripts-news" data-neuheiten><section class="script-highlight"><h2>New scripts</h2><ul><li><a href="zigbee2mqtt.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">ZI</span><img src="/assets/scripts/logos/zigbee2mqtt.svg" width="28" height="28" alt=""></span><span><strong>Zigbee2MQTT</strong><small><time datetime="2026-11-29">29 November 2026</time></small></span></a></li><li><a href="vaultwarden.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">VA</span><img src="/assets/scripts/logos/vaultwarden.svg" width="28" height="28" alt=""></span><span><strong>Vaultwarden</strong><small><time datetime="2026-11-29">29 November 2026</time></small></span></a></li><li><a href="uptime-kuma.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">UK</span><img src="/assets/scripts/logos/uptime-kuma.svg" width="28" height="28" alt=""></span><span><strong>Uptime Kuma</strong><small><time datetime="2026-11-29">29 November 2026</time></small></span></a></li><li><a href="traefik.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">TR</span><img src="/assets/scripts/logos/traefik.svg" width="28" height="28" alt=""></span><span><strong>Traefik</strong><small><time datetime="2026-11-29">29 November 2026</time></small></span></a></li></ul></section><section class="script-highlight"><h2>Recently tested</h2><ul><li><a href="zigbee2mqtt.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">ZI</span><img src="/assets/scripts/logos/zigbee2mqtt.svg" width="28" height="28" alt=""></span><span><strong>Zigbee2MQTT</strong><small><time datetime="2026-12-09">9 December 2026</time></small></span></a></li><li><a href="vaultwarden.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">VA</span><img src="/assets/scripts/logos/vaultwarden.svg" width="28" height="28" alt=""></span><span><strong>Vaultwarden</strong><small><time datetime="2026-12-09">9 December 2026</time></small></span></a></li><li><a href="uptime-kuma.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">UK</span><img src="/assets/scripts/logos/uptime-kuma.svg" width="28" height="28" alt=""></span><span><strong>Uptime Kuma</strong><small><time datetime="2026-12-09">9 December 2026</time></small></span></a></li><li><a href="traefik.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">TR</span><img src="/assets/scripts/logos/traefik.svg" width="28" height="28" alt=""></span><span><strong>Traefik</strong><small><time datetime="2026-12-09">9 December 2026</time></small></span></a></li></ul></section></div>
-      <div class="script-tools" data-werkzeuge hidden>
-        <div class="scripts-toolbar">
-          <div class="script-search">
-            <label class="sr" for="skripte-suche">Search by app or port</label>
-            <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#search"></use></svg><input type="search" id="skripte-suche" placeholder="Search by app or port" autocomplete="off">
-          </div>
-          <div class="scripts-types" role="group" aria-label="Type"><label class="script-check"><input type="checkbox" name="typ" value="lxc"><span>LXC <small data-facet-count>(29)</small></span></label><label class="script-check"><input type="checkbox" name="typ" value="docker"><span>Docker <small data-facet-count>(2)</small></span></label></div>
-          <button type="button" class="scripts-action script-filter-toggle" aria-controls="skripte-filter" aria-expanded="false" data-filter-toggle><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#filter"></use></svg> <span data-filter-label>Filter</span></button>
-          <label class="scripts-category-select" for="skripte-kategorie">
-            <span class="sr">Category</span>
-            <select id="skripte-kategorie"><option value="./">All categories</option><option value="kategorie/netzwerk.html">Networking</option><option value="kategorie/sicherheit.html">Security</option><option value="kategorie/ueberwachung.html">Monitoring</option><option value="kategorie/medien.html">Media</option><option value="kategorie/smart-home.html">Smart home</option><option value="kategorie/entwicklung.html">Development</option><option value="kategorie/dateien.html">Files</option><option value="kategorie/dokumente.html">Documents</option><option value="kategorie/dashboards.html">Dashboards</option><option value="kategorie/container.html">Containers</option><option value="kategorie/datenbanken.html">Databases</option><option value="kategorie/ki.html">AI</option><option value="kategorie/downloads.html">Downloads</option><option value="kategorie/backup.html">Backup</option><option value="kategorie/spieleserver.html">Game servers</option><option value="kategorie/proxy.html">Proxy</option><option value="kategorie/nodvard.html">Nodvard</option></select>
-          </label>
-          <div class="scripts-display-controls">
-            <label for="skripte-sort">Sort by
-              <select id="skripte-sort"><option value="">Default</option><option value="newest">Newest</option><option value="updated">Last updated</option><option value="tested">Last tested</option><option value="name">Name</option></select></label>
-            <label for="skripte-ansicht">View
-              <select id="skripte-ansicht"><option value="cards">Grid</option>
-                <option value="list">Compact list</option><option value="grouped">By category</option></select></label>
-          </div>
-        </div>
         <dialog class="scripts-dialog scripts-filter-dialog" id="skripte-filter" aria-labelledby="scripts-filter-heading">
           <header><h2 id="scripts-filter-heading">Filter</h2>
           <form method="dialog"><button class="scripts-action" aria-label="Close filters"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#close"></use></svg></button></form></header>
+          <fieldset><legend>Type</legend>
+            <div class="script-filter-options"><label class="script-check"><input type="checkbox" name="typ" value="lxc"><span>LXC <small data-facet-count>(29)</small></span></label><label class="script-check"><input type="checkbox" name="typ" value="docker"><span>Docker <small data-facet-count>(2)</small></span></label></div>
+          </fieldset>
           <fieldset><legend>Category</legend>
-            <div class="script-filter-options"><label class="script-check"><input type="checkbox" name="kategorie" value="netzwerk"><span>Networking <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="sicherheit"><span>Security <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="ueberwachung"><span>Monitoring <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="medien"><span>Media <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="smart-home"><span>Smart home <small data-facet-count>(4)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="entwicklung"><span>Development <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dateien"><span>Files <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dokumente"><span>Documents <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dashboards"><span>Dashboards <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="container"><span>Containers <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="datenbanken"><span>Databases <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="ki"><span>AI <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="downloads"><span>Downloads <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="backup"><span>Backup <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="spieleserver"><span>Game servers <small data-facet-count>(1)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="proxy"><span>Proxy <small data-facet-count>(2)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="nodvard"><span>Nodvard <small data-facet-count>(3)</small></span></label></div>
+            <div class="script-filter-options"><label class="script-check"><input type="checkbox" name="kategorie" value="zugang"><span>Networking and access <small data-facet-count>(5)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="betrieb"><span>Monitoring and dashboards <small data-facet-count>(4)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="unterhaltung"><span>Media and games <small data-facet-count>(4)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="smart-home"><span>Smart home <small data-facet-count>(4)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="entwicklung-container"><span>Development and containers <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="dateien-sicherungen"><span>Files and backups <small data-facet-count>(5)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="datenbanken"><span>Databases <small data-facet-count>(3)</small></span></label><label class="script-check"><input type="checkbox" name="kategorie" value="nodvard"><span>Nodvard <small data-facet-count>(3)</small></span></label></div>
           </fieldset>
           <label class="script-check"><input type="checkbox" id="skripte-test"> Real-world tests only</label>
           <form class="scripts-filter-submit" method="dialog"><button class="scripts-action">Show scripts</button></form>
@@ -145,92 +150,47 @@
         <div class="script-results-heading" data-results-heading hidden>
           <p id="skripte-zahl" data-one="1 match"
              data-many="{n} matches"
-             data-partial="{n} matches · {shown} shown" role="status">31 scripts in 17 categories</p>
+             data-partial="{n} matches · {shown} shown" role="status">31 scripts · 31 tested · 29 on Proxmox VE 9.3.1 · 2 on Docker hosts</p>
         </div>
         <div data-groups data-preview-size="8" data-all="All" hidden>
           <p class="scripts-group-preview" data-group-preview hidden>Preview: 8 per category</p>
-          <section class="scripts-group" data-category-group="netzwerk" aria-labelledby="category-netzwerk">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#netzwerk"></use></svg><div><h2 id="category-netzwerk">Networking</h2><p>Filter DNS requests on your home network with Pi-hole or AdGuard Home.</p></div>
-        <a href="kategorie/netzwerk.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
+          <section class="scripts-group" data-category-group="zugang" aria-labelledby="category-zugang">
+      <header><div><h2 id="category-zugang">Networking and access</h2><p>Manage DNS, reverse proxies and credentials.</p></div>
+        <a href="kategorie/zugang.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
-<section class="scripts-group" data-category-group="sicherheit" aria-labelledby="category-sicherheit">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#sicherheit"></use></svg><div><h2 id="category-sicherheit">Security</h2><p>Host a Vaultwarden password vault for your browser and phone.</p></div>
-        <a href="kategorie/sicherheit.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
+<section class="scripts-group" data-category-group="betrieb" aria-labelledby="category-betrieb">
+      <header><div><h2 id="category-betrieb">Monitoring and dashboards</h2><p>Monitor services and build dashboards.</p></div>
+        <a href="kategorie/betrieb.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
-<section class="scripts-group" data-category-group="ueberwachung" aria-labelledby="category-ueberwachung">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ueberwachung"></use></svg><div><h2 id="category-ueberwachung">Monitoring</h2><p>Prometheus stores metrics. Uptime Kuma tells you when a service goes down.</p></div>
-        <a href="kategorie/ueberwachung.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="medien" aria-labelledby="category-medien">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#medien"></use></svg><div><h2 id="category-medien">Media</h2><p>Films and TV with Jellyfin, music with Navidrome, audiobooks with Audiobookshelf.</p></div>
-        <a href="kategorie/medien.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
+<section class="scripts-group" data-category-group="unterhaltung" aria-labelledby="category-unterhaltung">
+      <header><div><h2 id="category-unterhaltung">Media and games</h2><p>Host films, music, audiobooks and game worlds.</p></div>
+        <a href="kategorie/unterhaltung.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
 <section class="scripts-group" data-category-group="smart-home" aria-labelledby="category-smart-home">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#smart-home"></use></svg><div><h2 id="category-smart-home">Smart home</h2><p>From Zigbee sensors and MQTT to automations in Home Assistant or Node-RED.</p></div>
+      <header><div><h2 id="category-smart-home">Smart home</h2><p>Connect devices and automate tasks around your home.</p></div>
         <a href="kategorie/smart-home.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
-<section class="scripts-group" data-category-group="entwicklung" aria-labelledby="category-entwicklung">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#entwicklung"></use></svg><div><h2 id="category-entwicklung">Development</h2><p>Host Git repositories, issues, and code reviews on your own Forgejo server.</p></div>
-        <a href="kategorie/entwicklung.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
+<section class="scripts-group" data-category-group="entwicklung-container" aria-labelledby="category-entwicklung-container">
+      <header><div><h2 id="category-entwicklung-container">Development and containers</h2><p>Run Git repositories, Compose stacks and local models.</p></div>
+        <a href="kategorie/entwicklung-container.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
-<section class="scripts-group" data-category-group="dateien" aria-labelledby="category-dateien">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dateien"></use></svg><div><h2 id="category-dateien">Files</h2><p>Nextcloud provides shared file storage. Syncthing syncs folders directly between devices.</p></div>
-        <a href="kategorie/dateien.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="dokumente" aria-labelledby="category-dokumente">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dokumente"></use></svg><div><h2 id="category-dokumente">Documents</h2><p>Paperless-ngx uses text recognition to make scanned letters and bills searchable.</p></div>
-        <a href="kategorie/dokumente.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="dashboards" aria-labelledby="category-dashboards">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#dashboards"></use></svg><div><h2 id="category-dashboards">Dashboards</h2><p>Use Homepage as a start page for your services and Grafana to chart your metrics.</p></div>
-        <a href="kategorie/dashboards.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="container" aria-labelledby="category-container">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#container"></use></svg><div><h2 id="category-container">Containers</h2><p>Edit Compose files in Dockge and start their stacks from the same interface.</p></div>
-        <a href="kategorie/container.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
+<section class="scripts-group" data-category-group="dateien-sicherungen" aria-labelledby="category-dateien-sicherungen">
+      <header><div><h2 id="category-dateien-sicherungen">Files and backups</h2><p>Sync files, archive documents and back up your data.</p></div>
+        <a href="kategorie/dateien-sicherungen.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
 <section class="scripts-group" data-category-group="datenbanken" aria-labelledby="category-datenbanken">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#datenbanken"></use></svg><div><h2 id="category-datenbanken">Databases</h2><p>PostgreSQL and MariaDB for application data, InfluxDB for time series.</p></div>
+      <header><div><h2 id="category-datenbanken">Databases</h2><p>Store application data and time series.</p></div>
         <a href="kategorie/datenbanken.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section>
-<section class="scripts-group" data-category-group="ki" aria-labelledby="category-ki">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#ki"></use></svg><div><h2 id="category-ki">AI</h2><p>Ollama runs language models locally. Open WebUI provides the chat interface.</p></div>
-        <a href="kategorie/ki.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="downloads" aria-labelledby="category-downloads">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#downloads"></use></svg><div><h2 id="category-downloads">Downloads</h2><p>Download torrents on the server and manage them in the qBittorrent web interface.</p></div>
-        <a href="kategorie/downloads.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="backup" aria-labelledby="category-backup">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#backup"></use></svg><div><h2 id="category-backup">Backup</h2><p>Keep file backups in a Kopia repository and restore earlier versions.</p></div>
-        <a href="kategorie/backup.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="spieleserver" aria-labelledby="category-spieleserver">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#spieleserver"></use></svg><div><h2 id="category-spieleserver">Game servers</h2><p>Play in a shared world on your own Minecraft Java server.</p></div>
-        <a href="kategorie/spieleserver.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
-<section class="scripts-group" data-category-group="proxy" aria-labelledby="category-proxy">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#proxy"></use></svg><div><h2 id="category-proxy">Proxy</h2><p>Give web services their own hostnames with Nginx Proxy Manager or Traefik.</p></div>
-        <a href="kategorie/proxy.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
-      <ul class="script-grid"></ul>
-    </section>
 <section class="scripts-group" data-category-group="nodvard" aria-labelledby="category-nodvard">
-      <header><svg class="script-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/script-icons.svg#nodvard"></use></svg><div><h2 id="category-nodvard">Nodvard</h2><p>Run Deck as your homelab dashboard on Proxmox or with Compose. Dock is also available on its own.</p></div>
+      <header><div><h2 id="category-nodvard">Nodvard</h2><p>Install Deck or Dock on your own hardware.</p></div>
         <a href="kategorie/nodvard.html" data-group-more hidden><span></span> <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#arrow"></use></svg></a></header>
       <ul class="script-grid"></ul>
     </section></div>
@@ -238,23 +198,23 @@
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AH</span><img src="/assets/scripts/logos/adguard-home.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="adguard-home.html" data-entry="adguard-home" data-card="name">AdGuard Home</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Networking</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Networking and access</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="adguard-home" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">DNS filtering with blocklists, device profiles and local DNS rules.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 53, 3000 · 1 core · 0.5 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 53, 3000 · 1 core · 0.5 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AU</span><img src="/assets/scripts/logos/audiobookshelf.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="audiobookshelf.html" data-entry="audiobookshelf" data-card="name">Audiobookshelf</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Media</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Media and games</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="audiobookshelf" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Audiobook and podcast server with listening progress.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 13378 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 13378 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card" data-nodvard>
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DL</span><img src="/assets/favicon.svg" width="40" height="40" alt=""></span>
@@ -265,7 +225,7 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="deck-lxc" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Homelab dashboard in an unprivileged Debian LXC on Proxmox.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card" data-nodvard>
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DC</span><img src="/assets/favicon.svg" width="40" height="40" alt=""></span>
@@ -293,12 +253,12 @@
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DO</span><img src="/assets/scripts/logos/dockge.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="dockge.html" data-entry="dockge" data-card="name">Dockge</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Containers</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Development and containers</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="dockge" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Web interface for Compose stacks on the LXC’s Docker engine.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 5001 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 5001 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">MO</span><img src="/assets/scripts/logos/mosquitto.svg" width="40" height="40" alt=""></span>
@@ -309,29 +269,29 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="mosquitto" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">MQTT broker with password authentication for devices and automations.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 1883, 9883 · 1 core · 0.5 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 1883, 9883 · 1 core · 0.5 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FO</span><img src="/assets/scripts/logos/forgejo.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="forgejo.html" data-entry="forgejo" data-card="name">Forgejo</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Development</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Development and containers</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="forgejo" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Git hosting with issues, pull requests and code reviews.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 2222, 3000 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 2222, 3000 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GR</span><img src="/assets/scripts/logos/grafana.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="grafana.html" data-entry="grafana" data-card="name">Grafana</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Dashboards</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Monitoring and dashboards</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="grafana" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Interactive dashboards for metrics and events.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 3000 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 3000 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">HA</span><img src="/assets/scripts/logos/home-assistant.svg" width="40" height="40" alt=""></span>
@@ -342,18 +302,18 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="home-assistant" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Smart home hub for devices and automations on your network.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8123 · 2 cores · 3 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8123 · 2 cores · 3 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">HO</span><img src="/assets/scripts/logos/homepage.webp" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="homepage.html" data-entry="homepage" data-card="name">Homepage</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Dashboards</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Monitoring and dashboards</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="homepage" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Homelab start page with service links and status widgets.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 3000 · 1 core · 0.5 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 3000 · 1 core · 0.5 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">IN</span><img src="/assets/scripts/logos/influxdb.svg" width="40" height="40" alt=""></span>
@@ -364,29 +324,29 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="influxdb" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Time-series database with a web UI and persistent storage.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8086 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8086 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="jellyfin.html" data-entry="jellyfin" data-card="name">Jellyfin</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Media</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Media and games</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="jellyfin" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Media server for your own films, series and music.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8096 · 2 cores · 4 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8096 · 2 cores · 4 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">KO</span><img src="/assets/scripts/logos/kopia.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="kopia.html" data-entry="kopia" data-card="name">Kopia Repository Server</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Backup</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Files and backups</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="kopia" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Encrypted, deduplicated backups in a local repository.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 51515 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 51515 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">MA</span><img src="/assets/scripts/logos/mariadb.svg" width="40" height="40" alt=""></span>
@@ -397,51 +357,51 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="mariadb" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">SQL database with separate application and administrator passwords.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 3306 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 3306 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">MI</span><img src="/assets/scripts/logos/minecraft.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="minecraft.html" data-entry="minecraft" data-card="name">Minecraft Java Edition</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Game servers</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Media and games</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="minecraft" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Vanilla game server for Java Edition with a persistent world.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 25565 · 4 cores · 6 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 25565 · 4 cores · 6 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NA</span><img src="/assets/scripts/logos/navidrome.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="navidrome.html" data-entry="navidrome" data-card="name">Navidrome</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Media</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Media and games</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="navidrome" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Music server for browsers and compatible Subsonic clients.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 4533 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 4533 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NE</span><img src="/assets/scripts/logos/nextcloud.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="nextcloud.html" data-entry="nextcloud" data-card="name">Nextcloud</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Files</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Files and backups</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="nextcloud" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Private cloud for file sharing and sync, backed by MariaDB.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 80 · 2 cores · 3 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 80 · 2 cores · 3 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NPM</span><img src="/assets/scripts/logos/nginx-proxy-manager.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="nginx-proxy-manager.html" data-entry="nginx-proxy-manager" data-card="name">Nginx Proxy Manager</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Proxy</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Networking and access</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="nginx-proxy-manager" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Reverse proxy with a web interface for routing and TLS.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 80, 81, 443 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 80, 81, 443 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NR</span><img src="/assets/scripts/logos/node-red.svg" width="40" height="40" alt=""></span>
@@ -452,40 +412,40 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="node-red" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Visual flow editor for connecting devices, services and automations.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 1880 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 1880 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">OL</span><img src="/assets/scripts/logos/ollama.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="ollama.html" data-entry="ollama" data-card="name">Ollama + Open WebUI</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">AI</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Development and containers</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="ollama" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Local language models using the CPU, with a browser chat interface.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 4 cores · 8 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 4 cores · 8 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PN</span><img src="/assets/scripts/logos/paperless-ngx.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="paperless-ngx.html" data-entry="paperless-ngx" data-card="name">Paperless-ngx</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Documents</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Files and backups</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="paperless-ngx" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Document archive with text recognition and full-text search.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8000 · 2 cores · 3 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8000 · 2 cores · 3 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PI</span><img src="/assets/scripts/logos/pihole.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="pihole.html" data-entry="pihole" data-card="name">Pi-hole</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Networking</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Networking and access</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="pihole" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">DNS filtering for ads and trackers, with a query log.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 53, 80 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 53, 80 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PO</span><img src="/assets/scripts/logos/postgres.svg" width="40" height="40" alt=""></span>
@@ -496,73 +456,73 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="postgres" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">SQL database with persistent storage and a generated initial password.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 5432 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 5432 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PR</span><img src="/assets/scripts/logos/prometheus.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="prometheus.html" data-entry="prometheus" data-card="name">Prometheus</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Monitoring</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Monitoring and dashboards</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="prometheus" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Time-series storage for metrics scraped from services and exporters.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 9090 · 2 cores · 2 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 9090 · 2 cores · 2 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">QB</span><img src="/assets/scripts/logos/qbittorrent.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="qbittorrent.html" data-entry="qbittorrent" data-card="name">qBittorrent</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Downloads</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Files and backups</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="qbittorrent" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">BitTorrent client with a web interface and configurable web port.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 6881, 8080 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 6881, 8080 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">SY</span><img src="/assets/scripts/logos/syncthing.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="syncthing.html" data-entry="syncthing" data-card="name">Syncthing</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Files</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Files and backups</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="syncthing" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Direct folder sync between paired devices.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 8384, 21027, 22000 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 8384, 21027, 22000 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">TR</span><img src="/assets/scripts/logos/traefik.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="traefik.html" data-entry="traefik" data-card="name">Traefik</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Proxy</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Networking and access</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="traefik" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Reverse proxy with file-based configuration and a loopback-only dashboard.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Ports 80, 443, 8080 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Ports 80, 443, 8080 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">UK</span><img src="/assets/scripts/logos/uptime-kuma.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="uptime-kuma.html" data-entry="uptime-kuma" data-card="name">Uptime Kuma</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Monitoring</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Monitoring and dashboards</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="uptime-kuma" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Service monitoring with downtime alerts.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 3001 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 3001 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">VA</span><img src="/assets/scripts/logos/vaultwarden.svg" width="40" height="40" alt=""></span>
       <div class="script-card-copy">
         <h2><a href="vaultwarden.html" data-entry="vaultwarden" data-card="name">Vaultwarden</a></h2>
-        <div class="script-card-meta"><span data-card="categoryLabel">Security</span>
+        <div class="script-card-meta"><span data-card="categoryLabel">Networking and access</span>
           <span class="script-badge" data-card="kindLabel">LXC</span></div>
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="vaultwarden" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Self-hosted password vault for Bitwarden clients.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 80 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 80 · 1 core · 1 GiB RAM</p>
     </li>
 <li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">ZI</span><img src="/assets/scripts/logos/zigbee2mqtt.svg" width="40" height="40" alt=""></span>
@@ -573,13 +533,13 @@
       </div>
       <button class="scripts-action scripts-star" type="button" data-favorite="zigbee2mqtt" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button>
       <p class="script-description" data-card="description">Zigbee bridge for an Ethernet coordinator and an external MQTT broker.</p>
-      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 1 core · 1 GiB RAM</p>
+      <p class="script-card-specs" data-card="cardSpecs">Port 8080 · 1 core · 1 GiB RAM</p>
     </li></ul>
         <table class="script-table" role="table" aria-label="Scripts" hidden>
           <thead><tr><th scope="col">App</th><th scope="col">Type</th><th scope="col">Ports</th><th scope="col">RAM</th><th scope="col">Disk</th><th scope="col">Last real test</th><th scope="col"><span class="sr">Favorites</span></th></tr></thead>
           <tbody data-list></tbody>
         </table>
-        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small data-row-category></small><small data-row-specs></small></span></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Type</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Disk</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Last real test</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
+        <template id="script-row-template"><tr role="row"><th scope="row" role="rowheader"><div class="script-row-app"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span><span><a></a><small class="script-row-meta"><span data-row-category></span><span class="script-type" data-row-kind></span></small><small data-row-specs></small></span></div></th><td role="cell" data-cell="kindLabel"><span class="script-cell-label" aria-hidden="true">Type</span><span data-value></span></td><td role="cell" data-cell="ports"><span class="script-cell-label" aria-hidden="true">Ports</span><span data-value></span></td><td role="cell" data-cell="ram"><span class="script-cell-label" aria-hidden="true">RAM</span><span data-value></span></td><td role="cell" data-cell="disk"><span class="script-cell-label" aria-hidden="true">Disk</span><span data-value></span></td><td role="cell" data-cell="testStatus"><span class="script-cell-label" aria-hidden="true">Last real test</span><span data-value></span></td><td role="cell"><button class="scripts-action scripts-star" type="button" data-favorite="" data-label="Save to favorites" data-remove="Remove from favorites" aria-label="Save to favorites" title="Save to favorites" aria-pressed="false" hidden><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg></button></td></tr></template>
         <template id="script-card-template"><li class="script-card">
       <span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials"></span></span>
       <div class="script-card-copy">
@@ -598,16 +558,17 @@
       </section>
     </div>
   </div>
+  <p class="scripts-guides">Guides: <a href="../proxmox-lxc-or-vm.html">LXC or VM</a> · <a href="../checking-install-scripts-for-proxmox.html">Checking install scripts</a> · <a href="../install-homelab-services-one-command.html">Services with one command</a></p>
   <p class="scripts-mobile-feed"><a href="neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> New scripts via RSS</a></p>
 </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
-    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Script requests</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../scripts/">Nodvard Scripts</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design3" defer></script>
+<script src="../../assets/copy.js?v=design6" defer></script>
 </body>
 </html>
