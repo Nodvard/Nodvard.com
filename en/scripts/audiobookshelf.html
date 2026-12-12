@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/assets/scripts.css?v=katalog8">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=7420c1ffb572" defer></script>
+<script src="/en/scripts/index-data.js?v=4f56747b378e" defer></script>
 <script src="/assets/scripts.js?v=206923aaf14b" defer></script>
 </head>
 <body class="scripts-app">
@@ -117,7 +117,7 @@
       <div class="cmd-head"><span class="scripts-command-label">Start installation</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Start installation copy" data-done="Copied" hidden data-copy="cmd-audiobookshelf-signed">Copy</button></div>
-      <pre tabindex="0" aria-label="Start installation"><code id="cmd-audiobookshelf-signed">NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+      <pre tabindex="0" aria-label="Start installation"><code id="cmd-audiobookshelf-signed">NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf</code></pre>
     </div></div>
           <div class="scripts-install-view" id="install-steps-panel"><p><a href="#details">Source and checksums</a></p><div class="cmd scripts-terminal">
@@ -125,7 +125,7 @@
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
         <button type="button" class="btn btn-alt" aria-label="Dry run copy" data-done="Copied" hidden data-copy="cmd-audiobookshelf-signed-dry">Copy</button></div>
       <pre tabindex="0" aria-label="Dry run"><code id="cmd-audiobookshelf-signed-dry">NS_DRY_RUN=1 \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf</code></pre>
     </div></div>
         </fieldset>
@@ -144,7 +144,7 @@ config=/etc/nodvard-scripts
 state=/var/lib/nodvard-scripts
 lock=&quot;$state/lock&quot;
 policy=&quot;$config/minimum-release&quot;
-minimum=4
+minimum=5
 
 fail() { printf &#x27;%s\n&#x27; &#x27;Unsafe directory, release lock or minimum release file.&#x27; &gt;&amp;2; exit 1; }
 pruefe_rechte() {
@@ -179,8 +179,8 @@ trap &#x27;exit 1&#x27; HUP INT TERM
 download=$(mktemp &quot;$starter.XXXXXXXX&quot;)
 quelle=https://raw.githubusercontent.com/Nodvard/Nodvard.com
 curl -q -fsSL --proto &#x27;=https&#x27; --proto-redir &#x27;=https&#x27; --output &quot;$download&quot; \
-  &quot;$quelle&quot;/&#x27;0a08750e3cfb1af006871b9c2202384f5ee26d1d/scripts/start.sh&#x27;
-printf &#x27;%s  %s\n&#x27; &#x27;0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87&#x27; &quot;$download&quot; \
+  &quot;$quelle&quot;/&#x27;1d8f273b0c44de906347e425757be12d1b785a5a/scripts/start.sh&#x27;
+printf &#x27;%s  %s\n&#x27; &#x27;70607e1918d7cacee15e96178dc3924da3e749bea6cb3b26421c8f0141ccd774&#x27; &quot;$download&quot; \
   | sha256sum --check --strict &gt;/dev/null
 
 [[ ! -L $lock ]] || fail
@@ -218,7 +218,7 @@ NODVARD_SETUP</code></pre>
           <ol>
             <li>Download <code>start.sh</code> once from the matching <a href="https://github.com/Nodvard/Nodvard.com/releases">GitHub Release</a>.</li>
             <li>Calculate the SHA-256 fingerprint with <code>sha256sum start.sh</code>.</li>
-            <li>Open the <a href="https://github.com/Nodvard/Nodvard.com#starter-fingerabdruck">GitHub README</a> or the release notes directly on GitHub. Compare the full fingerprint with the value for your download. Only continue if it matches.<br>Fingerprint for this version of the starter<br><code class="scripts-checksum">0662651a935f9a72ae5168478538a4b8cd37e21ba3f1dcdea5c65dad53ee1f87</code></li>
+            <li>Open the <a href="https://github.com/Nodvard/Nodvard.com#starter-fingerabdruck">GitHub README</a> or the release notes directly on GitHub. Compare the full fingerprint with the value for your download. Only continue if it matches.<br>Fingerprint for this version of the starter<br><code class="scripts-checksum">70607e1918d7cacee15e96178dc3924da3e749bea6cb3b26421c8f0141ccd774</code></li>
             <li>On the target host, place the verified file at <code>/usr/local/lib/nodvard-scripts/start.sh</code>, configure the minimum release number and set <code>NS_RELEASE_COMMIT</code> to the full commit ID from the GitHub release notes. Then run <code>bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf</code>.</li>
           </ol>
         </details>
@@ -237,7 +237,7 @@ NODVARD_SETUP</code></pre>
         <button type="button" class="btn btn-alt" aria-label="Update copy" data-done="Copied" hidden data-copy="cmd-audiobookshelf-update">Copy</button></div>
       <pre tabindex="0" aria-label="Update"><code id="cmd-audiobookshelf-update">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf update</code></pre>
     </div>
       </section>
@@ -253,7 +253,7 @@ NS_CTID=&quot;$ctid&quot; \
 read -r -p &#x27;Backup storage &#x27; storage &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
   NS_BACKUP_STORAGE=&quot;$storage&quot; \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf sichern</code></pre>
     </div>
       </section>
@@ -267,7 +267,7 @@ NS_CTID=&quot;$ctid&quot; \
         <button type="button" class="btn btn-alt" aria-label="Remove copy" data-done="Copied" hidden data-copy="cmd-audiobookshelf-entfernen">Copy</button></div>
       <pre tabindex="0" aria-label="Remove"><code id="cmd-audiobookshelf-entfernen">read -r -p &#x27;CT ID &#x27; ctid &amp;&amp;
 NS_CTID=&quot;$ctid&quot; \
-  NS_RELEASE_COMMIT=0a08750e3cfb1af006871b9c2202384f5ee26d1d \
+  NS_RELEASE_COMMIT=1d8f273b0c44de906347e425757be12d1b785a5a \
   bash /usr/local/lib/nodvard-scripts/start.sh audiobookshelf entfernen</code></pre>
     </div>
       </section></details></section>
@@ -276,7 +276,7 @@ NS_CTID=&quot;$ctid&quot; \
     <section class="scripts-detail-aside" id="details" aria-labelledby="scripts-detail-facts">
       <h2 id="scripts-detail-facts">Details</h2>
       <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#app"></use></svg> App</h3><dl class="script-facts"><div><dt>Latest version from the project</dt><dd><a href="https://github.com/advplyr/audiobookshelf/releases/tag/v2.38.0">v2.38.0 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>License</dt><dd>GPL-3.0</dd></div><div><dt>Website</dt><dd><a href="https://www.audiobookshelf.org/">audiobookshelf.org <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Docs</dt><dd><a href="https://www.audiobookshelf.org/docs/">Open <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Source</dt><dd><a href="https://github.com/advplyr/audiobookshelf">advplyr/audiobookshelf <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a><span class="scripts-stars" aria-label="About 15,200 GitHub stars"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#star"></use></svg> ≈ 15,200</span></dd></div></dl></section>
-      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/unterhaltung.html">Media and games</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-09">9 December 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/c96b4e015fd1dea0451b8e0ae0ca439d17507912/scripts/ct/audiobookshelf.sh">View source <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Installer revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">c96b4e015fd1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Starter release revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/0a08750e3cfb1af006871b9c2202384f5ee26d1d">0a08750e3cfb <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">6b529b8be49fe748abadd8981f00ddf11a0b4a0e35e2dc7ca66d5cf44af37aa2</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">ghcr.io/<wbr>advplyr/<wbr>audiobookshelf:<wbr>2.38.0</code></dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div></dl></section>
+      <section><h3><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#code"></use></svg> Script</h3><dl class="script-facts"><div><dt>Category</dt><dd><a href="kategorie/unterhaltung.html">Media and games</a></dd></div><div><dt>Origin</dt><dd>Verified by Nodvard</dd></div><div><dt>Added</dt><dd><time datetime="2026-11-29">29 November 2026</time></dd></div><div><dt>Last updated</dt><dd><time datetime="2026-12-09">9 December 2026</time></dd></div><div><dt>File</dt><dd><a href="https://raw.githubusercontent.com/Nodvard/Nodvard.com/c96b4e015fd1dea0451b8e0ae0ca439d17507912/scripts/ct/audiobookshelf.sh">View source <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Installer revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/c96b4e015fd1dea0451b8e0ae0ca439d17507912">c96b4e015fd1 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Starter release revision</dt><dd><a href="https://github.com/Nodvard/Nodvard.com/commit/1d8f273b0c44de906347e425757be12d1b785a5a">1d8f273b0c44 <svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#external"></use></svg></a></dd></div><div><dt>Current SHA-256</dt><dd><code class="scripts-checksum">6b529b8be49fe748abadd8981f00ddf11a0b4a0e35e2dc7ca66d5cf44af37aa2</code></dd></div><div><dt>Image</dt><dd><code class="scripts-image-ref">ghcr.io/<wbr>advplyr/<wbr>audiobookshelf:<wbr>2.38.0</code></dd></div><div><dt>System</dt><dd>Debian 13 (Proxmox VE)</dd></div><div><dt>Architecture</dt><dd>Template for the node architecture</dd></div></dl></section>
       <p class="scripts-report"><a href="https://github.com/Nodvard/Nodvard.com/issues/new?title=%5BScripts%5D+Audiobookshelf&amp;body=Script%3A+audiobookshelf%0AGuide%3A+https%3A%2F%2Fnodvard.com%2Fen%2Fscripts%2Faudiobookshelf.html%0A%0AWhat+happened%3F%0A%0ASteps+to+reproduce%0A%0AProxmox+or+Docker+version%0A">Report a problem</a></p>
     </section>
     <div class="prose docs scripts-detail-main scripts-detail-tail">
