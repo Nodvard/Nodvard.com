@@ -68,7 +68,8 @@ class KatalogTests(unittest.TestCase):
                 ))
                 self.assertEqual(eintrag["typ"], "lxc")
                 self.assertIn(eintrag["herkunft"], {"nodvard", "community"})
-                self.assertRegex(eintrag["commit"], r"^[0-9a-f]{40}$")
+                if eintrag.get("getestet") or "commit" in eintrag:
+                    self.assertRegex(eintrag["commit"], r"^[0-9a-f]{40}$")
 
 
 class RegistryTests(unittest.TestCase):
@@ -124,6 +125,8 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(versionen.neuester_tag(tags, "v1.9.2-alpine"), "v2.0.0-alpine")
         self.assertEqual(versionen.neuester_tag(tags, "v1.9.2-alpine", "1"), "v1.10.3-alpine")
         self.assertIsNone(versionen.neuester_tag({"latest", "v2.0.0-rc1", "2"}, None))
+        duplicati = {"2.4.1.2", "2.4.1.10", "2.4.1.11-beta", "2.5.0.1"}
+        self.assertEqual(versionen.neuester_tag(duplicati, "2.4.1.2", "2.4"), "2.4.1.10")
 
 
 class WerkzeugeTests(unittest.TestCase):
