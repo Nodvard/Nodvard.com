@@ -45,6 +45,24 @@ document.querySelectorAll("[data-ansicht]").forEach(function (box) {
     if (verlinkterTab()) requestAnimationFrame(zeigeFragment);
     window.addEventListener("hashchange", zeigeFragment);
   }
+  // Die Bilder der anderen Reiter laden, sobald die Vorschau in die Nähe kommt, damit der Wechsel ohne Warten klappt.
+  var bilder = box.querySelectorAll("img[loading=lazy]");
+  function vorladen() {
+    Array.prototype.forEach.call(bilder, function (bild) { bild.loading = "eager"; });
+  }
+  var sparen = navigator.connection && navigator.connection.saveData;
+  if (bilder.length && !sparen) {
+    if ("IntersectionObserver" in window) {
+      var beobachter = new IntersectionObserver(function (eintraege) {
+        if (!eintraege[0].isIntersecting) return;
+        beobachter.disconnect();
+        vorladen();
+      }, { rootMargin: "800px 0px" });
+      beobachter.observe(box);
+    } else {
+      window.addEventListener("load", vorladen);
+    }
+  }
   knoepfe.forEach(function (b, i) {
     b.addEventListener("click", function () { zeige(b, false); });
     b.addEventListener("keydown", function (e) {
