@@ -669,6 +669,9 @@
 .scripts-app .foot .foot-cols ul { gap: 12px; }
 .foot-scripts .foot-h { color: var(--accent-text); }
 .foot-scripts a { white-space: nowrap; }
+.scripts-app .foot .scripts-marken { grid-column: 1 / -1; max-width: 72ch; margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
+.scripts-app .foot .scripts-marken a { text-decoration: underline; }
+.scripts-gewaehr { color: var(--soft); font-size: 0.9375rem; }
 
 .script-generator-examples { margin-block: 22px 36px; }
 .script-generator-examples h2, .scripts-app .script-output h2, .scripts-app .script-form-head h2 { margin: 0 0 8px; font: 650 1.325rem/1.25 var(--display); }

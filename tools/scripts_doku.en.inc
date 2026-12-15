@@ -150,6 +150,14 @@
       <dd>The installer stops after waiting approximately 60 seconds. Check that the chosen bridge is connected to the intended network and the DHCP server is assigning addresses. If you kept the container, inspect <code>pct config &lt;id&gt;</code> and <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
     </dl>
 
+    <h2 id="verified">What “verified” means</h2>
+    <p>“Verified by Nodvard” on a script, “tested” in the catalog and the number of tested installers on the home page all mean the same:</p>
+    <ul>
+      <li>Nodvard read and approved the installer before release. Its SHA-256 checksum is on the detail page.</li>
+      <li>The installer passed a real test. The installation ran on a test system on the date shown, for the LXC installers with the Proxmox VE version shown, and the app was reachable afterwards. For the LXC installers the test also checks the app after a container restart.</li>
+    </ul>
+    <p>This is no guarantee that a script is secure, free of errors or suitable for your system. New app versions, other hardware or other settings can cause errors. The installers come without warranty.</p>
+
     <!-- restrisiken -->
 
     <h2 id="faq">FAQ</h2>
@@ -159,6 +167,6 @@
     <p>Yes, if Proxmox lists the active storage for both <code>vztmpl</code> and <code>rootdir</code>.</p>
     <h3>Where are the checksum and contribution instructions?</h3>
     <p>The SHA-256 checksum of the installation file is on its detail page in the <a href="../">catalog</a>. The installers are under the MIT license. Use the <a href="../einreichen.html">request and submission form</a> to contribute.</p>
-    <section id="app-logos"><h2>App logos</h2><p>Third-party app logos come from Dashboard Icons (Apache 2.0). Logos belong to their respective owners. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
+    <section id="app-logos"><h2>App logos</h2><p>Third-party app logos come from Dashboard Icons (Apache 2.0). App names and logos are trademarks of their respective owners and are only used to identify the app. Nodvard is not affiliated with or endorsed by them. If an owner does not want their logo shown here, a message to <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off--> is enough. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>
