@@ -150,6 +150,14 @@
       <dd>Der Installer bricht nach ungefähr 60 Sekunden Wartezeit ab. Prüfe, ob die gewählte Bridge mit dem richtigen Netz verbunden ist und der DHCP-Server Adressen vergibt. Wenn der Container erhalten bleibt, prüfe <code>pct config &lt;id&gt;</code> und <code>pct exec &lt;id&gt; -- ip -4 addr show dev eth0</code>.</dd>
     </dl>
 
+    <h2 id="geprueft">Was „geprüft“ bedeutet</h2>
+    <p>„Geprüft von Nodvard“ bei einem Skript, „echt getestet“ im Katalog und die Zahl der geprüften Installer auf der Startseite meinen dasselbe:</p>
+    <ul>
+      <li>Nodvard hat den Installer vor der Freigabe gelesen und freigegeben. Seine SHA-256-Prüfsumme steht auf der Detailseite.</li>
+      <li>Der Installer hat einen Echttest bestanden. Die Installation lief an dem angegebenen Tag auf einem Testsystem, bei den LXC-Installern mit der genannten Proxmox-VE-Version, und die App war danach erreichbar. Bei den LXC-Installern prüft der Test die App auch nach einem Neustart des Containers.</li>
+    </ul>
+    <p>Das ist keine Garantie, dass ein Skript sicher, fehlerfrei oder für dein System geeignet ist. Neue App-Versionen, andere Hardware oder andere Einstellungen können zu Fehlern führen. Die Installer kommen ohne Gewähr.</p>
+
     <!-- restrisiken -->
 
     <h2 id="faq">FAQ</h2>
@@ -159,6 +167,6 @@
     <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
     <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Über das <a href="../einreichen.html">Formular für Skriptwünsche und Einreichungen</a> kannst du mitmachen.</p>
-    <section id="app-logos"><h2>App-Logos</h2><p>Die Logos externer Apps stammen aus Dashboard Icons (Apache 2.0). Logos gehören ihren Inhabern. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
+    <section id="app-logos"><h2>App-Logos</h2><p>Die Logos externer Apps stammen aus Dashboard Icons (Apache 2.0). App-Namen und Logos sind Marken ihrer jeweiligen Inhaber und dienen nur dazu, die App zu erkennen. Nodvard steht in keiner Verbindung zu ihnen und wird von ihnen nicht unterstützt. Möchte ein Inhaber sein Logo hier nicht sehen, genügt eine Nachricht an <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off-->. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>

@@ -14,7 +14,7 @@ import unicodedata
 from datetime import date
 from urllib.parse import urlencode, urlsplit
 from app_daten_holen import aktualisieren as app_daten_holen, read_json
-from logos_holen import aktualisieren as logos_holen
+from logos_holen import OHNE_LOGO, aktualisieren as logos_holen
 from scripts_daten import katalogschema, rss, validiere
 from scripts_freigabe import COMMIT, freigaben
 from scripts_einreichen import einreichen
@@ -520,7 +520,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         s = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design6"', s)
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog8">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog9">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=formular7">\n</head>', 1)
@@ -554,7 +554,23 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     i = s.index('<main id="content">' if en else '<main id="inhalt">')
     j = s.index("</main>") + len("</main>")
     s = s[:i] + main + s[j:]
-    wr(dst, gemeinsamer_footer(s, en))
+    wr(dst, markenhinweis(gemeinsamer_footer(s, en), en))
+
+
+def markenhinweis(s, en):
+    """Hängt den Hinweis zu fremden App-Namen und Logos an die Fußzeile der Skript-Seiten."""
+    quelle = ('<a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> '
+              '(<a href="/assets/scripts/logos/LICENSE">Apache-2.0</a>)')
+    mail = '<!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off-->'
+    text = (f"App names and logos are trademarks of their respective owners and are only used to identify the app. "
+            f"Nodvard is not affiliated with or endorsed by them. Logos from {quelle}. "
+            f"If an owner does not want their logo shown here, a message to {mail} is enough." if en else
+            f"App-Namen und Logos sind Marken ihrer jeweiligen Inhaber und dienen nur dazu, die App zu erkennen. "
+            f"Nodvard steht in keiner Verbindung zu ihnen und wird von ihnen nicht unterstützt. Logos aus {quelle}. "
+            f"Möchte ein Inhaber sein Logo hier nicht sehen, genügt eine Nachricht an {mail}.")
+    start = s.index("<footer")
+    ende = s.rindex("</div>", start, s.index("</footer>", start))
+    return s[:ende] + f'  <p class="scripts-marken">{text}</p>\n  ' + s[ende:]
 
 
 def gemeinsamer_footer(s, en):
@@ -863,6 +879,8 @@ def seiten_index(eintraege, en, pre, beliebt):
 def logo_pfad(sid):
     if sid in {"deck-lxc", "deck-compose", "dock-compose"}:
         return "/assets/favicon.svg"
+    if sid in OHNE_LOGO:
+        return ""
     for typ in ("svg", "webp"):
         path = f"assets/scripts/logos/{sid}.{typ}"
         if (R / path).is_file():
@@ -1051,6 +1069,7 @@ def uebersicht(eintraege, en, kategorie=""):
     if kategorie:
         intro = GRUPPEN_INTRO[kategorie][en]
         count = skriptzahl(anzahl, en)
+        geprueft = ""
         crumbs = brotkrumen(en, [("Nodvard Scripts", "../"), (ABSCHNITTE["kategorien.html"][en], "../kategorien.html"), (name, "")])
     else:
         intro = ("Installer collection for Proxmox VE and Docker Compose." if en else
@@ -1067,6 +1086,12 @@ def uebersicht(eintraege, en, kategorie=""):
         if docker:
             count += f" · {len(docker)} {'on Docker hosts' if en else 'auf Docker-Hosts'}"
         crumbs = ""
+        geprueft = ('<p class="scripts-catalog-count">“Verified” and “tested” mean: Nodvard read and approved the installer, '
+                    'and the installation ran on a test system on the date shown. This is no guarantee of security or freedom from errors. '
+                    '<a href="docs/#verified">What “verified” means</a></p>' if en else
+                    '<p class="scripts-catalog-count">„Geprüft“ und „echt getestet“ heißen: Nodvard hat den Installer gelesen und freigegeben, '
+                    'und die Installation lief an dem angegebenen Tag auf einem Testsystem. Das ist keine Garantie für Sicherheit oder Fehlerfreiheit. '
+                    '<a href="docs/#geprueft">Was „geprüft“ bedeutet</a></p>')
     return f"""<main id="{'content' if en else 'inhalt'}">
 <div class="wrap script-catalog" data-base="{prefix}" data-category="{kategorie}">
   {crumbs}
@@ -1074,6 +1099,7 @@ def uebersicht(eintraege, en, kategorie=""):
     <h1>{esc(name)}</h1>
     <p>{intro}</p>
     <p class="scripts-catalog-count">{count}{all_scripts}</p>
+    {geprueft}
   </header>
   <div class="scripts-catalog-layout">
     <aside class="scripts-rail">
@@ -1304,6 +1330,32 @@ def veroeffentlichte_installation(sid, en):
     return f'<p><a href="{ziel}">{label}</a></p>'
 
 
+def ohne_gewaehr(e, en):
+    """Hinweis über dem Befehl: root-Rechte, vorher ansehen, keine Gewähr."""
+    quelle = esc(e["ansehen"] or "#details")
+    test = ("the real test only shows that the installation worked on a test system on that day." if en else
+            "der Echttest zeigt nur, dass die Installation an diesem Tag auf einem Testsystem lief.")
+    if e.get("ct"):
+        lizenz = ('<a href="https://github.com/Nodvard/Nodvard.com/blob/main/scripts/LICENSE">'
+                  + ("MIT License" if en else "MIT-Lizenz") + "</a>")
+        text = (f'The installer runs with root privileges on your Proxmox host. <a href="{quelle}">Read it first</a> '
+                f"and back up important data. The scripts are licensed under the {lizenz} and come without warranty; {test}"
+                if en else
+                f'Der Installer läuft mit root-Rechten auf deinem Proxmox-Host. <a href="{quelle}">Sieh ihn dir vorher an</a> '
+                f"und sichere wichtige Daten. Die Skripte stehen unter der {lizenz} und kommen ohne Gewähr; {test}")
+    elif e["typ"] == "docker":
+        text = (f'The commands run with root privileges on your Docker host. <a href="{quelle}">Read the Compose file first</a> '
+                f"and back up important data. It comes without warranty; {test}" if en else
+                f'Die Befehle laufen mit root-Rechten auf deinem Docker-Host. <a href="{quelle}">Sieh dir die Compose-Datei vorher an</a> '
+                f"und sichere wichtige Daten. Sie kommt ohne Gewähr; {test}")
+    else:
+        text = (f'The installer runs with root privileges on your Proxmox host. <a href="{quelle}">Read it first</a> '
+                f"and back up important data. It comes without warranty; {test}" if en else
+                f'Der Installer läuft mit root-Rechten auf deinem Proxmox-Host. <a href="{quelle}">Sieh ihn dir vorher an</a> '
+                f"und sichere wichtige Daten. Er kommt ohne Gewähr; {test}")
+    return f'<p class="scripts-gewaehr">{text}</p>'
+
+
 def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     sid = e["id"]
     name = display_name(e, en)
@@ -1440,7 +1492,8 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     date_added = zeit(e["hinzugefuegt"], en)
     date_changed = zeit(e["geaendert"], en)
     script_facts = [("Category" if en else "Kategorie", f'<a href="kategorie/{esc(gruppe)}.html">{esc(GRUPPEN[gruppe][en])}</a>'),
-                    ("Origin" if en else "Herkunft", esc(HERKUNFT[e["herkunft"]][en])),
+                    ("Origin" if en else "Herkunft", esc(HERKUNFT[e["herkunft"]][en]) if e["herkunft"] != "nodvard" else
+                     f'<a href="docs/#{"verified" if en else "geprueft"}">{esc(HERKUNFT["nodvard"][en])}</a>'),
                     ("Added" if en else "Hinzugefügt", date_added),
                     ("Last updated" if en else "Zuletzt geändert", date_changed),
                     ("Current SHA-256" if en else "Aktueller SHA-256-Wert",
@@ -1517,6 +1570,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
       <section class="scripts-detail-panel" id="install">
         <h2>{'Install' if en else 'Installieren'}</h2>
         <p>{where[not en]}</p>
+        {ohne_gewaehr(e, en)}
         {signed}
         {f'<p class="scripts-generator-link">{generator_link}</p>' if generator_link else ''}
         {setup}
@@ -1763,6 +1817,7 @@ def generator(eintraege, en):
       <h2>{'Installation commands' if en else 'Installationsbefehle'}</h2>
       <p class="script-run-location" data-proxmox>{'Run as root on the Proxmox node.' if en else 'Auf dem Proxmox-Knoten als root ausführen.'}</p>
       <p class="script-run-location" data-docker hidden>{'Run as root on the Docker host.' if en else 'Auf dem Docker-Host als root ausführen.'}</p>
+      <p class="scripts-gewaehr">{'The installers run with root privileges. Read them first on their detail page and back up important data. They come without warranty; the real test only shows that the installation worked on a test system on that day.' if en else 'Die Installer laufen mit root-Rechten. Sieh sie dir vorher auf ihrer Detailseite an und sichere wichtige Daten. Sie kommen ohne Gewähr; der Echttest zeigt nur, dass die Installation an diesem Tag auf einem Testsystem lief.'}</p>
       <p data-invalid-command role="status" hidden>{'Correct the highlighted fields to see the dry run and start commands.' if en else 'Korrigiere die markierten Felder, um Probelauf und Startbefehl zu sehen.'}</p>
       <p data-release-unavailable role="status">{freigabe_fehlt(en)}</p>
       <div data-release-commands hidden>{quick}
@@ -1967,7 +2022,7 @@ def startseiten_aktualisieren(anzahl):
         nachher = gemeinsamer_footer(nachher, pfad.startswith("en/"))
         nachher = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite18"', nachher)
         nachher = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design6"', nachher)
-        nachher = re.sub(r'assets/ansicht\.js\?v=seite\d+"', 'assets/ansicht.js?v=seite5"', nachher)
+        nachher = re.sub(r'assets/ansicht\.js\?v=seite\d+"', 'assets/ansicht.js?v=seite6"', nachher)
         if nachher != vorher:
             wr(pfad, nachher)
 

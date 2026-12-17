@@ -11,6 +11,8 @@ from xml.etree import ElementTree
 UPSTREAM = "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/"
 ALIASES = {"pihole": "pi-hole", "vaultwarden": "vaultwarden-light", "ollama": "ollama-dark"}
 NODVARD = {"deck-lxc", "deck-compose", "dock-compose"}
+# Die Marken-Richtlinien des Inhabers lassen keine Logo-Nutzung durch Dritte zu, Anzeige als Kürzel.
+OHNE_LOGO = {"minecraft"}
 
 
 def download(path):
@@ -43,6 +45,10 @@ def aktualisieren(root):
         print(f"{sid}: kein Logo gefunden, Anzeige als Kürzel")
 
     def fetch(sid):
+        if sid in OHNE_LOGO:
+            for extension in ("svg", "webp"):
+                (folder / f"{sid}.{extension}").unlink(missing_ok=True)
+            return True
         try:
             logo(sid)
             return True
