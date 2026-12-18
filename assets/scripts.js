@@ -392,6 +392,13 @@ function initCatalog(data, updateStar) {
     }
   });
   catalog.addEventListener("click", (event) => {
+    const sortLink = event.target.closest("[data-sort-link]");
+    if (sortLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      change({ sort: sortLink.dataset.sortLink });
+      document.getElementById("skripte-ergebnisse")?.scrollIntoView();
+      return;
+    }
     const link = event.target.closest("[data-entry]");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       returnTo = link.dataset.entry;

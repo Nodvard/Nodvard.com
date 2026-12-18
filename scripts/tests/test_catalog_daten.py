@@ -60,14 +60,15 @@ class CatalogDataTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "fünf bis acht"):
                 validiere([broken])
 
-    def test_test_proof_links_exact_revision_and_reports_missing_metadata(self):
+    def test_test_proof_links_exact_revision_and_omits_missing_metadata(self):
         entry = deepcopy(next(e for e in ENTRIES if e["id"] == "jellyfin"))
         entry.pop("test_proxmox", None)
         entry.pop("test_arch", None)
         entry = vervollstaendigen(entry)
         proof = testnachweis(entry, False)
-        self.assertIn("Version nicht erfasst", proof["environment"])
-        self.assertEqual(proof["architecture"], "Nicht erfasst")
+        self.assertEqual(proof["environment"], "Proxmox VE")
+        self.assertEqual(proof["architecture"], "")
+        self.assertEqual(proof["status"], "Getestet am " + proof["date"] + " · Bestanden")
         documented = {**entry, "test_proxmox": "9.1.1", "test_arch": "amd64"}
         proof = testnachweis(documented, True)
         self.assertEqual(proof["environment"], "Proxmox VE 9.1.1")
@@ -79,7 +80,8 @@ class CatalogDataTests(unittest.TestCase):
         test_hash = entry.get("echttest_stand", entry)["sha256"]
         self.assertEqual(sha256(git("show", f'{commit}:{entry["skript"].lstrip("/")}')).hexdigest(), test_hash)
         untested = testnachweis({**documented, "getestet": None}, True)
-        self.assertEqual((untested["date"], untested["image"]), ("Untested", ""))
+        self.assertEqual((untested["date"], untested["status"], untested["image"]), ("", "", ""))
+        self.assertEqual(testnachweis(documented, True)["status"], "Tested on " + proof["date"] + " · Passed")
 
     def test_installation_revisions_only_show_change_heading_with_change_notes(self):
         entry = vervollstaendigen(deepcopy(ENTRIES[0]))

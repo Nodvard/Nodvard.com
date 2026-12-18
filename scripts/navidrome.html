@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Navidrome auf Proxmox installieren: LXC mit Docker</title>
-<meta name="description" content="Navidrome mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Musikserver für Browser und kompatible Subsonic-Clients.">
+<meta name="description" content="Navidrome im Proxmox-LXC: Musikserver für Browser und kompatible Subsonic-Clients. 1 Kern, 1 GiB RAM, 16 GiB Platte, Port 4533.">
 <link rel="canonical" href="https://nodvard.com/scripts/navidrome.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/navidrome.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/navidrome.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
 <meta property="og:title" content="Navidrome auf Proxmox installieren: LXC mit Docker">
-<meta property="og:description" content="Navidrome mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Musikserver für Browser und kompatible Subsonic-Clients.">
+<meta property="og:description" content="Navidrome im Proxmox-LXC: Musikserver für Browser und kompatible Subsonic-Clients. 1 Kern, 1 GiB RAM, 16 GiB Platte, Port 4533.">
 <meta property="og:url" content="https://nodvard.com/scripts/navidrome.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/scripts-de.jpg?v=1">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Nodvard Scripts – Installer für Proxmox VE und Docker Compose. Mit Vard, dem blauen Nodvard-Roboter.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Navidrome auf Proxmox installieren: LXC mit Docker">
-<meta name="twitter:description" content="Navidrome mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Musikserver für Browser und kompatible Subsonic-Clients.">
+<meta name="twitter:description" content="Navidrome im Proxmox-LXC: Musikserver für Browser und kompatible Subsonic-Clients. 1 Kern, 1 GiB RAM, 16 GiB Platte, Port 4533.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/scripts-de.jpg?v=1">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -31,14 +31,14 @@
 <link rel="stylesheet" href="../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Medien und Spiele","item":"https://nodvard.com/scripts/kategorie/unterhaltung.html"},{"@type":"ListItem","position":4,"name":"Navidrome","item":"https://nodvard.com/scripts/navidrome.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Navidrome","applicationCategory":"MultimediaApplication","operatingSystem":"Proxmox VE","description":"Musikserver für Browser und kompatible Subsonic-Clients.","url":"https://nodvard.com/scripts/navidrome.html","inLanguage":"de"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Navidrome auf Proxmox installieren: LXC mit Docker","description":"Navidrome mit Docker im Proxmox-LXC einrichten: Befehl, Anforderungen, Ports und erste Schritte. Musikserver für Browser und kompatible Subsonic-Clients.","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Prüfe Voraussetzungen, Speicher und Netzwerkbrücke."},{"@type":"HowToStep","position":2,"text":"Prüfe den Starter und richte ihn ein. Führe dann den Installationsbefehl als root auf dem Proxmox-Knoten aus."},{"@type":"HowToStep","position":3,"text":"Beantworte die Fragen zu Container-ID, Ressourcen, Speicher und Netzwerk."},{"@type":"HowToStep","position":4,"text":"Öffne die ausgegebene Dienstadresse und folge dem ersten Einrichtungsschritt weiter unten."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Navidrome auf Proxmox installieren: LXC mit Docker","description":"Navidrome im Proxmox-LXC: Musikserver für Browser und kompatible Subsonic-Clients. 1 Kern, 1 GiB RAM, 16 GiB Platte, Port 4533.","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Prüfe Voraussetzungen, Speicher und Netzwerkbrücke."},{"@type":"HowToStep","position":2,"text":"Prüfe den Starter und richte ihn ein. Führe dann den Installationsbefehl als root auf dem Proxmox-Knoten aus."},{"@type":"HowToStep","position":3,"text":"Beantworte die Fragen zu Container-ID, Ressourcen, Speicher und Netzwerk."},{"@type":"HowToStep","position":4,"text":"Öffne die ausgegebene Dienstadresse und folge dem ersten Einrichtungsschritt weiter unten."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog9">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog10">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
-<script src="/scripts/index-data.js?v=3f78f41f9942" defer></script>
-<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
+<script src="/scripts/index-data.js?v=7afc051ff864" defer></script>
+<script src="/assets/scripts.js?v=e83c4aefa7e3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -93,8 +93,8 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <dl class="scripts-proof"><div><dt>Prüfstatus</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Echt getestet am <time datetime="2026-12-09">9.12.2026</time></span></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Getestete Architektur</dt><dd data-proof="architecture">amd64</dd></div></dl>
-  <section class="scripts-glance" aria-label="Auf einen Blick"><h2>Auf einen Blick</h2><dl><div><dt>Container-Vorgaben</dt><dd>1 Kern, 1 GiB RAM, 16 GiB Platte</dd></div><div><dt>Port</dt><dd>Web 4533 (TCP)</dd></div></dl></section>
+  <dl class="scripts-proof"><div><dt>Zuletzt getestet</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Getestet am <time datetime="2026-12-09">9.12.2026</time> · Bestanden</span></dd></div><div><dt>Testumgebung</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Getestete Architektur</dt><dd data-proof="architecture">amd64</dd></div></dl>
+  <section class="scripts-glance" aria-label="Auf einen Blick"><h2>Auf einen Blick</h2><dl><div><dt>Empfohlene Größe</dt><dd>1 Kern, 1 GiB RAM, 16 GiB Platte</dd></div><div><dt>Offener Port</dt><dd>Web 4533 (TCP)</dd></div><div><dt>Wartung</dt><dd><a href="#update">Aktualisieren</a> und <a href="#entfernen">entfernen</a> per Starter</dd></div></dl></section>
   <nav class="scripts-detail-tabs" aria-label="Auf dieser Seite"><ul><li><a href="#install">Installieren</a></li><li><a href="#maintenance">Wartung</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Skriptstand</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
@@ -228,7 +228,7 @@ NODVARD_SETUP</code></pre>
       <section class="scripts-detail-panel scripts-outcome">
         <h2>Nach der Installation</h2><p>Verwende <code>http://&lt;container-ip&gt;:4533/</code> als Dienstadresse. Lege das Admin-Konto an und kopiere Musik nach <code class="script-code-end">/opt/navidrome/music</code>. Der nächste Scan nimmt die Dateien in die Bibliothek auf.</p>
       </section>
-      <section class="scripts-detail-panel" id="maintenance"><h2>Wartung</h2><details class="scripts-requirements scripts-maintenance-detail"><summary>Aktualisieren, sichern und entfernen</summary><section class="scripts-detail-panel" id="update">
+      <section class="scripts-detail-panel" id="maintenance"><h2>Wartung</h2><p>Aktualisieren, sichern und entfernen laufen ebenfalls über den Starter auf dem Proxmox-Knoten. Vor einem Update legt Proxmox bei geeignetem Speicher einen Snapshot an; zum Entfernen bestätigst du die CT-ID im Terminal.</p><details class="scripts-requirements scripts-maintenance-detail"><summary>Aktualisieren, sichern und entfernen</summary><section class="scripts-detail-panel" id="update">
         <header class="scripts-install-head"><h2>Aktualisieren</h2>
           <a class="scripts-action" href="generator.html?skript=navidrome&amp;aktion=update">Im Generator öffnen</a></header>
         <p>Erneuert die Compose-Datei aus dem freigegebenen Skript. Falls der Speicher Snapshots unterstützt, legt Proxmox vorher einen Snapshot an.</p>
@@ -295,7 +295,7 @@ NS_CTID=&quot;$ctid&quot; \
     </ul>
 </details>
       <p><a href="docs/#ablauf">Doku zu den LXC-Installern</a></p>
-      <section class="script-highlight"><h2>Ähnliche Skripte</h2><ul><li><a href="audiobookshelf.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AU</span><img src="/assets/scripts/logos/audiobookshelf.svg" width="28" height="28" alt=""></span><span><strong>Audiobookshelf</strong><small>Proxmox-LXC</small></span></a></li><li><a href="freshrss.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FR</span></span><span><strong>FreshRSS</strong><small>Proxmox-LXC</small></span></a></li><li><a href="jellyfin.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="28" height="28" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox-LXC</small></span></a></li><li><a href="lychee.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">LY</span></span><span><strong>Lychee</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
+      <section class="script-highlight"><h2>Ähnliche Apps</h2><ul><li><a href="audiobookshelf.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AU</span><img src="/assets/scripts/logos/audiobookshelf.svg" width="28" height="28" alt=""></span><span><strong>Audiobookshelf</strong><small>Proxmox-LXC</small></span></a></li><li><a href="freshrss.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FR</span></span><span><strong>FreshRSS</strong><small>Proxmox-LXC</small></span></a></li><li><a href="jellyfin.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">JE</span><img src="/assets/scripts/logos/jellyfin.svg" width="28" height="28" alt=""></span><span><strong>Jellyfin</strong><small>Proxmox-LXC</small></span></a></li><li><a href="lychee.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">LY</span></span><span><strong>Lychee</strong><small>Proxmox-LXC</small></span></a></li></ul></section>
       <p><a href="/docker-auf-proxmox.html">Den neuen Container in Deck ansehen</a></p>
     </div>
   </div>
