@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nodvard Scripts: Proxmox LXC installers and Docker Compose</title>
-<meta name="description" content="Proxmox LXC installers for homelab apps and Docker Compose guides for Deck and Dock. Check requirements, ports and the test status.">
+<title>Proxmox LXC install scripts | Nodvard Scripts</title>
+<meta name="description" content="Proxmox LXC install scripts for homelab apps with Docker Compose. Each app lists commands, container defaults, ports and the last test date.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#0c1626">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
-<meta property="og:title" content="Nodvard Scripts: Proxmox LXC installers and Docker Compose">
-<meta property="og:description" content="Proxmox LXC installers for homelab apps and Docker Compose guides for Deck and Dock. Check requirements, ports and the test status.">
+<meta property="og:title" content="Proxmox LXC install scripts | Nodvard Scripts">
+<meta property="og:description" content="Proxmox LXC install scripts for homelab apps with Docker Compose. Each app lists commands, container defaults, ports and the last test date.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/">
 <meta property="og:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nodvard Scripts – Installers for Proxmox VE and Docker Compose. With Vard, the blue Nodvard robot.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nodvard Scripts: Proxmox LXC installers and Docker Compose">
-<meta name="twitter:description" content="Proxmox LXC installers for homelab apps and Docker Compose guides for Deck and Dock. Check requirements, ports and the test status.">
+<meta name="twitter:title" content="Proxmox LXC install scripts | Nodvard Scripts">
+<meta name="twitter:description" content="Proxmox LXC install scripts for homelab apps with Docker Compose. Each app lists commands, container defaults, ports and the last test date.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -30,14 +30,14 @@
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://nodvard.com/en/scripts/#seite","name":"Nodvard Scripts","url":"https://nodvard.com/en/scripts/","description":"Proxmox LXC installers for homelab apps and Docker Compose guides for Deck and Dock. Check requirements, ports and the test status.","inLanguage":"en","isPartOf":{"@id":"https://nodvard.com/en/#website"},"publisher":{"@id":"https://nodvard.com/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://nodvard.com/en/scripts/#seite","name":"Nodvard Scripts","url":"https://nodvard.com/en/scripts/","description":"Proxmox LXC install scripts for homelab apps with Docker Compose. Each app lists commands, container defaults, ports and the last test date.","inLanguage":"en","isPartOf":{"@id":"https://nodvard.com/en/#website"},"publisher":{"@id":"https://nodvard.com/#organization"}}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog9">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog10">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=52dca5f07bd9" defer></script>
-<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
+<script src="/en/scripts/index-data.js?v=b945f5ba8700" defer></script>
+<script src="/assets/scripts.js?v=e83c4aefa7e3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -78,18 +78,18 @@
 
   <header class="scripts-heading">
     <h1>Nodvard Scripts</h1>
-    <p>Installer collection for Proxmox VE and Docker Compose.</p>
+    <p>Proxmox LXC install scripts for homelab apps on Debian 13 with Docker Compose. Docker Compose guides for Deck and Dock are included as well.</p>
     <p class="scripts-catalog-count">51 scripts · 51 tested · 49 on Proxmox VE 9.3.1 · 2 on Docker hosts</p>
     <p class="scripts-catalog-count">“Verified” and “tested” mean: Nodvard read and approved the installer, and the installation ran on a test system on the date shown. This is no guarantee of security or freedom from errors. <a href="docs/#verified">What “verified” means</a></p>
   </header>
   <div class="scripts-catalog-layout">
     <aside class="scripts-rail">
       <h2><a href="kategorien.html">Categories</a></h2>
-      <ul><li><a href="kategorie/zugang.html"><span>Networking and access</span><b>8</b></a></li><li><a href="kategorie/betrieb.html"><span>Monitoring and dashboards</span><b>8</b></a></li><li><a href="kategorie/unterhaltung.html"><span>Media and games</span><b>6</b></a></li><li><a href="kategorie/smart-home.html"><span>Smart home</span><b>5</b></a></li><li><a href="kategorie/entwicklung-container.html"><span>Development and containers</span><b>4</b></a></li><li><a href="kategorie/dateien-sicherungen.html"><span>Files and backups</span><b>13</b></a></li><li><a href="kategorie/datenbanken.html"><span>Databases</span><b>4</b></a></li><li><a href="kategorie/nodvard.html"><span>Nodvard</span><b>3</b></a></li></ul>
+      <ul><li><a href="./" aria-current="page"><span>All scripts</span><b>51</b></a></li><li><a href="kategorie/zugang.html"><span>Networking and access</span><b>8</b></a></li><li><a href="kategorie/betrieb.html"><span>Monitoring and dashboards</span><b>8</b></a></li><li><a href="kategorie/unterhaltung.html"><span>Media and games</span><b>6</b></a></li><li><a href="kategorie/smart-home.html"><span>Smart home</span><b>5</b></a></li><li><a href="kategorie/entwicklung-container.html"><span>Development and containers</span><b>4</b></a></li><li><a href="kategorie/dateien-sicherungen.html"><span>Files and backups</span><b>13</b></a></li><li><a href="kategorie/datenbanken.html"><span>Databases</span><b>4</b></a></li><li><a href="kategorie/nodvard.html"><span>Nodvard</span><b>3</b></a></li></ul>
       <a class="scripts-rail-feed" href="neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> New scripts via RSS</a>
     </aside>
     <div class="scripts-catalog-body">
-      <div class="scripts-news" data-neuheiten><section class="script-highlight"><h2>New in the catalog (11 December 2026)</h2><ul><li><a href="duplicati.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DU</span></span><span><strong>Duplicati</strong><small>Proxmox LXC</small></span></a></li><li><a href="esphome.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">ES</span></span><span><strong>ESPHome</strong><small>Proxmox LXC</small></span></a></li><li><a href="freshrss.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FR</span></span><span><strong>FreshRSS</strong><small>Proxmox LXC</small></span></a></li><li><a href="gatus.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GA</span></span><span><strong>Gatus</strong><small>Proxmox LXC</small></span></a></li></ul></section><section class="script-highlight"><h2>Last tested (11 December 2026)</h2><ul><li><a href="actualbudget.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AC</span></span><span><strong>Actual Budget</strong><small>Proxmox LXC</small></span></a></li><li><a href="backrest.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">BA</span></span><span><strong>Backrest</strong><small>Proxmox LXC</small></span></a></li><li><a href="beszel.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">BE</span></span><span><strong>Beszel</strong><small>Proxmox LXC</small></span></a></li><li><a href="caddy.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">CA</span></span><span><strong>Caddy</strong><small>Proxmox LXC</small></span></a></li></ul></section></div>
+      <div class="scripts-news" data-neuheiten><section class="script-highlight"><div class="script-highlight-head"><h2>New in the catalog (11 December 2026)</h2><a class="script-highlight-more" href="?sortierung=newest#skripte-ergebnisse" data-sort-link="newest">View all 20</a></div><ul><li><a href="actualbudget.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">AC</span></span><span><strong>Actual Budget</strong><small>Proxmox LXC</small></span></a></li><li><a href="backrest.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">BA</span></span><span><strong>Backrest</strong><small>Proxmox LXC</small></span></a></li><li><a href="beszel.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">BE</span></span><span><strong>Beszel</strong><small>Proxmox LXC</small></span></a></li><li><a href="caddy.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">CA</span></span><span><strong>Caddy</strong><small>Proxmox LXC</small></span></a></li></ul></section><section class="script-highlight"><div class="script-highlight-head"><h2>Last tested (11 December 2026)</h2><a class="script-highlight-more" href="?sortierung=tested#skripte-ergebnisse" data-sort-link="tested">All by test date</a></div><ul><li><a href="duplicati.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">DU</span></span><span><strong>Duplicati</strong><small>Proxmox LXC</small></span></a></li><li><a href="esphome.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">ES</span></span><span><strong>ESPHome</strong><small>Proxmox LXC</small></span></a></li><li><a href="freshrss.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">FR</span></span><span><strong>FreshRSS</strong><small>Proxmox LXC</small></span></a></li><li><a href="gatus.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GA</span></span><span><strong>Gatus</strong><small>Proxmox LXC</small></span></a></li></ul></section></div>
       <div class="script-tools" data-werkzeuge hidden>
         <div class="scripts-toolbar">
           <div class="script-search">
@@ -147,7 +147,7 @@
           <button type="button" class="scripts-action" data-reset>Clear all</button>
         </div>
       </div>
-      <section class="script-results" aria-label="Scripts">
+      <section class="script-results" id="skripte-ergebnisse" aria-label="Scripts">
         <div class="script-results-heading" data-results-heading hidden>
           <p id="skripte-zahl" data-one="1 match"
              data-many="{n} matches"
@@ -779,7 +779,7 @@
       </section>
     </div>
   </div>
-  <p class="scripts-guides">Guides: <a href="../proxmox-lxc-or-vm.html">LXC or VM</a> · <a href="../checking-install-scripts-for-proxmox.html">Checking install scripts</a> · <a href="../install-homelab-services-one-command.html">Services with one command</a></p>
+  <section class="scripts-guides" aria-labelledby="scripts-guides-heading"><h2 id="scripts-guides-heading">Background and guides</h2><ul><li><a href="../proxmox-lxc-or-vm.html"><strong>Proxmox: LXC or VM?</strong><small>When a container is enough and when a virtual machine fits better.</small></a></li><li><a href="../docker-on-proxmox.html"><strong>Docker on Proxmox</strong><small>Install Docker and Compose in a Debian VM and test a stack.</small></a></li><li><a href="../checking-install-scripts-for-proxmox.html"><strong>Checking install scripts for Proxmox</strong><small>Checklist for source, checksum, pinned version and dry run.</small></a></li><li><a href="../install-homelab-services-one-command.html"><strong>Install homelab apps in a Proxmox LXC</strong><small>Steps from picking an app to storage, networking and first start.</small></a></li></ul></section>
   <p class="scripts-mobile-feed"><a href="neu.xml"><svg class="scripts-ui-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/assets/scripts-ui.svg#rss"></use></svg> New scripts via RSS</a></p>
 </div>
 </main>

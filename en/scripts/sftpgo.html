@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Install SFTPGo on Proxmox: LXC with Docker | Nodvard Scripts</title>
-<meta name="description" content="Set up SFTPGo with Docker in a Proxmox LXC: command, requirements, ports, first steps. SFTP file server with web-based user and directory management.">
+<meta name="description" content="SFTPGo in a Proxmox LXC: SFTP file server with web-based user and directory management. 1 core, 0.5 GiB RAM, 12 GiB disk, ports 2022, 8080.">
 <link rel="canonical" href="https://nodvard.com/en/scripts/sftpgo.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/scripts/sftpgo.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/scripts/sftpgo.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nodvard Scripts">
 <meta property="og:title" content="Install SFTPGo on Proxmox: LXC with Docker | Nodvard Scripts">
-<meta property="og:description" content="Set up SFTPGo with Docker in a Proxmox LXC: command, requirements, ports, first steps. SFTP file server with web-based user and directory management.">
+<meta property="og:description" content="SFTPGo in a Proxmox LXC: SFTP file server with web-based user and directory management. 1 core, 0.5 GiB RAM, 12 GiB disk, ports 2022, 8080.">
 <meta property="og:url" content="https://nodvard.com/en/scripts/sftpgo.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Nodvard Scripts – Installers for Proxmox VE and Docker Compose. With Vard, the blue Nodvard robot.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Install SFTPGo on Proxmox: LXC with Docker | Nodvard Scripts">
-<meta name="twitter:description" content="Set up SFTPGo with Docker in a Proxmox LXC: command, requirements, ports, first steps. SFTP file server with web-based user and directory management.">
+<meta name="twitter:description" content="SFTPGo in a Proxmox LXC: SFTP file server with web-based user and directory management. 1 core, 0.5 GiB RAM, 12 GiB disk, ports 2022, 8080.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/scripts-en.jpg?v=1">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -31,14 +31,14 @@
 <link rel="stylesheet" href="../../assets/site.css?v=seite18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/en/scripts/"},{"@type":"ListItem","position":3,"name":"Files and backups","item":"https://nodvard.com/en/scripts/kategorie/dateien-sicherungen.html"},{"@type":"ListItem","position":4,"name":"SFTPGo","item":"https://nodvard.com/en/scripts/sftpgo.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SFTPGo","applicationCategory":"UtilitiesApplication","operatingSystem":"Proxmox VE","description":"SFTP file server with web-based user and directory management.","url":"https://nodvard.com/en/scripts/sftpgo.html","inLanguage":"en"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Install SFTPGo on Proxmox: LXC with Docker","description":"Set up SFTPGo with Docker in a Proxmox LXC: command, requirements, ports, first steps. SFTP file server with web-based user and directory management.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"text":"Check the requirements, storage and network bridge."},{"@type":"HowToStep","position":2,"text":"Verify and configure the starter, then run the installation command as root on the Proxmox node."},{"@type":"HowToStep","position":3,"text":"Answer the questions about container ID, resources, storage and network."},{"@type":"HowToStep","position":4,"text":"Open the service address printed by the installer and follow the first setup step below."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Install SFTPGo on Proxmox: LXC with Docker","description":"SFTPGo in a Proxmox LXC: SFTP file server with web-based user and directory management. 1 core, 0.5 GiB RAM, 12 GiB disk, ports 2022, 8080.","inLanguage":"en","step":[{"@type":"HowToStep","position":1,"text":"Check the requirements, storage and network bridge."},{"@type":"HowToStep","position":2,"text":"Verify and configure the starter, then run the installation command as root on the Proxmox node."},{"@type":"HowToStep","position":3,"text":"Answer the questions about container ID, resources, storage and network."},{"@type":"HowToStep","position":4,"text":"Open the service address printed by the installer and follow the first setup step below."}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog9">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog10">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/en/scripts/neu.xml" title="New Nodvard Scripts">
-<script src="/en/scripts/index-data.js?v=52dca5f07bd9" defer></script>
-<script src="/assets/scripts.js?v=206923aaf14b" defer></script>
+<script src="/en/scripts/index-data.js?v=b945f5ba8700" defer></script>
+<script src="/assets/scripts.js?v=e83c4aefa7e3" defer></script>
 </head>
 <body class="scripts-app">
 <a class="skip" href="#content">Skip to content</a>
@@ -93,8 +93,8 @@
       <span role="status" data-share-status></span>
     </div>
   </header>
-  <dl class="scripts-proof"><div><dt>Test status</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Tested on <time datetime="2026-12-11">11 December 2026</time></span></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Tested architecture</dt><dd data-proof="architecture">amd64</dd></div></dl>
-  <section class="scripts-glance" aria-label="At a glance"><h2>At a glance</h2><dl><div><dt>Container defaults</dt><dd>1 core, 0.5 GiB RAM, 12 GiB disk</dd></div><div><dt>Ports</dt><dd>Web 8080 (TCP), SFTP 2022 (TCP)</dd></div></dl></section>
+  <dl class="scripts-proof"><div><dt>Last tested</dt><dd><span class="scripts-test-badge" data-proof="status" data-tested="true">Tested on <time datetime="2026-12-11">11 December 2026</time> · Passed</span></dd></div><div><dt>Test environment</dt><dd data-proof="environment">Proxmox VE 9.3.1</dd></div><div><dt>Tested architecture</dt><dd data-proof="architecture">amd64</dd></div></dl>
+  <section class="scripts-glance" aria-label="At a glance"><h2>At a glance</h2><dl><div><dt>Recommended size</dt><dd>1 core, 0.5 GiB RAM, 12 GiB disk</dd></div><div><dt>Open ports</dt><dd>Web 8080 (TCP), SFTP 2022 (TCP)</dd></div><div><dt>Maintenance</dt><dd><a href="#update">Update</a> and <a href="#entfernen">remove</a> via starter</dd></div></dl></section>
   <nav class="scripts-detail-tabs" aria-label="On this page"><ul><li><a href="#install">Install</a></li><li><a href="#maintenance">Maintenance</a></li><li><a href="#details">Details</a></li><li><a href="#changes">Script revision</a></li></ul></nav>
   <div class="scripts-detail-layout">
     <section class="prose docs scripts-detail-main scripts-detail-panel scripts-detail-about" id="about">
@@ -228,7 +228,7 @@ NODVARD_SETUP</code></pre>
       <section class="scripts-detail-panel scripts-outcome">
         <h2>After installation</h2><p>Use <code>http://&lt;container-ip&gt;:8080/web/admin</code> as the service address. Open /web/admin and create an administrator account. Add an SFTP user and connect over port 2022.</p>
       </section>
-      <section class="scripts-detail-panel" id="maintenance"><h2>Maintenance</h2><details class="scripts-requirements scripts-maintenance-detail"><summary>Update, back up and remove</summary><section class="scripts-detail-panel" id="update">
+      <section class="scripts-detail-panel" id="maintenance"><h2>Maintenance</h2><p>Updates, backups and removal also run through the starter on the Proxmox node. Before updating, Proxmox creates a snapshot if the storage supports it; removing asks for the CT ID in the terminal.</p><details class="scripts-requirements scripts-maintenance-detail"><summary>Update, back up and remove</summary><section class="scripts-detail-panel" id="update">
         <header class="scripts-install-head"><h2>Update</h2>
           <a class="scripts-action" href="generator.html?skript=sftpgo&amp;aktion=update">Open in generator</a></header>
         <p>Refreshes the Compose file from the approved script. If the storage supports snapshots, Proxmox takes a snapshot first.</p>
@@ -295,7 +295,7 @@ NS_CTID=&quot;$ctid&quot; \
     </ul>
 </details>
       <p><a href="docs/#how-it-works">LXC installer docs</a></p>
-      <section class="script-highlight"><h2>Related scripts</h2><ul><li><a href="gokapi.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GO</span></span><span><strong>Gokapi</strong><small>Proxmox LXC</small></span></a></li><li><a href="nextcloud.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NE</span><img src="/assets/scripts/logos/nextcloud.svg" width="28" height="28" alt=""></span><span><strong>Nextcloud</strong><small>Proxmox LXC</small></span></a></li><li><a href="pairdrop.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PA</span></span><span><strong>PairDrop</strong><small>Proxmox LXC</small></span></a></li><li><a href="syncthing.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">SY</span><img src="/assets/scripts/logos/syncthing.svg" width="28" height="28" alt=""></span><span><strong>Syncthing</strong><small>Proxmox LXC</small></span></a></li></ul></section>
+      <section class="script-highlight"><h2>Related apps</h2><ul><li><a href="gokapi.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">GO</span></span><span><strong>Gokapi</strong><small>Proxmox LXC</small></span></a></li><li><a href="nextcloud.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">NE</span><img src="/assets/scripts/logos/nextcloud.svg" width="28" height="28" alt=""></span><span><strong>Nextcloud</strong><small>Proxmox LXC</small></span></a></li><li><a href="pairdrop.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">PA</span></span><span><strong>PairDrop</strong><small>Proxmox LXC</small></span></a></li><li><a href="syncthing.html"><span class="script-app-logo" aria-hidden="true"><span class="script-logo-initials">SY</span><img src="/assets/scripts/logos/syncthing.svg" width="28" height="28" alt=""></span><span><strong>Syncthing</strong><small>Proxmox LXC</small></span></a></li></ul></section>
       <p><a href="/en/docker-on-proxmox.html">View the new container in Deck</a></p>
     </div>
   </div>
