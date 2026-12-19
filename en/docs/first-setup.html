@@ -157,8 +157,13 @@ container in the interface, and you enter commands such as the emergency command
 <p>Access through <code>http://&lt;computer-IP&gt;:8080</code> is unencrypted. Someone on your home network could read your
 session cookie. A warning therefore appears in step 1 of setup and under <strong>Settings → System → Trusted
 proxy</strong> („Einstellungen → System → Vertrauenswürdiger Proxy“). You can dismiss it for the session.
-It returns at the next login while you still use HTTP. It does not appear with HTTPS or when accessing
-Deck through <code>localhost</code>, <code>127.0.0.1</code> or <code>::1</code>.</p>
+It returns at the next login while you still use HTTP. It does not appear with HTTPS. When accessing Deck
+directly through <code>localhost</code>, <code>127.0.0.1</code> or <code>::1</code>, the warning is hidden only if Deck sees a loopback
+address as its peer. With a Docker port mapping, Deck usually sees the Docker network gateway (such as
+<code>172.18.0.1</code>) and still shows the warning.</p>
+<p>When a trusted proxy forwards the protocol (<code>X-Forwarded-Proto</code>) and client address (<code>X-Forwarded-For</code>),
+Deck uses that information to decide whether to show the warning. The warning can be hidden even if the
+proxy connects to Deck over HTTP. Check encryption between the proxy and Deck separately.</p>
 <p>There are two ways to protect the connection:</p>
 <ul>
 <li><strong>HTTPS through a reverse proxy:</strong> Set up a certificate and HTTPS with <strong>Nginx Proxy Manager</strong> or
@@ -306,9 +311,28 @@ meaning "Short name: only lowercase letters, digits, - and _ …").</p>
 </ul>
 <p>Whatever you type or paste is cleared from the form when you submit it.</p>
 <h3 id="33-run-the-setup-command-on-the-server">3.3 Run the setup command on the server</h3>
-<p>The command is <strong>a single one-liner</strong>. Copy it to the clipboard with <strong>"Copy"</strong> („Kopieren“) (this also works on
-<code>http://</code>, without a secure context), log in to the server (via <code>ssh</code>, at the screen, or via the console of your VM
-management), paste it, press Enter. It</p>
+<p>At the top is the <strong>short command</strong>: a single line of fewer than 300 characters, for example (wrapped here for readability):</p>
+<pre><code class="language-sh">F=$(mktemp) &amp;&amp;
+curl -fsS -o &quot;$F&quot; 'http://192.168.1.10:8080/api/v1/einrichtung/&lt;token&gt;' &amp;&amp;
+echo '&lt;checksum&gt;  '&quot;$F&quot; | sha256sum -c - &amp;&amp;
+sh &quot;$F&quot;; rm -f &quot;$F&quot;
+</code></pre>
+<p>Copy it to the clipboard with <strong>"Copy"</strong> („Kopieren“) (this also works on <code>http://</code>, without a secure context), log in
+to the server (via <code>ssh</code>, at the screen, or via the console of your VM management), paste it, press Enter. The command
+downloads the setup script from Nodvard Deck into a file of its own, checks its SHA-256 checksum, which is fixed in the
+command, and only then runs it. A modified script does not run, not even over <code>http://</code> in your home network. The file
+is deleted afterwards. If <code>curl</code> is missing, use the line below it with <code>wget</code>. The address in the command is valid
+for <strong>30 minutes</strong>; after that, reload the page. It only works for this server and key and only while you are signed
+in.</p>
+<p>The Nodvard Deck address in the command is the one you opened the page with. If the server reaches Nodvard Deck under
+a different address, set <code>NODVARD_DECK_PUBLIC_URL</code> (scheme, host and port only, for example
+<code>http://192.168.1.10:8080</code>). If the page is open via <code>localhost</code> and the variable is not set, Nodvard Deck shows a
+hint and the long command right away.</p>
+<p><strong>Without a connection to Nodvard Deck</strong> („Ohne Verbindung zu Nodvard Deck“, expandable below the short command): the
+long command brings everything along and needs no connection back. It uses
+<strong>short lines of at most 1000 characters</strong>, but with the helper scripts it is several kilobytes long; some web
+consoles hang when pasting it. Paste
+the entire command, press Enter. Keep the line breaks. Both commands do the same. It</p>
 <ul>
 <li>creates the user if necessary (without a password, login only with the key),</li>
 <li>adds the public key to <code>~/.ssh/authorized_keys</code> (with <code>restrict,pty</code>: terminal, files and commands work,
@@ -321,10 +345,12 @@ line by line. The command runs directly as root, otherwise via <code>sudo</code>
 as well as on Debian or the Pi and can safely be run several times. As of version 0.13.0, the command
 pins checksums for the helper scripts when using classic sudo. On systems with <code>sudo-rs</code> (the default
 starting with Ubuntu 25.10), checksum verification is not supported.</p>
+<p>Setting up with your own account with sudo does not require enabling <code>PermitRootLogin</code>.
+<code>PermitRootLogin no</code> can stay in place if Nodvard Deck also uses a dedicated user such as <code>nodvard</code>.</p>
 <p><strong>Root rights and the docker group:</strong> You do not have to change the command by hand for this. The page sets the tick
 boxes "Root rights without a password" („Root-Rechte ohne Passwort“) and "Add to the docker group" („Zur Gruppe docker
-hinzufügen“) itself, because the switched-on modules report what they need. Without either tick box you get the <strong>lean
-variant</strong>: a user of its own, key only, no root rights. That is enough for Terminal, Files and Scripts. What the tick
+hinzufügen“) itself, because the switched-on modules report what they need. Without either tick box you get the <strong>setup
+without root rights</strong>: a user of its own, key only. That is enough for Terminal, Files and Scripts. What the tick
 boxes allow: <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#f-root-rights-without-a-password-and-the-docker-group">appendix F</a>.</p>
 <h4 id="set-up-with-a-password-nodvard-deck-runs-the-command">Set up with a password (Nodvard Deck runs the command)</h4>
 <p>You do not have to paste the command yourself: in the box <strong>"Set up the server for this key"</strong> („Server für diesen
@@ -363,7 +389,7 @@ what does not, with a hint on what to do:</p>
 <li><strong>Server reachable</strong>, address, port, firewall, is SSH running?</li>
 <li><strong>Server key</strong>, see below.</li>
 <li><strong>Login</strong>, does the server accept the key or the password?</li>
-<li><strong>Root rights</strong>, does <code>sudo</code> work without a password? (Only a hint, not an error: the lean variant without root
+<li><strong>Root rights</strong>: Does <code>sudo</code> work without a password? (Only a hint, not an error: the setup without root
    rights is allowed.)</li>
 <li><strong>What extensions need</strong>, e.g. Docker without sudo for the Docker module.</li>
 <li><strong>Operating system</strong>, e.g. "Debian 12 · aarch64 · Raspberry Pi 4 Model B".</li>
@@ -388,16 +414,12 @@ connection".</p>
 <p>When the access badge turns green and how new server keys are remembered:
 <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#e6-server-keys-and-the-green-badge">appendix E.6</a>. Replacing or deleting access, groups, deleting a server:
 <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#e7-replace-access-delete-groups">appendix E.7</a>.</p>
-<p><strong>Testing:</strong> In the "Terminal" menu the server now appears (the Terminal extension switches itself on with the first
-SSH login, unless you had switched it off yourself). Open a session, if the login works, it works for all the other
-extensions too. A terminal session without any input or output closes by itself after 30 minutes.</p>
+<p><strong>Testing:</strong> Turn on Terminal under <strong>Settings → Extensions</strong> and confirm the SSH permissions.
+The server will appear in the "Terminal" menu. Open a session to check that the login works.
+A terminal session without any input or output closes by itself after 30 minutes.</p>
 <h2 id="4-enable-extensions">4. Enable extensions</h2>
-<p>On a fresh installation, <strong>all extensions are off</strong>, with one exception: <strong>Terminal switches
-itself on</strong> as soon as you give the first server an SSH login (generate a key, password or your
-own key; see <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#32-set-up-ssh-access--three-ways">3.2</a>). The audit log records it
-(„Erweiterung automatisch eingeschaltet“). This only happens as long as nobody has ever switched
-Terminal on or off themselves: if you switch it off on purpose, it stays off. Existing
-installations are not affected.</p>
+<p>On a fresh installation, <strong>all extensions are off</strong>. Turn on Terminal and confirm its SSH
+permissions to open servers in the web terminal.</p>
 <p>In the setup wizard (step 3, see <a href="#2-setup-wizard-setup">2.</a>) you switch on the modules you want to use with a
 click. Later you can do that at any time under Settings → Extensions („Einstellungen → Erweiterungen“), with the
 switch on the right; "Configure" („Konfigurieren“) opens the extension's settings ("Setup required" -
@@ -611,7 +633,7 @@ with the login password) or, on a <strong>fresh installation</strong>, in the se
 when creating the first account).</p>
 <ol>
 <li><strong>Choose the file</strong> (<code>.ndbak</code>) and upload it. There is a progress indicator; the file is streamed to disk, not held
-   in memory. Upper limit 4 GiB (<code>NODVARD_DECK_RESTORE_MAX_UPLOAD_BYTES</code>).</li>
+   in memory. Upper limit 64 GiB (<code>NODVARD_DECK_RESTORE_MAX_UPLOAD_BYTES</code>).</li>
 <li>Enter the <strong>password or recovery key</strong> (for a file "with its own one-time password", only the one-time password).
    Nodvard Deck decrypts and checks everything in a separate staging folder; the backup's database is only read and
    never executed.</li>
@@ -745,7 +767,7 @@ usually called <code>nodvard-deck-nodvard-deck-1</code>. This is where the conso
 emergency command) or you sign out, the session ends immediately: the login cookie in the browser becomes
 invalid and the next request with it is refused. Open terminal and console sessions of an ended login close after
 at most 15 seconds, the live updates after at most 30 seconds.</p>
-<p class="note-small">This guide follows the guide in the repository (version 0.15.2). <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+<p class="note-small">This guide follows the guide in the repository (version 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
   </div>
 </div>
 </main>

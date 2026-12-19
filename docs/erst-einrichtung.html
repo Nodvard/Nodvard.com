@@ -153,7 +153,13 @@ beim Container in der Oberfläche, Befehle wie die Notfall-Befehle gibst du in s
 Sitzungs-Cookie mitgelesen werden. Deshalb erscheint in Schritt 1 der Einrichtung und unter
 <strong>Einstellungen → System → Vertrauenswürdiger Proxy</strong> ein Warnbalken. Du kannst ihn für die Sitzung
 ausblenden. Bei der nächsten Anmeldung erscheint er wieder, solange du HTTP verwendest. Bei HTTPS
-und beim Zugriff über <code>localhost</code>, <code>127.0.0.1</code> oder <code>::1</code> erscheint er nicht.</p>
+erscheint er nicht. Beim direkten Zugriff über <code>localhost</code>, <code>127.0.0.1</code> oder <code>::1</code> entfällt er nur,
+wenn Deck als Gegenstelle eine Loopback-Adresse sieht. Bei einer Docker-Installation mit Portweiterleitung
+sieht Deck meist die Gateway-Adresse des Docker-Netzes (etwa <code>172.18.0.1</code>) und zeigt den Warnbalken weiterhin.</p>
+<p>Wenn ein vertrauenswürdiger Proxy das Protokoll (<code>X-Forwarded-Proto</code>) und die Client-Adresse
+(<code>X-Forwarded-For</code>) weiterleitet, verwendet Deck für den Warnbalken diese Angaben. Der Balken kann
+auch dann fehlen, wenn der Proxy per HTTP mit Deck verbunden ist. Prüfe die Verschlüsselung zwischen
+Proxy und Deck separat.</p>
 <p>Du kannst die Verbindung auf zwei Wegen schützen:</p>
 <ul>
 <li><strong>HTTPS über einen Reverse-Proxy:</strong> Richte mit <strong>Nginx Proxy Manager</strong> oder <strong>Caddy</strong> ein Zertifikat
@@ -310,9 +316,26 @@ Kleinbuchstaben, Ziffern, - und _ …“).</p>
 </ul>
 <p>Was du eintippst oder einfügst, wird beim Abschicken aus dem Formular gelöscht.</p>
 <h3 id="33-einrichtungsbefehl-auf-dem-server-ausführen">3.3 Einrichtungsbefehl auf dem Server ausführen</h3>
-<p>Der Befehl ist <strong>ein Einzeiler</strong>. Mit <strong>Kopieren</strong> (geht auch auf <code>http://</code>, ohne
-sicheren Kontext) in die Zwischenablage, auf dem Server anmelden (per <code>ssh</code>, am Bildschirm oder über die
-Konsole deiner VM-Verwaltung), einfügen, Enter. Er</p>
+<p>Oben steht der <strong>kurze Befehl</strong>: eine einzige Zeile mit weniger als 300 Zeichen, etwa (hier zur besseren Lesbarkeit umbrochen):</p>
+<pre><code class="language-sh">F=$(mktemp) &amp;&amp;
+curl -fsS -o &quot;$F&quot; 'http://192.168.1.10:8080/api/v1/einrichtung/&lt;token&gt;' &amp;&amp;
+echo '&lt;prüfsumme&gt;  '&quot;$F&quot; | sha256sum -c - &amp;&amp;
+sh &quot;$F&quot;; rm -f &quot;$F&quot;
+</code></pre>
+<p>Mit <strong>Kopieren</strong> (geht auch auf <code>http://</code>, ohne sicheren Kontext) in die Zwischenablage, auf dem Server anmelden (per
+<code>ssh</code>, am Bildschirm oder über die Konsole deiner VM-Verwaltung), einfügen, Enter. Der Befehl lädt das
+Einrichtungsskript von Nodvard Deck in eine eigene Datei, prüft dessen SHA-256-Prüfsumme, die fest im Befehl steht,
+und führt es erst dann aus. Ein verändertes Skript läuft nicht, auch nicht über <code>http://</code> im Heimnetz. Die Datei wird
+danach gelöscht. Fehlt <code>curl</code>, nimm die Zeile darunter mit <code>wget</code>. Die Adresse im Befehl gilt <strong>30 Minuten</strong>, danach
+die Seite neu laden. Sie gilt nur für diesen Server und Schlüssel und nur, solange du angemeldet bist.</p>
+<p>Die Adresse von Nodvard Deck im Befehl ist die, unter der du die Seite gerade geöffnet hast. Erreicht der Server
+Nodvard Deck unter einer anderen Adresse, setze <code>NODVARD_DECK_PUBLIC_URL</code> (nur Schema, Rechner und Port, etwa
+<code>http://192.168.1.10:8080</code>). Ist die Seite über <code>localhost</code> offen und die Variable nicht gesetzt, zeigt Nodvard Deck
+einen Hinweis und gleich den langen Befehl.</p>
+<p><strong>Ohne Verbindung zu Nodvard Deck</strong> (aufklappbar unter dem kurzen Befehl): Der lange Befehl bringt alles mit und
+braucht keine Verbindung zurück. Er besteht aus <strong>kurzen Zeilen mit höchstens 1000 Zeichen</strong>, ist mit den
+Hilfsskripten aber mehrere Kilobyte lang; manche Webkonsolen hängen beim Einfügen. Vollständig einfügen, Enter. Die
+Zeilenumbrüche gehören zum Befehl. Beide Befehle tun dasselbe. Er</p>
 <ul>
 <li>legt den Benutzer an, falls nötig (ohne Passwort, Anmeldung nur mit dem Schlüssel),</li>
 <li>trägt den öffentlichen Schlüssel in <code>~/.ssh/authorized_keys</code> ein (mit <code>restrict,pty</code>: Terminal, Dateien und Befehle
@@ -323,9 +346,11 @@ Konsole deiner VM-Verwaltung), einfügen, Enter. Er</p>
 über <code>sudo</code>. Er funktioniert auf Proxmox (kein sudo) ebenso wie auf Debian oder dem Pi und lässt sich gefahrlos
 mehrfach ausführen. Ab Version 0.13.0 verankert der Befehl bei klassischem sudo Prüfsummen für die Hilfsskripte.
 Auf Systemen mit <code>sudo-rs</code> (Standard ab Ubuntu 25.10) wird die Absicherung per Prüfsumme nicht unterstützt.</p>
+<p>Für die Einrichtung mit deinem eigenen Konto mit sudo musst du <code>PermitRootLogin</code> nicht freigeben.
+<code>PermitRootLogin no</code> kann bleiben, wenn auch Nodvard Deck einen eigenen Benutzer wie <code>nodvard</code> verwendet.</p>
 <p><strong>Root-Rechte und Gruppe docker:</strong> Am Befehl musst du dafür nichts von Hand ändern. Die Seite setzt die Haken „Root-Rechte
 ohne Passwort“ und „Zur Gruppe docker hinzufügen“ selbst, weil die eingeschalteten Module melden, was sie brauchen.
-Ohne beide Haken bekommst du die <strong>schlanke Variante</strong>: eigener Benutzer, nur Schlüssel, keine Root-Rechte. Die reicht für
+Ohne beide Haken bekommst du die <strong>Variante ohne Root-Rechte</strong>: eigener Benutzer, nur Schlüssel. Die reicht für
 Terminal, Dateien und Skripte. Was die Haken erlauben: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#f-root-rechte-ohne-passwort-und-gruppe-docker">Anhang F</a>.</p>
 <h4 id="mit-passwort-einrichten-nodvard-deck-führt-den-befehl-aus">Mit Passwort einrichten (Nodvard Deck führt den Befehl aus)</h4>
 <p>Du musst den Befehl nicht selbst einfügen: Im Kasten <strong>„Server für diesen Schlüssel einrichten“</strong> wählst du statt
@@ -361,7 +386,7 @@ und was nicht, mit Hinweis, was zu tun ist:</p>
 <li><strong>Server erreichbar</strong>, Adresse, Port, Firewall, läuft SSH?</li>
 <li><strong>Server-Schlüssel</strong>, siehe unten.</li>
 <li><strong>Anmeldung</strong>, nimmt der Server den Schlüssel bzw. das Passwort?</li>
-<li><strong>Root-Rechte</strong>, geht <code>sudo</code> ohne Passwort? (Nur ein Hinweis, kein Fehler: Die schlanke
+<li><strong>Root-Rechte</strong>: Geht <code>sudo</code> ohne Passwort? (Nur ein Hinweis, kein Fehler: Die
    Variante ohne Root-Rechte ist erlaubt.)</li>
 <li><strong>Was Erweiterungen brauchen</strong>, z. B. Docker ohne sudo für das Modul Docker.</li>
 <li><strong>Betriebssystem</strong>, z. B. „Debian 12 · aarch64 · Raspberry Pi 4 Model B“.</li>
@@ -386,17 +411,13 @@ und was nicht, mit Hinweis, was zu tun ist:</p>
 „Verbindung prüfen“.</p>
 <p>Wann das Abzeichen des Zugangs grün wird und wie neue Server-Schlüssel gemerkt werden: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e6-server-schlüssel-und-grüner-zugang">Anhang E.6</a>.
 Zugang ersetzen oder löschen, Gruppen, Server löschen: <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#e7-zugang-ersetzen-löschen-gruppen">Anhang E.7</a>.</p>
-<p><strong>Testen:</strong> Im Menü „Terminal“ taucht der Server jetzt auf (die Terminal-Erweiterung schaltet sich mit dem
-ersten SSH-Zugang ein, falls du sie nicht selbst ausgeschaltet hattest).
+<p><strong>Testen:</strong> Schalte Terminal unter <strong>Einstellungen → Erweiterungen</strong> ein und bestätige die SSH-Rechte.
+Im Menü „Terminal“ taucht der Server dann auf.
 Eine Sitzung öffnen, klappt die Anmeldung, klappt sie auch für alle anderen Erweiterungen. Eine
 Terminal-Sitzung ohne Eingabe und Ausgabe schließt sich nach 30 Minuten von selbst.</p>
 <h2 id="4-erweiterungen-einschalten">4. Erweiterungen einschalten</h2>
-<p>Bei einer frischen Installation sind <strong>alle Erweiterungen aus</strong>, bis auf eine Ausnahme: <strong>Terminal
-schaltet sich von selbst ein</strong>, sobald du dem ersten Server einen SSH-Zugang gibst (Schlüssel
-erzeugen, Passwort oder eigener Schlüssel; siehe <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#32-ssh-zugang-einrichten--drei-wege">3.2</a>). Das
-Protokoll hält es fest („Erweiterung automatisch eingeschaltet“). Das passiert nur, solange
-niemand Terminal je selbst ein- oder ausgeschaltet hat: Wer es bewusst ausschaltet, bei dem bleibt
-es aus. Bereits bestehende Installationen sind davon nicht betroffen.</p>
+<p>Bei einer frischen Installation sind <strong>alle Erweiterungen aus</strong>. Schalte Terminal ein und bestätige
+die SSH-Rechte, wenn du Server im Web-Terminal öffnen möchtest.</p>
 <p>Im Einrichtungsassistenten (Schritt 3, siehe <a href="#2-einrichtungsassistent-setup">2.</a>) schaltest du die Module,
 die du nutzen willst, per Klick ein. Später geht das jederzeit unter Einstellungen →
 Erweiterungen, mit dem Schalter rechts, „Konfigurieren“ öffnet die
@@ -407,13 +428,20 @@ Administrator es einschalten kann). Ein guter Anfang für fast jedes Heimnetz: T
 Nodvard Shield und Push-Nachrichten, dazu das Modul Docker, wenn auf einem Server Docker läuft, und
 Gameserver, wenn dort ein Spieleserver steht. <strong>Proxmox VE und Proxmox-Backups brauchst du nur, wenn du Proxmox
 nutzt</strong>, sonst lass sie aus (siehe <a href="#41-ohne-proxmox">4.1</a>). Der Rest nach Bedarf.</p>
-<p><strong>Serverrechte nachziehen und Prüfsummen setzen:</strong> Das Einschalten allein ergänzt keine Rechte auf dem Server.
+<p><strong>Serverrechte nach der Modulaktivierung ergänzen:</strong> Das Einschalten allein ergänzt keine Rechte auf dem Server.
 Schaltest du Docker oder Nodvard Shield erst nach der SSH-Einrichtung ein, können Docker-Gruppe und Hilfsskripte fehlen.
-Zudem führt sudo die Hilfsskripte ab Version 0.13.0 nur noch mit geprüfter Prüfsumme aus. Wiederhole die
-Server-Einrichtung nach der Aktualisierung auf 0.13.0 einmal auf jedem Server: Öffne unter
-<strong>Einstellungen → Server &amp; Zugänge</strong> den vorhandenen Zugang und führe für jeden betroffenen Server mit bestehendem Schlüsselzugang
-den neu angezeigten Einrichtungsbefehl erneut aus (<a href="#33-einrichtungsbefehl-auf-dem-server-ausführen">3.3</a>). Bis zur
-Wiederholung laufen die Server wie bisher. Prüfe danach die Verbindung erneut (<a href="#34-verbindung-prüfen">3.4</a>).</p>
+Öffne unter <strong>Einstellungen → Server &amp; Zugänge</strong> den vorhandenen Zugang und führe
+für jeden betroffenen Server mit bestehendem Schlüsselzugang den neu angezeigten Einrichtungsbefehl erneut aus
+(<a href="#33-einrichtungsbefehl-auf-dem-server-ausführen">3.3</a>). Prüfe danach die Verbindung erneut (<a href="#34-verbindung-prüfen">3.4</a>).</p>
+<p><strong>Hilfsskripte nach Deck-Updates aktualisieren:</strong> Das Cockpit meldet fehlende oder veraltete Hilfsskripte.
+Mit <strong>Hilfsskripte aktualisieren</strong> wählst du mehrere Server aus und gibst einmal das gemeinsame Administratorkonto
+und dessen Passwort ein. Für unterschiedliche Konten wählst du die passenden Server getrennt aus. Dafür brauchst
+du die Rechte zum Ändern und Ausführen auf Servern sowie bereits bestätigte SSH-Server-Schlüssel.
+Das Formular zeigt den Standardzugang, für den die sudo-Regeln gelten. Ändert sich dieser nach der Auswahl,
+musst du den Server erneut auswählen.
+Die Aktualisierung ersetzt nur die Hilfsskripte und ihre geprüften sudo-Regeln. Konten, SSH-Schlüssel, Gruppen
+und volle sudo-Regeln bleiben erhalten. Das Ergebnis erscheint je Server; fehlgeschlagene Server kannst du erneut
+auswählen. Die Server-Einrichtung muss nach Deck-Updates dafür nicht erneut ausgeführt werden.</p>
 <p><strong>„Beta“:</strong> Gameserver, Home Assistant, Jellyfin, Netzwerk, Nginx Proxy Manager, Pi-hole, Plex, qBittorrent, Synology DSM,
 Uptime Kuma und Vaultwarden tragen das Kennzeichen „Beta“ (in den Einstellungen, im Assistenten, im Menü und über der Seite
 des Moduls). Sie funktionieren, sind aber noch nicht so gründlich erprobt wie der Rest. Rückmeldungen helfen.
@@ -622,7 +650,7 @@ Anmeldepasswort) oder, auf einer <strong>frischen Installation</strong>, im Einr
 Protokoll des Containers, wie beim Anlegen des ersten Kontos).</p>
 <ol>
 <li><strong>Datei wählen</strong> (<code>.ndbak</code>) und hochladen. Es gibt eine Fortschrittsanzeige; die Datei geht als Strom
-   auf die Platte, nicht in den Speicher. Obergrenze 4 GiB (<code>NODVARD_DECK_RESTORE_MAX_UPLOAD_BYTES</code>).</li>
+   auf die Platte, nicht in den Speicher. Obergrenze 64 GiB (<code>NODVARD_DECK_RESTORE_MAX_UPLOAD_BYTES</code>).</li>
 <li><strong>Passwort oder Wiederherstellungsschlüssel</strong> eingeben (bei einer Datei „mit eigenem Einmal-Passwort“ nur
    das Einmal-Passwort). Nodvard Deck entschlüsselt und prüft alles in einem getrennten Zwischenordner;
    die Datenbank der Sicherung wird dabei nur gelesen und nie ausgeführt.</li>
@@ -755,7 +783,7 @@ zurückgesetzt oder abgeschaltet, Notfall-Befehl) oder du dich abmeldest, endet 
 Das Anmelde-Cookie im Browser wird ungültig und die nächste Anfrage damit wird abgelehnt. Offene
 Terminal- und Konsolen-Sitzungen einer beendeten Anmeldung schließen sich nach spätestens 15 Sekunden,
 die Live-Aktualisierung nach spätestens 30 Sekunden.</p>
-<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.15.2). <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
   </div>
 </div>
 </main>

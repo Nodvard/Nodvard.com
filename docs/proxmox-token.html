@@ -75,7 +75,7 @@ laufende Verbindung legt es einen eigenen Benutzer mit API-Token an, wie unten v
    überein, setzt du den Haken. Das Passwort geht danach nur an einen Server mit <strong>genau diesem</strong> Zertifikat; zeigt er
    inzwischen ein anderes, bricht Nodvard Deck ab, bevor das Passwort gesendet ist, und zeigt den neuen Fingerabdruck.
    Wechselt das Zertifikat erst <strong>nach</strong> der Anmeldung (während Nodvard Deck den Zugang anlegt), bricht es ebenfalls
-   sofort ab und sagt das ehrlich: Das Passwort ging nur an den Server mit dem bestätigten Zertifikat; die Meldung
+   sofort ab und meldet das: Das Passwort ging nur an den Server mit dem bestätigten Zertifikat; die Meldung
    nennt den neuen Fingerabdruck und was in Proxmox schon angelegt war. Stimmt der Fingerabdruck nicht, gib nichts
    ein. Ist das Zertifikat von einer anerkannten Stelle bestätigt (z. B. Let's Encrypt über die ACME-Funktion von
    Proxmox), entfällt dieser Schritt.</li>
@@ -232,12 +232,16 @@ sich Sicherungen löschen. Deshalb bekommt „Proxmox-Backups“ seinen eigenen 
 <p>Einen vorhandenen Pool <code>nodvard-kopien</code> übernimmt Nodvard Deck nur, wenn sein Kommentar genau „Nodvard Deck:
 wiederhergestellte Kopien“ lautet und darin nichts Fremdes liegt: kein Speicher, und Gäste nur, wenn
 <code>nodvard-backup@pve</code> dort schon die Rolle <code>NodvardDeckRestore</code> hatte (dann sind es Kopien von Nodvard Deck). Sonst
-bekommt der Zugang dort keine Rechte, er dürfte die Gäste darin ändern und löschen -, und die Meldung sagt das. Kommt
-später ein Backup-Speicher dazu, verbinde noch einmal mit Passwort oder gib dem Benutzer und dem Backup-Token dort
-die Rolle selbst:</p>
+bekommt der Zugang dort keine Rechte, er dürfte die Gäste darin ändern und löschen -, und die Meldung sagt das.</p>
+<p>Kommt später ein Backup-Speicher dazu, gelten diese Befehle nur, wenn Deck den aktuellen Backup-Token automatisch mit
+<strong>„Ansehen und steuern“</strong> angelegt hat und er <code>nodvard-backup@pve</code> gehört. Für diesen Zugang kannst du auch noch einmal
+per Passwort mit „Ansehen und steuern“ verbinden, damit Deck die Rolle automatisch vergibt.</p>
 <pre><code class="language-bash">pveum acl modify /storage/SPEICHERNAME --users nodvard-backup@pve --roles NodvardDeckBackupStore
-pveum acl modify /storage/SPEICHERNAME --tokens 'nodvard-backup@pve!deck' --roles NodvardDeckBackupStore
+pveum acl modify /storage/SPEICHERNAME --tokens 'BACKUP_TOKEN_ID' --roles NodvardDeckBackupStore
 </code></pre>
+<p>Ersetze <code>SPEICHERNAME</code> durch den Namen des neuen Speichers und <code>BACKUP_TOKEN_ID</code> durch die vollständige
+aktuelle API-Token-ID unter <strong>Einstellungen → Erweiterungen → Proxmox-Backups → Konfigurieren</strong>,
+zum Beispiel <code>nodvard-backup@pve!deck-2</code>.</p>
 <p>Gut zu wissen:</p>
 <ul>
 <li>Bei einem selbst ausgestellten Zertifikat merkt sich Nodvard Deck den bestätigten Fingerabdruck und prüft ihn bei
@@ -255,16 +259,20 @@ pveum acl modify /storage/SPEICHERNAME --tokens 'nodvard-backup@pve!deck' --role
 <li>Nodvard Deck legt die Token-Geheimnisse im eigenen Tresor unter <code>proxmox-token:&lt;Kurzname&gt;</code> bzw.
   <code>backups-token:&lt;Kurzname&gt;</code> ab. Liegt dort unter dem Namen schon ein Geheimnis, das nicht von der Erweiterung stammt
   (etwa von Hand über die Tresor-Schnittstelle angelegt), ändert und löscht Nodvard Deck es nie: Das Verbinden bricht
-  vor dem Passwort ab (bei einem selbst gewählten Kurznamen) bzw. bevor etwas gespeichert ist, und die Meldung sagt,
-  was zu tun ist, einen anderen Kurznamen nehmen oder das Geheimnis selbst löschen: unter Einstellungen → Tresor, mit
-  dem eigenen Passwort und, wenn Zwei-Faktor an ist, dem Code aus der App (API: <code>DELETE /api/v1/secrets/{id}</code> mit
-  <code>current_password</code> und gegebenenfalls <code>totp_code</code>).</li>
+  vor dem Passwort ab (bei einer neuen Proxmox-VE-Verbindung mit selbst gewähltem Kurznamen) oder beim Speichern.
+  Lösche das fremde Geheimnis unter Einstellungen → Tresor mit deinem Passwort und, wenn Zwei-Faktor an ist,
+  dem Code aus der App (API: <code>DELETE /api/v1/secrets/{id}</code> mit <code>current_password</code> und gegebenenfalls <code>totp_code</code>).
+  Kollidiert ein Proxmox-VE-Geheimnis beim Anlegen einer neuen Verbindung, kannst du auch einen anderen Kurznamen
+  wählen. Verwende bei einer bestehenden Verbindung weiter ihren Kurznamen. Betrifft der Konflikt nur das
+  Backup-Geheimnis, speichert Deck die Proxmox-VE-Verbindung. Behebe dann den Konflikt im Tresor und wiederhole
+  das Verbinden mit demselben Proxmox-VE-Kurznamen.</li>
 </ul>
 <p><strong>Alte Tokens.</strong> Jedes Verbinden mit Passwort legt neue Tokens an, die alten bleiben stehen. Das Token in Nodvard Deck ersetzt das Verbinden deshalb ohne Rückfrage nach dem Deck-Passwort (die Ausnahme dieser Art, siehe <a href="https://github.com/nodvard/deck/blob/main/docs/04-API.md">04-API.md</a> §3, „Tresor“): Es braucht das Passwort des Proxmox-Servers, und das alte Token bleibt in Proxmox gültig. Welche Tokens von
 Nodvard Deck (<code>deck…</code>) keine Verbindung mehr benutzt, zeigt die Proxmox-Seite im Reiter „Verbindungen“ →
 „Alte Tokens“ (auch gleich nach dem Verbinden), mit dem Befehl zum Löschen, z. B.
-<code>pveum user token remove nodvard@pve deck-2</code> bzw. <code>pveum user token remove nodvard-backup@pve deck</code>. Andere Tokens
-der beiden Benutzer zeigt sie nie; die von <code>nodvard-backup@pve</code> nur, wenn „Proxmox-Backups“ an ist. Löschen musst du
+<code>pveum user token remove nodvard@pve deck-2</code> bzw. <code>pveum user token remove nodvard-backup@pve deck</code>. Deck zeigt
+die Liste erst, wenn es die hinterlegten Token-IDs in Proxmox-Backups prüfen konnte. Schalte das Modul dafür
+ein, falls es aus ist. Löschen musst du
 sie selbst (in Proxmox unter Rechenzentrum → Rechte → API-Token oder mit dem Befehl auf dem Server): Ein Token
 darf die Tokens seines eigenen Benutzers nur mit dem Recht <code>User.Modify</code> löschen, und damit könnte er sich alle Rechte
 seines Benutzers geben (einen Token ohne Privilegientrennung anlegen) oder den Benutzer löschen. Benutzt ein zweites Nodvard Deck dieselben Tokens, lass sie
@@ -392,7 +400,8 @@ Abfrage.“, dahinter den Grund, den Proxmox nennt („Grund laut Proxmox: …�
 ³ Vorhandene Sicherungen zeigt Proxmox nur, wer den Gast sichern darf (<code>VM.Backup</code>) und auf
 dem Speicher Platz belegen darf (<code>Datastore.AllocateSpace</code>). Mit reinen Leserechten bleibt
 die Liste leer.</p>
-<h2 id="so-läuft-das-mit-den-rechten-einmal-lesen-dann-klappt-es">So läuft das mit den Rechten (einmal lesen, dann klappt es)</h2>
+<p><a id="so-läuft-das-mit-den-rechten-einmal-lesen-dann-klappt-es"></a></p>
+<h2 id="so-funktionieren-die-rechte">So funktionieren die Rechte</h2>
 <ul>
 <li><strong>Rolle</strong> = Liste von Rechten. <strong>Berechtigung</strong> = „dieser Benutzer/Token bekommt diese
   Rolle auf diesem Pfad“. Pfad <code>/</code> mit „Vererben“ gilt für alles darunter.</li>
@@ -942,7 +951,7 @@ Container auf der Seite „Proxmox“ und in der Übersicht.</p>
   Speicher verlangt, gilt für VE 8 und 9. Ältere Versionen waren eventuell großzügiger, die
   Zusatzrolle schadet dort nicht.</li>
 </ul>
-<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.15.2). <a href="https://github.com/nodvard/deck/blob/main/docs/10-PROXMOX-TOKEN.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/10-PROXMOX-TOKEN.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
   </div>
 </div>
 </main>

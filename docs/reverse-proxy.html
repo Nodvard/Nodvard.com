@@ -60,7 +60,7 @@ Proxy, hier geht es nur darum, dass beide gut zusammenspielen.</p>
 IPv4-Adressen im Container. Die Portfreigabe <code>"8080:8080"</code> veröffentlicht den Port auf allen Netzwerkadressen
 des Rechners. Ein HTTPS-Proxy schließt diesen direkten HTTP-Zugang nicht automatisch. Beschränke die
 Portfreigabe deshalb passend zum Standort des Proxys (<a href="#6-sicherheit-was-du-beachten-solltest">Abschnitt 6</a>).</p>
-<p>Ohne Proxy brauchst du nichts davon. Lass die Einstellung dann einfach leer.</p>
+<p>Ohne Proxy brauchst du nichts davon. Lass die Einstellung dann leer.</p>
 <h2 id="themen">Inhalt</h2>
 <ol>
 <li><a href="#1-wozu-die-einstellung-da-ist">Wozu die Einstellung da ist</a></li>
@@ -87,7 +87,7 @@ nicht beachtet.</p>
 <h2 id="2-proxy-einrichten">2. Proxy einrichten</h2>
 <p>Richte zuerst deinen Proxy ein, so dass du Nodvard Deck über die neue Adresse erreichst. Ziel ist immer der Container
 von Nodvard Deck auf Port <strong>8080</strong> (ohne HTTPS, das macht der Proxy).</p>
-<p>Am einfachsten und sichersten ist es, wenn Proxy und Nodvard Deck im <strong>selben Docker-Netz</strong> laufen. Dann erreicht der
+<p>Laufen Proxy und Nodvard Deck im <strong>selben Docker-Netz</strong>, erreicht der
 Proxy Nodvard Deck über den Namen des Containers, und die Adresse des Proxys ist eindeutig (siehe Abschnitt 3).</p>
 <h3 id="nginx-proxy-manager">Nginx Proxy Manager</h3>
 <ol>
@@ -166,7 +166,7 @@ Eingetragen wird die Adresse des Traefik-Containers im Netz <code>proxy</code>.<
 <p>Caddy holt das Zertifikat selbst, setzt <code>X-Forwarded-For</code> und <code>X-Forwarded-Proto</code> und reicht WebSockets durch.
 Eingetragen wird die Adresse des Caddy-Containers (oder des Rechners, auf dem Caddy läuft).</p>
 <h2 id="3-adresse-des-proxys-herausfinden">3. Adresse des Proxys herausfinden</h2>
-<p><strong>Der einfachste Weg:</strong> Öffne Nodvard Deck über die neue Adresse des Proxys und geh zu <strong>Einstellungen → System →
+<p>Öffne Nodvard Deck über die neue Adresse des Proxys und geh zu <strong>Einstellungen → System →
 Vertrauenswürdiger Proxy</strong>. Oben steht, wie deine Anfrage gerade ankommt, zum Beispiel:</p>
 <blockquote>
 <p>Deine Anfrage kommt gerade von 172.18.0.5 (direkt) über http.</p>
@@ -225,8 +225,8 @@ ist als der Bereich selbst (höchstens <code>/8</code>), bei IPv6 alles größer
 <code>192.168.2.10/24</code>, fragt Nodvard Deck nach, ob du nur diesen Rechner (<code>192.168.2.10</code>) oder das ganze Netz
 (<code>192.168.2.0/24</code>) meinst.</p>
 <p>Meint ein Eintrag ein Netz mit mehr als 16 Adressen (IPv4 größer als <code>/28</code>, IPv6 größer als <code>/124</code>), zeigt die Karte
-eine gelbe Warnung, auch in privaten Netzen. Speichern geht trotzdem, am sichersten ist aber die einzelne Adresse
-deines Proxys (Abschnitt 6).</p>
+eine gelbe Warnung, auch in privaten Netzen. Du kannst den Eintrag trotzdem speichern. Mit der einzelnen Adresse
+deines Proxys begrenzt du das Vertrauen auf diesen Rechner (Abschnitt 6).</p>
 <h2 id="5-prüfen-ob-alles-stimmt">5. Prüfen, ob alles stimmt</h2>
 <ol>
 <li>Öffne Nodvard Deck über den Proxy (<code>https://deck.example.org</code>) und sieh in die Karte. Dort sollte jetzt stehen:<blockquote>
@@ -301,12 +301,12 @@ gilt diese LAN-Variante nicht. Nutze dann eine der beiden Varianten oben.</p>
   oder nur <code>127.0.0.1:8080:8080</code> wie oben). Sonst kommen je nach Docker-Einrichtung auch Verbindungen anderer Geräte
   über das Gateway an und dürften ihre Adresse fälschen. Bindest du den Port an <code>127.0.0.1</code>, erscheinen Verbindungen
   vom Rechner selbst ebenfalls mit der Adresse des Gateways; das betrifft dann nur Programme auf diesem Rechner.
-- Der Proxy sollte <code>X-Forwarded-For</code> selbst setzen bzw. seine Adresse anhängen. Das tun Nginx Proxy Manager, Traefik
-  und Caddy von sich aus. Schickt ein Gerät selbst eine erfundene Adresse mit, steht sie in der Kette links von der
-  echten. Nodvard Deck liest die Kette von rechts und nimmt die erste Adresse, die nicht selbst eingetragen ist; was
-  links davon steht, wird nicht gelesen. Das gilt, solange nur dein Proxy eingetragen ist. Trägst du ein ganzes Netz
-  ein, kann jedes Gerät darin eine Adresse vorgeben, denn Nodvard Deck liest die Kette dann über alle Geräte dieses
-  Netzes hinweg weiter nach links.
+- Der erste Proxy überschreibt <code>X-Forwarded-For</code> mit der IP-Adresse des Clients und <code>X-Forwarded-Proto</code> mit dem
+  Protokoll der Client-Verbindung. Jeder nachgelagerte Proxy hängt die IP-Adresse seiner direkten Gegenstelle an
+  <code>X-Forwarded-For</code> an und übernimmt <code>X-Forwarded-Proto</code> nur von seinem vertrauenswürdigen Vorgänger. Bei direkten
+  Client-Verbindungen muss er beide Header selbst setzen oder die Verbindung ablehnen. Trag nur die beteiligten
+  Proxys als vertrauenswürdig ein. Nodvard Deck liest die Adresskette von rechts bis zur ersten Adresse außerhalb
+  dieser Liste. Trägst du ein ganzes Netz ein, gilt jede Adresse darin beim Lesen der Kette als Proxy.
 - Das Anmelde-Cookie bekommt <code>Secure</code> automatisch, sobald die Anfrage über HTTPS kam. Die Umgebungsvariable
   <code>NODVARD_DECK_COOKIE_SECURE</code> (<code>true</code>/<code>false</code>) erzwingt es weiter, falls du das brauchst.
 - Über HTTPS schickt Nodvard Deck <code>Strict-Transport-Security</code> mit. Der Browser merkt sich das ein Jahr lang für den
@@ -361,7 +361,7 @@ gilt diese LAN-Variante nicht. Nutze dann eine der beiden Varianten oben.</p>
 </tr>
 </tbody>
 </table></div>
-<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.15.2). <a href="https://github.com/nodvard/deck/blob/main/docs/12-REVERSE-PROXY.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/12-REVERSE-PROXY.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
   </div>
 </div>
 </main>

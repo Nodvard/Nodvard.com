@@ -65,7 +65,7 @@ real devices helps.</p>
 <p>It is switched on like any other module (<a href="first-setup.html#4-enable-extensions">first setup, section 4</a>).</p>
 <h2 id="setting-up">Setting up</h2>
 <p><strong>Account:</strong> Create a separate DSM account just for Nodvard Deck (Control Panel → User &amp; Group) and enter it in the
-module's settings; the password goes into the vault. To be honest: DSM only hands out storage, load, updates and
+module's settings; the password goes into the vault. DSM only hands out storage, load, updates and
 Hyper Backup to accounts in the <strong>"administrators"</strong> group. An account outside that group works, but the page then
 only shows what it may read and says for each part that rights are missing. Since the account is an administrator,
 give it a long password of its own that you use nowhere else.</p>
@@ -99,7 +99,7 @@ old vault entry „synology-password“ stay as they were, so a step back to the
 long as the device „synology“ is in the list, the old entry stays in the vault; it belongs to the module and cannot be
 deleted there on its own. If you later remove the device „synology“ or rename it, Nodvard Deck deletes the old entry
 with it, and there is no way back to the older version after that. From now on you enter a new password at the device
-„synology“. More devices simply get added.</p>
+„synology“. You can add more devices.</p>
 <h2 id="wrong-password">Wrong password</h2>
 <p><strong>Wrong password:</strong> DSM blocks addresses automatically after several failed attempts. After a rejected sign-in Nodvard
 Deck therefore does not ask again for 30 minutes, unless you press "Test connection" („Verbindung testen“), which lifts
@@ -135,7 +135,7 @@ confirmed on real devices (beta): that DSM reports a task that is not backing up
 task keeps showing „Läuft gerade“ (running) although nothing runs, please let us know. Likewise, that the state
 <code>error_detect</code> is the running integrity check comes from a user report, not from a description by Synology; if a task
 shows „Integritätsprüfung läuft“ for days, please let us know as well.</p>
-<p class="note-small">This guide follows the guide in the repository (version 0.15.2). <a href="https://github.com/nodvard/deck/blob/main/docs/en/SYNOLOGY-DSM.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+<p class="note-small">This guide follows the guide in the repository (version 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/en/SYNOLOGY-DSM.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
   </div>
 </div>
 </main>
