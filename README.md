@@ -13,6 +13,10 @@ Fehler auf der Webseite gefunden? Schreib uns an kontakt@nodvard.com.
 
 Mit `python tools/pruefe.py` prüfst du lokale Links, Sprungziele, Bildtexte, Kopierziele und die Sitemap.
 
+Die Bilder der Sitemaps (`<image:image>`) werden aus den Seiten erzeugt: `python -B tools/sitemap_bilder.py` trägt jedes Inhaltsbild unter `assets/img/` ein, das auf einer Seite mit Bildtext eingebunden ist. `tools/pruefe.py` meldet, wenn die Einträge nicht mehr zu den Seiten passen.
+
+Die Datei [`llms.txt`](llms.txt) (Format nach llmstxt.org) fasst die Webseite in kurzer Textform zusammen. Sie wird von Hand gepflegt; bei einem neuen Release die Versionsnummer darin mit anpassen.
+
 ## Starter-Fingerabdruck
 
 Die [Sicherheitsseite](scripts/docs/sicherheit.html) beschreibt die Einmal-Einrichtung auf dem Proxmox-Knoten. Den kopierbaren Block findest du im Reiter „Installieren“ der jeweiligen Skript-Detailseite.

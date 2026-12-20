@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nodvard.com/</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-uebersicht.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-speicher-handy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-shield.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-meldungen.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-apps.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/</loc>
@@ -13,6 +34,27 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-uebersicht.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-speicher-handy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-shield.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-meldungen.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-apps.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/funktionen.html</loc>
@@ -20,6 +62,30 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/funktionen.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/features.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/funktionen.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-server.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-stacks.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-protokoll-rueckweg.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-shield.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-apps.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-meldungen.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/features.html</loc>
@@ -27,6 +93,30 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/funktionen.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/features.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/funktionen.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-server.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-stacks.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-protokoll-rueckweg.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-shield.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-apps.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-meldungen.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/dock.html</loc>
@@ -34,6 +124,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/dock.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/dock.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/dock.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-portainer-uebernehmen.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/dock.html</loc>
@@ -41,6 +134,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/dock.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/dock.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/dock.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-portainer-uebernehmen.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/loslegen.html</loc>

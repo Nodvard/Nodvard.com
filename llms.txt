@@ -1,0 +1,82 @@
+# Nodvard
+
+> Nodvard is a homelab project with four parts: Nodvard Deck (a dashboard for servers, containers and Proxmox backups), Nodvard Dock (a Docker Compose web interface for several servers), Nodvard Link (an Android app for Deck) and Nodvard Scripts (installers for Proxmox VE and Docker Compose). Current release of Deck and Dock: 0.16.1.
+
+Nodvard Deck and Nodvard Dock run on your own hardware. They reach your servers over SSH and small helper scripts; no agent runs there. Both are in beta. The interface is only in German so far; the website and the guides are available in German and English. Deck and Dock are licensed under the PolyForm Noncommercial License 1.0.0, the Nodvard Scripts installers under the MIT License.
+
+## Products
+
+- [Nodvard Deck](https://nodvard.com/en/): Homelab dashboard for Proxmox and Docker. It brings servers, containers and Proxmox backups into one dashboard and runs on your own hardware.
+- [Deck features](https://nodvard.com/en/features.html): Proxmox, Docker stacks, backups, Shield, apps, integrations, vault, approvals and notifications.
+- [Why Nodvard Deck](https://nodvard.com/en/why-nodvard-deck.html): Who Deck is for, what it does differently and what it cannot do.
+- [Nodvard Dock](https://nodvard.com/en/dock.html): Docker Compose web interface without an agent. It manages containers and stacks on several servers over SSH and imports existing Compose stacks. It does not support Swarm or Kubernetes.
+- [Nodvard Link](https://nodvard.com/en/homelab-from-your-phone.html): Android app that connects to your own Nodvard Deck. Deck also works in the browser or as an installed web app on your phone.
+- [Nodvard Link downloads](https://github.com/Nodvard/deck/releases/latest): The app is attached to the latest Deck release on GitHub.
+- [Nodvard Scripts](https://nodvard.com/en/scripts/): Installers for Proxmox VE and Docker Compose. Set up apps such as Paperless-ngx or Pi-hole with one command; each app lists its commands, container defaults, ports and the last test date.
+- [FAQ](https://nodvard.com/en/faq.html): What Deck needs, whether it runs on a Raspberry Pi, whether it sends data and how Deck and Dock differ.
+
+## Get started
+
+- [Install Nodvard Deck](https://nodvard.com/en/get-started.html): With Docker Compose in three steps (start the container, get the setup code from the log, finish in your browser) or with the guided Proxmox LXC installer. Other ways are described for the Raspberry Pi and for NAS systems.
+- [Install Nodvard Dock](https://nodvard.com/en/dock.html#install): Compose file and commands for a machine with Docker and Docker Compose.
+- [Deck in a Proxmox container](https://nodvard.com/en/scripts/deck-lxc.html): Installer for Deck in an unprivileged Debian LXC on a Proxmox VE node.
+- [First-time setup](https://nodvard.com/en/docs/first-setup.html): From sign-in to the first server, in seven steps.
+
+## Guides
+
+- [All guides](https://nodvard.com/en/docs/): Overview of the guides for Nodvard Deck, as of version 0.16.1.
+- [Raspberry Pi](https://nodvard.com/en/docs/raspberry-pi.html): Install Deck on a Raspberry Pi 4 or 5.
+- [Connect Proxmox](https://nodvard.com/en/docs/proxmox-token.html): With a password or an API token, with few rights.
+- [Reverse proxy](https://nodvard.com/en/docs/reverse-proxy.html): Put Deck behind a reverse proxy.
+- [Synology DSM](https://nodvard.com/en/docs/synology-dsm.html): State, storage and Hyper Backup of a Synology (beta).
+- [Docker updates with rollback](https://nodvard.com/en/docker-updates-with-rollback.html): Approve image updates and return to the old image if the start fails.
+- [Import stacks into Dock](https://nodvard.com/en/move-from-portainer-to-dock.html): Import simple existing stacks into Dock with one button; the volumes stay.
+- [Docker Compose on several servers](https://nodvard.com/en/docker-compose-multiple-servers-ssh.html): Create and check a Compose stack on two SSH hosts with Dock.
+- [Monitor Proxmox backups](https://nodvard.com/en/monitor-proxmox-backups.html): Spot failed or outdated Proxmox backups, with notifications on your phone.
+- [Back up Deck to a NAS](https://nodvard.com/en/backup-nas-nfs.html): Deck backs itself up to a NAS or an NFS share.
+- [Proxmox: LXC or VM?](https://nodvard.com/en/proxmox-lxc-or-vm.html): Differences in kernel, resources, Docker and hardware, plus a four-question decision guide.
+
+## Nodvard Scripts catalog
+
+- [Script catalog](https://nodvard.com/en/scripts/): Proxmox LXC install scripts for homelab apps with Docker Compose, with commands, container defaults, ports and the last test date.
+- [Categories](https://nodvard.com/en/scripts/kategorien.html): Networking, media, smart home, backup and more, each with its installation scripts.
+- [Command generator](https://nodvard.com/en/scripts/generator.html): Prepare installation commands with your own network, storage and resources, then paste them into the Proxmox shell.
+- [Scripts documentation](https://nodvard.com/en/scripts/docs/): Requirements, variables, dry runs, updates and troubleshooting for the LXC installers.
+- [Request or submit a script](https://nodvard.com/en/scripts/einreichen.html): Suggest an app or submit a tested LXC script through Discord or GitHub.
+- [New scripts feed](https://nodvard.com/en/scripts/neu.xml): RSS feed of new scripts.
+
+## Community
+
+- [Community page](https://nodvard.com/en/community.html): Questions on Discord, bugs and wishes on GitHub, discussions and contributing.
+- [Discord](https://discord.gg/gTTs7qMabt): Ask questions, share your setup and read announcements.
+- [Nodvard Deck on GitHub](https://github.com/nodvard/deck): Source code, guides and changelog.
+- [GitHub Discussions](https://github.com/nodvard/deck/discussions): Ideas and longer questions.
+- [Release notes for 0.16.1](https://github.com/nodvard/deck/releases/tag/v0.16.1): Changelog of the current release.
+- [Nodvard Dock on GitHub](https://github.com/nodvard/dock): Repository of Nodvard Dock.
+
+## License and legal
+
+- [License in plain words](https://nodvard.com/en/license.html): Deck and Dock use the PolyForm Noncommercial License 1.0.0: free for personal and noncommercial use, source code viewable on GitHub, permission needed for use in a company. The Nodvard Scripts installers use the MIT License. The license text on GitHub is binding.
+- [Imprint](https://nodvard.com/en/imprint.html): Provider details and contact.
+- [Privacy](https://nodvard.com/en/privacy.html): Privacy policy of nodvard.com.
+
+## Deutsche Seiten
+
+- [Nodvard Deck](https://nodvard.com/): Homelab-Dashboard für Proxmox und Docker: Server, Container und Backups an einem Ort.
+- [Funktionen](https://nodvard.com/funktionen.html): Was Nodvard Deck im Homelab kann.
+- [Warum Nodvard Deck](https://nodvard.com/warum-nodvard-deck.html): Für wen Deck gedacht ist, was es anders macht und was es nicht kann.
+- [Nodvard Dock](https://nodvard.com/dock.html): Docker-Compose-Weboberfläche ohne Agent für mehrere Server per SSH.
+- [Nodvard Link und Deck am Handy](https://nodvard.com/homelab-vom-handy.html): Die Android-App Nodvard Link, Zugriff im Browser und Meldungen aufs Handy.
+- [Nodvard Deck installieren](https://nodvard.com/loslegen.html): Mit Docker Compose, auf dem Raspberry Pi oder auf einem NAS.
+- [Anleitungen](https://nodvard.com/docs/): Erst-Einrichtung, Raspberry Pi, Proxmox, Reverse-Proxy und Synology.
+- [Nodvard Scripts](https://nodvard.com/scripts/): Proxmox LXC Installationsskripte für Homelab-Apps mit Docker Compose.
+- [Häufige Fragen](https://nodvard.com/faq.html): Antworten zu Voraussetzungen, Daten, Raspberry Pi und dem Unterschied zwischen Deck und Dock.
+- [Community](https://nodvard.com/community.html): Fragen auf Discord, Fehler und Wünsche auf GitHub.
+- [Lizenz in einfachen Worten](https://nodvard.com/lizenz.html): PolyForm Noncommercial 1.0.0 für Deck und Dock.
+- [Impressum](https://nodvard.com/impressum.html): Anbieterkennzeichnung und Kontakt.
+- [Datenschutz](https://nodvard.com/datenschutz.html): Datenschutzerklärung von nodvard.com.
+
+## Optional
+
+- [Partners](https://nodvard.com/en/partner.html): Providers and projects Nodvard works with.
+- [Security page of Nodvard Scripts](https://nodvard.com/en/scripts/docs/sicherheit.html): What cannot be prevented when you copy commands, and when the nightly tests run.
