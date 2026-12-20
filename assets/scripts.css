@@ -283,7 +283,7 @@
   background: var(--scripts-layer);
 }
 .scripts-app .script-card:hover, .scripts-app .script-card:focus-within { border-color: #496484; background: var(--scripts-panel); }
-.scripts-app .script-card[data-nodvard] { border-inline-start: 3px solid var(--accent); background: #14253c; }
+.scripts-app .script-card[data-nodvard] { padding-inline-start: 14px; box-shadow: inset 3px 0 var(--accent); background: #14253c; }
 .script-table tr[data-nodvard] th { box-shadow: inset 3px 0 var(--accent); }
 .scripts-app .script-card-copy { min-width: 0; }
 .script-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; color: var(--muted); font-size: .75rem; line-height: 1.3; }
