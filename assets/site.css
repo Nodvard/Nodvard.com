@@ -658,7 +658,7 @@ html { scroll-padding-top: 112px; }
 .prose.faq h2 { margin-top: 0; font-size: 1.65rem; }
 .prose.faq h3 { margin: 20px 0 4px; font-size: 1.15rem; }
 .dock-decision { margin-bottom: 22px; }
-.dock-decision .product-choice { margin-top: 10px; }
+.dock-decision .product-choice { max-width: none; margin-top: 10px; }
 .dock-differences { margin-top: 12px; }
 .version-note {
   max-width: 64rem; margin-top: 26px; padding: 16px 18px;
@@ -1034,8 +1034,8 @@ html { scroll-padding-top: 112px; }
 .top-aligned > .wrap > .lang abbr { display: none; }
 .get-started .page-head + section { margin-top: 40px; }
 .get-started .steps { max-width: 70rem; }
-.get-started .steps :is(.cmd, details.compose) { max-width: none; }
-.get-started .steps .cmd-line { display: inline; }
+.get-started .steps :is(.cmd, details.compose), .install :is(.cmd, details.compose), .cta .cmd { max-width: none; }
+.get-started .steps .cmd-line, .install .cmd-line, .cta .cmd-line, body:not(.scripts-app) .prose .cmd-line { display: inline; }
 .get-started .steps > li > p { max-width: 50rem; }
 .cmd-scroll { position: relative; }
 .cmd-scroll pre {
@@ -1062,21 +1062,21 @@ html { scroll-padding-top: 112px; }
   right: 0;
   background: linear-gradient(270deg, #091626, transparent);
 }
-:is(.get-started .steps, .scripts-terminal) .cmd-scroll {
+:is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll {
   --cmd-scroll-thumb: #7893b3;
   --cmd-scroll-track: #17273a;
 }
-:is(.get-started .steps, .scripts-terminal) .cmd-scroll pre {
+:is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll pre {
   scrollbar-color: var(--cmd-scroll-thumb) var(--cmd-scroll-track);
 }
-:is(.get-started .steps, .scripts-terminal) .cmd-scroll[data-more-right]::after {
+:is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll[data-more-right]::after {
   width: 36px;
   background: linear-gradient(270deg, #071120 10%, transparent);
 }
 .cmd-scroll-indicator { display: none; }
 @media (pointer: coarse) {
-  :is(.get-started .steps, .scripts-terminal) .cmd-scroll pre { scrollbar-width: none; }
-  :is(.get-started .steps, .scripts-terminal) .cmd-scroll pre::-webkit-scrollbar { display: none; }
+  :is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll pre { scrollbar-width: none; }
+  :is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll pre::-webkit-scrollbar { display: none; }
   .cmd-scroll:is([data-more-left], [data-more-right]) .cmd-scroll-indicator {
     position: relative;
     display: block;
@@ -1095,8 +1095,8 @@ html { scroll-padding-top: 112px; }
     border-radius: inherit;
     background: var(--cmd-scroll-thumb);
   }
-  :is(.get-started .steps, .scripts-terminal) .cmd-scroll::before,
-  :is(.get-started .steps, .scripts-terminal) .cmd-scroll::after { bottom: 12px; }
+  :is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll::before,
+  :is(.get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose) .cmd-scroll::after { bottom: 12px; }
 }
 @media (max-width: 700px) {
   .top.top-aligned .wrap:has(.mobile-menu) {
@@ -1120,8 +1120,7 @@ html { scroll-padding-top: 112px; }
     text-decoration: none;
   }
   .top.top-aligned .mobile-menu summary::before { display: none; }
-  .home-page .ansicht-tabs:not([hidden]) { flex-wrap: nowrap; overflow-x: auto; }
-  .home-page .ansicht-tabs[data-more-right] { mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+  .top.top-aligned:not([data-install-visible]) .wrap > .btn-top { display: none; }
 }
 @media (max-width: 640px) {
   .facts { grid-template-columns: 1fr; }
@@ -1135,3 +1134,19 @@ html { scroll-padding-top: 112px; }
 .bildhinweis { display: block; margin: 6px 2px 0; text-align: right; font-size: 0.8125rem; line-height: 1.3; color: var(--soft); }
 .bild-mit-hinweis { min-width: 0; }
 .bild-mit-hinweis > picture, .bild-mit-hinweis > img { display: block; }
+
+/* Aufklappbare Kästen: Pfeil rechts, Videokasten mit Abspielsymbol */
+details.compose > summary { justify-content: space-between; gap: 12px; list-style: none; }
+details.compose > summary::-webkit-details-marker { display: none; }
+details.compose > summary::after {
+  content: ""; flex: none; width: 0.45em; height: 0.45em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg); transition: transform 0.15s;
+}
+details.compose[open] > summary::after { transform: translateY(0.1em) rotate(225deg); }
+.migration-clip > summary { justify-content: flex-start; }
+.migration-clip > summary::before {
+  content: ""; flex: none; width: 0.8em; height: 0.95em; margin-right: 2px;
+  background: var(--accent); clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.migration-clip > summary::after { margin-left: auto; }
