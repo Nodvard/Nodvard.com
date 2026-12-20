@@ -2,7 +2,7 @@
 
 > Nodvard is a homelab project with four parts: Nodvard Deck (a dashboard for servers, containers and Proxmox backups), Nodvard Dock (a Docker Compose web interface for several servers), Nodvard Link (an Android app for Deck) and Nodvard Scripts (installers for Proxmox VE and Docker Compose). Current release of Deck and Dock: 0.16.1.
 
-Nodvard Deck and Nodvard Dock run on your own hardware. They reach your servers over SSH, and no agent of its own runs there. Both are in beta. The interface is only in German so far; the website and the guides are available in German and English. Deck and Dock are licensed under the PolyForm Noncommercial License 1.0.0, the Nodvard Scripts installers under the MIT License.
+Nodvard Deck and Nodvard Dock run on your own hardware. They reach your servers over SSH and small helper scripts; no agent runs there. Both are in beta. The interface is only in German so far; the website and the guides are available in German and English. Deck and Dock are licensed under the PolyForm Noncommercial License 1.0.0, the Nodvard Scripts installers under the MIT License.
 
 ## Products
 
