@@ -13,9 +13,9 @@
       <li><a href="#cleanup">Cleanup</a></li>
       <li><a href="#updates">Maintenance</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#verified">What “verified” means</a></li>
       <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#app-logos">App logos</a></li>
     </ul>
   </nav>
   <article class="prose docs">
@@ -167,6 +167,5 @@
     <p>Yes, if Proxmox lists the active storage for both <code>vztmpl</code> and <code>rootdir</code>.</p>
     <h3>Where are the checksum and contribution instructions?</h3>
     <p>The SHA-256 checksum of the installation file is on its detail page in the <a href="../">catalog</a>. The installers are under the MIT license. Use the <a href="../einreichen.html">request and submission form</a> to contribute.</p>
-    <section id="app-logos"><h2>App logos</h2><p>Third-party app logos come from Dashboard Icons (Apache 2.0). App names and logos are trademarks of their respective owners and are only used to identify the app. Nodvard is not affiliated with or endorsed by them. If an owner does not want their logo shown here, a message to <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off--> is enough. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>

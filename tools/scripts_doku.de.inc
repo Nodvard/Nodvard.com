@@ -13,9 +13,9 @@
       <li><a href="#aufraeumen">Aufräumen</a></li>
       <li><a href="#updates">Wartung</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#geprueft">Was „geprüft“ bedeutet</a></li>
       <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#app-logos">App-Logos</a></li>
     </ul>
   </nav>
   <article class="prose docs">
@@ -167,6 +167,5 @@
     <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
     <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Über das <a href="../einreichen.html">Formular für Skriptwünsche und Einreichungen</a> kannst du mitmachen.</p>
-    <section id="app-logos"><h2>App-Logos</h2><p>Die Logos externer Apps stammen aus Dashboard Icons (Apache 2.0). App-Namen und Logos sind Marken ihrer jeweiligen Inhaber und dienen nur dazu, die App zu erkennen. Nodvard steht in keiner Verbindung zu ihnen und wird von ihnen nicht unterstützt. Möchte ein Inhaber sein Logo hier nicht sehen, genügt eine Nachricht an <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off-->. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>

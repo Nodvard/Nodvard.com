@@ -48,7 +48,7 @@ document.querySelectorAll(".cmd pre").forEach(function (pre) {
   pre.before(frame);
   frame.append(pre);
   var indicator;
-  if (frame.closest(".get-started .steps, .scripts-terminal")) {
+  if (frame.closest(".get-started .steps, .scripts-terminal, .install, .cta, body:not(.scripts-app) .prose")) {
     indicator = document.createElement("span");
     indicator.className = "cmd-scroll-indicator";
     indicator.setAttribute("aria-hidden", "true");
