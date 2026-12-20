@@ -1,14 +1,18 @@
-"""Prüft lokale Seiten, Sprungziele, Bildtexte und Kopierziele."""
+"""Prüft lokale Seiten, Sprungziele, Bildtexte, Kopierziele und die Sitemaps samt Bild-Einträgen."""
 
 from collections import Counter
 from html.parser import HTMLParser
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from sitemap_bilder import bilder_eintragen  # noqa: E402
+
 ORIGIN = "https://nodvard.com"
 
 
@@ -101,6 +105,16 @@ def main():
                 letzter = letztes_datum(path)
                 if letzter and lastmod < letzter:
                     issues.add(f"{name}: lastmod {lastmod} ist älter als der letzte Commit ({letzter}) von {url}")
+    for teil_url in teile:
+        name = teil_url.removeprefix(ORIGIN + "/")
+        teil_datei = ROOT / name
+        if not teil_datei.is_file():
+            continue
+        text = teil_datei.read_text(encoding="utf-8")
+        neu, probleme = bilder_eintragen(text, ROOT)
+        issues.update(f"{name}: {problem}" for problem in probleme)
+        if neu != text:
+            issues.add(f"{name}: Bild-Einträge passen nicht zu den Seiten (python -B tools/sitemap_bilder.py ausführen)")
     for url, count in Counter(urls).items():
         path, _ = local_target(ORIGIN, url)
         if path is None or path not in pages:

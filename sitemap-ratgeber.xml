@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nodvard.com/homelab-dashboard.html</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dashboard.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-uebersicht.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-speicher-handy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-apps.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/homelab-dashboard.html</loc>
@@ -13,6 +22,15 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dashboard.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-uebersicht.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-speicher-handy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-apps.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/proxmox-docker-dashboard.html</loc>
@@ -20,6 +38,18 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-uebersicht.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-server.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/proxmox-docker-dashboard.html</loc>
@@ -27,6 +57,18 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-uebersicht.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-server.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/linux-virenschutz.html</loc>
@@ -34,6 +76,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-virenschutz.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-shield.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/linux-antivirus.html</loc>
@@ -41,6 +86,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-virenschutz.html"/>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-shield.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/sicherung-nas-nfs.html</loc>
@@ -59,10 +107,16 @@
   <url>
     <loc>https://nodvard.com/proxmox-backups-ueberwachen.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/monitor-proxmox-backups.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/docker-auf-proxmox.html</loc>
@@ -83,10 +137,34 @@
   <url>
     <loc>https://nodvard.com/docker-updates-mit-rueckweg.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-einspielen.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-protokoll-rueckweg.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-alte-version.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/docker-updates-with-rollback.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-einspielen.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-protokoll-rueckweg.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-alte-version.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/linux-server-schutz-zentral.html</loc>
@@ -115,10 +193,16 @@
   <url>
     <loc>https://nodvard.com/portainer-zu-dock-umziehen.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-portainer-uebernehmen.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/move-from-portainer-to-dock.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://nodvard.com/assets/img/0150-portainer-uebernehmen.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/docker-compose-mehrere-server-ssh.html</loc>

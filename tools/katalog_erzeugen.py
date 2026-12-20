@@ -18,6 +18,7 @@ from logos_holen import OHNE_LOGO, aktualisieren as logos_holen
 from scripts_daten import katalogschema, rss, validiere
 from scripts_freigabe import COMMIT, freigaben
 from scripts_einreichen import einreichen
+from sitemap_bilder import bilder_eintragen
 
 R = pathlib.Path(".").resolve()
 CHANGED_PAGES = set()
@@ -2283,6 +2284,9 @@ def main(refresh=False, app_data_file=None, lastmod=None, details_only=False):
                 return re.sub(r"<lastmod>.*?</lastmod>", f"<lastmod>{lastmod}</lastmod>", block)
             return block.replace("</loc>", f"</loc>\n    <lastmod>{lastmod}</lastmod>", 1)
         sm = re.sub(r"<url>.*?</url>", update_lastmod, sm, flags=re.S)
+    sm, bild_probleme = bilder_eintragen(sm, R)
+    for problem in bild_probleme:
+        print(problem)
     wr("sitemap-scripts.xml", sm)
     anzahl = len(eintraege)
     print(f"{anzahl} {'Skript' if anzahl == 1 else 'Skripte'}, Seiten erzeugt")
