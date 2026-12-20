@@ -1406,12 +1406,15 @@ def deck_lxc_befehl(e):
 )'''
 
 
-def veroeffentlichte_installation(sid, en):
+def veroeffentlichte_installation(sid, en, version=None):
     if sid == "deck-lxc":
-        ziel = ("https://github.com/Nodvard/deck/blob/v0.15.2/docs/13-INSTALLATION.md"
+        # Die Anleitung gehört zur Projektversion aus dem App-Datenstand, sonst zu main.
+        tag = version if re.fullmatch(r"v\d+\.\d+\.\d+", version or "") else "main"
+        ziel = (f"https://github.com/Nodvard/deck/blob/{tag}/docs/13-INSTALLATION.md"
                 "#proxmox-installation-mit-einem-befehl")
-        label = ("Proxmox installation instructions for Deck 0.15.2 (German)" if en else
-                 "Proxmox-Installationsanleitung für Deck 0.15.2")
+        deck = f"Deck {tag.removeprefix('v')}" if tag != "main" else "Deck"
+        label = (f"Proxmox installation instructions for {deck} (German)" if en else
+                 f"Proxmox-Installationsanleitung für {deck}")
     else:
         ziele = {
             "deck-compose": ("loslegen.html#compose-start", "get-started.html#compose-start"),
@@ -1459,7 +1462,7 @@ def detail(e, en, related, app_daten, starter_sha256, starter_release=None):
     where = (("Run as root on the Proxmox node.", "Auf dem Proxmox-Knoten als root ausführen.") if is_lxc else
              ("Run as root on the Docker host.", "Auf dem Docker-Host als root ausführen."))
     signed_start = starter_befehl(e)
-    fallback = veroeffentlichte_installation(sid, en) if not signed_start else ""
+    fallback = veroeffentlichte_installation(sid, en, app_daten.get(sid, {}).get("version")) if not signed_start else ""
     signed = fallback or f'<p role="status">{freigabe_fehlt(en)}</p>'
     setup = ""
     if starter_release and not fallback:

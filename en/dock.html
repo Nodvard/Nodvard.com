@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=seite13">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker management","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.16.0","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.16.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker management","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.16.1","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.16.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -105,34 +105,53 @@
 
   <section class="install" id="install" aria-labelledby="h-install">
     <h2 id="h-install">Install Nodvard Dock</h2>
-    <p class="intro">You need a machine with Docker and Docker Compose, for example a Raspberry Pi 4 or 5 with a 64-bit system or an x86-64 machine.</p>
-    <div class="cmd">
+    <p class="intro">You need a machine with Docker and Docker Compose, for example a Raspberry Pi 4 or 5 with a 64-bit system or an x86-64 machine. Run the command in Bash, for example in Git Bash on Windows.</p>
+    <div class="cmd cmd-wrap">
       <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-dock">Copy</button></div>
-      <pre tabindex="0"><code id="cmd-dock">mkdir ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml
-docker compose up -d</code></pre>
+      <pre tabindex="0"><code id="cmd-dock">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
+  if [ -e compose.yml ] || [ -L compose.yml ]; then
+    printf '%s\n' 'compose.yml already exists. Follow the "Updating Dock" section.' &gt;&amp;2
+    false
+  else
+    (
+      tmp=$(mktemp .compose.yml.XXXXXX) || exit 1
+      trap 'rm -f -- "$tmp"' EXIT
+      curl -fsSL -o "$tmp" \
+        https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml &amp;&amp;
+        ln -T -- "$tmp" compose.yml &amp;&amp;
+        docker compose up -d
+    )
+  fi</code></pre>
     </div>
     <details class="compose">
       <summary>What is in compose.yml?</summary>
-      <p>One container, one port, one volume for the data. No Docker socket, no special privileges; Dock connects to your servers later over SSH. The complete file is <a href="https://github.com/nodvard/dock/blob/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">on GitHub</a>.</p>
+      <p>One container, one port, one volume for the data. No Docker socket; Dock connects to your servers later over SSH. The container runs as user 1000, with a read-only file system and without additional Linux privileges (<code>cap_drop: ALL</code>). The image is pinned by its digest. You find the complete file <a href="https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml">attached to the latest Deck release</a>; this is an excerpt.</p>
       <pre tabindex="0"><code>name: nodvard-dock
 services:
   nodvard-dock:
-    image: ghcr.io/nodvard/dock:latest
+    image: ghcr.io/nodvard/dock@sha256:&lt;pinned digest from the release&gt;
     restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,mode=1777
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
     ports:
       - "${NODVARD_DOCK_PORT:-8080}:8080"
     volumes:
       - nodvard_dock_data:/app/data
       # Optional: a folder for backups, for example on a NAS
       # - ./sicherungen:/backups
-    # healthcheck: see the file on GitHub
+    # logging and healthcheck: see the file on GitHub
 volumes:
   nodvard_dock_data:
     name: nodvard-dock-data</code></pre>
     </details>
     <p class="intro">Then open <code>http://&lt;your-server&gt;:8080</code> in your browser. Run <code>docker compose logs nodvard-dock</code> to get your setup code (look for the line starting with “Einrichtungscode”). If the port is taken, put a file <code>.env</code> next to <code>compose.yml</code> with <code>NODVARD_DOCK_PORT=8081</code>.</p>
-    <p class="intro">Updating: in the same folder, run <code>docker compose pull &amp;&amp; docker compose up -d</code>. Your data is kept. Everything else is in the <a href="https://github.com/nodvard/dock">nodvard/dock repository</a>.</p>
+    <p class="intro"><strong>Updating Dock:</strong> Download a backup from Dock first and read the <a href="https://github.com/nodvard/dock/releases">release notes</a>. Then copy the <code>image:</code> line from the <code>compose.nodvard-dock.yml</code> of the Deck release you want into your <code>compose.yml</code> and run <code>docker compose pull &amp;&amp; docker compose up -d</code> in the same folder. Your data is kept. Everything else is in the <a href="https://github.com/nodvard/dock">nodvard/dock repository</a>.</p>
   </section>
 
   <div class="prose">

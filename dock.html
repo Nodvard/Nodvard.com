@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=seite13">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker-Verwaltung","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.16.0","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.16.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker-Verwaltung","operatingSystem":"Linux (Docker, arm64 und x86-64)","softwareVersion":"0.16.1","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.16.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"de","author":{"@type":"Person","name":"Nico Benks"}}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -105,34 +105,53 @@
 
   <section class="install" id="installieren" aria-labelledby="h-install">
     <h2 id="h-install">Nodvard Dock installieren</h2>
-    <p class="intro">Du brauchst einen Rechner mit Docker und Docker Compose, etwa einen Raspberry Pi 4 oder 5 mit 64-Bit-System oder einen x86-64-Rechner.</p>
-    <div class="cmd">
+    <p class="intro">Du brauchst einen Rechner mit Docker und Docker Compose, etwa einen Raspberry Pi 4 oder 5 mit 64-Bit-System oder einen x86-64-Rechner. Führe den Befehl in Bash aus, unter Windows zum Beispiel in Git Bash.</p>
+    <div class="cmd cmd-wrap">
       <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-dock">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-dock">mkdir ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock
-curl -fsSL -o compose.yml https://raw.githubusercontent.com/nodvard/dock/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml
-docker compose up -d</code></pre>
+      <pre tabindex="0"><code id="cmd-dock">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
+  if [ -e compose.yml ] || [ -L compose.yml ]; then
+    printf '%s\n' 'compose.yml ist schon vorhanden. Folge dem Abschnitt „Dock aktualisieren“.' &gt;&amp;2
+    false
+  else
+    (
+      tmp=$(mktemp .compose.yml.XXXXXX) || exit 1
+      trap 'rm -f -- "$tmp"' EXIT
+      curl -fsSL -o "$tmp" \
+        https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml &amp;&amp;
+        ln -T -- "$tmp" compose.yml &amp;&amp;
+        docker compose up -d
+    )
+  fi</code></pre>
     </div>
     <details class="compose">
       <summary>Was steht in der compose.yml?</summary>
-      <p>Ein Container, ein Port, ein Volume für die Daten. Kein Docker-Socket, keine besonderen Rechte; mit deinen Servern verbindet sich Dock später per SSH. Die vollständige Datei liegt <a href="https://github.com/nodvard/dock/blob/e1e8339ae8a8112ace67122b65e0347198210b56/compose.yml">auf GitHub</a>.</p>
+      <p>Ein Container, ein Port, ein Volume für die Daten. Kein Docker-Socket; mit deinen Servern verbindet sich Dock später per SSH. Der Container läuft als Nutzer 1000, mit schreibgeschütztem Dateisystem und ohne zusätzliche Linux-Rechte (<code>cap_drop: ALL</code>). Das Image ist über seinen Digest festgelegt. Die vollständige Datei ist <a href="https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml">als Anhang am neuesten Deck-Release</a> zu finden, hier ein Auszug.</p>
       <pre tabindex="0"><code>name: nodvard-dock
 services:
   nodvard-dock:
-    image: ghcr.io/nodvard/dock:latest
+    image: ghcr.io/nodvard/dock@sha256:&lt;fester Digest aus dem Release&gt;
     restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,mode=1777
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
     ports:
       - "${NODVARD_DOCK_PORT:-8080}:8080"
     volumes:
       - nodvard_dock_data:/app/data
       # Optional: Ordner für Sicherungen, etwa auf einem NAS
       # - ./sicherungen:/backups
-    # healthcheck: steht in der Datei auf GitHub
+    # logging und healthcheck: stehen in der Datei auf GitHub
 volumes:
   nodvard_dock_data:
     name: nodvard-dock-data</code></pre>
     </details>
     <p class="intro">Dann <code>http://&lt;dein-server&gt;:8080</code> öffnen. Den Einrichtungscode zeigt <code>docker compose logs nodvard-dock</code>. Wenn der Port belegt ist, leg neben die <code>compose.yml</code> eine Datei <code>.env</code> mit <code>NODVARD_DOCK_PORT=8081</code> an.</p>
-    <p class="intro">Aktualisieren: im selben Ordner <code>docker compose pull &amp;&amp; docker compose up -d</code>. Deine Daten bleiben erhalten. Alles Weitere steht im <a href="https://github.com/nodvard/dock">Repository nodvard/dock</a>.</p>
+    <p class="intro"><strong>Dock aktualisieren:</strong> Lade vorher eine Sicherung aus Dock herunter und lies die <a href="https://github.com/nodvard/dock/releases">Versionshinweise</a>. Übernimm dann die <code>image:</code>-Zeile aus der <code>compose.nodvard-dock.yml</code> des gewünschten <a href="https://github.com/nodvard/deck/releases">Deck-Releases</a> in deine <code>compose.yml</code> und führe im selben Ordner <code>docker compose pull &amp;&amp; docker compose up -d</code> aus. Deine Daten bleiben erhalten. Alles Weitere steht im <a href="https://github.com/nodvard/dock">Repository nodvard/dock</a>.</p>
   </section>
 
   <div class="prose">
