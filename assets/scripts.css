@@ -887,6 +887,8 @@
     margin-bottom: 4px;
   }
   .scripts-app .script-table tbody th { grid-column: auto; min-width: 0; }
+  .scripts-app .script-table tbody tr[data-nodvard] { box-shadow: inset 3px 0 var(--accent); }
+  .scripts-app .script-table tbody tr[data-nodvard] th { box-shadow: none; padding-inline-start: 8px; }
   .scripts-app .script-table [data-cell] { display: none; }
   .script-table [data-row-kind] { display: inline; border: 1px solid var(--scripts-border); border-radius: 4px; padding-inline: 4px; color: var(--soft); }
   .script-table [data-row-specs] { display: block; color: var(--soft); font-size: .75rem; font-weight: 400; }
@@ -945,7 +947,6 @@
   .scripts-group header a { min-height: 44px; }
   .scripts-app .script-grid { grid-template-columns: minmax(0, 1fr); }
   .scripts-app .script-card { min-height: 96px; padding: 8px 10px; }
-  .scripts-app .script-card[data-nodvard] { padding-inline-start: 14px; }
   .scripts-app .script-description { min-height: 0; }
   .scripts-filter-dialog {
     margin: auto 0 0;
@@ -1084,4 +1085,5 @@
 /* Schritte nach der Installation: Befehlskasten am Handy so breit wie die Spalte */
 @media (max-width: 700px) {
   .scripts-app .scripts-outcome ol { padding-inline-start: 0; list-style-position: inside; }
+  .scripts-app .scripts-outcome .scripts-terminal pre { padding-inline: 10px; font-size: .75rem; }
 }
