@@ -109,23 +109,19 @@
     <div class="cmd cmd-wrap">
       <div class="cmd-head"><span>In a terminal, with Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-dock">Copy</button></div>
       <pre tabindex="0"><code id="cmd-dock">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
-  if [ -e compose.yml ] || [ -L compose.yml ]; then
-    printf '%s\n' 'compose.yml already exists. Follow the "Updating Dock" section.' &gt;&amp;2
-    false
-  else
-    (
-      tmp=$(mktemp .compose.yml.XXXXXX) || exit 1
-      trap 'rm -f -- "$tmp"' EXIT
-      curl -fsSL -o "$tmp" \
-        https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml &amp;&amp;
-        ln -T -- "$tmp" compose.yml &amp;&amp;
-        docker compose up -d
-    )
-  fi</code></pre>
+[ ! -e compose.yml ] &amp;&amp; [ ! -L compose.yml ] &amp;&amp;
+tmp=$(mktemp .compose.yml.XXXXXX) &amp;&amp;
+curl -fsSL -o "$tmp" \
+  https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml &amp;&amp;
+ln -T -- "$tmp" compose.yml &amp;&amp;
+rm -f -- "$tmp" &amp;&amp;
+docker compose up -d ||
+{ rm -f -- "${tmp:-}"
+  echo 'Aborted. Does a compose.yml already exist? See "Updating Dock".' &gt;&amp;2; false; }</code></pre>
     </div>
     <details class="compose">
       <summary>What is in compose.yml?</summary>
-      <p>One container, one port, one volume for the data. No Docker socket; Dock connects to your servers later over SSH. The container runs as user 1000, with a read-only file system and without additional Linux privileges (<code>cap_drop: ALL</code>). The image is pinned by its digest. You find the complete file <a href="https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml">attached to the latest Deck release</a>; this is an excerpt.</p>
+      <p>One container, one port, one volume for the data. No Docker socket; Dock connects to your servers later over SSH. The container runs as user 1000, with a read-only file system and without additional Linux privileges (<code>cap_drop: ALL</code>). The image is pinned by its digest. You find the complete file <a href="https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml">attached to Deck release v0.16.1</a>; this is an excerpt.</p>
       <pre tabindex="0"><code>name: nodvard-dock
 services:
   nodvard-dock:

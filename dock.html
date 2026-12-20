@@ -109,23 +109,19 @@
     <div class="cmd cmd-wrap">
       <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-dock">Kopieren</button></div>
       <pre tabindex="0"><code id="cmd-dock">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
-  if [ -e compose.yml ] || [ -L compose.yml ]; then
-    printf '%s\n' 'compose.yml ist schon vorhanden. Folge dem Abschnitt „Dock aktualisieren“.' &gt;&amp;2
-    false
-  else
-    (
-      tmp=$(mktemp .compose.yml.XXXXXX) || exit 1
-      trap 'rm -f -- "$tmp"' EXIT
-      curl -fsSL -o "$tmp" \
-        https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml &amp;&amp;
-        ln -T -- "$tmp" compose.yml &amp;&amp;
-        docker compose up -d
-    )
-  fi</code></pre>
+[ ! -e compose.yml ] &amp;&amp; [ ! -L compose.yml ] &amp;&amp;
+tmp=$(mktemp .compose.yml.XXXXXX) &amp;&amp;
+curl -fsSL -o "$tmp" \
+  https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml &amp;&amp;
+ln -T -- "$tmp" compose.yml &amp;&amp;
+rm -f -- "$tmp" &amp;&amp;
+docker compose up -d ||
+{ rm -f -- "${tmp:-}"
+  echo 'Abgebrochen. Gibt es schon eine compose.yml? Siehe „Dock aktualisieren“.' &gt;&amp;2; false; }</code></pre>
     </div>
     <details class="compose">
       <summary>Was steht in der compose.yml?</summary>
-      <p>Ein Container, ein Port, ein Volume für die Daten. Kein Docker-Socket; mit deinen Servern verbindet sich Dock später per SSH. Der Container läuft als Nutzer 1000, mit schreibgeschütztem Dateisystem und ohne zusätzliche Linux-Rechte (<code>cap_drop: ALL</code>). Das Image ist über seinen Digest festgelegt. Die vollständige Datei ist <a href="https://github.com/nodvard/deck/releases/latest/download/compose.nodvard-dock.yml">als Anhang am neuesten Deck-Release</a> zu finden, hier ein Auszug.</p>
+      <p>Ein Container, ein Port, ein Volume für die Daten. Kein Docker-Socket; mit deinen Servern verbindet sich Dock später per SSH. Der Container läuft als Nutzer 1000, mit schreibgeschütztem Dateisystem und ohne zusätzliche Linux-Rechte (<code>cap_drop: ALL</code>). Das Image ist über seinen Digest festgelegt. Die vollständige Datei ist <a href="https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml">als Anhang am Deck-Release v0.16.1</a> zu finden, hier ein Auszug.</p>
       <pre tabindex="0"><code>name: nodvard-dock
 services:
   nodvard-dock:
