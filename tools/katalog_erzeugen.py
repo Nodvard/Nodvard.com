@@ -503,7 +503,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
         return
     src = "en/monitor-proxmox-backups.html" if en else "proxmox-backups-ueberwachen.html"
     s = rd(src)
-    s = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite18"', s)
+    s = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite19"', s)
     s = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{esc(title)}</title>", s, count=1)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + esc(desc) + '"', s)
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"', lambda m: m.group(1) + esc(title) + '"', s)
@@ -534,10 +534,10 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     if abschnitt == "kategorien.html":
         s = re.sub(r'\n<script src="[^"]*assets/copy\.js" defer></script>', "", s)
     else:
-        s = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design6"', s)
+        s = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design7"', s)
     styles = ('<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>\n'
               '<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>\n'
-              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog10">\n')
+              '<link rel="stylesheet" href="/assets/scripts.css?v=katalog11">\n')
     s = s.replace("</head>", styles + "</head>", 1)
     if abschnitt == "einreichen.html":
         s = s.replace("</head>", '<link rel="stylesheet" href="/assets/einreichen.css?v=formular7">\n</head>', 1)
@@ -565,7 +565,7 @@ def seite_rahmen(dst, url, alt_url, title, desc, crumbs, main, en, abschnitt=Non
     if alt_url.endswith("/"):
         alt_pfad += "/"
     s = s.replace("<body>", '<body class="scripts-app">', 1)
-    start = s.index('<header class="top">')
+    start = re.search(r'<header class="top(?: top-aligned)?">', s).start()
     end = s.index("</header>", start) + len("</header>")
     s = s[:start] + bereichsnav(en, abschnitt, alt_pfad, 'class="wrap script-catalog"' in main) + s[end:]
     i = s.index('<main id="content">' if en else '<main id="inhalt">')
@@ -2131,8 +2131,8 @@ def startseiten_aktualisieren(anzahl):
             if gefunden != 1:
                 raise ValueError(f"{pfad}: Zahl der geprüften Installer fehlt oder ist mehrfach vorhanden")
         nachher = gemeinsamer_footer(nachher, pfad.startswith("en/"))
-        nachher = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite18"', nachher)
-        nachher = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design6"', nachher)
+        nachher = re.sub(r'assets/site\.css\?v=seite\d+"', 'assets/site.css?v=seite19"', nachher)
+        nachher = re.sub(r'assets/copy\.js(?:\?[^"]*)?"', 'assets/copy.js?v=design7"', nachher)
         nachher = re.sub(r'assets/ansicht\.js\?v=seite\d+"', 'assets/ansicht.js?v=seite6"', nachher)
         if nachher != vorher:
             wr(pfad, nachher)

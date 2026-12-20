@@ -945,6 +945,7 @@
   .scripts-group header a { min-height: 44px; }
   .scripts-app .script-grid { grid-template-columns: minmax(0, 1fr); }
   .scripts-app .script-card { min-height: 96px; padding: 8px 10px; }
+  .scripts-app .script-card[data-nodvard] { padding-inline-start: 14px; }
   .scripts-app .script-description { min-height: 0; }
   .scripts-filter-dialog {
     margin: auto 0 0;
@@ -1078,4 +1079,9 @@
   .scripts-menu .scripts-search-button span { display: inline; }
   .scripts-home-label > span, .scripts-lang > span { display: none; }
   .scripts-lang abbr { display: inline; }
+}
+
+/* Schritte nach der Installation: Befehlskasten am Handy so breit wie die Spalte */
+@media (max-width: 700px) {
+  .scripts-app .scripts-outcome ol { padding-inline-start: 0; list-style-position: inside; }
 }

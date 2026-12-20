@@ -13,9 +13,9 @@
       <li><a href="#aufraeumen">Aufräumen</a></li>
       <li><a href="#updates">Wartung</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#geprueft">Was „geprüft“ bedeutet</a></li>
       <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#app-logos">App-Logos</a></li>
     </ul>
   </nav>
   <article class="prose docs">
@@ -129,7 +129,7 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>update</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn.</p>
+    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>aktualisieren</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn. Statt <code>aktualisieren</code> akzeptiert der Starter auch <code>update</code>; die Beispiele nutzen diese Kurzform.</p>
     <!-- starter-wartung -->
     <p>Die Aktualisierung prüft die Compose-Dienste und ihre Image-Repositories und übernimmt die Image-Tags aus dem geladenen Skript. Proxmox versucht vorher einen Snapshot. Unterstützt der Speicher keine Snapshots, läuft die Aktualisierung nach einem Hinweis weiter. Scheitert die Aktualisierung nach dem Snapshot, zeigt das Skript den passenden Befehl für <code>pct rollback</code> an.</p>
     <p>Zum Sichern brauchst du einen Speicher, der Proxmox-Backups akzeptiert. Zum Entfernen musst du die CT-ID im Terminal erneut eintippen. Ohne Terminal bestätigst du mit <code>NS_BESTAETIGEN=123</code>. Für alle Aktionen ist <code>NS_DRY_RUN=1</code> verfügbar. Starte ältere CTs zur Prüfung, wenn ihnen die Nodvard-Kennung fehlt. Für die Aktualisierung muss der CT laufen.</p>
@@ -167,6 +167,5 @@
     <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
     <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Über das <a href="../einreichen.html">Formular für Skriptwünsche und Einreichungen</a> kannst du mitmachen.</p>
-    <section id="app-logos"><h2>App-Logos</h2><p>Die Logos externer Apps stammen aus Dashboard Icons (Apache 2.0). App-Namen und Logos sind Marken ihrer jeweiligen Inhaber und dienen nur dazu, die App zu erkennen. Nodvard steht in keiner Verbindung zu ihnen und wird von ihnen nicht unterstützt. Möchte ein Inhaber sein Logo hier nicht sehen, genügt eine Nachricht an <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off-->. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>

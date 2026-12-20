@@ -28,11 +28,11 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=seite18">
+<link rel="stylesheet" href="../../assets/site.css?v=seite19">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/"},{"@type":"ListItem","position":2,"name":"Nodvard Scripts","item":"https://nodvard.com/scripts/"},{"@type":"ListItem","position":3,"name":"Doku","item":"https://nodvard.com/scripts/docs/"}]}</script>
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/scripts.css?v=katalog10">
+<link rel="stylesheet" href="/assets/scripts.css?v=katalog11">
 <script>document.documentElement.classList.add("scripts-js")</script>
 <link rel="alternate" type="application/rss+xml" href="/scripts/neu.xml" title="Neue Nodvard Scripts">
 <script src="/scripts/index-data.js?v=7afc051ff864" defer></script>
@@ -91,9 +91,9 @@
       <li><a href="#aufraeumen">Aufräumen</a></li>
       <li><a href="#updates">Wartung</a></li>
       <li><a href="#fehler">Fehlersuche</a></li>
+      <li><a href="#geprueft">Was „geprüft“ bedeutet</a></li>
       <li><a href="#was-wir-nicht-verhindern-koennen">Was wir nicht verhindern können</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#app-logos">App-Logos</a></li>
     </ul>
   </nav>
   <article class="prose docs">
@@ -222,7 +222,7 @@
 
     <h2 id="updates">Aktualisieren, sichern und entfernen</h2>
     <p>Wähle im <a href="../generator.html">Generator</a> das Skript und die gewünschte Aktion. Gib die ID des bestehenden CT an und führe den Befehl als root am Proxmox-Knoten aus.</p>
-    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>update</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn.</p>
+    <p>Die Beispiele verwenden die Befehle des veröffentlichten Starters. <code>aktualisieren</code> aktualisiert die App, <code>sichern</code> sichert den CT und <code>entfernen</code> löscht ihn. Statt <code>aktualisieren</code> akzeptiert der Starter auch <code>update</code>; die Beispiele nutzen diese Kurzform.</p>
     <div class="cmd scripts-terminal">
       <div class="cmd-head"><span class="scripts-command-label">Pi-hole aktualisieren</span><span class="sr" role="status"></span>
         <span class="scripts-prompt" aria-hidden="true">root@pve:~#</span>
@@ -291,7 +291,6 @@
     <p>Ja, wenn Proxmox den aktiven Speicher für <code>vztmpl</code> und <code>rootdir</code> ausweist.</p>
     <h3>Wo finde ich die Prüfsumme und die Beiträge?</h3>
     <p>Die SHA-256-Prüfsumme der Installationsdatei steht auf ihrer <a href="../">Katalog-Detailseite</a>. Die Installer stehen unter der MIT-Lizenz. Über das <a href="../einreichen.html">Formular für Skriptwünsche und Einreichungen</a> kannst du mitmachen.</p>
-    <section id="app-logos"><h2>App-Logos</h2><p>Die Logos externer Apps stammen aus Dashboard Icons (Apache 2.0). App-Namen und Logos sind Marken ihrer jeweiligen Inhaber und dienen nur dazu, die App zu erkennen. Nodvard steht in keiner Verbindung zu ihnen und wird von ihnen nicht unterstützt. Möchte ein Inhaber sein Logo hier nicht sehen, genügt eine Nachricht an <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off-->. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>
 </div>
@@ -304,6 +303,6 @@
   </div>
 </footer>
 
-<script src="../../assets/copy.js?v=design6" defer></script>
+<script src="../../assets/copy.js?v=design7" defer></script>
 </body>
 </html>

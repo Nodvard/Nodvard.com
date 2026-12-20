@@ -13,9 +13,9 @@
       <li><a href="#cleanup">Cleanup</a></li>
       <li><a href="#updates">Maintenance</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#verified">What “verified” means</a></li>
       <li><a href="#what-we-cannot-prevent">What we cannot prevent</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#app-logos">App logos</a></li>
     </ul>
   </nav>
   <article class="prose docs">
@@ -129,7 +129,7 @@
 
     <h2 id="updates">Update, back up and remove</h2>
     <p>Choose a script and an action in the <a href="../generator.html">command generator</a>. Enter the existing CT ID and run the command as root on the Proxmox node.</p>
-    <p>The examples use the commands from the published starter. <code>update</code> updates the app, <code>sichern</code> backs up the container and <code>entfernen</code> removes it.</p>
+    <p>The examples use the commands from the published starter. <code>update</code> updates the app, <code>sichern</code> backs up the container and <code>entfernen</code> removes it. The starter also accepts <code>aktualisieren</code> instead of <code>update</code>.</p>
     <!-- starter-wartung -->
     <p>The update verifies the Compose services and their image repositories and applies the tags from the downloaded script. Proxmox attempts to take a snapshot first. If the storage lacks snapshot support, the update prints a message and continues. If an update fails after a snapshot, the script prints the matching <code>pct rollback</code> command.</p>
     <p>Backups require storage that accepts Proxmox backups. To remove a CT, type its ID again in the terminal. For non-interactive use, confirm with <code>NS_BESTAETIGEN=123</code>. Set <code>NS_DRY_RUN=1</code> to preview any action. Start older CTs for verification if they lack the Nodvard tag. The CT must be running for an update.</p>
@@ -167,6 +167,5 @@
     <p>Yes, if Proxmox lists the active storage for both <code>vztmpl</code> and <code>rootdir</code>.</p>
     <h3>Where are the checksum and contribution instructions?</h3>
     <p>The SHA-256 checksum of the installation file is on its detail page in the <a href="../">catalog</a>. The installers are under the MIT license. Use the <a href="../einreichen.html">request and submission form</a> to contribute.</p>
-    <section id="app-logos"><h2>App logos</h2><p>Third-party app logos come from Dashboard Icons (Apache 2.0). App names and logos are trademarks of their respective owners and are only used to identify the app. Nodvard is not affiliated with or endorsed by them. If an owner does not want their logo shown here, a message to <!--email_off--><a href="mailto:kontakt@nodvard.com">kontakt@nodvard.com</a><!--/email_off--> is enough. <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a> · <a href="/assets/scripts/logos/LICENSE">Apache-2.0</a></p></section>
   </article>
 </div>
