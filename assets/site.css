@@ -292,8 +292,8 @@ a:hover { color: #c2e2ff; }
 :focus-visible { outline-color: var(--ok); }
 .brand { font-stretch: 100%; font-weight: 800; }
 .top { position: sticky; top: 0; z-index: 5; background: rgb(12 22 38 / 0.9); backdrop-filter: blur(10px); }
-.btn-top { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-control); background: var(--accent); color: #04121f; font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
-.btn-top:hover { background: var(--accent-deep); color: #04121f; }
+.btn-top { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
+.btn-top:hover { background: var(--surface); color: var(--text); border-color: var(--muted); }
 .btn-top-neutral, .btn-top-neutral:hover,
 .home-page .btn-top, .home-page .btn-top:hover {
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
@@ -660,6 +660,8 @@ html { scroll-padding-top: 112px; }
 .dock-decision { margin-bottom: 22px; }
 .dock-decision .product-choice { max-width: none; margin-top: 10px; }
 .dock-differences { margin-top: 12px; }
+.dock-decision .dock-differences { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-strong); gap: 18px 28px; }
+.dock-decision .dock-differences > div { padding: 0; border: 0; border-radius: 0; background: transparent; }
 .version-note {
   max-width: 64rem; margin-top: 26px; padding: 16px 18px;
   background: var(--side); border: 1px solid var(--line-strong); border-radius: var(--radius);
@@ -1150,3 +1152,4 @@ details.compose[open] > summary::after { transform: translateY(0.1em) rotate(225
   background: var(--accent); clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .migration-clip > summary::after { margin-left: auto; }
+#h-mehr + p { margin-top: 14px; }
