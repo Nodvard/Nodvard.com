@@ -108,16 +108,17 @@
     <p class="intro">Du brauchst einen Rechner mit Docker und Docker Compose, etwa einen Raspberry Pi 4 oder 5 mit 64-Bit-System oder einen x86-64-Rechner. Führe den Befehl in Bash aus, unter Windows zum Beispiel in Git Bash.</p>
     <div class="cmd cmd-wrap">
       <div class="cmd-head"><span>Im Terminal, mit Docker Compose</span><span class="sr" role="status"></span><button type="button" data-done="Kopiert" hidden data-copy="cmd-dock">Kopieren</button></div>
-      <pre tabindex="0"><code id="cmd-dock">mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
-[ ! -e compose.yml ] &amp;&amp; [ ! -L compose.yml ] &amp;&amp;
+      <pre tabindex="0"><code id="cmd-dock">tmp=""
+mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
+{ [ ! -e compose.yml ] &amp;&amp; [ ! -L compose.yml ] ||
+  { echo 'compose.yml ist schon vorhanden. Siehe „Dock aktualisieren“.' &gt;&amp;2; false; }; } &amp;&amp;
 tmp=$(mktemp .compose.yml.XXXXXX) &amp;&amp;
-curl -fsSL -o "$tmp" \
+{ curl -fsSL -o "$tmp" \
   https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml &amp;&amp;
-ln -T -- "$tmp" compose.yml &amp;&amp;
+  ln -T -- "$tmp" compose.yml ||
+  { rm -f -- "$tmp"; echo 'Herunterladen fehlgeschlagen.' &gt;&amp;2; false; }; } &amp;&amp;
 rm -f -- "$tmp" &amp;&amp;
-docker compose up -d ||
-{ rm -f -- "${tmp:-}"
-  echo 'Abgebrochen. Gibt es schon eine compose.yml? Siehe „Dock aktualisieren“.' &gt;&amp;2; false; }</code></pre>
+docker compose up -d</code></pre>
     </div>
     <details class="compose">
       <summary>Was steht in der compose.yml?</summary>
