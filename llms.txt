@@ -1,6 +1,6 @@
 # Nodvard
 
-> Nodvard is a homelab project with four parts: Nodvard Deck (a dashboard for servers, containers and Proxmox backups), Nodvard Dock (a Docker Compose web interface for several servers), Nodvard Link (an Android app for Deck) and Nodvard Scripts (installers for Proxmox VE and Docker Compose). Current release of Deck and Dock: 0.16.1.
+> Nodvard is a homelab project with four parts: Nodvard Deck (a dashboard for servers, containers and Proxmox backups), Nodvard Dock (a Docker Compose web interface for several servers), Nodvard Link (an Android app for Deck) and Nodvard Scripts (installers for Proxmox VE and Docker Compose). Current release of Deck and Dock: 0.16.2.
 
 Nodvard Deck and Nodvard Dock run on your own hardware. They reach your servers over SSH and small helper scripts; no agent runs there. Both are in beta. The interface is only in German so far; the website and the guides are available in German and English. Deck and Dock are licensed under the PolyForm Noncommercial License 1.0.0, the Nodvard Scripts installers under the MIT License.
 
@@ -24,7 +24,7 @@ Nodvard Deck and Nodvard Dock run on your own hardware. They reach your servers 
 
 ## Guides
 
-- [All guides](https://nodvard.com/en/docs/): Overview of the guides for Nodvard Deck, as of version 0.16.1.
+- [All guides](https://nodvard.com/en/docs/): Overview of the guides for Nodvard Deck, as of version 0.16.2.
 - [Raspberry Pi](https://nodvard.com/en/docs/raspberry-pi.html): Install Deck on a Raspberry Pi 4 or 5.
 - [Connect Proxmox](https://nodvard.com/en/docs/proxmox-token.html): With a password or an API token, with few rights.
 - [Reverse proxy](https://nodvard.com/en/docs/reverse-proxy.html): Put Deck behind a reverse proxy.
@@ -51,7 +51,7 @@ Nodvard Deck and Nodvard Dock run on your own hardware. They reach your servers 
 - [Discord](https://discord.gg/gTTs7qMabt): Ask questions, share your setup and read announcements.
 - [Nodvard Deck on GitHub](https://github.com/nodvard/deck): Source code, guides and changelog.
 - [GitHub Discussions](https://github.com/nodvard/deck/discussions): Ideas and longer questions.
-- [Release notes for 0.16.1](https://github.com/nodvard/deck/releases/tag/v0.16.1): Changelog of the current release.
+- [Release notes for 0.16.2](https://github.com/nodvard/deck/releases/tag/v0.16.2): Changelog of the current release.
 - [Nodvard Dock on GitHub](https://github.com/nodvard/dock): Repository of Nodvard Dock.
 
 ## License and legal

@@ -309,6 +309,8 @@ gilt diese LAN-Variante nicht. Nutze dann eine der beiden Varianten oben.</p>
   dieser Liste. Trägst du ein ganzes Netz ein, gilt jede Adresse darin beim Lesen der Kette als Proxy.
 - Das Anmelde-Cookie bekommt <code>Secure</code> automatisch, sobald die Anfrage über HTTPS kam. Die Umgebungsvariable
   <code>NODVARD_DECK_COOKIE_SECURE</code> (<code>true</code>/<code>false</code>) erzwingt es weiter, falls du das brauchst.
+- Laufen auf demselben Rechner weitere Webdienste, gib Nodvard Deck am besten einen eigenen Namen (zum Beispiel
+  <code>deck.example.org</code>) oder eine eigene Adresse. Browser trennen Cookies nach Rechnernamen, nicht nach Ports.
 - Über HTTPS schickt Nodvard Deck <code>Strict-Transport-Security</code> mit. Der Browser merkt sich das ein Jahr lang für den
   Rechnernamen, egal mit welchem Port. Laufen unter demselben Namen noch andere Dienste nur über http (zum Beispiel
   Deck unter <code>https://name:8443</code> und ein anderer Dienst unter <code>http://name:8081</code>), erreicht der Browser sie danach
@@ -361,7 +363,7 @@ gilt diese LAN-Variante nicht. Nutze dann eine der beiden Varianten oben.</p>
 </tr>
 </tbody>
 </table></div>
-<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/12-REVERSE-PROXY.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.2). <a href="https://github.com/nodvard/deck/blob/main/docs/12-REVERSE-PROXY.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
   </div>
 </div>
 </main>

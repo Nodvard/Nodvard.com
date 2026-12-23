@@ -167,13 +167,13 @@ class CatalogDataTests(unittest.TestCase):
             entry = vervollstaendigen(deepcopy(next(e for e in ENTRIES if e["id"] == sid)))
             for en in (False, True):
                 with self.subTest(sid=sid, en=en):
-                    page = detail(entry, en, [], {"deck-lxc": {"version": "v0.16.1"}}, STARTER_SHA256)
+                    page = detail(entry, en, [], {"deck-lxc": {"version": "v0.16.2"}}, STARTER_SHA256)
                     if sid == "jellyfin":
                         self.assertIn("not yet approved" if en else "noch nicht freigegeben", page)
                     else:
                         base = BASE + ("en/" if en else "")
                         target = {
-                            "deck-lxc": ("https://github.com/Nodvard/deck/blob/v0.16.1/docs/13-INSTALLATION.md"
+                            "deck-lxc": ("https://github.com/Nodvard/deck/blob/v0.16.2/docs/13-INSTALLATION.md"
                                          "#proxmox-installation-mit-einem-befehl"),
                             "deck-compose": base + ("get-started.html" if en else "loslegen.html") + "#compose-start",
                             "dock-compose": base + ("dock.html#install" if en else "dock.html#installieren"),
