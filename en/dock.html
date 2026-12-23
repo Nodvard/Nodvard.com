@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=seite20">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker management","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.16.1","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.16.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nodvard Dock","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Docker management","operatingSystem":"Linux (Docker, arm64 and x86-64)","softwareVersion":"0.16.2","releaseNotes":"https://github.com/nodvard/dock/releases/tag/v0.16.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://nodvard.com/en/dock.html","downloadUrl":"https://github.com/nodvard/dock","license":"https://github.com/nodvard/dock/blob/main/LICENSE","screenshot":"https://nodvard.com/assets/img/stacks.webp","inLanguage":"en","author":{"@type":"Person","name":"Nico Benks"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -114,7 +114,7 @@ mkdir -p ~/nodvard-dock &amp;&amp; cd ~/nodvard-dock &amp;&amp;
   { echo 'compose.yml already exists. See "Updating Dock".' &gt;&amp;2; false; }; } &amp;&amp;
 tmp=$(mktemp .compose.yml.XXXXXX) &amp;&amp;
 { curl -fsSL -o "$tmp" \
-  https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml &amp;&amp;
+  https://github.com/nodvard/deck/releases/download/v0.16.2/compose.nodvard-dock.yml &amp;&amp;
   ln -T -- "$tmp" compose.yml ||
   { rm -f -- "$tmp"; echo 'Download failed.' &gt;&amp;2; false; }; } &amp;&amp;
 rm -f -- "$tmp" &amp;&amp;
@@ -122,7 +122,7 @@ docker compose up -d</code></pre>
     </div>
     <details class="compose">
       <summary>What is in compose.yml?</summary>
-      <p>One container, one port, one volume for the data. No Docker socket; Dock connects to your servers later over SSH. The container runs as user 1000, with a read-only file system and without additional Linux privileges (<code>cap_drop: ALL</code>). The image is pinned by its digest. You find the complete file <a href="https://github.com/nodvard/deck/releases/download/v0.16.1/compose.nodvard-dock.yml">attached to Deck release v0.16.1</a>; this is an excerpt.</p>
+      <p>One container, one port, one volume for the data. No Docker socket; Dock connects to your servers later over SSH. The container runs as user 1000, with a read-only file system and without additional Linux privileges (<code>cap_drop: ALL</code>). The image is pinned by its digest. You find the complete file <a href="https://github.com/nodvard/deck/releases/download/v0.16.2/compose.nodvard-dock.yml">attached to Deck release v0.16.2</a>; this is an excerpt.</p>
       <pre tabindex="0"><code>name: nodvard-dock
 services:
   nodvard-dock:

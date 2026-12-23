@@ -312,6 +312,8 @@ Use one of the two options above instead.</p>
   every address in that network counts as a proxy when Deck reads the chain.
 - The sign-in cookie gets <code>Secure</code> automatically as soon as the request came over HTTPS. The environment variable
   <code>NODVARD_DECK_COOKIE_SECURE</code> (<code>true</code>/<code>false</code>) still forces it if you need that.
+- If other web services run on the same machine, it is best to give Nodvard Deck a name of its own (for example
+  <code>deck.example.org</code>) or an address of its own. Browsers separate cookies by host name, not by port.
 - Over HTTPS, Nodvard Deck sends <code>Strict-Transport-Security</code>. The browser remembers it for one year for the host
   name, whatever the port. If other services run under the same name over plain http (for example Deck at
   <code>https://name:8443</code> and another service at <code>http://name:8081</code>), the browser can no longer reach them afterwards.
@@ -364,7 +366,7 @@ Use one of the two options above instead.</p>
 </tr>
 </tbody>
 </table></div>
-<p class="note-small">This guide follows the guide in the repository (version 0.16.1). <a href="https://github.com/nodvard/deck/blob/main/docs/en/REVERSE-PROXY.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+<p class="note-small">This guide follows the guide in the repository (version 0.16.2). <a href="https://github.com/nodvard/deck/blob/main/docs/en/REVERSE-PROXY.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
   </div>
 </div>
 </main>
