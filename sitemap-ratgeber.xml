@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nodvard.com/homelab-dashboard.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dashboard.html"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/homelab-dashboard.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/homelab-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dashboard.html"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/proxmox-docker-dashboard.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/proxmox-docker-dashboard.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-docker-dashboard.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-docker-dashboard.html"/>
@@ -72,7 +72,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/linux-virenschutz.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-virenschutz.html"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/linux-antivirus.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/linux-virenschutz.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/linux-antivirus.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/linux-virenschutz.html"/>
@@ -92,51 +92,51 @@
   </url>
   <url>
     <loc>https://nodvard.com/sicherung-nas-nfs.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/sicherung-nas-nfs.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/backup-nas-nfs.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/sicherung-nas-nfs.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/en/backup-nas-nfs.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/sicherung-nas-nfs.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/backup-nas-nfs.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/sicherung-nas-nfs.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/proxmox-backups-ueberwachen.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/monitor-proxmox-backups.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://nodvard.com/assets/img/0150-backups.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/docker-auf-proxmox.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/docker-on-proxmox.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/pihole-synology-docker.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/pihole-synology-docker.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/docker-updates-mit-rueckweg.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
     </image:image>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/docker-updates-with-rollback.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://nodvard.com/assets/img/0150-docker.jpg</image:loc>
     </image:image>
@@ -168,96 +168,96 @@
   </url>
   <url>
     <loc>https://nodvard.com/linux-server-schutz-zentral.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/linux-servers-central-protection.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/homelab-vom-handy.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/homelab-from-your-phone.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/nginx-proxy-manager-dashboard.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/nginx-proxy-manager-dashboard.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/portainer-zu-dock-umziehen.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://nodvard.com/assets/img/0150-portainer-uebernehmen.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/en/move-from-portainer-to-dock.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://nodvard.com/assets/img/0150-portainer-uebernehmen.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nodvard.com/docker-compose-mehrere-server-ssh.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/docker-compose-multiple-servers-ssh.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/linux-updates-mehrere-server.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/en/linux-updates-multiple-servers.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://nodvard.com/proxmox-lxc-oder-vm.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-lxc-or-vm.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/en/proxmox-lxc-or-vm.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/proxmox-lxc-or-vm.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/proxmox-lxc-oder-vm.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/installationsskripte-proxmox-pruefen.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/checking-install-scripts-for-proxmox.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/en/checking-install-scripts-for-proxmox.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/checking-install-scripts-for-proxmox.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/installationsskripte-proxmox-pruefen.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/homelab-dienste-mit-einem-befehl.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/install-homelab-services-one-command.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
   </url>
   <url>
     <loc>https://nodvard.com/en/install-homelab-services-one-command.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/install-homelab-services-one-command.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/homelab-dienste-mit-einem-befehl.html"/>
