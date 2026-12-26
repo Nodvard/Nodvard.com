@@ -1,0 +1,191 @@
+[
+  {
+    "id": "proxmox",
+    "name_de": "Proxmox VE",
+    "name_en": "Proxmox VE",
+    "beta": false,
+    "desc_de": "Nodes, VMs und Container: Start/Stopp, Konsole im Browser, Snapshots, Hardware, Speicher, Updates, Festplatten-Zustand",
+    "desc_en": "Nodes, VMs and containers: start/stop, console in the browser, snapshots, hardware settings, storage, updates, disk health",
+    "kat": "infra"
+  },
+  {
+    "id": "backups",
+    "name_de": "Proxmox-Backups",
+    "name_en": "Proxmox-Backups",
+    "beta": false,
+    "desc_de": "Alle Proxmox-Backups auf einen Blick, Backup-Jobs anlegen und bearbeiten, Warnungen bei fehlenden oder fehlgeschlagenen Backups",
+    "desc_en": "All Proxmox backups at a glance, create and edit backup jobs, warnings for missing or failed backups",
+    "kat": "infra"
+  },
+  {
+    "id": "docker",
+    "name_de": "Docker",
+    "name_en": "Docker",
+    "beta": false,
+    "desc_de": "Docker-Container auf deinen Servern: Start/Stopp, Live-Logs, Details, Aufräumen, Compose-Stacks, Image-Update-Prüfung",
+    "desc_en": "Docker containers on your servers: start/stop, live logs, details, storage cleanup, compose stacks, image update check",
+    "kat": "infra"
+  },
+  {
+    "id": "system",
+    "name_de": "Server-Zustand",
+    "name_en": "Server status („Server-Zustand“)",
+    "beta": false,
+    "desc_de": "Linux-Server per SSH: Betriebssystem, Last, Platten, fehlgeschlagene Dienste, ausstehende Updates",
+    "desc_en": "Linux servers over SSH: OS, load, disks, failed services, pending updates",
+    "kat": "infra"
+  },
+  {
+    "id": "terminal",
+    "name_de": "Terminal",
+    "name_en": "Terminal",
+    "beta": false,
+    "desc_de": "Web-Terminal und Dateizugriff per SSH direkt im Browser, mit mehreren Sitzungen gleichzeitig",
+    "desc_en": "Web terminal and file access over SSH right in the browser, with several sessions at once",
+    "kat": "infra"
+  },
+  {
+    "id": "shield",
+    "name_de": "Nodvard Shield",
+    "name_en": "Nodvard Shield",
+    "beta": false,
+    "desc_de": "Sicherheit: Virenscan (ClamAV), Härtungs-Audits (Lynis), Update-Zentrale, Einbruchserkennung, Datei-Integrität, Container-Wache",
+    "desc_en": "Security: antivirus (ClamAV), hardening audits (Lynis), update center, intrusion detection, file integrity monitoring, container watcher",
+    "kat": "infra"
+  },
+  {
+    "id": "pihole",
+    "name_de": "Pi-hole",
+    "name_en": "Pi-hole",
+    "beta": true,
+    "desc_de": "Statistiken, Blocken pausieren und fortsetzen, Sperrlisten neu laden, Domains sperren oder erlauben",
+    "desc_en": "Statistics, pause and resume blocking, reload block lists, block or allow domains",
+    "kat": "infra"
+  },
+  {
+    "id": "npm",
+    "name_de": "Nginx Proxy Manager",
+    "name_en": "Nginx Proxy Manager",
+    "beta": true,
+    "desc_de": "Proxy-Hosts ein- und ausschalten, Zertifikatsablauf, Adress-Check zu den Containern",
+    "desc_en": "Switch proxy hosts on and off, certificate expiry, address check against the containers",
+    "kat": "infra"
+  },
+  {
+    "id": "scripts",
+    "name_de": "Skripte",
+    "name_en": "Scripts",
+    "beta": false,
+    "desc_de": "Versionierte Skript-Bibliothek, auf einem oder vielen Servern ausführen, zeitgesteuert, auf Wunsch ohne Klick, solange sich nichts ändert",
+    "desc_en": "Versioned script repository, run on one or many servers, scheduled, optionally without a click, as long as nothing changes",
+    "kat": "infra"
+  },
+  {
+    "id": "ntfy",
+    "name_de": "Push-Nachrichten",
+    "name_en": "Push-Nachrichten",
+    "beta": false,
+    "desc_de": "Push-Benachrichtigungen über ntfy und weitere Kanäle",
+    "desc_en": "Push notifications via ntfy and other channels",
+    "kat": "infra"
+  },
+  {
+    "id": "gameserver",
+    "name_de": "Gameserver",
+    "name_en": "Game servers",
+    "beta": true,
+    "desc_de": "Valheim als Windows-Dienst starten und stoppen, Beitrittscode anzeigen; eigene Bots auf Linux mit Docker hosten, mit Dateien, Live-Logs und Shell",
+    "desc_en": "Start and stop Valheim as a Windows service and show the join code; host your own bots on Linux with Docker, with files, live logs and a shell",
+    "kat": "weitere"
+  },
+  {
+    "id": "documents",
+    "name_de": "Dokumente",
+    "name_en": "Documents",
+    "beta": false,
+    "desc_de": "Dokumentenarchiv mit Texterkennung (OCR) und Volltextsuche",
+    "desc_en": "Document archive with OCR and full-text search",
+    "kat": "weitere"
+  },
+  {
+    "id": "inventory",
+    "name_de": "Inventar",
+    "name_en": "Inventory",
+    "beta": false,
+    "desc_de": "Geräte und Gegenstände mit Kaufdaten und Garantie-Erinnerung",
+    "desc_en": "Devices and items with purchase data and warranty reminders",
+    "kat": "weitere"
+  },
+  {
+    "id": "nextcloud",
+    "name_de": "Nextcloud",
+    "name_en": "Nextcloud",
+    "beta": false,
+    "desc_de": "Nextcloud als Quelle im Dateimanager, dazu eine Kachel mit Version, Updates, freiem Speicher, aktiven Nutzern und Last",
+    "desc_en": "Nextcloud as a source in the file manager, plus a tile with version, updates, free space, active users and load",
+    "kat": "weitere"
+  },
+  {
+    "id": "uptime-kuma",
+    "name_de": "Uptime Kuma",
+    "name_en": "Uptime Kuma",
+    "beta": true,
+    "desc_de": "Zustand aller Monitore, Verfügbarkeit der letzten 24 Stunden, letzte Ausfälle und ablaufende Zertifikate (nur lesend)",
+    "desc_en": "State of all monitors, availability over the last 24 hours, recent outages and expiring certificates (read-only)",
+    "kat": "weitere"
+  },
+  {
+    "id": "home-assistant",
+    "name_de": "Home Assistant",
+    "name_en": "Home Assistant",
+    "beta": true,
+    "desc_de": "Version, bereitstehende Updates, nicht verfügbare Geräte und ausgewählte Werte wie Temperaturen (nur lesend)",
+    "desc_en": "Version, pending updates, unavailable devices and selected values such as temperatures (read-only)",
+    "kat": "weitere"
+  },
+  {
+    "id": "jellyfin",
+    "name_de": "Jellyfin",
+    "name_en": "Jellyfin",
+    "beta": true,
+    "desc_de": "Laufende Wiedergaben mit Benutzer und Gerät, ob transkodiert wird, Größe der Bibliotheken und neue Medien (nur lesend); alle mit Zugriff auf die Seite sehen auch Benutzer und Titel",
+    "desc_en": "Current playback with user and device, whether it transcodes, library sizes and recently added media (read-only); everyone with access to the page also sees users and titles",
+    "kat": "weitere"
+  },
+  {
+    "id": "plex",
+    "name_de": "Plex",
+    "name_en": "Plex",
+    "beta": true,
+    "desc_de": "Laufende Wiedergaben mit Benutzer und Gerät, Größe der Bibliotheken und neue Medien; spricht nur mit deinem Server, nie mit plex.tv (nur lesend); alle mit Zugriff auf die Seite sehen auch Benutzer und Titel",
+    "desc_en": "Current playback with user and device, library sizes and recently added media; talks only to your own server, never to plex.tv (read-only); everyone with access to the page also sees users and titles",
+    "kat": "weitere"
+  },
+  {
+    "id": "qbittorrent",
+    "name_de": "qBittorrent",
+    "name_en": "qBittorrent",
+    "beta": true,
+    "desc_de": "Geschwindigkeit, aktive Torrents, Anzahl je Zustand und freier Platz (nur lesend); alle mit Zugriff auf die Seite sehen auch die Torrent-Namen",
+    "desc_en": "Speed, active torrents, count per state and free space (read-only); everyone with access to the page also sees the torrent names",
+    "kat": "weitere"
+  },
+  {
+    "id": "synology",
+    "name_de": "Synology DSM",
+    "name_en": "Synology DSM",
+    "beta": true,
+    "desc_de": "Modell, DSM-Version, Auslastung, Speicherpools, Volumes, Festplatten, Hyper Backup und ob ein Update bereitsteht (nur lesend); meldet, wenn etwas nicht stimmt; mit einem eigenen DSM-Konto ohne Zwei-Faktor, für Speicher, Updates und Hyper Backup in der Gruppe „administrators“",
+    "desc_en": "Model, DSM version, load, storage pools, volumes, disks, Hyper Backup and whether an update is available (read-only); reports when something is wrong; works with a dedicated DSM account without two-factor; for storage, updates and Hyper Backup it should be a member of the \"administrators\" group",
+    "kat": "weitere"
+  },
+  {
+    "id": "vaultwarden",
+    "name_de": "Vaultwarden",
+    "name_en": "Vaultwarden",
+    "beta": true,
+    "desc_de": "Ob dein Passwort-Manager läuft, welche Version, ob er über HTTPS erreichbar ist und ob sich Fremde registrieren können; Nodvard Deck sieht nie ein Passwort (nur lesend)",
+    "desc_en": "Whether your password manager is running, which version, whether it is reachable over HTTPS and whether strangers can sign up; Nodvard Deck never sees a password (read-only)",
+    "kat": "weitere"
+  }
+]
