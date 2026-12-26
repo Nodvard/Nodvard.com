@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nodvard Deck modules: what ships, build your own</title>
+<meta name="description" content="Which modules Nodvard Deck ships with, how to build your own with the SDK and which rules a module must meet to be listed.">
+<link rel="canonical" href="https://nodvard.com/en/modules/">
+<link rel="alternate" hreflang="de" href="https://nodvard.com/module/">
+<link rel="alternate" hreflang="en" href="https://nodvard.com/en/modules/">
+<link rel="alternate" hreflang="x-default" href="https://nodvard.com/module/">
+<meta name="theme-color" content="#0c1626">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodvard Deck">
+<meta property="og:title" content="Nodvard Deck modules: what ships, build your own">
+<meta property="og:description" content="Which modules Nodvard Deck ships with, how to build your own with the SDK and which rules a module must meet to be listed.">
+<meta property="og:url" content="https://nodvard.com/en/modules/">
+<meta property="og:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview image: Nodvard Deck modules: what ships, build your own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nodvard Deck modules: what ships, build your own">
+<meta name="twitter:description" content="Which modules Nodvard Deck ships with, how to build your own with the SDK and which rules a module must meet to be listed.">
+<meta name="twitter:image" content="https://nodvard.com/assets/og/backups-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=seite20">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nodvard Deck","item":"https://nodvard.com/en/"},{"@type":"ListItem","position":2,"name":"Modules","item":"https://nodvard.com/en/modules/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top top-aligned">
+  <div class="wrap">
+    <a class="brand" href=".././" aria-label="Nodvard Deck, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard Deck</span></a>
+    <nav aria-label="Main menu"><ul class="nav"><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><details class="nav-scripts"><summary>Scripts</summary><ul><li><a href="../scripts/">Catalog</a></li><li><a href="../scripts/generator.html">Generator</a></li><li><a href="../scripts/docs/">Docs</a></li></ul></details></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li></ul></nav>
+    <a class="mobile-scripts" href="../scripts/">Scripts</a>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu"><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Dock</a></li><li><a href="../why-nodvard-deck.html">Why Deck</a></li><li><a href="../get-started.html">Get started</a></li><li><a href="../community.html">Community</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../scripts/generator.html">Script generator</a></li><li><a href="../scripts/docs/">Script docs</a></li></ul></nav>
+    </details>
+    <a class="lang" aria-label="Deutsch" href="../../proxmox-backups-ueberwachen.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen"><span>Deutsch</span><abbr aria-hidden="true">DE</abbr></a><a class="btn-top" href="../get-started.html">Install</a>
+  </div>
+</header>
+<main id="content">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Modules</h1>
+    <p class="lead">Nodvard Deck is built from modules. Here is what a module is, which modules Deck already ships with, how you build your own and which rules a module has to meet to be listed here.</p>
+    <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
+  </header>
+  <div class="prose">
+    <h2>What a module is</h2>
+    <p>A module (in the code: an extension) adds a page, a tile or a connection to Deck, for example Proxmox, Docker or Synology. The core does not know about any particular module. It knows capabilities, a module declares which ones it fulfills, and the core uses them generically. Each module can be switched on or off on its own. In the manifest it lists the rights it asks of the core, and the core enforces them on every call.</p>
+    <h2>Modules that come with Deck</h2>
+    <p>These modules are part of Deck. The ones marked beta work but are not as well tested as the rest. The example module <code>hello-world</code> and the old network guide are not part of the standard image.</p>
+  </div>
+  <div class="script-grid">
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Proxmox VE</h3>
+      <p>Nodes, VMs and containers: start/stop, console in the browser, snapshots, hardware settings, storage, updates, disk health</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Proxmox-Backups</h3>
+      <p>All Proxmox backups at a glance, create and edit backup jobs, warnings for missing or failed backups</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Docker</h3>
+      <p>Docker containers on your servers: start/stop, live logs, details, storage cleanup, compose stacks, image update check</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Server status („Server-Zustand“)</h3>
+      <p>Linux servers over SSH: OS, load, disks, failed services, pending updates</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Terminal</h3>
+      <p>Web terminal and file access over SSH right in the browser, with several sessions at once</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Nodvard Shield</h3>
+      <p>Security: antivirus (ClamAV), hardening audits (Lynis), update center, intrusion detection, file integrity monitoring, container watcher</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure · beta</p>
+      <h3>Pi-hole</h3>
+      <p>Statistics, pause and resume blocking, reload block lists, block or allow domains</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure · beta</p>
+      <h3>Nginx Proxy Manager</h3>
+      <p>Switch proxy hosts on and off, certificate expiry, address check against the containers</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Scripts</h3>
+      <p>Versioned script repository, run on one or many servers, scheduled, optionally without a click, as long as nothing changes</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">Servers and infrastructure</p>
+      <h3>Push-Nachrichten</h3>
+      <p>Push notifications via ntfy and other channels</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Game servers</h3>
+      <p>Start and stop Valheim as a Windows service and show the join code; host your own bots on Linux with Docker, with files, live logs and a shell</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules</p>
+      <h3>Documents</h3>
+      <p>Document archive with OCR and full-text search</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules</p>
+      <h3>Inventory</h3>
+      <p>Devices and items with purchase data and warranty reminders</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules</p>
+      <h3>Nextcloud</h3>
+      <p>Nextcloud as a source in the file manager, plus a tile with version, updates, free space, active users and load</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Uptime Kuma</h3>
+      <p>State of all monitors, availability over the last 24 hours, recent outages and expiring certificates (read-only)</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Home Assistant</h3>
+      <p>Version, pending updates, unavailable devices and selected values such as temperatures (read-only)</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Jellyfin</h3>
+      <p>Current playback with user and device, whether it transcodes, library sizes and recently added media (read-only); everyone with access to the page also sees users and titles</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Plex</h3>
+      <p>Current playback with user and device, library sizes and recently added media; talks only to your own server, never to plex.tv (read-only); everyone with access to the page also sees users and titles</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>qBittorrent</h3>
+      <p>Speed, active torrents, count per state and free space (read-only); everyone with access to the page also sees the torrent names</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Synology DSM</h3>
+      <p>Model, DSM version, load, storage pools, volumes, disks, Hyper Backup and whether an update is available (read-only); reports when something is wrong; works with a dedicated DSM account without two-factor; for storage, updates and Hyper Backup it should be a member of the &quot;administrators&quot; group</p>
+    </article>
+    <article class="script-card">
+      <p class="script-kat">More modules · beta</p>
+      <h3>Vaultwarden</h3>
+      <p>Whether your password manager is running, which version, whether it is reachable over HTTPS and whether strangers can sign up; Nodvard Deck never sees a password (read-only)</p>
+    </article>
+  </div>
+  <div class="prose">
+    <h2>Building your own modules</h2>
+    <p>The SDK (<a href="https://github.com/nodvard/deck/tree/main/sdk/python">sdk/python</a>) and the template extension (<a href="https://github.com/nodvard/deck/tree/main/extensions/hello-world">extensions/hello-world</a>) in the repository are under PolyForm Noncommercial 1.0.0 like the rest of Deck: the source code is viewable and it is free for personal use. The specification is the document <a href="https://github.com/nodvard/deck/blob/main/docs/en/EXTENSION-API.md">The Extension Interface</a>.</p>
+    <p>A module consists of a manifest (<code>extension.toml</code>), an entry class in Python, optionally a settings schema and a frontend bundle. A minimal manifest looks like this:</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>extension.toml</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-manifest">Copy</button></div>
+      <pre><code id="cmd-manifest">[extension]
+id          = "mein-modul"
+name        = "Mein Modul"
+version     = "0.1.0"
+api_version = "0.1.0"
+entrypoint  = "nodvard_deck_ext_mein_modul:Extension"
+permissions = ["hosts.read", "audit.write"]</code></pre>
+    </div>
+    <p>From the repository you can check the manifest and the loading of the template without any other services:</p>
+    <div class="cmd">
+      <div class="cmd-head"><span>In a terminal</span><span class="sr" role="status"></span><button type="button" data-done="Copied" hidden data-copy="cmd-verify">Copy</button></div>
+      <pre><code id="cmd-verify">PYTHONPATH=sdk/python python -c "from pathlib import Path; from nodvard_sdk import load_manifest; print(load_manifest(Path('extensions/hello-world/extension.toml')).entrypoint)"</code></pre>
+    </div>
+    <h2>Rules for the list</h2>
+    <p>Community modules that Nodvard has checked are to be listed on this page. A module gets in if it meets these rules:</p>
+    <ul>
+      <li><strong>Rights in the manifest:</strong> The module lists all rights it needs in <code>permissions</code>, as few as possible. If a name is unknown, the module is not loaded.</li>
+      <li><strong>No foreign secrets:</strong> The module only reads secrets that its manifest names, for example <code>secrets.read:mein-modul-*</code>, and no secrets of other modules.</li>
+      <li><strong>Real test by Nodvard:</strong> Nodvard tries the module on a real installation. The date of the test is shown next to the module.</li>
+    </ul>
+    <h2>The honest state</h2>
+    <p>Today community modules can only be included through a custom image build: you select the module in <code>NODVARD_DECK_EXTENSIONS</code> when you build the image (see <a href="https://github.com/nodvard/deck/blob/main/deploy/README.md#bauen">module selection when building</a>).</p>
+    <p><strong>Checked community modules:</strong> none yet. This list is empty until the first module has passed the rules.</p>
+    <p>You built a module or have an idea? Tell us on <a href="https://discord.gg/gTTs7qMabt">Discord</a>. More about Deck is in the <a href="../features.html">feature overview</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand"><a class="brand" href=".././" aria-label="Nodvard, home page"><svg viewBox="336 327 408 425" aria-hidden="true" focusable="false"><rect x="336" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/><polygon points="455,352 471,352 625,577 625,727 608,727 455,502" fill="#38bdf8"/><rect x="625" y="327" width="119" height="425" rx="24" fill="#0ea5e9"/></svg><span>Nodvard</span></a></div>
+    <nav class="foot-cols" aria-label="More pages"><div class="foot-scripts"><p class="foot-h">Nodvard Scripts</p><ul><li><a href="/en/scripts/">Script catalog</a></li><li><a href="/en/scripts/generator.html">Generator</a></li><li><a href="/en/scripts/docs/">Docs</a></li><li><a href="/en/scripts/einreichen.html">Submit</a></li></ul></div><div><p class="foot-h">Product</p><ul><li><a href="../features.html">Features</a></li><li><a href="../dock.html">Nodvard Dock</a></li><li><a href="../get-started.html">Get started</a></li></ul></div><div><p class="foot-h">Get involved</p><ul><li><a href="../community.html">Community</a></li><li><a href="../partner.html">Partners</a></li><li><a href="https://discord.gg/gTTs7qMabt">Discord</a></li><li><a href="https://github.com/nodvard/deck">GitHub</a></li><li><a href="https://x.com/Nodvard">X</a></li><li><a href="https://www.youtube.com/@Nodvard">YouTube</a></li></ul></div><div><p class="foot-h">Legal</p><ul><li><a href="../license.html">License</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../imprint.html">Imprint</a></li></ul></div><div class="foot-guides"><p class="foot-h">Help</p><ul><li><a href="../docs/">Guides</a></li><li><a href="../faq.html">FAQ</a></li></ul><details><summary>More articles</summary><ul><li><a href="../why-nodvard-deck.html">Why Nodvard Deck</a></li><li><a href="../homelab-dashboard.html">Homelab dashboard</a></li><li><a href="../monitor-proxmox-backups.html">Monitor Proxmox backups</a></li><li><a href="../docker-on-proxmox.html">Docker on Proxmox</a></li><li><a href="../proxmox-lxc-or-vm.html">Proxmox: LXC or VM</a></li><li><a href="../checking-install-scripts-for-proxmox.html">Checking install scripts for Proxmox</a></li><li><a href="../install-homelab-services-one-command.html">Install services with one command</a></li><li><a href="../pihole-synology-docker.html">Pi-hole on Synology</a></li><li><a href="../docker-updates-with-rollback.html">Docker updates with rollback</a></li><li><a href="../linux-servers-central-protection.html">Central Linux server protection</a></li><li><a href="../homelab-from-your-phone.html">Homelab from your phone</a></li><li><a href="../nginx-proxy-manager-dashboard.html">Nginx Proxy Manager</a></li><li><a href="../move-from-portainer-to-dock.html">Import stacks into Dock</a></li><li><a href="../docker-compose-multiple-servers-ssh.html">Docker Compose, several servers</a></li><li><a href="../linux-updates-multiple-servers.html">Linux updates at a glance</a></li><li><a href="../proxmox-docker-dashboard.html">Proxmox and Docker</a></li><li><a href="../linux-antivirus.html">Linux antivirus</a></li><li><a href="../backup-nas-nfs.html">Back up to a NAS</a></li></ul></details></div></nav>
+  </div>
+</footer>
+
+<script src="../../assets/copy.js?v=design7" defer></script>
+</body>
+</html>

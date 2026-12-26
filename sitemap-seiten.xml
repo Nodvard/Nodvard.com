@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nodvard.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/"/>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://nodvard.com/en/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/"/>
@@ -297,5 +297,19 @@
   <url>
     <loc>https://nodvard.com/en/docs/raspberry-pi.html</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nodvard.com/module/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/module/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/module/"/>
+  </url>
+  <url>
+    <loc>https://nodvard.com/en/modules/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nodvard.com/module/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nodvard.com/en/modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nodvard.com/module/"/>
   </url>
 </urlset>
