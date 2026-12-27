@@ -470,6 +470,11 @@ reichen. Was dann anders ist:</p>
   erscheinen dann weder im Menü noch im Cockpit.</li>
 <li><strong>Online oder offline:</strong> Nodvard Deck prüft von Hand angelegte Server von selbst alle 2 Minuten. Fällt einer aus oder
   kommt wieder, gibt es eine Meldung, auf Wunsch auch als Push.</li>
+<li><strong>Ping:</strong> Standardmäßig misst Deck zusätzlich die Ping-Antworten und zeigt sie im Verlauf.
+  Gehören zu einem Namen mehrere Adressen, beginnt Deck mit der ersten. Antwortet sie nicht, misst Deck auch die
+  übrigen. Als Ping-Ausfall zählt nur, wenn keine Adresse antwortet. Ist Ping für eine Adresse nicht möglich oder
+  blockiert und hat Deck zu den übrigen keine Route, etwa ohne IPv6, gilt das als ausgefallene Ping-Messung und
+  nicht als Ping-Ausfall.</li>
 <li><strong>Auslastung und Verlauf</strong> (CPU, Arbeitsspeicher, Platte, Netz, Temperatur) kommen vom Modul <strong>Server-Zustand</strong> per
   SSH, für Linux-Server mit SSH-Zugang.</li>
 <li><strong>Docker-Container</strong> startest, stoppst und aktualisierst du mit dem Modul <strong>Docker</strong>, für Server mit der Markierung
@@ -785,7 +790,7 @@ zurückgesetzt oder abgeschaltet, Notfall-Befehl) oder du dich abmeldest, endet 
 Das Anmelde-Cookie im Browser wird ungültig und die nächste Anfrage damit wird abgelehnt. Offene
 Terminal- und Konsolen-Sitzungen einer beendeten Anmeldung schließen sich nach spätestens 15 Sekunden,
 die Live-Aktualisierung nach spätestens 30 Sekunden.</p>
-<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.2). <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
+<p class="note-small">Diese Anleitung folgt der Anleitung im Repository (Stand 0.16.3). <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md">Quelle auf GitHub</a>. Weitere Anleitungen: <a href="./">Anleitungen</a>.</p>
   </div>
 </div>
 </main>

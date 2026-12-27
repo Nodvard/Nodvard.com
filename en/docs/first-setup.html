@@ -464,6 +464,11 @@ different then:</p>
   neither in the menu nor in the cockpit.</li>
 <li><strong>Online or offline:</strong> Nodvard Deck checks servers created by hand by itself every 2 minutes. If one goes down or
   comes back, you get a notification, a push message too if you like.</li>
+<li><strong>Ping:</strong> Deck measures ping replies by default and shows them in the history.
+  If a name has several addresses, Deck starts with the first one. If it does not answer, Deck measures the others
+  too. Only when no address answers does it count as a ping outage. If ping is unavailable or blocked for one address
+  and Deck has no route to the others, for example without IPv6, this counts as an unavailable ping measurement and
+  not as a ping outage.</li>
 <li><strong>Utilization and history</strong> (CPU, memory, disk, network, temperature) come from the <strong>Server status</strong> module
   („Server-Zustand“) via SSH, for Linux servers with an SSH login.</li>
 <li><strong>Docker containers</strong> are started, stopped and updated with the <strong>Docker</strong> module, for servers with the tag <code>docker</code>.</li>
@@ -769,7 +774,7 @@ usually called <code>nodvard-deck-nodvard-deck-1</code>. This is where the conso
 emergency command) or you sign out, the session ends immediately: the login cookie in the browser becomes
 invalid and the next request with it is refused. Open terminal and console sessions of an ended login close after
 at most 15 seconds, the live updates after at most 30 seconds.</p>
-<p class="note-small">This guide follows the guide in the repository (version 0.16.2). <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
+<p class="note-small">This guide follows the guide in the repository (version 0.16.3). <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md">Source on GitHub</a>. More guides: <a href="./">Docs</a>.</p>
   </div>
 </div>
 </main>
