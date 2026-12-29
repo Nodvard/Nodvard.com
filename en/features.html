@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Features: Proxmox, Docker, Shield, backups | Nodvard Deck</title>
-<meta name="description" content="What Nodvard Deck does: servers and Proxmox, Docker with stacks, Nodvard Shield, backups, apps, integrations, vault and notifications.">
+<meta name="description" content="What Nodvard Deck does: servers and Proxmox, Docker with stacks, alerts, Nodvard Shield, backups, apps, integrations, vault and notifications.">
 <link rel="canonical" href="https://nodvard.com/en/features.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/funktionen.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/features.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nodvard Deck">
 <meta property="og:title" content="Features: Proxmox, Docker, Shield, backups | Nodvard Deck">
-<meta property="og:description" content="What Nodvard Deck does: servers and Proxmox, Docker with stacks, Nodvard Shield, backups, apps, integrations, vault and notifications.">
+<meta property="og:description" content="What Nodvard Deck does: servers and Proxmox, Docker with stacks, alerts, Nodvard Shield, backups, apps, integrations, vault and notifications.">
 <meta property="og:url" content="https://nodvard.com/en/features.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/funktionen-en.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Preview image: Features: Proxmox, Docker, Shield, backups | Nodvard Deck">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Features: Proxmox, Docker, Shield, backups | Nodvard Deck">
-<meta name="twitter:description" content="What Nodvard Deck does: servers and Proxmox, Docker with stacks, Nodvard Shield, backups, apps, integrations, vault and notifications.">
+<meta name="twitter:description" content="What Nodvard Deck does: servers and Proxmox, Docker with stacks, alerts, Nodvard Shield, backups, apps, integrations, vault and notifications.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/funktionen-en.jpg">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -53,10 +53,10 @@
     <p class="lead">Nodvard Deck is a self-hosted homelab dashboard (beta, source code viewable, free for personal use). Here is everything it does today. Modules marked Beta are newer and haven’t been tested as long as the rest.</p>
     <p class="lang-note"><strong>Note:</strong> This website and the guides are in English. The app interface is German only for now.</p>
   </header>
-  <nav class="feature-nav" aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
+  <nav class="feature-nav" aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#ueberwachung">Alerts</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
   <details class="feature-jump">
     <summary>Jump to a feature</summary>
-    <nav aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
+    <nav aria-label="Sections on this page"><ul class="tags"><li><a href="#server">Servers and Proxmox</a></li><li><a href="#ueberwachung">Alerts</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrations</a></li><li><a href="#tresor">Vault</a></li><li><a href="#freigaben">Approvals</a></li><li><a href="#meldungen">Notifications</a></li></ul></nav>
   </details>
 
   <section class="feature feature-summary" id="server" aria-labelledby="h-server">
@@ -65,8 +65,8 @@
       <p>Open a server to see its load, services and SSH tools. Add hosts over SSH from the server list.</p>
     </div>
     <figure>
-      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-server-handy.jpg" width="780" height="1160"><img src="../assets/img/0150-server.jpg" width="1440" height="610" decoding="async" alt="Sample NAS details with its server address, SSH access and tools."></picture><span class="bildhinweis">Interface currently in German</span></div>
-      <figcaption>Sample NAS in the server view, with access and tools. <a href="../assets/img/0150-server.jpg">Open screenshot</a></figcaption>
+      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0163-server-handy.jpg" width="780" height="1460"><img src="../assets/img/0163-server.jpg" width="1440" height="650" decoding="async" alt="Sample NAS details with its server address, SSH access and load."></picture><span class="bildhinweis">Interface currently in German</span></div>
+      <figcaption>Sample NAS in the server view, with access and load. <a href="../assets/img/0163-server.jpg">Open screenshot</a></figcaption>
     </figure>
     <details class="compose feature-details">
       <summary>How it works<span class="sr"> – Servers and Proxmox</span></summary>
@@ -77,6 +77,7 @@
         <li>Terminal and file manager in the browser</li>
         <li>Proxmox: start and stop nodes, VMs and LXC, console in the browser, snapshots, hardware and storage</li>
         <li>Disk health, ZFS and temperature of Proxmox nodes</li>
+        <li>Usage of up to 32 file systems per server, also over seven days</li>
         <li>Change a guest’s hardware: cores, RAM and minimum RAM (ballooning). Some changes only take effect after a restart</li>
       </ul>
       <figure class="clip-box"><video controls muted playsinline preload="none" poster="../assets/clips/ram-verkleinern.webp" width="540" height="960" aria-label="A Proxmox VM has 16 GB of RAM reserved and uses 1.2 GB. In Deck it is cut down to 2 cores and 4 GB and restarted, and two more guests follow."><source src="../assets/clips/ram-verkleinern.webm" type="video/webm"><source src="../assets/clips/ram-verkleinern.mp4" type="video/mp4"></video><figcaption>Shrinking guests that reserve too much RAM: 33-second clip, no sound. The clip shows the German interface with sample data.</figcaption></figure>
@@ -84,6 +85,20 @@
       <p><strong>What ends up on your servers:</strong> No agent and no service of its own. Deck comes in over SSH. For tasks that need root, the setup puts a few small helper scripts into <code>/usr/local/lib/nodvard-deck</code>. Deck calls them via sudo. Each one can only run its fixed commands and checks what it gets by itself. <a href="https://github.com/nodvard/deck/blob/main/docs/en/FIRST-SETUP.md#f-root-rights-without-a-password-and-the-docker-group">What each helper script may do</a>.</p>
       </div>
     </details>
+  </section>
+
+  <section class="feature text-only" id="ueberwachung" aria-labelledby="h-ueberwachung">
+    <div class="body">
+      <h2 id="h-ueberwachung">Monitoring and alerts</h2>
+      <p><strong>New since 0.16:</strong> Deck tells you when a value is too high, a server or service goes down, or a machine has restarted unexpectedly. If you like, the message goes to your phone.</p>
+      <ul class="points">
+        <li><strong>Alert rules for metrics:</strong> CPU, load per core, RAM and swap, with a ready-made Linux template that you adjust per server. Deck warns when a value stays at the alert limit long enough, and sends an all-clear once it drops to the recovery limit.</li>
+        <li><strong>Missing metrics:</strong> If no values arrive for more than five minutes, Deck warns you. You can change the waiting time.</li>
+        <li><strong>Ping:</strong> Deck also checks servers and single Proxmox nodes by ping, with separate messages for packet loss and outages. If a name has several addresses, it only counts as down when none of them answers.</li>
+        <li><strong>Service monitoring:</strong> Pick the important services on each server. Deck reports when one fails and when it is running again.</li>
+        <li><strong>Unexpected restarts:</strong> Deck reports them for Linux servers and guests. Planned restarts stay quiet.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="feature feature-docker text-only" id="docker" aria-labelledby="h-docker">
@@ -114,6 +129,7 @@
         <details class="compose task-details">
           <summary>Details<span class="sr"> – Check for updates</span></summary>
           <ul>
+        <li>If an update needs Docker Compose v2 and it is missing, Deck installs it from your server’s package sources (apt, dnf, apk, pacman) once you approve</li>
         <li>Start, stop, restart, logs with search, console and details</li>
         <li>Find and apply image updates. Deck keeps the old image as a backup. If the new container doesn’t start, Deck goes back on its own. It only skips that for databases.</li>
         <li>The Ereignisse (events) tab shows what Docker last did on a server, such as started, ended with an error, stopped because memory was full, unhealthy, image pulled or network connected. You filter by period, kind, name and “problems only”. The tab only reads</li>
@@ -121,7 +137,7 @@
       </ul>
         </details>
       </div>
-      <figure class="feature-shot"><div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0150-docker.jpg" width="1440" height="590" decoding="async" alt="The Image Update column shows which containers have an update."></picture><span class="bildhinweis">Interface currently in German</span></div><figcaption><a href="../assets/img/0150-docker.jpg">Open screenshot</a></figcaption></figure>
+      <figure class="feature-shot"><div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0163-docker-handy.jpg" width="780" height="1140"><img src="../assets/img/0163-docker.jpg" width="1440" height="770" decoding="async" alt="The Image Update column shows which containers have an update."></picture><span class="bildhinweis">Interface currently in German</span></div><figcaption><a href="../assets/img/0163-docker.jpg">Open screenshot</a></figcaption></figure>
     </article>
     <article class="task">
       <div>
@@ -172,6 +188,7 @@
       <p>Updates lists pending packages by server and shows which Proxmox guests can be updated with a snapshot.</p>
       <ul>
         <li>CVE matching per server. Installed packages are matched locally against public security data from Debian, Ubuntu and Red Hat, Fedora through Bodhi. You see severity and the fixed version, and a link leads to the update center. The matching installs no updates, and a failed or unsupported check does not mean nothing is open. Package names and versions do not go to the data sources</li>
+        <li>For Red Hat and Fedora, the check can currently stay incomplete. Shield then tells you why</li>
         <li>For a Proxmox guest with its own SSH access, you choose “Mit Snapshot aktualisieren” (update with snapshot), and Shield takes a snapshot before the update. If something goes wrong, you roll the guest back with one click and an approval of its own, or discard the snapshot</li>
         <li>Update center with the pending security updates for each server</li>
       </ul>
@@ -227,8 +244,8 @@
       <p>Open your web services from tiles and organise them in folders. Each tile shows the app name and icon.</p>
     </div>
     <figure>
-      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-apps-handy.jpg" width="780" height="1015"><img src="../assets/img/0150-apps.jpg" width="1440" height="590" decoding="async" alt="Sample app tiles for a router, Pi-hole and a NAS in two folders."></picture><span class="bildhinweis">Interface currently in German</span></div>
-      <figcaption>Apps: every web interface in your network as a tile, in folders. <a href="../assets/img/0150-apps.jpg">Open screenshot</a></figcaption>
+      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0163-apps-handy.jpg" width="780" height="1015"><img src="../assets/img/0163-apps.jpg" width="1440" height="590" decoding="async" alt="Sample app tiles for a router, Pi-hole and a NAS in two folders."></picture><span class="bildhinweis">Interface currently in German</span></div>
+      <figcaption>Apps: every web interface in your network as a tile, in folders. <a href="../assets/img/0163-apps.jpg">Open screenshot</a></figcaption>
     </figure>
     <details class="compose feature-details">
       <summary>How it works<span class="sr"> – Apps</span></summary>
@@ -265,7 +282,7 @@
         <li><strong>Scripts</strong> for one or many servers, also on a schedule</li>
         <li><strong>Documents:</strong> A place for documents with text recognition and full-text search</li>
         <li><strong>Inventory</strong> with a reminder before a warranty ends</li>
-        <li><strong>Game servers</strong> (beta). <strong>New in 0.15:</strong> The Bots page creates your own bots, for example for Discord, from a template on a Linux server with Docker. You mark the server with “bots” for this. Bots can be started, stopped, restarted, repaired and deleted. The page shows state and load, every bot has a console with a live log and a shell in the container, and its files appear in the file manager</li>
+        <li><strong>Game servers</strong> (beta). The Bots page creates your own bots, for example for Discord, from a template on a Linux server with Docker. You mark the server with “bots” for this. Bots can be started, stopped, restarted, repaired and deleted. The page shows state and load, every bot has a console with a live log and a shell in the container, and its files appear in the file manager</li>
       </ul>
     </div>
   </section>
@@ -308,13 +325,14 @@
       <p>Open Notifications to see failed backups, low storage and available updates.</p>
     </div>
     <figure>
-      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0150-meldungen-handy.jpg" width="780" height="1180"><img src="../assets/img/0150-meldungen.jpg" width="1440" height="565" decoding="async" alt="Sample notifications about a failed backup, low storage on the sample NAS and available updates."></picture><span class="bildhinweis">Interface currently in German</span></div>
-      <figcaption>Notifications: critical, warning or info, with source and time. <a href="../assets/img/0150-meldungen.jpg">Open screenshot</a></figcaption>
+      <div class="bild-mit-hinweis"><picture><source media="(max-width: 600px)" srcset="../assets/img/0163-meldungen-handy.jpg" width="780" height="1180"><img src="../assets/img/0163-meldungen.jpg" width="1440" height="565" decoding="async" alt="Sample notifications about a failed backup, low storage on the sample NAS and available updates."></picture><span class="bildhinweis">Interface currently in German</span></div>
+      <figcaption>Notifications: critical, warning or info, with source and time. <a href="../assets/img/0163-meldungen.jpg">Open screenshot</a></figcaption>
     </figure>
     <details class="compose feature-details">
       <summary>How it works<span class="sr"> – Notifications</span></summary>
       <div class="body">
       <ul class="points">
+        <li>Alerts for metrics, ping, services and restarts: <a href="#ueberwachung">Monitoring and alerts</a></li>
         <li>Push to your phone via ntfy, Telegram, Discord, Gotify, Pushover, Matrix, Slack, Mattermost or your own Apprise API</li>
         <li>A minimum level for each channel</li>
         <li>Deck can be added to your phone’s home screen as an app</li>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Funktionen: Proxmox, Docker, Shield, Backups | Nodvard Deck</title>
-<meta name="description" content="Was Nodvard Deck im Homelab kann: Proxmox, Docker-Stacks, Backups, Shield, Apps, Integrationen, Tresor, Freigaben und Meldungen.">
+<meta name="description" content="Was Nodvard Deck im Homelab kann: Proxmox, Docker-Stacks, Backups, Alarme, Shield, Apps, Integrationen, Tresor, Freigaben und Meldungen.">
 <link rel="canonical" href="https://nodvard.com/funktionen.html">
 <link rel="alternate" hreflang="de" href="https://nodvard.com/funktionen.html">
 <link rel="alternate" hreflang="en" href="https://nodvard.com/en/features.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nodvard Deck">
 <meta property="og:title" content="Funktionen: Proxmox, Docker, Shield, Backups | Nodvard Deck">
-<meta property="og:description" content="Was Nodvard Deck im Homelab kann: Proxmox, Docker-Stacks, Backups, Shield, Apps, Integrationen, Tresor, Freigaben und Meldungen.">
+<meta property="og:description" content="Was Nodvard Deck im Homelab kann: Proxmox, Docker-Stacks, Backups, Alarme, Shield, Apps, Integrationen, Tresor, Freigaben und Meldungen.">
 <meta property="og:url" content="https://nodvard.com/funktionen.html">
 <meta property="og:image" content="https://nodvard.com/assets/og/funktionen-de.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Vorschaubild: Funktionen: Proxmox, Docker, Shield, Backups | Nodvard Deck">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Funktionen: Proxmox, Docker, Shield, Backups | Nodvard Deck">
-<meta name="twitter:description" content="Was Nodvard Deck im Homelab kann: Proxmox, Docker-Stacks, Backups, Shield, Apps, Integrationen, Tresor, Freigaben und Meldungen.">
+<meta name="twitter:description" content="Was Nodvard Deck im Homelab kann: Proxmox, Docker-Stacks, Backups, Alarme, Shield, Apps, Integrationen, Tresor, Freigaben und Meldungen.">
 <meta name="twitter:image" content="https://nodvard.com/assets/og/funktionen-de.jpg">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -52,10 +52,10 @@
     <h1>Funktionen von Nodvard Deck: Proxmox, Docker, Shield und Backups</h1>
     <p class="lead">Nodvard Deck ist ein selbst gehostetes Homelab-Dashboard (Beta, Quelltext einsehbar, kostenlos für den privaten Gebrauch). Hier steht alles, was Deck heute kann. Bereiche mit dem Hinweis Beta sind neuer und noch nicht so lange erprobt wie der Rest.</p>
   </header>
-  <nav class="feature-nav" aria-label="Bereiche auf dieser Seite"><ul class="tags"><li><a href="#server">Server und Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrationen</a></li><li><a href="#tresor">Tresor</a></li><li><a href="#freigaben">Freigaben</a></li><li><a href="#meldungen">Meldungen</a></li></ul></nav>
+  <nav class="feature-nav" aria-label="Bereiche auf dieser Seite"><ul class="tags"><li><a href="#server">Server und Proxmox</a></li><li><a href="#ueberwachung">Alarme</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrationen</a></li><li><a href="#tresor">Tresor</a></li><li><a href="#freigaben">Freigaben</a></li><li><a href="#meldungen">Meldungen</a></li></ul></nav>
   <details class="feature-jump">
     <summary>Zu einer Funktion springen</summary>
-    <nav aria-label="Bereiche auf dieser Seite"><ul class="tags"><li><a href="#server">Server und Proxmox</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrationen</a></li><li><a href="#tresor">Tresor</a></li><li><a href="#freigaben">Freigaben</a></li><li><a href="#meldungen">Meldungen</a></li></ul></nav>
+    <nav aria-label="Bereiche auf dieser Seite"><ul class="tags"><li><a href="#server">Server und Proxmox</a></li><li><a href="#ueberwachung">Alarme</a></li><li><a href="#docker">Docker</a></li><li><a href="#shield">Shield</a></li><li><a href="#backups">Backups</a></li><li><a href="#apps">Apps</a></li><li><a href="#integrationen">Integrationen</a></li><li><a href="#tresor">Tresor</a></li><li><a href="#freigaben">Freigaben</a></li><li><a href="#meldungen">Meldungen</a></li></ul></nav>
   </details>
 
   <section class="feature feature-summary" id="server" aria-labelledby="h-server">
@@ -64,8 +64,8 @@
       <p>Öffne einen Server, um Last, Dienste und SSH-Werkzeuge zu sehen. Über die Serverliste fügst du Hosts per SSH hinzu.</p>
     </div>
     <figure>
-      <picture><source media="(max-width: 600px)" srcset="assets/img/0150-server-handy.jpg" width="780" height="1160"><img src="assets/img/0150-server.jpg" width="1440" height="610" decoding="async" alt="Detailansicht des Beispiel-NAS mit Serveradresse, SSH-Zugang und Werkzeugen."></picture>
-      <figcaption>Beispiel-NAS in der Serveransicht mit Zugang und Werkzeugen. <a href="assets/img/0150-server.jpg">Abbildung öffnen</a></figcaption>
+      <picture><source media="(max-width: 600px)" srcset="assets/img/0163-server-handy.jpg" width="780" height="1460"><img src="assets/img/0163-server.jpg" width="1440" height="650" decoding="async" alt="Detailansicht des Beispiel-NAS mit Serveradresse, SSH-Zugang und Auslastung."></picture>
+      <figcaption>Beispiel-NAS in der Serveransicht mit Zugang und Auslastung. <a href="assets/img/0163-server.jpg">Abbildung öffnen</a></figcaption>
     </figure>
     <details class="compose feature-details">
       <summary>So funktioniert es<span class="sr"> – Server und Proxmox</span></summary>
@@ -76,6 +76,7 @@
         <li>Terminal und Dateimanager im Browser</li>
         <li>Proxmox: Knoten, VMs und LXC starten und stoppen, Konsole im Browser, Snapshots, Hardware und Speicher</li>
         <li>Festplatten-Zustand, ZFS und Temperatur der Proxmox-Knoten</li>
+        <li>Belegung von bis zu 32 Dateisystemen je Server, auch über sieben Tage</li>
         <li>Hardware eines Gasts ändern: Kerne, RAM und Mindest-RAM (Ballooning). Manches greift erst nach einem Neustart</li>
       </ul>
       <figure class="clip-box"><video controls muted playsinline preload="none" poster="assets/clips/ram-verkleinern.webp" width="540" height="960" aria-label="Eine Proxmox-VM hat 16 GB RAM reserviert und nutzt 1,2 GB. In Deck wird sie auf 2 Kerne und 4 GB verkleinert und neu gestartet, zwei weitere Gäste folgen."><source src="assets/clips/ram-verkleinern.webm" type="video/webm"><source src="assets/clips/ram-verkleinern.mp4" type="video/mp4"></video><figcaption>Gäste verkleinern, die zu viel RAM reservieren: Clip, 33 Sekunden, ohne Ton. Er zeigt die deutsche Oberfläche mit Beispieldaten.</figcaption></figure>
@@ -83,6 +84,20 @@
       <p><strong>Was auf deinen Servern landet:</strong> Kein Agent und kein eigener Dienst, Deck kommt per SSH. Für Aufgaben, die root brauchen, legt die Einrichtung ein paar kleine Hilfsskripte unter <code>/usr/local/lib/nodvard-deck</code> an. Deck ruft sie per sudo auf. Jedes kann nur seine festen Befehle und prüft selbst, was es bekommt. <a href="https://github.com/nodvard/deck/blob/main/docs/11-ERST-EINRICHTUNG.md#f-root-rechte-ohne-passwort-und-gruppe-docker">Was jedes Hilfsskript darf</a>.</p>
       </div>
     </details>
+  </section>
+
+  <section class="feature text-only" id="ueberwachung" aria-labelledby="h-ueberwachung">
+    <div class="body">
+      <h2 id="h-ueberwachung">Überwachung und Alarme</h2>
+      <p><strong>Neu seit 0.16:</strong> Deck sagt dir Bescheid, wenn ein Wert zu hoch ist, ein Server oder Dienst ausfällt oder ein Rechner ungeplant neu gestartet ist. Auf Wunsch kommt die Meldung aufs Handy.</p>
+      <ul class="points">
+        <li><strong>Alarmregeln für Messwerte:</strong> CPU, Last je Kern, RAM und Swap, mit fertiger Linux-Vorlage, die du je Server anpasst. Deck warnt, wenn ein Wert die Alarmgrenze lange genug erreicht, und gibt Entwarnung, sobald er auf die Entwarnungsgrenze fällt.</li>
+        <li><strong>Fehlende Messwerte:</strong> Kommen länger als fünf Minuten keine Werte, warnt Deck. Die Wartezeit stellst du ein.</li>
+        <li><strong>Ping:</strong> Server und Proxmox-Einzelknoten prüft Deck zusätzlich per Ping, mit eigenen Meldungen für Paketverlust und Ausfall. Hat ein Name mehrere Adressen, zählt es erst als Ausfall, wenn keine antwortet.</li>
+        <li><strong>Dienste überwachen:</strong> Je Server wählst du wichtige Dienste aus. Deck meldet, wenn einer ausfällt und wenn er wieder läuft.</li>
+        <li><strong>Ungeplante Neustarts:</strong> Deck meldet sie bei Linux-Servern und Gästen. Geplante Neustarts bleiben still.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="feature feature-docker text-only" id="docker" aria-labelledby="h-docker">
@@ -113,13 +128,14 @@
         <details class="compose task-details">
           <summary>Details<span class="sr"> – Updates prüfen</span></summary>
           <ul>
+        <li>Fehlt für ein Update Docker Compose v2, installiert Deck es aus den Paketquellen deines Servers nach (apt, dnf, apk, pacman), sobald du es freigibst</li>
         <li>Der Reiter Ereignisse zeigt, was Docker auf einem Server zuletzt getan hat, etwa gestartet, mit Fehler beendet, wegen vollem Speicher abgebrochen, ungesund, Image geholt oder Netz verbunden. Du filterst nach Zeitraum, Art, Name und „nur Probleme“. Der Reiter liest nur</li>
         <li>In den Details eines Containers änderst du die Neustart-Regel (nie, immer, außer manuell gestoppt, bei Fehler). Das läuft über die Freigabe. Bei Containern aus einem Stack gilt die Regel aus der Datei wieder, sobald Compose den Container neu erstellt
         </li>
       </ul>
         </details>
       </div>
-      <figure class="feature-shot"><picture><source media="(max-width: 600px)" srcset="assets/img/0150-docker-handy.jpg" width="780" height="1140"><img src="assets/img/0150-docker.jpg" width="1440" height="590" decoding="async" alt="Die Spalte „Image-Update“ zeigt, für welche Container ein Update vorliegt."></picture><figcaption><a href="assets/img/0150-docker.jpg">Abbildung öffnen</a></figcaption></figure>
+      <figure class="feature-shot"><picture><source media="(max-width: 600px)" srcset="assets/img/0163-docker-handy.jpg" width="780" height="1140"><img src="assets/img/0163-docker.jpg" width="1440" height="770" decoding="async" alt="Die Spalte „Image-Update“ zeigt, für welche Container ein Update vorliegt."></picture><figcaption><a href="assets/img/0163-docker.jpg">Abbildung öffnen</a></figcaption></figure>
     </article>
     <article class="task">
       <div>
@@ -172,6 +188,7 @@
       <p>In „Updates“ siehst du ausstehende Pakete je Server und welche Proxmox-Gäste mit Snapshot aktualisiert werden können.</p>
       <ul>
         <li>CVE-Abgleich je Server. Die installierten Pakete werden lokal mit öffentlichen Sicherheitsmeldungen von Debian, Ubuntu und Red Hat abgeglichen, Fedora über Bodhi. Du siehst Schwere und behobene Version, ein Link führt zur Update-Zentrale. Der Abgleich spielt keine Updates ein, und ein fehlgeschlagener oder nicht unterstützter Abgleich heißt nicht, dass nichts offen ist. Paketnamen und Versionen gehen nicht an die Datenquellen</li>
+        <li>Bei Red Hat und Fedora kann der Abgleich zurzeit unvollständig bleiben. Shield nennt dann den Grund</li>
         <li>Für einen Proxmox-Gast mit eigenem SSH-Zugang wählst du „Mit Snapshot aktualisieren“, dann legt Shield vor dem Update einen Snapshot an. Geht etwas schief, setzt du den Gast mit einem Klick und eigener Freigabe darauf zurück oder verwirfst den Snapshot</li>
         <li>Update-Zentrale mit den offenen Sicherheitsupdates je Server</li>
       </ul>
@@ -228,8 +245,8 @@
       <p>Öffne deine Webdienste über Kacheln und sortiere sie in Ordner. Jede Kachel zeigt Name und Symbol der App.</p>
     </div>
     <figure>
-      <picture><source media="(max-width: 600px)" srcset="assets/img/0150-apps-handy.jpg" width="780" height="1015"><img src="assets/img/0150-apps.jpg" width="1440" height="590" decoding="async" alt="App-Kacheln mit Beispieldaten für Router, Pi-hole und NAS in zwei Ordnern."></picture>
-      <figcaption>Apps: jede Weboberfläche in deinem Netz als Kachel, in Ordnern. <a href="assets/img/0150-apps.jpg">Abbildung öffnen</a></figcaption>
+      <picture><source media="(max-width: 600px)" srcset="assets/img/0163-apps-handy.jpg" width="780" height="1015"><img src="assets/img/0163-apps.jpg" width="1440" height="590" decoding="async" alt="App-Kacheln mit Beispieldaten für Router, Pi-hole und NAS in zwei Ordnern."></picture>
+      <figcaption>Apps: jede Weboberfläche in deinem Netz als Kachel, in Ordnern. <a href="assets/img/0163-apps.jpg">Abbildung öffnen</a></figcaption>
     </figure>
     <details class="compose feature-details">
       <summary>So funktioniert es<span class="sr"> – Apps</span></summary>
@@ -266,7 +283,7 @@
         <li><strong>Skripte</strong> für einen oder viele Server, auch nach Zeitplan</li>
         <li><strong>Dokumente:</strong> Ablage mit Texterkennung und Volltextsuche</li>
         <li><strong>Inventar</strong> mit Erinnerung vor dem Ende einer Garantie</li>
-        <li><strong>Gameserver</strong> <span class="beta">Beta</span>. <strong>Neu in 0.15:</strong> Die Seite Bots legt eigene Bots, etwa für Discord, aus einer Vorlage auf einem Linux-Server mit Docker an. Du markierst den Server dafür mit „bots“. Bots lassen sich starten, stoppen, neu starten, reparieren und löschen. Die Seite zeigt Zustand und Auslastung, jeder Bot hat eine Konsole mit Live-Log und einer Shell im Container, und seine Dateien erscheinen im Dateimanager</li>
+        <li><strong>Gameserver</strong> <span class="beta">Beta</span>. Die Seite Bots legt eigene Bots, etwa für Discord, aus einer Vorlage auf einem Linux-Server mit Docker an. Du markierst den Server dafür mit „bots“. Bots lassen sich starten, stoppen, neu starten, reparieren und löschen. Die Seite zeigt Zustand und Auslastung, jeder Bot hat eine Konsole mit Live-Log und einer Shell im Container, und seine Dateien erscheinen im Dateimanager</li>
       </ul>
     </div>
   </section>
@@ -309,13 +326,14 @@
       <p>Öffne die Meldungen, um fehlgeschlagene Backups, knappen Speicher und verfügbare Updates zu sehen.</p>
     </div>
     <figure>
-      <picture><source media="(max-width: 600px)" srcset="assets/img/0150-meldungen-handy.jpg" width="780" height="1180"><img src="assets/img/0150-meldungen.jpg" width="1440" height="565" decoding="async" alt="Beispielmeldungen zu einem fehlgeschlagenen Backup, knappem Speicher auf dem Beispiel-NAS und verfügbaren Updates."></picture>
-      <figcaption>Meldungen: kritisch, Warnung oder Hinweis, mit Quelle und Zeit. <a href="assets/img/0150-meldungen.jpg">Abbildung öffnen</a></figcaption>
+      <picture><source media="(max-width: 600px)" srcset="assets/img/0163-meldungen-handy.jpg" width="780" height="1180"><img src="assets/img/0163-meldungen.jpg" width="1440" height="565" decoding="async" alt="Beispielmeldungen zu einem fehlgeschlagenen Backup, knappem Speicher auf dem Beispiel-NAS und verfügbaren Updates."></picture>
+      <figcaption>Meldungen: kritisch, Warnung oder Hinweis, mit Quelle und Zeit. <a href="assets/img/0163-meldungen.jpg">Abbildung öffnen</a></figcaption>
     </figure>
     <details class="compose feature-details">
       <summary>So funktioniert es<span class="sr"> – Meldungen</span></summary>
       <div class="body">
       <ul class="points">
+        <li>Alarme zu Messwerten, Ping, Diensten und Neustarts: <a href="#ueberwachung">Überwachung und Alarme</a></li>
         <li>Push aufs Handy über ntfy, Telegram, Discord, Gotify, Pushover, Matrix, Slack, Mattermost oder eine eigene Apprise-API</li>
         <li>Für jeden Kanal eine eigene Mindest-Stufe</li>
         <li>Deck lässt sich als App auf den Startbildschirm des Handys legen</li>
