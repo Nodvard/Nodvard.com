@@ -339,7 +339,7 @@ list stays empty.</p>
   from <code>/</code> there; it does not add to them. This matters for variant B.</li>
 </ul>
 <p>All commands run on the Proxmox server as root: in the Proxmox web interface click the node
-on the left → "Shell", or use <code>ssh root@192.168.1.20</code> (second server: <code>192.168.1.21</code>).</p>
+on the left → "Shell", or use <!--email_off--><code>ssh root@192.168.1.20</code><!--/email_off--> (second server: <code>192.168.1.21</code>).</p>
 <h2 id="variant-a-view-only">Variant A: view only</h2>
 <pre><code class="language-bash">pveum role add NodvardRO --privs &quot;Sys.Audit VM.Audit VM.GuestAgent.Audit Datastore.Audit&quot;
 pveum user add nodvard@pve --comment &quot;Nodvard Deck (API token only)&quot;

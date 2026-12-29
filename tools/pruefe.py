@@ -2,6 +2,7 @@
 
 from collections import Counter
 from html.parser import HTMLParser
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,11 @@ from sitemap_bilder import bilder_eintragen  # noqa: E402
 
 ORIGIN = "https://nodvard.com"
 
+# Cloudflare ersetzt alles, was wie eine Mailadresse aussieht (auch root@192.168.1.20), ohne JavaScript durch
+# "[email protected]". Ausgenommen sind nur Skripte und Bereiche zwischen <!--email_off--> und <!--/email_off-->.
+MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+MAIL_GESCHUETZT = re.compile(r"<!--email_off-->.*?<!--/email_off-->|<script\b.*?</script>", re.S)
+
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -23,7 +29,9 @@ class Page(HTMLParser):
         self.links = []
         self.copy_targets = []
         self.images_without_alt = 0
-        self.feed(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        self.mail_offen = MAIL.findall(MAIL_GESCHUETZT.sub(" ", text))
+        self.feed(text)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -75,6 +83,8 @@ def main():
                 issues.add(f"{name}: ID mehrfach vergeben ({id_})")
         if page.images_without_alt:
             issues.add(f"{name}: {page.images_without_alt} Bild(er) ohne alt-Attribut")
+        for adresse in page.mail_offen:
+            issues.add(f"{name}: {adresse} braucht <!--email_off--> davor und <!--/email_off--> danach")
         for target in page.copy_targets:
             if target not in page.ids:
                 issues.add(f"{name}: Kopierziel fehlt ({target})")
