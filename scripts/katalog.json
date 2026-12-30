@@ -611,6 +611,12 @@
       "quellcode": "https://github.com/louislam/dockge",
       "beschreibung_lang_de": "Dockge verwaltet Docker-Compose-Projekte auf dem Host. Du kannst die Compose-Dateien im Browser bearbeiten und die Logs der Dienste verfolgen. Die Projektdateien bleiben als YAML auf dem Dateisystem erhalten.",
       "beschreibung_lang_en": "Dockge manages Docker Compose projects on the host. You can edit Compose files in the browser and follow service logs. Project files remain on disk as YAML.",
+      "hinweise_de": [
+        "Der Mount von docker.sock gibt Dockge Kontrolle über den Docker-Daemon und die Docker-Container in diesem LXC."
+      ],
+      "hinweise_en": [
+        "Mounting docker.sock gives Dockge control of the Docker daemon and Docker containers inside this LXC."
+      ],
       "hinzugefuegt": "2026-11-29",
       "name": "Dockge",
       "kategorie": "container",
