@@ -147,24 +147,24 @@
     },
     "deck-lxc": {
       "sterne": 22,
-      "version": "v0.16.3",
-      "versionsquelle": "https://github.com/Nodvard/deck/releases/tag/v0.16.3",
-      "abgerufen": "2026-12-27",
+      "version": "v0.16.4",
+      "versionsquelle": "https://github.com/Nodvard/deck/releases/tag/v0.16.4",
+      "abgerufen": "2026-12-30",
       "sterne_gerundet": false
     },
     "deck-compose": {
       "sterne": 22,
-      "version": "v0.16.3",
-      "versionsquelle": "https://github.com/Nodvard/deck/releases/tag/v0.16.3",
-      "abgerufen": "2026-12-27",
+      "version": "v0.16.4",
+      "versionsquelle": "https://github.com/Nodvard/deck/releases/tag/v0.16.4",
+      "abgerufen": "2026-12-30",
       "sterne_gerundet": false
     },
     "dock-compose": {
       "sterne": 2,
-      "abgerufen": "2026-12-27",
+      "abgerufen": "2026-12-30",
       "sterne_gerundet": false,
-      "version": "v0.16.3",
-      "versionsquelle": "https://github.com/Nodvard/Dock/releases/tag/v0.16.3"
+      "version": "v0.16.4",
+      "versionsquelle": "https://github.com/Nodvard/Dock/releases/tag/v0.16.4"
     },
     "ollama": {
       "sterne": 189510,
