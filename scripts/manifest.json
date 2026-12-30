@@ -341,7 +341,7 @@
       "sha256": "189302d101512a1490d1900c1d62dd5afb9d42f38adefedacd28533ea25957c2"
     }
   },
-  "expires": 1799625600,
+  "expires": 1801232411,
   "image_nachweise": {
     "actualbudget/actual-server:26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316": {
       "ausnahme": "Upstream-Signatur nicht geprüft. Kein geprüfter Nachweis mit exakter identity/issuer für diesen Digest im Release-Review. Digest im Proxmox-Echttest vom 11.12.2026 mit dem Installer actualbudget (caab60f897fc) geprüft. Review-Beleg: scripts/katalog.json (getestet, sha256, commit) und scripts/ct/actualbudget.sh @ 41f1dc57f1fa; e-scripts-r5-manifest A (Nico 12.12.)."
@@ -500,8 +500,8 @@
       "ausnahme": "Upstream-Signatur nicht geprüft. Offizielles Image des Projekts. Digest im Proxmox-Echttest vom 09.12.2026 mit den Installern vaultwarden (99589781e954) geprüft. Review-Beleg: Echttest-Protokoll 09.12.2026 und scripts/ct @ c96b4e015fd1."
     }
   },
-  "issued": 1797088052,
+  "issued": 1798640411,
   "lxc_sha256": "d5d8566e4789f10045bdc2a3cb2fbae9e6a70ac74572ed4ab81db01bbad95e34",
-  "release": 5,
+  "release": 6,
   "schema": 2
 }
