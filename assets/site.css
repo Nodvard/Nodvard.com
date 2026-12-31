@@ -1153,3 +1153,9 @@ details.compose[open] > summary::after { transform: translateY(0.1em) rotate(225
 }
 .migration-clip > summary::after { margin-left: auto; }
 #h-mehr + p { margin-top: 14px; }
+
+.gruss-band { background: var(--surface); border-bottom: 1px solid var(--line); }
+.gruss-band[hidden] { display: none; }
+.gruss-band p { margin: 0; padding: 10px 16px; text-align: center; font-size: 0.9375rem; line-height: 1.5; }
+.gruss-band a { font-weight: 600; white-space: nowrap; }
+.gruss-text p { line-height: 1.7; }
